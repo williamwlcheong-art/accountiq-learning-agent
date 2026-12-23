@@ -1,0 +1,46 @@
+{
+  "verification_id": "current-frontend-readiness-browser-r1",
+  "verified_at": "2026-12-08",
+  "status": "passed",
+  "environment": "Local development and isolated standalone production builds with Playwright-backed disposable E2E data stores.",
+  "checks": [
+    {
+      "name": "Frontend TypeScript check",
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    {
+      "name": "Frontend lint",
+      "command": "npm run lint",
+      "result": "passed"
+    },
+    {
+      "name": "Production build and contact-artifact audit",
+      "command": "npm run build",
+      "result": "passed; no unapproved public contact address was embedded"
+    },
+    {
+      "name": "Full development browser suite",
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<owner-supplied-local-test-address> PLAYWRIGHT_FRONTEND_PORT=3301 ACCOUNTIQ_E2E_BACKEND_PORT=8876 npm run test:e2e",
+      "result": "100 passed, 5 configuration-gated skips, no failures"
+    },
+    {
+      "name": "Full standalone production browser suite",
+      "command": "env PLAYWRIGHT_FRONTEND_PORT=3302 ACCOUNTIQ_E2E_BACKEND_PORT=8877 npm run test:e2e:prod",
+      "result": "100 passed, 5 configuration-gated skips, no failures; the production contact-omission case passed"
+    },
+    {
+      "name": "Operator-only private-pilot sign-in gate",
+      "command": "env ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_PILOT_MODE=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL=accountiq-pilot-test@example.invalid PLAYWRIGHT_FRONTEND_COMMAND='npm run start' PLAYWRIGHT_FRONTEND_PORT=3303 ACCOUNTIQ_E2E_BACKEND_PORT=8878 npm run test:e2e -- e2e/marketing.spec.ts -g 'private-pilot sign-in routes prospective owners to the enquiry proposal'",
+      "result": "1 passed; the operator-only sign-in route reached the pilot enquiry proposal"
+    }
+  ],
+  "safety": [
+    "The supplied email was used only by a local enquiry-link test; no email app was opened and no message was sent.",
+    "The isolated production gate used a reserved .invalid destination; no payment, customer record or deployment was involved."
+  ],
+  "limitations": [
+    "Browser coverage uses synthetic records and does not validate unseen business statements or replace independent owner/adviser acceptance.",
+    "These checks do not approve public contact, customer uploads, checkout, service terms, secure hosted intake or production operations."
+  ]
+}

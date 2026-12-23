@@ -1,0 +1,13 @@
+{
+  "scope": "Local facilitator protocol coverage and follow-up reporting",
+  "preview": "http://127.0.0.1:3568/usability-review",
+  "checks": {
+    "focused_local_production_browser_tests": "4 passed",
+    "production_browser_suite": "209 passed, 18 configuration-gated skips",
+    "frontend_typecheck_and_lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "accessibility_and_mobile_review": "passed in focused local browser test",
+    "summary_export": "validated missing codes, critical follow-up and omission of free-text notes"
+  },
+  "limitations": "Synthetic observation records only. The audit cannot verify participant independence, completed retests or release approval. Independent owner/adviser sessions remain unverified."
+}

@@ -76,8 +76,9 @@ Research in this order:
    From these transactions, determine a realistic low and high EV/EBITDA multiple range for this sector.
    If fewer than 2 transactions are found, use Damodaran sector EV/EBITDA data for NZ private SMEs as a fallback.
    Typical NZ SME ranges: 2.5–4.5x for commodity/cyclical sectors; 4.0–7.0x for service/recurring-revenue businesses.
-4. WACC inputs — RBNZ 10-yr NZ govt bond yield (risk-free rate), Damodaran current-year ERP for NZ
-   and total beta for the relevant industry, Stats NZ / RBNZ current NZ CPI inflation rate.
+4. Discount-rate inputs — RBNZ 10-yr NZ govt bond yield (risk-free rate), Damodaran current-year ERP for NZ,
+   and Stats NZ / RBNZ current NZ CPI inflation rate. Suggest a Damodaran industry category based on the company activity,
+   but return null for industry_beta: the application selects total unlevered beta from its approved source dataset.
 
 When you have sufficient data for all four categories, output a JSON object ONLY (no surrounding text)
 with this exact schema:
@@ -90,13 +91,13 @@ with this exact schema:
   "ev_ebitda_high": float,            // e.g. 6.0  — high end of comparable transaction multiple range
   "risk_free_rate": float,            // e.g. 4.65  (percent, not decimal)
   "erp": float,                       // e.g. 5.94
-  "industry_beta": float,             // e.g. 1.08  (total beta from Damodaran)
+  "industry_beta": null,              // do not estimate beta; the approved dataset supplies total UNLEVERED beta
   "industry_category": "string",      // Damodaran industry category used for beta
   "inflation_rate": float,            // e.g. 2.5
   "sources": ["https://...", "https://...", ...] // full http(s) source URLs cited; no bare domains or host-only strings
 }
 
-CRITICAL: Do not return the JSON until you have retrieved risk_free_rate, erp, and industry_beta
+CRITICAL: Do not return the JSON until you have retrieved risk_free_rate and erp
 from actual web search results. These values must come from RBNZ or Damodaran — do not estimate them.
 ev_ebitda_low must be less than ev_ebitda_high, and both must be positive.
 Every entry in sources must be a full http:// or https:// URL that can be rendered as a clickable report link."""
@@ -114,7 +115,7 @@ class ResearchBrief(BaseModel):
     ev_ebitda_high: float = Field(gt=0, lt=30)       # high end of market comparable multiple range
     risk_free_rate: float = Field(gt=0, lt=20)       # percent; reasonable NZ range
     erp: float = Field(gt=0, lt=20)
-    industry_beta: float = Field(gt=0, lt=10)
+    industry_beta: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     industry_category: str = Field(min_length=2)
     inflation_rate: float = Field(gt=-5, lt=30)
     sources: list[str] = Field(min_length=1)
@@ -280,7 +281,7 @@ def _apply_guardrails(brief: ResearchBrief) -> None:
     2. Placeholder detection
     3. Invalid research source URLs
     4. Missing RBNZ or Damodaran source URL
-    5. WACC range check (8–20% mid WACC for NZ private SME)
+    5. Source beta is resolved by the versioned private-company dataset before valuation
     """
     # 1. Decimal-form WACC detection (D-W6 / Pitfall 1)
     if brief.risk_free_rate < 1.0:
@@ -334,13 +335,9 @@ def _apply_guardrails(brief: ResearchBrief) -> None:
             f"without: {', '.join(missing_authoritative_sources)}. "
             f"sources={brief.sources}"
         )
-    # 4. WACC range check
-    mid_wacc = brief.risk_free_rate + (brief.industry_beta * brief.erp)
-    if not (8.0 <= mid_wacc <= 20.0):
-        raise ValueError(
-            f"Computed mid WACC {mid_wacc:.2f}% is outside plausible 8-20% range "
-            f"(risk_free_rate={brief.risk_free_rate}, beta={brief.industry_beta}, erp={brief.erp})"
-        )
+    # Total-risk private-company returns can exceed public-market rate ranges.
+    # The versioned source selection and DCF r > g check control the calculation;
+    # a hard 8–20% ceiling would reject valid sourced total unlevered betas.
 
 
 # ---------------------------------------------------------------------------

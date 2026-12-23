@@ -1,0 +1,19 @@
+{
+  "revision": "reserve-workbook-summary-r1",
+  "scope": "Formula-linked cash reserve workbook summaries",
+  "focused": {
+    "command": "venv/bin/python -m pytest tests/test_scenario_cash_reserve.py tests/test_financial_scenario_workbook.py -q",
+    "passed": 29,
+    "includes": [
+      "LibreOffice recalculation against application results for base and downside cases",
+      "Annual and monthly breaches, peak gaps, no breach and unavailable inputs"
+    ]
+  },
+  "full_backend": {"passed": 1945, "skipped": 3},
+  "preview": "http://127.0.0.1:3592/",
+  "limitations": [
+    "The local preview uses disposable fictional data.",
+    "Workbook edits do not update the application.",
+    "Independent user acceptance and hosted pilot readiness remain unverified."
+  ]
+}

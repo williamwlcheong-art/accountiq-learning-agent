@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "scope": "Financial statement selection with identical file metadata",
+  "change": "Keep separate browser selections even when filename, size and modification time match. The upload endpoint compares content hashes. Each selected file has its own removal action.",
+  "verification": {
+    "development_upload_browser": {"passed": 4},
+    "standalone_production_upload_browser": {"passed": 4},
+    "wizard_endpoint_tests": {"passed": 140},
+    "backend_full": {"passed": 1518, "skipped": 1, "warnings": 1},
+    "typescript_lint_build_contact_audit": "passed"
+  },
+  "limitations": "The browser regression uses fictional files. The backend regression checks distinct hashes and document records; independent SME statement accuracy remains unverified."
+}

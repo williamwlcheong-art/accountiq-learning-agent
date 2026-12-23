@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17",
+  "scope": "Draft recovery and annual-period confirmation persistence",
+  "checks": {
+    "history_navigation_latest_draft": "passed",
+    "failed_restore_no_overwrite": "passed",
+    "annual_confirmation_browser_reload": "passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "backend_passed": 1476,
+    "backend_skipped": 1
+  },
+  "limitations": "Client-side history navigation queues the latest save. A failed network request after leaving the wizard cannot be retried from that page. Browser unload remains subject to browser warning behavior."
+}

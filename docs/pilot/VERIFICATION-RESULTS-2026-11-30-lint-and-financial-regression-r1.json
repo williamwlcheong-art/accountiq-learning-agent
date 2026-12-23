@@ -1,0 +1,46 @@
+{
+  "verification_id": "accountiq-lint-and-financial-regression-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "status": "passed_local_checks_market_gates_open",
+  "changes": [
+    {
+      "file": "web/package.json",
+      "description": "The lint script now explicitly covers every TypeScript and JavaScript source file in the web project. The default root scan had produced no output after 180 seconds; explicit source paths cover all 76 discovered source/config/script files and complete successfully."
+    }
+  ],
+  "automated_checks": {
+    "financial_statement_and_report_gating": {
+      "command": "venv/bin/python -m pytest tests/test_extraction.py tests/test_extraction_review.py tests/test_report_readiness.py tests/test_financial_reconciliation.py -q",
+      "result": "126 passed",
+      "exit_code": 0
+    },
+    "scanned_statement_ocr": {
+      "command": "venv/bin/python -m pytest tests/test_ocr_layout.py tests/test_ocr_scanned_statements.py -q",
+      "result": "5 passed",
+      "exit_code": 0
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "result": "passed",
+      "exit_code": 0,
+      "coverage": "76 TypeScript/JavaScript source, configuration and script files"
+    },
+    "frontend_typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed",
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "The default full-root ESLint invocation was stopped after 180 seconds without diagnostics; the updated standard lint script explicitly covers all 76 source/config/script files and passed.",
+    "Synthetic and regression tests do not replace independent first-time business-owner/adviser sessions or establish accuracy across unseen real statements.",
+    "Hosted persistent storage, privacy/retention, reviewer authority, and service terms remain unresolved owner decisions."
+  ],
+  "external_side_effects": {
+    "customer_data": false,
+    "provider_call": false,
+    "email_or_other_message": false,
+    "payment": false,
+    "deployment": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Local usability sandbox enquiry contact launch",
+  "change": "Pass the private local test contact to the server in development and standalone previews.",
+  "verification": {
+    "shell_syntax": "passed",
+    "development_loopback_contact_only_smoke": "passed",
+    "standalone_loopback_contact_only_smoke": "passed",
+    "temporary_servers": "stopped"
+  },
+  "coverage": "Homepage and pilot proposal mailto destinations and scope-only draft text were checked against the private local setting.",
+  "limitations": "No email was sent. Public contact approval and customer intake remain disabled."
+}

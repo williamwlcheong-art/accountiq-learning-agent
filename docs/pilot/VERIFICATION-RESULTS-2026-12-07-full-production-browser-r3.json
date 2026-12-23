@@ -1,0 +1,72 @@
+{
+  "verification_id": "accountiq-full-production-browser-2026-12-07-r3",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-market-20261207b PLAYWRIGHT_FRONTEND_PORT=3037 ACCOUNTIQ_E2E_BACKEND_PORT=8787 npm run test:e2e:prod",
+  "build": {
+    "optimized_production_build_passed": true,
+    "isolated_output_directory": ".next-e2e-market-20261207b",
+    "pilot_contact_artifact_audit_passed": true,
+    "unapproved_contact_embedded": false
+  },
+  "backend_pytest": {
+    "passed": 1184,
+    "skipped": 1,
+    "warnings": [
+      "Existing Starlette/httpx TestClient deprecation warning."
+    ]
+  },
+  "frontend_checks": {
+    "typecheck_passed": true,
+    "lint_passed": true
+  },
+  "browser": {
+    "total_cases": 101,
+    "passed": 96,
+    "skipped": 5,
+    "failed": 0,
+    "projects": [
+      "chromium",
+      "mobile"
+    ],
+    "coverage": [
+      "accessibility",
+      "owner and adviser workspaces",
+      "statement upload and source review",
+      "balance-sheet and cash-flow analysis",
+      "editable financial scenarios",
+      "valuation and credit intake",
+      "report viewing and operator review",
+      "marketing disclosures and mobile navigation"
+    ],
+    "gated_skips": [
+      "password recovery requiring fake SMTP",
+      "configured enquiry layout requiring test contact configuration",
+      "private-pilot sign-in requiring pilot mode",
+      "closed-checkout navigation requiring its dedicated environment",
+      "real-ingestion conflict review run separately against a PDF fixture"
+    ]
+  },
+  "separate_private_pilot_contact_gate": {
+    "status": "passed",
+    "tests_passed": 1,
+    "journey": "private-pilot sign-in routes prospective owners to the enquiry proposal",
+    "reserved_test_contact_used": true,
+    "real_user_email_used": false,
+    "email_sent": false
+  },
+  "failure_found_and_resolved": {
+    "initial_browser_run": "One assertion expected older balance-sheet warning copy although the page displayed the current unverified-items warning and the exact missing line and NZD 25,000 residual.",
+    "resolution": "Updated the browser expectation to the current copy; the focused test passed and the complete rerun passed.",
+    "financial_calculation_or_report_logic_changed": false
+  },
+  "isolation": {
+    "temporary_test_database": true,
+    "real_client_records_used": false,
+    "user_email_embedded": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment": false
+  },
+  "limitations": "Synthetic regression coverage only. The five gated cases need their isolated configurations; this does not establish independent owner/adviser acceptance, accuracy on unseen statements, lender acceptance, or hosted production readiness."
+}

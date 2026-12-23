@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "scope": "Public fictional model funding-shortfall display",
+  "checks": {
+    "withheld_net_debt_display": "Not calculated",
+    "largest_year_end_shortfall": "Matched to scenario response in browser",
+    "sample_scenario_browser_suite": "5 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": "Year-end shortfalls exclude intra-year liquidity needs and additional financing costs. Browser checks use fictional data."
+}

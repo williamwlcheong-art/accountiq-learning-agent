@@ -23,15 +23,25 @@ from main import (
 )
 from report_prompts import SECTION_SCHEMAS
 from report_quality import ReportQualityAudit, ReportQualityIssue
+from financial_scenario_report import build_financial_scenario_report_appendix
+
+
+def test_credit_report_allows_explicit_outstanding_security_evidence():
+    content = copy.deepcopy(_e2e_report_content("bank_credit_paper"))
+    content["security_package"]["narrative"] += " Management states: fleet list and property valuation to be confirmed before credit committee."
+    _validate_generated_report_content(content, "bank_credit_paper")
+    content["security_package"]["narrative"] += " [insert security details]"
+    with pytest.raises(ValueError, match="placeholder"):
+        _validate_generated_report_content(content, "bank_credit_paper")
 
 
 def _sample_valuation_result() -> dict:
     return {
-        "wacc_scenarios_pct": {"high": 9.9, "mid": 11.5, "low": 13.4},
+        "wacc_scenarios_pct": {"high": 20.5, "mid": 21.4, "low": 22.3},
         "dcf_scenarios": {
-            "high": {"enterprise_value_dcf": 3_209_000},
+            "high": {"enterprise_value_dcf": 1_283_338},
             "mid": {
-                "enterprise_value_dcf": 2_624_000,
+                "enterprise_value_dcf": 1_221_559,
                 "yearly": [
                     {
                         "year": 1,
@@ -41,7 +51,7 @@ def _sample_valuation_result() -> dict:
                         "capex": 27_000,
                         "change_nwc": 5_000,
                         "fcff": 198_731,
-                        "dcf": 178_234,
+                        "dcf": 163_688,
                     },
                     {
                         "year": 2,
@@ -51,7 +61,7 @@ def _sample_valuation_result() -> dict:
                         "capex": 29_160,
                         "change_nwc": 5_400,
                         "fcff": 214_630,
-                        "dcf": 172_639,
+                        "dcf": 145_610,
                     },
                     {
                         "year": 3,
@@ -61,7 +71,7 @@ def _sample_valuation_result() -> dict:
                         "capex": 31_493,
                         "change_nwc": 5_832,
                         "fcff": 231_800,
-                        "dcf": 167_220,
+                        "dcf": 129_529,
                     },
                     {
                         "year": 4,
@@ -71,7 +81,7 @@ def _sample_valuation_result() -> dict:
                         "capex": 34_012,
                         "change_nwc": 6_299,
                         "fcff": 250_344,
-                        "dcf": 161_971,
+                        "dcf": 115_224,
                     },
                     {
                         "year": 5,
@@ -81,19 +91,15 @@ def _sample_valuation_result() -> dict:
                         "capex": 36_733,
                         "change_nwc": 6_802,
                         "fcff": 270_372,
-                        "dcf": 156_887,
+                        "dcf": 102_499,
                     },
                 ],
             },
-            "low": {"enterprise_value_dcf": 2_152_000},
+            "low": {"enterprise_value_dcf": 1_165_269},
         },
         "illiquidity_discount": {
-            "rate": 0.118,
-            "ev_adjusted": {
-                "high": 2_831_000,
-                "mid": 2_314_000,
-                "low": 1_898_000,
-            },
+            "rate": 0.097736,
+            "enterprise_values": {"high": 1_283_338, "mid": 1_221_559, "low": 1_165_269},
         },
         "normalised_ebitda": 287_000,
         "gross_debt": 160_000,
@@ -105,11 +111,14 @@ def _sample_valuation_result() -> dict:
             "enterprise_value_high": 2_009_000,
         },
         "executive_summary_table": {
-            "headers": ["Indicative valuation", "High", "Mid", "Low"],
+            "headers": ["Indicative valuation", "High valuation", "Midpoint", "Low valuation"],
             "rows": [
-                ["Enterprise value", "$2,831,000", "$2,314,000", "$1,898,000"],
-                ["Less: net debt", "$65,000", "$65,000", "$65,000"],
-                ["Indicative equity value", "$2,766,000", "$2,249,000", "$1,833,000"],
+                ["Enterprise value before marketability discount", "$1,283,338", "$1,221,559", "$1,165,269"],
+                ["Less: net debt", "($65,000)", "($65,000)", "($65,000)"],
+                ["Add: surplus assets", "$0", "$0", "$0"],
+                ["Equity value before marketability discount", "$1,218,338", "$1,156,559", "$1,100,269"],
+                ["Marketability discount", "$119,075", "$113,037", "$107,536"],
+                ["Indicative equity value after marketability discount", "$1,099,263", "$1,043,522", "$992,733"],
             ],
         },
         "wacc_assumptions_table": {
@@ -117,24 +126,28 @@ def _sample_valuation_result() -> dict:
             "rows": [
                 ["Risk-free rate", "4.4%", "4.4%", "4.4%"],
                 ["Equity risk premium", "5.6%", "5.9%", "6.2%"],
-                ["Industry total beta", "1.05", "1.20", "1.35"],
-                ["WACC", "9.9%", "11.5%", "13.4%"],
-                ["Illiquidity discount", "11.8%", "11.8%", "11.8%"],
+                ["Total unlevered beta (source)", "2.882775", "2.882775", "2.882775"],
+                ["Unlevered required return", "20.5%", "21.4%", "22.3%"],
+                ["Marketability discount rate", "9.77%", "9.77%", "9.77%"],
             ],
         },
         "dcf_analysis_table": {
             "headers": ["DCF item", "High valuation", "Mid valuation", "Low valuation"],
             "rows": [
-                ["WACC", "9.9%", "11.5%", "13.4%"],
+                ["Unlevered required return", "20.5%", "21.4%", "22.3%"],
                 ["Terminal growth", "2.5%", "2.5%", "2.5%"],
                 ["Base revenue", "$1,250,000", "$1,250,000", "$1,250,000"],
                 ["Normalised EBITDA", "$287,000", "$287,000", "$287,000"],
                 ["Base depreciation", "$25,000", "$25,000", "$25,000"],
                 ["Maintenance capex", "$25,000", "$25,000", "$25,000"],
                 ["Operating working capital / revenue", "5.0%", "5.0%", "5.0%"],
-                ["Enterprise value before illiquidity", "$3,209,000", "$2,624,000", "$2,152,000"],
-                ["Illiquidity discount", "11.8%", "11.8%", "11.8%"],
-                ["Adjusted enterprise value", "$2,831,000", "$2,314,000", "$1,898,000"],
+                ["Enterprise value", "$1,283,338", "$1,221,559", "$1,165,269"],
+                ["Less: net debt", "($65,000)", "($65,000)", "($65,000)"],
+                ["Add: surplus assets", "$0", "$0", "$0"],
+                ["Equity value before marketability discount", "$1,218,338", "$1,156,559", "$1,100,269"],
+                ["Marketability discount rate", "9.77%", "9.77%", "9.77%"],
+                ["Marketability discount amount", "$119,075", "$113,037", "$107,536"],
+                ["Indicated equity value after marketability discount", "$1,099,263", "$1,043,522", "$992,733"],
             ],
         },
         "forecast_cash_flow_schedule": {
@@ -147,7 +160,7 @@ def _sample_valuation_result() -> dict:
                 ["Maintenance capex", 27_000, 29_160, 31_493, 34_012, 36_733],
                 ["Change in operating working capital", 5_000, 5_400, 5_832, 6_299, 6_802],
                 ["Free cash flow to firm", 198_731, 214_630, 231_800, 250_344, 270_372],
-                ["Discounted free cash flow", 178_234, 172_639, 167_220, 161_971, 156_887],
+                ["Discounted free cash flow", 163_688, 145_610, 129_529, 115_224, 102_499],
             ],
         },
         "financial_performance_table": {
@@ -190,9 +203,9 @@ def _sample_valuation_result() -> dict:
                 ["Total assets", "$850,000", "Reported asset base shown as financial-position context."],
                 ["Accounts payable / trade creditors", "$155,000", "Trade payables included in operating liability and NTOA context."],
                 ["Other current liabilities", "$45,000", "Other operating current liabilities included in NTOA context where extracted."],
-                ["Short-term loans / current borrowings", "$60,000", "Current interest-bearing borrowings included in the debt bridge."],
+                ["Current debt / borrowings", "$60,000", "Current classified debt included in the debt bridge; lease liabilities may be included where source captions are grouped."],
                 ["Total current liabilities", "$260,000", "Uploaded balance sheet current-liability total; supports the working-capital context."],
-                ["Long-term loans / borrowings", "$100,000", "Non-current interest-bearing borrowings included in the debt bridge."],
+                ["Non-current debt / borrowings", "$100,000", "Non-current classified debt included in the debt bridge; lease liabilities may be included where source captions are grouped."],
                 ["Other non-current liabilities", "$60,000", "Other long-term liabilities shown for balance-sheet completeness."],
                 ["Total liabilities", "$420,000", "Reported liability base shown as solvency and leverage context."],
                 ["Shareholders' equity / net assets", "$430,000", "Book equity is shown for context and reconciled separately from going-concern enterprise value."],
@@ -201,21 +214,23 @@ def _sample_valuation_result() -> dict:
                 ["Interest-bearing debt", "$160,000", "Borrowings deducted through the net-debt bridge."],
                 ["Net debt", "$65,000", "Interest-bearing debt less cash and bank."],
                 ["Surplus assets", "$0", "No separately identified surplus or non-operating assets in the sample case."],
-                ["Midpoint enterprise value", "$2,314,000", "Central DCF operating-business value after illiquidity adjustment."],
+                ["Midpoint enterprise value", "$1,221,559", "Central DCF operating-business value before the equity bridge and marketability adjustment."],
                 ["Less: net debt", "($65,000)", "Deducted to move from enterprise value to shareholder value."],
                 ["Add: surplus assets", "$0", "No surplus assets added in the sample case."],
-                ["Midpoint equity value", "$2,249,000", "Central shareholder-value indication after the bridge."],
+                ["Midpoint equity value before marketability discount", "$1,156,559", "Enterprise value less net debt and plus surplus assets."],
+                ["Marketability discount", "$113,037", "9.77% applied to positive equity after the balance-sheet bridge."],
+                ["Midpoint equity value after marketability discount", "$1,043,522", "Central shareholder-value indication after the bridge and marketability adjustment."],
             ],
         },
         "valuation_summary_table": {
-            "headers": ["Method / scenario", "Input", "Enterprise value", "Adjusted EV", "Equity value"],
+            "headers": ["Method / scenario", "Scenario / input", "Enterprise value", "Equity value before marketability discount", "Marketability discount", "Indicated equity value"],
             "rows": [
-                ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$2,831,000", "$2,766,000"],
-                ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,314,000", "$2,249,000"],
-                ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$1,898,000", "$1,833,000"],
-                ["Multiples - low", "5.0x EBITDA", "$1,435,000", "$1,435,000", "$1,370,000"],
-                ["Multiples - midpoint", "6.0x EBITDA", "$1,722,000", "$1,722,000", "$1,657,000"],
-                ["Multiples - high", "7.0x EBITDA", "$2,009,000", "$2,009,000", "$1,944,000"],
+                ["DCF - high valuation", "20.5% unlevered return", "$1,283,338", "$1,218,338", "$119,075", "$1,099,263"],
+                ["DCF - midpoint", "21.4% unlevered return", "$1,221,559", "$1,156,559", "$113,037", "$1,043,522"],
+                ["DCF - low valuation", "22.3% unlevered return", "$1,165,269", "$1,100,269", "$107,536", "$992,733"],
+                ["Multiples - low", "5.00x EBITDA", "$1,435,000", "$1,370,000", "$133,898", "$1,236,102"],
+                ["Multiples - midpoint", "6.00x EBITDA", "$1,722,000", "$1,657,000", "$161,949", "$1,495,051"],
+                ["Multiples - high", "7.00x EBITDA", "$2,009,000", "$1,944,000", "$189,999", "$1,754,001"],
             ],
         },
         "multiples_crosscheck_table": {
@@ -254,10 +269,10 @@ def _sample_valuation_result() -> dict:
                     "Anchors long-term growth and must remain below the discount rate.",
                 ],
                 [
-                    "WACC scenarios: high / mid / low valuation",
-                    "9.9% / 11.5% / 13.4%",
-                    "Public research: RBNZ risk-free rate and Damodaran ERP/beta",
-                    "Discounts forecast cash flows and creates the valuation range.",
+                    "Unlevered required return: high / mid / low valuation",
+                    "20.5% / 21.4% / 22.3%",
+                    "Damodaran total unlevered beta 2.882775, RBNZ risk-free rate and ERP scenario assumptions",
+                    "Discounts operating cash flows under the undiversified private-owner premise.",
                 ],
                 [
                     "Maintenance capital expenditure",
@@ -363,23 +378,23 @@ def _sample_valuation_result() -> dict:
             ],
         },
         "sensitivity_matrix": {
-            "adjusted_enterprise_value_rows": [
-                {"growth_pct": 6.0, "high": 2_621_000, "mid": 2_147_000, "low": 1_765_000},
-                {"growth_pct": 8.0, "high": 2_831_000, "mid": 2_314_000, "low": 1_898_000},
-                {"growth_pct": 10.0, "high": 3_054_000, "mid": 2_492_000, "low": 2_040_000},
+            "indicated_equity_value_rows": [
+                {"growth_pct": 6.0, "high": 1_022_852, "mid": 971_704, "low": 925_077},
+                {"growth_pct": 8.0, "high": 1_099_263, "mid": 1_043_522, "low": 992_733},
+                {"growth_pct": 10.0, "high": 1_180_675, "mid": 1_120_004, "low": 1_064_750},
             ],
         },
         "sensitivity_table": {
             "headers": [
                 "Growth assumption",
-                "High valuation / 9.9% WACC",
-                "Mid valuation / 11.5% WACC",
-                "Low valuation / 13.4% WACC",
+                "High valuation / 20.5% unlevered return",
+                "Mid valuation / 21.4% unlevered return",
+                "Low valuation / 22.3% unlevered return",
             ],
             "rows": [
-                ["6.0%", "$2,621,000", "$2,147,000", "$1,765,000"],
-                ["8.0% - base", "$2,831,000", "$2,314,000", "$1,898,000"],
-                ["10.0%", "$3,054,000", "$2,492,000", "$2,040,000"],
+                ["6.0%", "$1,022,852", "$971,704", "$925,077"],
+                ["8.0% - base", "$1,099,263", "$1,043,522", "$992,733"],
+                ["10.0%", "$1,180,675", "$1,120,004", "$1,064,750"],
             ],
         },
         "specific_risk_factors": {
@@ -441,6 +456,79 @@ def test_customer_safe_report_failure_message_hides_provider_and_prompt_terms():
         assert forbidden not in lowered
 
 
+@pytest.mark.parametrize(
+    "failure",
+    [
+        "Credit report section 'executive_summary' contains an unsupported financial figure in its narrative",
+        "Credit report section 'executive_summary' claim 'gross_screening_debt_ceiling' does not match the computed figure",
+    ],
+)
+def test_customer_safe_credit_figure_failure_explains_next_step_without_internal_details(failure):
+    msg = _customer_safe_report_failure_message(
+        ValueError(failure),
+        "bank_credit_paper",
+    )
+
+    assert "uploaded accounts and answers are saved" in msg
+    assert "facility details" in msg
+    assert "retrying" in msg.lower()
+    assert "do not change correct figures" in msg.lower()
+    assert "executive_summary" not in msg
+    assert "unsupported financial figure" not in msg
+
+
+def _complete_credit_cash_budget() -> dict:
+    values = {
+        "cash_budget_basis": "available",
+        "debt_position": "none",
+        "budget_start": "2026-10-01",
+        "budget_source": "Accountant's dated 12-month cash budget.",
+        "debt_reconciliation": "No existing debt remains after settlement.",
+        "budget_ebitda": 500_000,
+        "cash_tax": 50_000,
+        "cash_capex": 60_000,
+        "cash_working_capital": 25_000,
+        "cash_distributions": 15_000,
+        "new_interest": 30_000,
+        "new_principal": 60_000,
+    }
+    return {
+        "interview": {
+            "version": 1,
+            "answers": {
+                key: {"state": "answered", "value": value}
+                for key, value in values.items()
+            },
+        }
+    }
+
+
+def test_credit_validator_accepts_modelled_downside_with_complete_budget():
+    main_module._validate_bank_credit_narrative_figures(
+        {"coverage_and_sensitivity": {"narrative": "The 20% EBITDA reduction is an illustrative stress, not a revenue forecast."}},
+        {"balance_sheet_strength": {}},
+        intake_answers=_complete_credit_cash_budget(),
+    )
+
+
+def test_credit_validator_still_rejects_unsupported_downside_percentage():
+    with pytest.raises(ValueError, match="unsupported financial figure"):
+        main_module._validate_bank_credit_narrative_figures(
+            {"coverage_and_sensitivity": {"narrative": "The 30% EBITDA reduction is an illustrative stress."}},
+            {"balance_sheet_strength": {}},
+            intake_answers=_complete_credit_cash_budget(),
+        )
+
+
+def test_credit_validator_requires_complete_budget_for_downside_percentage():
+    with pytest.raises(ValueError, match="unsupported financial figure"):
+        main_module._validate_bank_credit_narrative_figures(
+            {"coverage_and_sensitivity": {"narrative": "The 20% EBITDA reduction is an illustrative stress."}},
+            {"balance_sheet_strength": {}},
+            intake_answers={},
+        )
+
+
 def test_complete_valuation_sample_passes_strict_validation():
     _validate_generated_report_content(
         _e2e_report_content("valuation_advisory"),
@@ -452,6 +540,38 @@ def test_complete_valuation_sample_passes_strict_validation():
     )
     _enforce_valuation_professional_content_audit(
         _e2e_report_content("valuation_advisory"),
+    )
+
+
+def test_valuation_historical_narrative_rejects_value_from_wrong_statement_metric():
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    content["financial_performance"]["narrative"] += " FY2025 revenue was $500,000."
+    financial_rows = [
+        {"statement": "pnl", "canonical_key": "revenue", "values": {"FY2024": 900_000, "FY2025": 1_000_000}},
+        {"statement": "bs", "canonical_key": "total_assets", "values": {"FY2025": 500_000}},
+    ]
+
+    with pytest.raises(ValueError, match="does not match the source statement"):
+        _validate_generated_report_content(
+            content,
+            "valuation_advisory",
+            financial_rows=financial_rows,
+        )
+
+
+def test_valuation_historical_narrative_keeps_normalised_ebitda_distinct_from_reported():
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    content["financial_performance"]["narrative"] += (
+        " FY2025 normalised EBITDA was $287,000 after confirmed adjustments."
+    )
+    financial_rows = [
+        {"statement": "pnl", "canonical_key": "ebitda", "values": {"FY2025": 240_000}},
+    ]
+
+    _validate_generated_report_content(
+        content,
+        "valuation_advisory",
+        financial_rows=financial_rows,
     )
 
 
@@ -502,6 +622,53 @@ def test_validation_rejects_missing_or_unexpected_sections():
     unexpected["internal_notes"] = "This should never appear in the customer report."
     with pytest.raises(ValueError, match="unexpected sections"):
         _validate_generated_report_content(unexpected, "valuation_advisory")
+
+
+def test_validation_allows_only_the_server_recalculated_opt_in_scenario_appendix():
+    payload = {
+        "minimum_cash_reserve": 150_000.25,
+        "base": {
+            "revenue": 1_000_000, "ebitda": 200_000, "cash": 100_000,
+            "debt": 300_000, "operating_working_capital": 100_000,
+            "currency": "NZD", "pnl_period": "Year ended 31 March 2025",
+            "balance_sheet_period": "As at 31 March 2025",
+        },
+        "assumptions": {
+            "revenue_growth_pct": 10, "ebitda_margin_pct": 20,
+            "depreciation_pct": 5, "cash_tax_rate_pct": 28,
+            "capex_pct": 3, "operating_working_capital_pct": 10,
+            "interest_rate_pct": 10, "annual_principal_repayment": 30_000,
+        },
+    }
+    appendix = build_financial_scenario_report_appendix(payload)
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    content["financial_scenario_appendix"] = appendix
+
+    _validate_generated_report_content(
+        content,
+        "valuation_advisory",
+        financial_scenario_appendix=appendix,
+    )
+    with pytest.raises(ValueError, match="without user opt-in"):
+        _validate_generated_report_content(content, "valuation_advisory")
+    changed = copy.deepcopy(content)
+    changed["financial_scenario_appendix"]["table"]["rows"][0][1] = "NZD 9,999"
+    with pytest.raises(ValueError, match="server-recalculated"):
+        _validate_generated_report_content(
+            changed,
+            "valuation_advisory",
+            financial_scenario_appendix=appendix,
+        )
+    changed_reserve = copy.deepcopy(content)
+    changed_reserve["financial_scenario_appendix"]["cash_reserve_table"]["rows"][0][1] = "NZD 999,999.00"
+    with pytest.raises(ValueError, match="server-recalculated"):
+        _validate_generated_report_content(changed_reserve, "valuation_advisory", financial_scenario_appendix=appendix)
+
+    stress_appendix = build_financial_scenario_report_appendix({**payload, "include_reverse_stress": True})
+    content["financial_scenario_appendix"] = copy.deepcopy(stress_appendix)
+    content["financial_scenario_appendix"]["cash_reserve_reverse_stress_table"]["rows"][0][1] = "Unverified result"
+    with pytest.raises(ValueError, match="server-recalculated"):
+        _validate_generated_report_content(content, "valuation_advisory", financial_scenario_appendix=stress_appendix)
 
 
 def test_validation_requires_formal_valuation_introduction_framing():
@@ -649,18 +816,18 @@ def test_validation_requires_urls_in_each_comparable_evidence_row():
 def test_validation_rejects_report_that_drops_computed_dcf_value():
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     dcf_rows = content["dcf_analysis"]["table"]["rows"]
-    adjusted_ev_row = next(row for row in dcf_rows if row[0] == "Adjusted enterprise value")
-    adjusted_ev_row[1] = "$999,999"
+    enterprise_value_row = next(row for row in dcf_rows if row[0] == "Enterprise value")
+    enterprise_value_row[1] = "$999,999"
 
-    with pytest.raises(ValueError, match="DCF high adjusted enterprise value"):
+    with pytest.raises(ValueError, match="DCF high enterprise value"):
         _validate_valuation_report_figures(content, _sample_valuation_result())
 
 
 def test_validation_error_messages_do_not_expose_implementation_language():
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     dcf_rows = content["dcf_analysis"]["table"]["rows"]
-    adjusted_ev_row = next(row for row in dcf_rows if row[0] == "Adjusted enterprise value")
-    adjusted_ev_row[1] = "$999,999"
+    enterprise_value_row = next(row for row in dcf_rows if row[0] == "Enterprise value")
+    enterprise_value_row[1] = "$999,999"
 
     with pytest.raises(ValueError) as excinfo:
         _validate_valuation_report_figures(content, _sample_valuation_result())
@@ -754,7 +921,7 @@ def test_validation_rejects_report_that_changes_python_balance_sheet_bridge():
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     content["balance_sheet_summary"]["table"]["rows"][-1][1] = "$999,999"
 
-    with pytest.raises(ValueError, match="balance sheet summary table row 24 column 2"):
+    with pytest.raises(ValueError, match="balance sheet summary table row 26 column 2"):
         _validate_valuation_report_figures(content, _sample_valuation_result())
 
 
@@ -762,7 +929,7 @@ def test_validation_rejects_report_that_drops_python_executive_summary_row():
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     rows = content["executive_summary"]["table"]["rows"]
     content["executive_summary"]["table"]["rows"] = [
-        row for row in rows if row[0] != "Indicative equity value"
+        row for row in rows if row[0] != "Indicative equity value after marketability discount"
     ]
 
     with pytest.raises(ValueError, match="Indicative equity value"):
@@ -773,7 +940,7 @@ def test_validation_rejects_report_that_changes_python_valuation_summary_value()
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     content["valuation_summary"]["table"]["rows"][4][4] = "$999,999"
 
-    with pytest.raises(ValueError, match="valuation summary table row 5 column 5"):
+    with pytest.raises(ValueError, match="multiples midpoint enterprise value marketability discount amount"):
         _validate_valuation_report_figures(content, _sample_valuation_result())
 
 
@@ -881,7 +1048,7 @@ def test_validation_rejects_report_that_invents_extra_source_url():
 def test_validation_allows_supported_rounded_money_wording_in_narrative():
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     content["executive_summary"]["narrative"] += (
-        " The DCF midpoint is approximately $2.31 million before the equity bridge."
+        " The DCF midpoint is approximately $1.22 million before the equity bridge."
     )
 
     _validate_valuation_report_figures(content, _sample_valuation_result())
@@ -895,6 +1062,18 @@ def test_validation_rejects_unsupported_extra_dollar_amount_in_narrative():
 
     with pytest.raises(ValueError, match="dollar amounts not present"):
         _validate_valuation_report_figures(content, _sample_valuation_result())
+
+
+def test_validation_traces_interview_amounts_but_still_rejects_invented_values():
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    result = _sample_valuation_result()
+    result["management_interview"] = {"status": "Unverified management representation",
+        "answers": [{"question": "Who would take over the owner's work?", "value": "Management estimates replacement salary at $173,456 annually; not a model override."}]}
+    content["sensitivity_and_risks"]["narrative"] += " Management estimates replacement salary at $173,456 annually; source review is required."
+    _validate_valuation_report_figures(content, result)
+    content["executive_summary"]["narrative"] += " The business is worth $9,999,999."
+    with pytest.raises(ValueError, match="dollar amounts not present"):
+        _validate_valuation_report_figures(content, result)
 
 
 def test_validation_rejects_unsupported_extra_percentage_metric_in_narrative():

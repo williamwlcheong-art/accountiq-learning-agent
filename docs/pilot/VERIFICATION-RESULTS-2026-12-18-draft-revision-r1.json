@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "scope": "Concurrent wizard draft saves and stale-tab recovery",
+  "checks": {
+    "focused_backend_concurrency_and_timing": "7 passed",
+    "full_backend": "1762 passed, 3 skipped, 1 deprecation warning",
+    "development_browser": "5 other focused cases passed; corrected two-tab case passed on rerun",
+    "standalone_production_browser": "5 passed",
+    "typescript_eslint_build_contact_audit": "passed"
+  },
+  "limitations": "A conflicting tab retains its local edits until the user confirms loading the saved version. Automatic merging is unavailable. Older API clients without a revision retain their previous save behaviour."
+}

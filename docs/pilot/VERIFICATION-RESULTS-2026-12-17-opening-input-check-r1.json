@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-17",
+  "scope": "Scenario opening balance input guidance",
+  "change": "Show entered balance-sheet and working-capital differences, model tolerance and classification checks before forecasting.",
+  "verification": {
+    "development_browser": "passed",
+    "standalone_production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build": "passed",
+    "contact_audit": "passed"
+  },
+  "cases": [
+    "Within-tolerance opening residual",
+    "Unbalanced assets and equity",
+    "Working-capital mismatch",
+    "Missing opening component"
+  ],
+  "notes": [
+    "Initial production test stopped at the closed checkout screen. The isolated E2E-access rerun passed.",
+    "The full server model remains responsible for forecast validation."
+  ]
+}

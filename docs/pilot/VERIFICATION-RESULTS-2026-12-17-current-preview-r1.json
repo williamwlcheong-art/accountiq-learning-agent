@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "scope": "Updated local usability preview",
+  "frontend": "http://127.0.0.1:3557",
+  "backend": "http://127.0.0.1:18766",
+  "checks": {
+    "backend_health": "ok",
+    "homepage_http": 200,
+    "synthetic_statement_pack_http": 200
+  },
+  "limitations": "Disposable loopback session with fictional data, local extraction, no live AI or email sending. The earlier preview on port 3556 was left running to preserve its session."
+}

@@ -1,0 +1,110 @@
+{
+  "verification_date": "2026-12-16",
+  "purpose": "Public-source upload-to-credit-paper regression after balance-sheet classification correction",
+  "source": {
+    "entity": "Comvita Limited",
+    "document": "Annual Report 2026",
+    "publisher": "Comvita Limited",
+    "publication_date": "2026-08-28",
+    "reporting_period": "2025-07-01 to 2026-06-30",
+    "comparative_period": "2024-07-01 to 2025-06-30",
+    "reporting_currency": "NZD",
+    "source_unit": "thousands of New Zealand dollars",
+    "official_source_url": "https://comvita.co.nz/cdn/shop/files/Annual_Report_2026_WEB_FA.pdf?v=532612328412886246",
+    "financial_position_and_cash_flow_statement_pdf_page": 35,
+    "annual_report_printed_pages": "66-67",
+    "source_sha256": "84292af6048bcd88f592496fa8e5fc6bdb3263f1f31e638bf4a714ed09a875ab"
+  },
+  "test_method": {
+    "application_path": "Real PDF upload, deterministic extraction, financial review and bank-credit report generation",
+    "generation_engine": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "pilot_mode": false,
+    "provider_calls": false,
+    "email_delivery": false,
+    "temporary_output_directory": "/private/tmp/accountiq-comvita-fy2026-continuation-20261216-r2"
+  },
+  "statement_reading": {
+    "rule_based_extracted_rows": 38,
+    "normalized_review_rows": 75,
+    "previously_expected_rows_checked": 56,
+    "previously_expected_rows_matched": 56,
+    "previously_expected_rows_mismatched": 0,
+    "newly_visible_noncurrent_asset_rows": [
+      {
+        "raw_label": "Intangible assets and goodwill",
+        "canonical_key": "intangible_assets",
+        "FY2026_source_value_NZD000": 225,
+        "FY2026_normalized_value_NZD": 225000,
+        "FY2025_source_presentation": "Dash"
+      },
+      {
+        "raw_label": "Biological assets",
+        "canonical_key": "biological_assets",
+        "FY2026_source_value_NZD000": 1668,
+        "FY2026_normalized_value_NZD": 1668000,
+        "FY2025_source_value_NZD000": 1274,
+        "FY2025_normalized_value_NZD": 1274000
+      }
+    ],
+    "unclassified_balance_sheet_rows": 0,
+    "balance_sheet_checks": {
+      "FY2025": {
+        "assets_equal_liabilities_plus_equity": "balanced; difference NZD 0",
+        "current_asset_components": "reconciled; difference NZD 0",
+        "noncurrent_asset_components": "reconciled; difference NZD 0",
+        "current_liability_components": "reconciled; difference NZD 0"
+      },
+      "FY2026": {
+        "assets_equal_liabilities_plus_equity": "balanced; difference NZD 0",
+        "current_asset_components": "reconciled; difference NZD 0",
+        "noncurrent_asset_components": "reconciled; difference NZD 0",
+        "current_liability_components": "reconciled; difference NZD 0"
+      }
+    },
+    "cash_flow_checks": {
+      "FY2025": "Operating, investing and financing cash flows reconciled to reported net increase; prior-year opening balance was unavailable for cash-balance roll-forward.",
+      "FY2026": "Operating, investing and financing cash flows reconciled to reported net increase; FX effect reconciled to balance-sheet cash movement."
+    }
+  },
+  "report": {
+    "type": "bank_credit_paper",
+    "status": "passed",
+    "pdf_pages": 24,
+    "html_audit": "passed; no issues",
+    "source_rows_visible_in_html_and_pdf": [
+      "Intangible assets and goodwill: NZD 225,000",
+      "Biological assets: NZD 1,668,000",
+      "Non-current asset components check: Reconciled within 1%"
+    ],
+    "visual_review": "PDF page 13 checked; table rows legible with no clipping",
+    "credit_limits_retained": [
+      "Operating working capital and NTOA are withheld because trade-and-other-payables are combined.",
+      "Existing debt includes lease liabilities grouped with loans and borrowings; confirm the loan/lease split and debt schedule.",
+      "FY2025 cash movement was not compared with FY2024 opening cash because that balance was unavailable."
+    ]
+  },
+  "backend_test_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1470,
+    "skipped": 1,
+    "failed": 0,
+    "warnings": [
+      "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated."
+    ]
+  },
+  "limitations": [
+    "This is one listed-company annual-report case and does not establish unseen-SME accuracy.",
+    "The replay generated a credit paper only; it was not a valuation engagement or independent professional review.",
+    "Independent owner/adviser acceptance and private-pilot commercial, privacy, secure-intake and hosted-operation gates remain open."
+  ],
+  "release_actions": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "commit_created": false,
+    "push_performed": false,
+    "deployment_performed": false
+  }
+}

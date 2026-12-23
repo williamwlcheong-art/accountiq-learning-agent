@@ -1,0 +1,23 @@
+{
+  "verification_id": "private-pilot-enquiry-local-r1",
+  "verified_at": "2026-12-08",
+  "status": "passed",
+  "environment": "Local Next.js development preview with the owner-supplied enquiry address configured in ignored web/.env.local.",
+  "test_command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<owner-supplied-local-test-address> PLAYWRIGHT_FRONTEND_PORT=3300 ACCOUNTIQ_E2E_BACKEND_PORT=8875 npm run test:e2e -- e2e/marketing.spec.ts -g 'private pilot enquiry link uses only a configured public email address'",
+  "result": "1 Chromium test passed.",
+  "verified": [
+    "The homepage enquiry link uses the configured local address.",
+    "The mailto subject and scope-question body are present.",
+    "The draft warns against attaching statements, client information or credentials.",
+    "The pilot proposal uses the same link."
+  ],
+  "not_performed": [
+    "No email application was opened.",
+    "No email was sent.",
+    "No production contact approval or public contact address was configured."
+  ],
+  "limitations": [
+    "This verifies a local mailto draft, not mailbox delivery, staff response or production email handling.",
+    "The supplied address is omitted from this tracked verification record."
+  ]
+}

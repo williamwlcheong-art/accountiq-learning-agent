@@ -1,0 +1,235 @@
+.shell {
+  display: grid;
+  gap: 18px;
+}
+
+.headingPanel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.headingPanel h1 {
+  margin: 5px 0 10px;
+}
+
+.headingActions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.headingPanel p {
+  max-width: 700px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.filters, .historyContent { display: grid; gap: 12px; }
+.filters p, .historyContent p, .historyContent h3 { margin: 0; }
+.filters > button, .historyContent > button { justify-self: start; }
+.filterGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.filterGrid label { display: grid; gap: 5px; min-width: 0; font-weight: 600; }
+.filterGrid input, .filterGrid select {
+  width: 100%; min-width: 0; min-height: 44px;
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px;
+  background: var(--surface); color: var(--text); font: inherit;
+}
+.history { border-top: 1px solid var(--border); }
+.history summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; font-weight: 700; }
+.historyContent { padding: 8px 0 4px; }
+.historyList { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.historyList li { display: grid; gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.historyList small, .historyList span { color: var(--muted); }
+
+.businesses {
+  display: grid;
+  gap: 14px;
+}
+
+.business {
+  display: grid;
+  gap: 16px;
+}
+
+.nextStep {
+  border-left: 3px solid var(--navy);
+  padding: 8px 12px;
+  background: #f4f7fa;
+  border-radius: 4px;
+}
+
+.nextStep p { margin: 3px 0 0; }
+
+.businessTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.businessTitle h2 {
+  margin: 0 0 5px;
+}
+
+.businessTitle p,
+.dates {
+  color: var(--muted);
+  margin: 0;
+}
+
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.stats li {
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.stats strong {
+  color: var(--navy);
+  font-size: 1.2rem;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.action {
+  width: auto;
+  min-height: 42px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.disabledAction {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.deleteTrigger {
+  justify-self: start;
+  min-height: 42px;
+}
+
+.deletePanel {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #d9a7a7;
+  border-radius: 8px;
+  background: #fffafa;
+  padding: 16px;
+}
+
+.deletePanel h3,
+.deletePanel p {
+  margin: 0;
+}
+
+.deletePanel h3 {
+  color: #7a2525;
+  font-size: 1rem;
+}
+
+.deletePanel p {
+  line-height: 1.5;
+}
+
+.deleteForm {
+  display: grid;
+  gap: 10px;
+}
+
+.deleteForm input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font: inherit;
+}
+
+.deleteActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.empty h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .filterGrid { grid-template-columns: minmax(0, 1fr); }
+  .headingPanel {
+    display: grid;
+  }
+
+  .headingActions {
+    display: grid;
+    width: 100%;
+  }
+
+  .headingActions > a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .businessTitle {
+    display: grid;
+  }
+
+  .businessTitle :global(.status-pill) {
+    justify-self: start;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions {
+    display: grid;
+  }
+
+  .action {
+    width: 100%;
+  }
+
+  .deleteActions {
+    display: grid;
+  }
+
+  .deleteActions > button {
+    width: 100%;
+  }
+}

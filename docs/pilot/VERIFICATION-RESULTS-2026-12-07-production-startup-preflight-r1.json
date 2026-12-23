@@ -1,0 +1,47 @@
+{
+  "verification_id": "accountiq-production-startup-preflight-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "change": "Add a FastAPI lifespan preflight for an explicitly declared hosted production deployment.",
+  "guard_activation": "ACCOUNTIQ_DEPLOYMENT_ENV=production; local and test modes bypass the production-only checks.",
+  "production_contract": {
+    "required": [
+      "private, non-placeholder SECRET_KEY with at least 32 characters",
+      "COOKIE_SECURE=true",
+      "APP_BASE_URL uses HTTPS and a non-local, non-reserved host with no embedded credentials, query or fragment",
+      "ACCOUNTIQ_PILOT_MODE=true using values accepted by the application"
+    ],
+    "must_remain_disabled_for_the_current_private_pilot": [
+      "ACCOUNTIQ_AUTH_DISABLED",
+      "ACCOUNTIQ_DEMO_MODE",
+      "ACCOUNTIQ_E2E_MODE",
+      "ACCOUNTIQ_PAYMENTS_ENABLED",
+      "ACCOUNTIQ_SELF_REGISTRATION_ENABLED",
+      "ACCOUNTIQ_SERVE_LEGACY_FRONTEND"
+    ],
+    "failure_behavior": "Raise before database initialization and list only unsafe setting names and requirements; never echo secret values."
+  },
+  "verification": {
+    "focused_auth_and_configuration_tests_after_final_guard_change": "46 passed",
+    "full_backend_suite": "1,222 passed, 1 skipped",
+    "positive_production_lifespan_smoke": "passed; isolated temporary SQLite and file store, synthetic config, cleaned after process exit",
+    "negative_startup_case": "covered; insecure COOKIE_SECURE blocks lifespan before database initialization",
+    "production_browser_default": "98 passed, 5 configuration-gated skips, 0 failed",
+    "isolated_gated_browser_cases": "5 passed: password recovery; pilot enquiry layout; pilot sign-in; closed checkout; synthetic PDF conflict review",
+    "production_no_contact_browser_case": "passed in the default production suite",
+    "unique_browser_cases_with_passing_evidence": 103,
+    "production_build": ".next-e2e-market-current; frontend source was unchanged by this backend-only guard"
+  },
+  "safety": {
+    "database_and_files": "Temporary synthetic storage only",
+    "email_sent": false,
+    "payments_processed": false,
+    "client_records_used": false,
+    "deployment": false
+  },
+  "limitations": [
+    "The hosted service must explicitly set ACCOUNTIQ_DEPLOYMENT_ENV=production; this repository has no verified hosted deployment manifest or service.",
+    "The guard validates configuration shape but cannot verify DNS ownership, TLS termination, persistence, encryption at rest, monitoring, provider approval, backup recovery, legal terms or independent user acceptance.",
+    "This does not establish accuracy on unseen business statements or professional/lender acceptance."
+  ]
+}

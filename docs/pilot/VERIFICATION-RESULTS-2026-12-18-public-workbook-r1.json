@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "scope": "Public fictional scenario Excel export",
+  "checks": {
+    "workbook_and_public_scenario_tests": "14 passed",
+    "full_backend": "1525 passed, 1 skipped",
+    "browser_sample_scenarios": "5 passed in the suite, download case passed on separate retry",
+    "download_matches_applied_preset": "passed",
+    "custom_public_inputs_rejected": "passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": "The first browser run timed out waiting for the initial model under high system load. The download case passed separately. Exports use fictional presets and are not professional advice."
+}

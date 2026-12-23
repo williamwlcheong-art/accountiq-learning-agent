@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-18",
+  "scope": "Fictional public cash-timing walkthrough",
+  "change": "Visitors can compare even and early-investment allocations of annual net cash flows, inspect monthly movements and see a possible month-end shortfall.",
+  "verification": {
+    "focused_backend_tests_passed": 25,
+    "full_backend_tests_passed": 1725,
+    "backend_tests_skipped": 3,
+    "development_sample_browser_tests_passed": 8,
+    "standalone_browser_tests_passed": 158,
+    "standalone_browser_gated_skips": 11,
+    "final_standalone_timing_test_passed": true,
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitations": "Timing is illustrative, uses fictional annual net activities and is not included in the public workbook. It does not model intra-month cash or additional funding. Independent user acceptance remains unverified."
+}

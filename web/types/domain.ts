@@ -35,6 +35,11 @@ export type DocumentRecord = {
 };
 
 export type ReportStatus = {
+  report_glance?: { headers: string[]; rows: string[][]; currency?: "NZD" | null } | null;
+  information_review?: import("@/components/wizard/adaptive-interview").InformationReview | null;
+  delivery_status?: "standard" | "awaiting_review" | "released";
+  manual_delivery?: boolean;
+  purchase_status?: "pending" | "paid" | "failed" | "expired" | null;
   id: number;
   report_type: string;
   status: string;
@@ -46,5 +51,5 @@ export type ReportStatus = {
 };
 
 export type ApiErrorBody = {
-  detail?: string;
+  detail?: unknown;
 };

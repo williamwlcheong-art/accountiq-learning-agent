@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-20",
+  "scope": "Profit-to-operating-cash bridge in report appendices and Excel",
+  "changes": [
+    "Valuation and credit appendices show profit, depreciation, financing-classified interest, working-capital cash effects and operating cash for base and downside cases.",
+    "The editable Forecast sheet links the same bridge to model formulas and shows the difference at displayed precision."
+  ],
+  "verification": {
+    "focused_scenario_workbook_monthly_tests": {"passed": 154},
+    "full_backend": {"passed": 1793, "skipped": 3, "warnings": 1},
+    "final_render_and_worker_assertions": {"passed": 3},
+    "html_pdf_rendering": "passed for valuation and credit",
+    "libreoffice_recalculation": "passed for base and downside"
+  },
+  "limitations": ["The bridge follows the scenario's cash-tax and financing-interest conventions. It does not verify source accounts or independent user acceptance."]
+}

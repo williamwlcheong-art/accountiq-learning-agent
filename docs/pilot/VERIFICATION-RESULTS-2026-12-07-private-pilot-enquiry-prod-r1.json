@@ -1,0 +1,33 @@
+{
+  "verification_id": "accountiq-private-pilot-enquiry-production-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "captured_at_utc": "2026-12-07 04:10:09 UTC",
+  "status": "passed",
+  "build": {
+    "mode": "production; E2E route mode off",
+    "directory": ".next-prod-pilot-contact-r1",
+    "public_contact": "accountiq-pilot-test@example.invalid",
+    "public_contact_approval": true,
+    "contact_artifact_audit": "passed; no unapproved contact embedded"
+  },
+  "browser_check": {
+    "command": "ACCOUNTIQ_E2E_MODE=false ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_DIST_DIR=.next-prod-pilot-contact-r1 ACCOUNTIQ_PILOT_MODE=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL=accountiq-pilot-test@example.invalid PLAYWRIGHT_FRONTEND_PORT=13002 PLAYWRIGHT_BASE_URL=http://127.0.0.1:13002 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:13002 ACCOUNTIQ_E2E_BACKEND_PORT=18767 PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" npm run test:e2e -- e2e/marketing.spec.ts -g \"private-pilot sign-in routes prospective owners to the enquiry proposal\"",
+    "passed": 1,
+    "failed": 0,
+    "verified": [
+      "operator-only sign-in notice; customer registration hidden",
+      "sign-in page links to the pilot proposal",
+      "approved reserved .invalid address is used only by the mailto draft",
+      "draft contains the scope-only and no-sensitive-attachments warning"
+    ]
+  },
+  "test_data_and_runtime": {
+    "backend": "disposable synthetic E2E database",
+    "external_services_used": false,
+    "email_app_opened": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": "The reserved address validates the approved-contact route only. It does not authorise publication of the owner's local test email or establish hosted readiness and user acceptance."
+}

@@ -1,0 +1,37 @@
+{
+  "verification_id": "2026-12-15-earnings-source-provenance-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Earnings source matching, valuation depreciation selection and local narrow-screen account access",
+  "findings": [
+    "A calculated earnings bridge could combine matching-period lines from different uploaded files.",
+    "Valuation readiness could pair revenue and reported EBITDA from different files or reporting cutoffs.",
+    "A calculated EBITDA review option could bypass the separate-finance-item caution used by the model.",
+    "The valuation DCF could select depreciation from a different file than its earnings basis.",
+    "The sign-in card overflowed a narrow viewport."
+  ],
+  "changes": [
+    "Require compatible source identities, currencies and reporting periods for calculated earnings bridges.",
+    "Require the valuation revenue and earnings base to share a source and compatible reporting cutoff. Use an older matched period when available.",
+    "Retain the underlying source identity when a calculated EBITDA alternative is selected.",
+    "Apply the same finance-item classification cautions to both bridge paths.",
+    "Use source-matched depreciation for valuation and require a supported maintenance-capex estimate when it is unavailable.",
+    "Constrain the account card to the available viewport width."
+  ],
+  "verification": {
+    "focused_backend": "387 passed",
+    "full_backend": "1328 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "production_browser": "108 passed, 7 configuration-gated skips, 115 discovered. Rerun against the final backend.",
+    "frontend_checks": "Typecheck, lint, isolated optimized build and contact-artifact audit passed.",
+    "synthetic_source_to_report": "Passed with 84 expected source-period rows, scanned FX, valuation and credit artifact audits, and base and downside balance-sheet checks.",
+    "scenario_residual": "NZD 3000 retained as within review tolerance in the synthetic replay.",
+    "narrow_screen_browser": "2 passed across desktop and mobile projects, checking 320 and 390 pixel widths.",
+    "local_layout_check": "Homepage, pilot, sample guide and login returned HTTP 200 without horizontal overflow at 320, 390, 768 and 1440 pixels.",
+    "local_enquiry": "Owner-supplied test address configured for the loopback preview only. Draft links inspected without sending email."
+  },
+  "limitations": [
+    "The replay used fictional statements and does not establish accuracy on unseen SME records.",
+    "Independent owner and adviser acceptance and hosted private-pilot approvals remain open.",
+    "No email, payment, deployment, commit or push was performed."
+  ]
+}

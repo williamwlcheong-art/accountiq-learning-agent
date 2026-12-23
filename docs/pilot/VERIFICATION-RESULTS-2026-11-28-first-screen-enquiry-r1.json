@@ -1,0 +1,44 @@
+{
+  "snapshot_id": "2026-11-28-first-screen-enquiry-r1",
+  "created_on": "2026-11-28",
+  "status": "desktop_verified_with_responsive_automation_open",
+  "commercial_launch_approved": false,
+  "area": "first-screen usability for the private-pilot enquiry journey",
+  "change": "Reduced homepage hero spacing and heading size so the primary action and pilot-status disclosure fit on a standard laptop screen.",
+  "local_browser_observation": {
+    "viewport_width": 1280,
+    "viewport_height": 720,
+    "primary_action_visible": true,
+    "primary_action_bottom_px": 707.63,
+    "pilot_status_visible": true,
+    "pilot_status_bottom_px": 628.63,
+    "registration_uploads_and_checkout_disclosure_visible": true
+  },
+  "checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "isolated_production_build": "passed",
+    "unapproved_contact_build_audit": "passed",
+    "git_diff_check": "passed"
+  },
+  "responsive_browser_regression": {
+    "test": "web/e2e/marketing-responsive.spec.ts — primary hero action and pilot status are visible without scrolling",
+    "target_viewports": [
+      { "width": 1280, "height": 720 },
+      { "width": 1024, "height": 768 },
+      { "width": 390, "height": 844 }
+    ],
+    "result": "not_run",
+    "reason": "The local E2E server could not bind a new loopback port in this environment; a retry against the existing app could not launch Playwright Chromium because macOS denied its MachPort rendezvous."
+  },
+  "execution_boundaries": {
+    "local_development_page_only_for_visual_measurement": true,
+    "local_test_contact_recorded": false,
+    "external_message_sent": false,
+    "deployment_or_commit": false
+  },
+  "limitations": [
+    "The 1280x720 first screen was measured in the local browser and the optimized build passed, but tablet and mobile visibility assertions remain unverified until the E2E browser can run.",
+    "This change does not resolve independent owner/adviser usability sessions or commercial, professional, privacy, hosting and backup approvals."
+  ]
+}

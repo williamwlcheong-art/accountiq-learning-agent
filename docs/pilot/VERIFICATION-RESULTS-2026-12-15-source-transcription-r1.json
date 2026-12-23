@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "scope": "Synthetic PDF transcription review, reconciliation and report compilation",
+  "source_case": {
+    "filename": "synthetic-accounts-2026.pdf",
+    "page": 1,
+    "period": "2026",
+    "line": "Gross profit",
+    "unit": "NZD whole dollars",
+    "simulated_extraction": 710000,
+    "owner_transcription": 720000,
+    "original_extraction_preserved": true,
+    "source_is_fictional": true
+  },
+  "verification": {
+    "focused_backend": "112 passed",
+    "full_backend": "1391 passed, 1 skipped",
+    "production_browser": "115 passed, 8 configuration-gated skips",
+    "isolated_gated_browser": "8 passed",
+    "real_pdf_save_and_restore_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "source_to_report": {
+      "status": "passed",
+      "source_period_rows": 84,
+      "valuation_pdf_pages": 43,
+      "credit_pdf_pages": 28,
+      "valuation_content_html_pdf_audits": "passed",
+      "credit_html_pdf_audits": "passed",
+      "correction_disclosed_in_both_html_and_pdf_reports": true
+    },
+    "changed_after_submission_blocks_generation": "passed",
+    "cross_account_access_and_restore_checks": "passed"
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3535/",
+    "scope": "Loopback-only disposable sandbox",
+    "test_enquiry_draft_verified": true,
+    "public_contact_approved": false,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "Owner transcription is not independently verified.",
+    "Only unambiguous page-linked PDF rows with identified or confirmed currency and scale can be corrected.",
+    "Synthetic tests do not establish unseen-SME accuracy or independent user acceptance.",
+    "No hosted production deployment or commercial approval has been verified."
+  ]
+}

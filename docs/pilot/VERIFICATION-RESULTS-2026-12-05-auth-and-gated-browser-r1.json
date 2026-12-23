@@ -1,0 +1,62 @@
+{
+  "verification_id": "accountiq-auth-and-gated-browser-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "finding": {
+    "area": "Password recovery navigation",
+    "initial_observation": "In development mode, the first recovery navigation remained on /login during a cold route load; the trace showed the forgot-password server-component request pending.",
+    "changes": [
+      "Added a 44px recovery-link target with spacing below the sign-in button.",
+      "Added an accessible route loading state for password-reset configuration.",
+      "Extended the development navigation assertion to allow a 30-second cold route compile."
+    ]
+  },
+  "targeted_checks": [
+    {
+      "name": "Password recovery in development with fake SMTP and stubbed APIs",
+      "passed": 1,
+      "failed": 0,
+      "duration": "9.6 seconds"
+    },
+    {
+      "name": "Password recovery on the current production build with fake SMTP and stubbed APIs",
+      "passed": 1,
+      "failed": 0,
+      "duration": "3.4 seconds"
+    },
+    {
+      "name": "Closed checkout route with signup enabled only in generated E2E storage",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "Conflicting P&L PDF local extraction and owner source review",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "name": "Local pilot-contact link, responsive instructions and sign-in routing",
+      "passed": 3,
+      "failed": 0,
+      "evidence": "VERIFICATION-RESULTS-2026-12-05-development-browser-r1.json"
+    }
+  ],
+  "frontend_checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; supplied local test address absent from build artifacts"
+  },
+  "contact_and_side_effects": {
+    "reset_email_sent": false,
+    "pilot_enquiry_email_sent": false,
+    "customer_data_used": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  },
+  "test_isolation": "Each browser run used a generated temporary E2E database and file directory; local project data was not used.",
+  "limitations": [
+    "The tests use synthetic accounts and a bundled fictional statement PDF.",
+    "Automated tests do not replace independent owner/adviser acceptance or release approvals."
+  ]
+}

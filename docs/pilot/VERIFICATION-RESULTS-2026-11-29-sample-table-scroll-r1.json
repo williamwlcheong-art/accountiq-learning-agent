@@ -1,0 +1,37 @@
+{
+  "verification_id": "accountiq-sample-table-scroll-guidance-2026-11-29-r1",
+  "date": "2026-11-29",
+  "scope": "Improve discoverability and keyboard access for wide fictional forecast tables in the public sample guide.",
+  "finding": "Visual review showed only part of the nine-column forecast schedule at once. The table already scrolled horizontally and accepted keyboard focus, but visitors had no visible instruction to look for additional columns.",
+  "change": {
+    "component": "web/components/marketing/sample-scenario.tsx",
+    "visible_instruction": "Scroll or swipe horizontally to see every column. Focus a table and use the arrow keys on a keyboard.",
+    "accessibility": "The shared instruction is associated with both focusable forecast table regions via aria-describedby."
+  },
+  "verification": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; local test contact was not embedded",
+    "focused_development_browser_test": "1 passed against the existing local sample preview",
+    "focused_standalone_production_browser_test": "1 passed against the updated optimized build and isolated synthetic backend",
+    "manual_browser_review": "Instruction was visible above the scenario table. Focusing the table showed a visible focus outline; ArrowRight scrolled to additional columns. The model values and zero-balance check remained visible in the table."
+  },
+  "broader_browser_baseline": {
+    "evidence": "VERIFICATION-RESULTS-2026-11-29-owner-adviser-production-browser-r2.json",
+    "result_before_this_minor_copy/accessibility change": "88 passed, 4 configuration-gated skips, no failures",
+    "scope_note": "Only the focused scenario test was rerun after adding the scroll instruction."
+  },
+  "execution_boundary": {
+    "data": "Fictional sample model only.",
+    "test_services": "Local loopback with isolated database and uploads under /private/tmp.",
+    "email_sent": false,
+    "payment_created": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limits": [
+    "Automated and manual browser checks do not replace independent owner/adviser usability sessions.",
+    "This documentation change does not close hosted-pilot privacy, legal, reviewer-authority, retention, backup or production-operations gates."
+  ]
+}

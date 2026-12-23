@@ -1,0 +1,97 @@
+{
+  "verification_id": "ryman-credit-maturity-review-r1",
+  "verified_at": "2026-12-08",
+  "status": "passed_source_replay_and_compiled_credit_disclosure",
+  "source": {
+    "publisher": "Ryman Healthcare Limited",
+    "document": "Consolidated Financial Statements – 31 March 2025",
+    "approved_for_issue": "2025-05-28",
+    "url": "https://www.rymanhealthcare.co.nz/hubfs/Investor%20Centre/Annual%20and%20interim%20reports/Ryman%20Healthcare%20Limited%20-%20Consolidated%20Financial%20Statements%20-%2031%20March%202025.pdf",
+    "sha256": "92328db7b1ef82376705816636eea4c78bc53b740b9c45724d06d6d6cabbd921",
+    "pages_reviewed": {
+      "income_statement": 2,
+      "balance_sheet": 6,
+      "cash_flow_statement": 7,
+      "currency_and_unit_note": 10,
+      "borrowings_note": 65,
+      "facility_maturities": 69,
+      "contractual_liquidity_maturity_profile": 81
+    },
+    "currency": "NZD, explicitly stated in Note 1",
+    "unit": "$000"
+  },
+  "findings": {
+    "reported_interest_bearing_debt": {
+      "FY2025": 1682552,
+      "FY2024_restated": 2546947,
+      "FY2023_restated": 2330950
+    },
+    "cash": {
+      "FY2025": 17658,
+      "FY2024_restated": 41809,
+      "FY2023_restated": 27879
+    },
+    "net_debt": {
+      "FY2025": 1664894,
+      "FY2024_restated": 2505138,
+      "FY2023_restated": 2303071
+    },
+    "operating_cash_flow": {
+      "FY2025": 410250,
+      "FY2024_restated": 595261
+    },
+    "operating_plus_investing_cash_flow": {
+      "FY2025": -115329,
+      "FY2024_restated": -183571
+    },
+    "gross_and_net_debt_to_ebitda": "Not available; the nonzero fair-value movement and separately reported imputed-interest income/charge require reviewer classification before deriving EBITDA.",
+    "current_non_current_principal_split": "Not established from extracted balance-sheet rows. The balance sheet reports aggregate interest-bearing loans and borrowings and no current/non-current principal balances.",
+    "liquidity_ratio": "Not available; current assets and current liabilities are not separately classified on the balance-sheet page."
+  },
+  "contractual_maturity_note": {
+    "period": "At 31 March 2025",
+    "unit": "$000",
+    "includes": "Contractual interest obligations and financial liabilities beyond interest-bearing principal.",
+    "bank_loans_secured": {
+      "less_than_one_year": 78641,
+      "one_to_five_years": 1651043,
+      "greater_than_five_years": 0,
+      "total_contractual_cash_flows": 1729684
+    },
+    "retail_bond_secured": {
+      "less_than_one_year": 3690,
+      "one_to_five_years": 152869,
+      "greater_than_five_years": 0,
+      "total_contractual_cash_flows": 156559
+    },
+    "treatment": "These contractual cash-flow maturities were not mapped to current/non-current principal balances. They include interest and must not be substituted for carrying-value debt buckets."
+  },
+  "report_change": {
+    "credit_readiness": "When aggregate total debt lacks both current and non-current principal amounts, readiness now warns the reviewer to check the borrowings notes and a current lender debt schedule before assessing refinance risk or repayment capacity.",
+    "credit_paper_table": {
+      "row": "Existing debt maturity split",
+      "value": "Not established from extracted rows",
+      "note": "Contractual cash-flow maturities can include interest and other liabilities; do not treat them as balance-sheet principal buckets."
+    },
+    "scope": "The new disclosure preserves the reported aggregate for gross/net-debt calculations and does not infer principal maturities from the contractual liquidity table."
+  },
+  "verification": {
+    "source_transcribed_test": "tests/test_rule_extractor.py::test_rule_extractor_maps_split_restatement_headers_and_thousands_from_audited_report",
+    "source_transcribed_checks": [
+      "Operating, investing and financing cash flows sum to reported net cash movement for FY2025 and FY2024 restated.",
+      "The change between consecutive balance-sheet cash amounts equals reported net cash movement for FY2025 and FY2024 restated.",
+      "Total equity plus total liabilities equals total assets for FY2025 and FY2024 restated.",
+      "The contractual maturity cash-flow table does not create short-term or long-term balance-sheet principal rows or replace reported total debt."
+    ],
+    "targeted_tests": "3 passed",
+    "full_backend_tests": "venv/bin/python -m pytest tests -q",
+    "full_backend_result": "1245 passed, 1 skipped, 0 failed",
+    "full_backend_duration_seconds": 78.28,
+    "warning": "FastAPI TestClient emits the existing Starlette/httpx deprecation warning."
+  },
+  "limitations": [
+    "This audited listed-company statement is a complex parser stress case, not evidence of accuracy on unseen SME statements.",
+    "The replay compiled the credit balance-sheet table through the evidence-mode report compiler; it did not produce or visually inspect a new final PDF for this entity.",
+    "Independent owner/adviser acceptance and lender review remain outstanding."
+  ]
+}

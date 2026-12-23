@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-16",
+  "scope": "Run the prescribed New Zealand market-intelligence and full backend suites",
+  "status": "passed",
+  "runs": [
+    {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+      "passed": 26,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1466,
+      "skipped": 1,
+      "failed": 0,
+      "warning": "One Starlette deprecation warning: using httpx with starlette.testclient is deprecated."
+    }
+  ],
+  "limitations": [
+    "Passing automated tests do not establish extraction accuracy on unseen SME statements or replace independent owner/adviser acceptance."
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "verification_id": "2026-12-15-market-snapshot-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Immutable New Zealand quarterly market-intelligence refresh; no new numeric observations after 14 December",
+  "snapshot": {
+    "file": "sector_reports/quarterly/2026-q4-2026-12-15.json",
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-15",
+    "as_of_date": "2026-12-15",
+    "next_review_date": "2026-12-17",
+    "sha256": "267a7436488f420c22ff4b18b8d8ffbeeb04630084cf7cb881617c37f1bf3585",
+    "prior_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-14",
+    "prior_snapshot_file": "sector_reports/quarterly/2026-q4-2026-12-14.json",
+    "prior_snapshot_sha256": "46841b4a856b41e294cdb552f0e40bde6c69167757d82e06d8bdf90e28a874d3",
+    "prior_snapshot_unchanged": true,
+    "index_current_snapshot": "2026-q4-2026-12-15.json"
+  },
+  "source_recheck": {
+    "checked_date": "2026-12-15",
+    "checked_at": "2026-12-15 (NZDT)",
+    "numeric_changes_from_previous_snapshot": false,
+    "numeric_change_summary": "No numeric observations or chart-series values changed from the 14 December snapshot. Official release pages and current status were rechecked on 15 December; September GDP and November monthly goods trade remain scheduled for 17 and 18 December.",
+    "release_calendar_sources": [
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/release-calendar/",
+        "checked_date": "2026-12-15",
+        "supports": "Stats NZ release calendar rechecked on 15 December: September GDP remains scheduled for 17 December and November merchandise trade for 18 December. The 16 December balance-of-payments release is outside this indicator set."
+      },
+      {
+        "publisher": "Reserve Bank of New Zealand",
+        "url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+        "checked_date": "2026-12-15",
+        "supports": "RBNZ schedule rechecked on 15 December: next OCR announcement after 9 December is 10 February 2027."
+      }
+    ],
+    "official_bfd_workbook_sha256": "dff8b796529f39361dcb11b1d5ba463312059dad8ea942e89c02386913b34901",
+    "official_bfd_workbook_last_direct_value_check_date": "2026-12-08",
+    "bfd_observations_matched": 63,
+    "bfd_observations_per_series": 9,
+    "bfd_periods": [
+      "September 2024",
+      "December 2024",
+      "March 2025",
+      "June 2025",
+      "September 2025",
+      "December 2025",
+      "March 2026",
+      "June 2026",
+      "September 2026"
+    ],
+    "bfd_series_identifiers": [
+      "BDCQ.SF1II1CS",
+      "BDCQ.SF1EE1CS",
+      "BDCQ.SF1GH1CS",
+      "BDCQ.SF1GH2CS",
+      "BDCQ.SF1MN1CS",
+      "BDCQ.SF1FF1CS",
+      "BDCQ.SF1PP1CS"
+    ],
+    "bfd_source_values_read": 144,
+    "ece_structural_measures_matched": 4,
+    "ece_values_verified_date": "2026-12-15"
+  },
+  "macro_indicators": [
+    {
+      "id": "cpi",
+      "label": "Annual CPI inflation",
+      "value": 3.7,
+      "unit": "%",
+      "period": "September 2026 quarter",
+      "published_date": "2026-10-22",
+      "source_id": "stats_nz_cpi",
+      "source_series_identifier": "Stats NZ CPI all groups; September 2026 quarter",
+      "source_url": "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/"
+    },
+    {
+      "id": "ocr",
+      "label": "Official Cash Rate",
+      "value": 3,
+      "unit": "%",
+      "period": "9 December 2026",
+      "published_date": "2026-12-09",
+      "source_id": "rbnz_ocr",
+      "source_series_identifier": "RBNZ Monetary Policy Committee OCR decision, 9 December 2026; 3.0% per annum",
+      "source_url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+    },
+    {
+      "id": "gdp_qoq",
+      "label": "Real GDP growth",
+      "value": 0.2,
+      "unit": "% q/q",
+      "period": "June 2026 quarter",
+      "published_date": "2026-09-17",
+      "source_id": "stats_nz_gdp",
+      "source_series_identifier": "Stats NZ quarterly GDP, production measure, chain volume",
+      "source_url": "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/"
+    },
+    {
+      "id": "net_migration",
+      "label": "Annual net migration",
+      "value": 22501,
+      "unit": "people",
+      "period": "Year ended October 2026",
+      "published_date": "2026-12-10",
+      "source_id": "stats_nz_migration",
+      "source_series_identifier": "ITM.SEMANE — net migration mean estimate, year ended monthly (outcomes-based; provisional)",
+      "source_url": "https://www.stats.govt.nz/information-releases/international-migration-october-2026/"
+    },
+    {
+      "id": "population",
+      "label": "Estimated population",
+      "value": 5372400,
+      "unit": "people",
+      "period": "30 September 2026",
+      "published_date": "2026-11-17",
+      "source_id": "stats_nz_population",
+      "source_series_identifier": "Stats NZ estimated resident population, national total, 30 September 2026 (provisional)",
+      "source_url": "https://www.stats.govt.nz/information-releases/national-population-estimates-at-30-september-2026/"
+    },
+    {
+      "id": "unemployment",
+      "label": "Unemployment rate",
+      "value": 5.7,
+      "unit": "%",
+      "period": "September 2026 quarter",
+      "published_date": "2026-11-04",
+      "source_id": "stats_nz_unemployment",
+      "source_series_identifier": "Stats NZ Household Labour Force Survey, unemployment rate, total, seasonally adjusted, September 2026 quarter",
+      "source_url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/"
+    },
+    {
+      "id": "goods_trade_balance",
+      "label": "Monthly goods-trade balance",
+      "value": -2771.696917,
+      "unit": "NZD million",
+      "period": "October 2026",
+      "published_date": "2026-11-19",
+      "source_id": "stats_nz_trade",
+      "source_series_identifier": "Table 1.02 monthly trade balance; EXPM.SCT99F exports fob less IMPM.SCT99C imports cif, October 2026",
+      "source_url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/"
+    },
+    {
+      "id": "wage_growth_lci",
+      "label": "Annual wage inflation (LCI)",
+      "value": 2.1,
+      "unit": "%",
+      "period": "September 2026 quarter",
+      "published_date": "2026-11-04",
+      "source_id": "stats_nz_labour",
+      "source_series_identifier": "Stats NZ Labour Cost Index, all salary and wage rates including overtime, annual percent change, September 2026 quarter",
+      "source_url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/"
+    },
+    {
+      "id": "bfd_all_industries_sales",
+      "label": "BFD aggregate sales (all covered industries)",
+      "value": 214,
+      "unit": "NZD billion",
+      "period": "September 2026 quarter",
+      "published_date": "2026-12-08",
+      "source_id": "stats_nz_bfd",
+      "source_series_identifier": "Stats NZ release headline: sales for all Business Financial Data industries; no series code is stated on the release page",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/"
+    }
+  ],
+  "chart_series": [
+    {
+      "chart_id": "inflation_and_ocr",
+      "name": "Annual CPI",
+      "points": 9,
+      "source_id": "stats_nz_cpi",
+      "source_url": "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/",
+      "published_date": "2026-10-22",
+      "unit": "%",
+      "source_series_identifier": "Stats NZ CPI all groups; September 2026 quarter",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "inflation_and_ocr",
+      "name": "OCR at quarter end and latest decision",
+      "points": 10,
+      "source_id": "rbnz_ocr_history",
+      "source_url": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-decisions",
+      "published_date": "2026-12-09",
+      "unit": "%",
+      "source_series_identifier": "RBNZ Official Cash Rate decisions; quarter-end observations through September 2026 plus the announced 9 December 2026 decision",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "inflation_and_ocr",
+      "name": "Annual wage inflation (LCI, all sectors)",
+      "points": 9,
+      "source_id": "stats_nz_labour",
+      "source_url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+      "published_date": "2026-11-04",
+      "unit": "%",
+      "source_series_identifier": "Stats NZ Labour Cost Index, all salary and wage rates including overtime, annual percent change",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "gdp_growth",
+      "name": "Real GDP growth",
+      "points": 8,
+      "source_id": "stats_nz_gdp",
+      "source_url": "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/",
+      "published_date": "2026-09-17",
+      "unit": "% q/q",
+      "source_series_identifier": "Stats NZ quarterly GDP, production measure, chain volume",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "net_migration",
+      "name": "Net migration gain",
+      "points": 13,
+      "source_id": "stats_nz_migration",
+      "source_url": "https://www.stats.govt.nz/information-releases/international-migration-october-2026/",
+      "published_date": "2026-12-10",
+      "unit": "people",
+      "source_series_identifier": "ITM.SEMANE — net migration mean estimate, year ended monthly (outcomes-based; provisional)",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "unemployment",
+      "name": "Unemployment rate",
+      "points": 9,
+      "source_id": "stats_nz_unemployment",
+      "source_url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+      "published_date": "2026-11-04",
+      "unit": "%",
+      "source_series_identifier": "Stats NZ Household Labour Force Survey, unemployment rate, total, seasonally adjusted",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "merchandise_trade",
+      "name": "Goods exports (fob)",
+      "points": 13,
+      "source_id": "stats_nz_trade",
+      "source_url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+      "published_date": "2026-11-19",
+      "unit": "NZD million",
+      "source_series_identifier": "EXPM.SCT99F — actual goods exports, fob, monthly",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "merchandise_trade",
+      "name": "Goods imports (cif)",
+      "points": 13,
+      "source_id": "stats_nz_trade",
+      "source_url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+      "published_date": "2026-11-19",
+      "unit": "NZD million",
+      "source_series_identifier": "IMPM.SCT99C — actual goods imports, cif, monthly",
+      "checked_date": "2026-12-15"
+    },
+    {
+      "chart_id": "merchandise_trade",
+      "name": "Goods trade balance (exports fob less imports cif)",
+      "points": 13,
+      "source_id": "stats_nz_trade",
+      "source_url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+      "published_date": "2026-11-19",
+      "unit": "NZD million",
+      "source_series_identifier": "Stats NZ Table 1.02 — actual monthly balance, calculated from exports less imports",
+      "checked_date": "2026-12-15"
+    }
+  ],
+  "sector_scale": {
+    "logistics": {
+      "boundary_label": "Transport, Postal and Warehousing",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 45498,
+      "prior_four_quarter_nzd_m": 42236,
+      "annual_change_pct": 7.7,
+      "latest_quarter_nzd_m": 11871,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1II1CS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "The source boundary is broader than towing, recovery, freight or logistics sub-sectors and includes inter-industry sales. It is not addressable market, market share or company value. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision."
+    },
+    "construction": {
+      "boundary_label": "Construction",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 95643,
+      "prior_four_quarter_nzd_m": 90939,
+      "annual_change_pct": 5.2,
+      "latest_quarter_nzd_m": 24455,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1EE1CS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "This broad construction boundary combines residential, commercial, civil and trade activity. It is not a measure of the subject company's market. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision."
+    },
+    "retail": {
+      "boundary_label": "Retail Trade",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 107012,
+      "prior_four_quarter_nzd_m": 100633,
+      "annual_change_pct": 6.3,
+      "latest_quarter_nzd_m": 27539,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1GH1CS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "The industry boundary includes multiple retail formats and does not adjust for inflation, channel mix or the subject company's product category. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision."
+    },
+    "hospitality": {
+      "boundary_label": "Accommodation and Food Services",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 23008,
+      "prior_four_quarter_nzd_m": 21855,
+      "annual_change_pct": 5.3,
+      "latest_quarter_nzd_m": 5817,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1GH2CS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "The boundary combines accommodation and food services and does not distinguish tourism, venue, geographic or format differences. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision."
+    },
+    "manufacturing": {
+      "boundary_label": "Manufacturing",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 144888,
+      "prior_four_quarter_nzd_m": 135248,
+      "annual_change_pct": 7.1,
+      "latest_quarter_nzd_m": 37421,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1CCCS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "Manufacturing contains diverse sub-industries with different input costs, export exposure, capital intensity and margins. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision. The workbook has no overall manufacturing row in its industry table: history is assembled from nine seasonally adjusted manufacturing component series. Their rounded September values sum to NZ$37,419m, while Stats NZ separately reports NZ$37,421m in its release-at-a-glance table; the NZ$2m difference is retained visibly as a source-rounding/aggregation reconciliation."
+    },
+    "professional_services": {
+      "boundary_label": "Professional, Scientific and Technical Services",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 64219,
+      "prior_four_quarter_nzd_m": 60543,
+      "annual_change_pct": 6.1,
+      "latest_quarter_nzd_m": 16460,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1MN1CS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "The source combines professional, scientific and technical activities and is wider than any individual advisory or technical niche. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision."
+    },
+    "early_childhood_education_and_care": {
+      "boundary_label": "Licensed early childhood education services",
+      "measure_kind": "structural_scale",
+      "latest_period": "2025 ECE census",
+      "rolling_four_quarter_nzd_m": null,
+      "prior_four_quarter_nzd_m": null,
+      "annual_change_pct": null,
+      "latest_quarter_nzd_m": null,
+      "metrics": [
+        {
+          "label": "Licensed services",
+          "value": 4390,
+          "unit": "services"
+        },
+        {
+          "label": "Children attending during census week",
+          "value": 193033,
+          "unit": "children"
+        },
+        {
+          "label": "Teaching staff",
+          "value": 33712,
+          "unit": "people"
+        },
+        {
+          "label": "Education-and-care occupancy",
+          "value": 82,
+          "unit": "%"
+        }
+      ],
+      "source_id": "education_counts_ece",
+      "source_url": "https://www.educationcounts.govt.nz/publications/ECE/annual-early-childhood-education-census/annual-ece-census-2025-fact-sheets",
+      "published_date": "2025-12",
+      "source_period": "ECE census week 23–29 June 2025",
+      "unit": "Counts and percent; see individual metrics",
+      "series_identifier": [
+        "Annual ECE Census 2025: licensed services",
+        "Annual ECE Census 2025: children attending during census week",
+        "Annual ECE Census 2025: teaching staff",
+        "Annual ECE Census 2025: education-and-care occupancy"
+      ],
+      "checked_date": "2026-12-15",
+      "data_status": "latest_annual_structural_release_available",
+      "limitations": "The 2025 ECE census is a one-week structural snapshot (23–29 June 2025); attendance in the census week is not the same as a full-year enrolment count. These are structural counts, not revenue, addressable market or market value. The broad Business Financial Data Education and Training series is retained only as a low-fit directional comparator. As at 15 December 2026, Education Counts still lists 2025 as the latest official sector-specific structural source; 2026 census factsheets and their publication date were not listed. Education Counts separately lists a prior-participation workbook for the year ended September 2026; this is not a structural provider measure."
+    },
+    "import_distribution": {
+      "boundary_label": "Wholesale Trade",
+      "measure_kind": "sector_turnover_proxy",
+      "latest_period": "September 2026 quarter",
+      "rolling_four_quarter_nzd_m": 174322,
+      "prior_four_quarter_nzd_m": 155803,
+      "annual_change_pct": 11.9,
+      "latest_quarter_nzd_m": 45404,
+      "metrics": null,
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "published_date": "2026-12-08",
+      "source_period": "September 2026 quarter",
+      "unit": "NZD million",
+      "series_identifier": "BDCQ.SF1FF1CS",
+      "checked_date": "2026-12-15",
+      "data_status": "latest_release_available",
+      "limitations": "Wholesale trade is a broad proxy for import distribution and includes domestic wholesale activity. Annual goods imports were NZ$93.710bn for the year ended October 2026; this national goods-flow value is context, not a directly additive market measure. The measure is seasonally adjusted current-price sales and includes inter-industry sales. It is a broad sector turnover/scale proxy, not a listed-company valuation, market-share measure, addressable market, equity value or enterprise value. Stats NZ published the September 2026 release on 8 December; historical chart values reflect the revised workbook vintage at its whole-NZ$-million precision."
+    }
+  },
+  "pending_or_unavailable": [
+    {
+      "source_id": "stats_nz_gdp",
+      "retained_period": "June 2026 quarter",
+      "next_expected_release": "2026-12-17",
+      "status": "scheduled_not_yet_published",
+      "note": "September 2026 GDP was not yet available at the 15 December cut-off; no value was inferred."
+    },
+    {
+      "source_id": "stats_nz_trade",
+      "retained_period": "October 2026",
+      "next_expected_release": "2026-12-18",
+      "status": "scheduled_not_yet_published",
+      "note": "November 2026 goods trade was not yet available at the cut-off; the October monthly balance remains the latest."
+    },
+    {
+      "source_id": "education_counts_ece",
+      "retained_period": "2025 ECE census week (23–29 June 2025)",
+      "next_expected_release": null,
+      "status": "latest_structural_release_stale_period",
+      "note": "Education Counts lists the 2026 return week (22–28 June) but no final 2026 structural factsheets or publication date. The 2025 structural measures are retained with a stale-period warning."
+    },
+    {
+      "source_id": "stats_nz_bfd",
+      "retained_period": "September 2026 quarter",
+      "next_expected_release": "2027-03-11",
+      "status": "latest_release_available",
+      "note": "September BFD workbook published 8 December is still latest; no new quarter value."
+    }
+  ],
+  "tests": {
+    "focused_command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+    "focused_result": "25 passed",
+    "full_command": "venv/bin/python -m pytest tests -q",
+    "full_result": "1297 passed, 1 skipped, 1 warning",
+    "warning": "Starlette deprecation warning from FastAPI TestClient/httpx integration"
+  },
+  "generated_artifact": {
+    "path": "output/html/sector-research-library-review.html",
+    "regenerated_with": "venv/bin/python scripts/generate_sector_research_review.py",
+    "status": "passed"
+  },
+  "limitations": [
+    "Sector turnover/scale proxies have broad official industry boundaries and include inter-industry sales; they do not measure a subject company’s market share, addressable market, equity value, or enterprise value.",
+    "The ECE Education and Training turnover series remains a low-fit comparator to exact structural ECE measures.",
+    "The refresh is a generic NZ baseline, not subject-company evidence or a borrower forecast."
+  ],
+  "sources": [
+    {
+      "id": "stats_nz_cpi",
+      "publisher": "Stats NZ",
+      "title": "Consumers price index: September 2026 quarter",
+      "published_date": "2026-10-22",
+      "period": "September 2026 quarter",
+      "unit": "Percent annual change",
+      "url": "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/",
+      "series_identifier": "Stats NZ CPI all groups; September 2026 quarter",
+      "supports": [
+        "September 2026 annual CPI, contributors and historical inflation series"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "rbnz_ocr",
+      "publisher": "Reserve Bank of New Zealand",
+      "title": "OCR increased by 25 basis points to 3 percent — December 2026 Monetary Policy Statement",
+      "published_date": "2026-12-09",
+      "period": "Monetary Policy Statement and OCR decision, 9 December 2026",
+      "unit": "Percent per annum",
+      "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "series_identifier": "RBNZ Official Cash Rate decision-date setting, 9 December 2026",
+      "supports": [
+        "The Monetary Policy Committee increased the OCR by 25 basis points to 3.0% on 9 December 2026.",
+        "The Statement reports September CPI inflation at 3.7%, forecasts December-quarter inflation at 4.3%, and says further OCR increases are likely.",
+        "The OCR is a policy rate; it is not a company-specific borrowing rate or valuation risk-free rate."
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_gdp",
+      "publisher": "Stats NZ",
+      "title": "Gross domestic product: June 2026 quarter",
+      "published_date": "2026-09-17",
+      "period": "June 2026 quarter",
+      "unit": "Percent change, chain-volume GDP",
+      "url": "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/",
+      "series_identifier": "Stats NZ quarterly GDP, production measure, chain volume",
+      "supports": [
+        "Quarterly and annual real GDP growth"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_unemployment",
+      "publisher": "Stats NZ",
+      "title": "Labour market statistics: September 2026 quarter",
+      "published_date": "2026-11-04",
+      "period": "September 2026 quarter",
+      "unit": "Percent of labour force, seasonally adjusted",
+      "url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+      "series_identifier": "Stats NZ Household Labour Force Survey, unemployment rate, total, seasonally adjusted",
+      "supports": [
+        "Seasonally adjusted unemployment rate, September 2026 quarter, and recent historical series"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_labour",
+      "publisher": "Stats NZ",
+      "title": "Labour market statistics: September 2026 quarter",
+      "published_date": "2026-11-04",
+      "period": "September 2026 quarter; chart history September 2024 to September 2026",
+      "unit": "Percent annual change",
+      "url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+      "series_identifier": "Stats NZ Labour Cost Index, all salary and wage rates including overtime, annual percent change",
+      "supports": [
+        "Annual LCI wage growth and historical annual pay-rate series; latest unemployment measure and release schedule"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_population",
+      "publisher": "Stats NZ",
+      "title": "National population estimates: At 30 September 2026",
+      "published_date": "2026-11-17",
+      "period": "Estimated resident population at 30 September 2026 (provisional)",
+      "unit": "People",
+      "url": "https://www.stats.govt.nz/information-releases/national-population-estimates-at-30-september-2026/",
+      "series_identifier": "Stats NZ estimated resident population, national total, 30 September 2026 (provisional)",
+      "supports": [
+        "Provisional national estimated resident population at 30 September 2026; annual and quarterly population change; revisions to prior estimates; next national estimate scheduled for 17 February 2027"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_migration",
+      "publisher": "Stats NZ",
+      "title": "International migration: October 2026",
+      "published_date": "2026-12-10",
+      "period": "Year ended October 2026 (provisional); rolling-year series October 2025–October 2026",
+      "unit": "People, estimated migration mean estimate",
+      "url": "https://www.stats.govt.nz/information-releases/international-migration-october-2026/",
+      "series_identifier": "ITM.SEMANE — net migration mean estimate, year ended monthly (outcomes-based; provisional)",
+      "supports": [
+        "Provisional outcomes-based monthly estimates and rolling-year net migration through October 2026, including exact values and revisions",
+        "October 2026 rolling-year net migration estimate is 22,501; the release headline rounds to 22,500 with a 95% model interval of ±1,700",
+        "Provisional migration estimates are revised monthly until finalised after 16 months"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_bfd",
+      "publisher": "Stats NZ",
+      "title": "Business financial data: September 2026 quarter",
+      "published_date": "2026-12-08",
+      "period": "September 2026 quarter; chart history September 2024 to September 2026",
+      "unit": "NZD million, seasonally adjusted current-price industry sales (published workbook precision)",
+      "url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "series_identifier": null,
+      "supports": [
+        "September 2026 nominal sales, purchases, salaries and wages, and operating profit aggregates",
+        "Seasonally adjusted current-price industry sales and exact source series identifiers in the official workbook",
+        "Revised historical industry sales through June 2026; chart history September 2024 to September 2026",
+        "Education and Training low-fit comparator; not ECE provider structure or ECE market size"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "education_counts_ece",
+      "publisher": "Ministry of Education — Education Counts",
+      "title": "Annual ECE Census 2025: Fact Sheets",
+      "published_date": "2025-12",
+      "period": "ECE census week 23–29 June 2025",
+      "unit": "Counts and percent; see individual structural measures",
+      "url": "https://www.educationcounts.govt.nz/publications/ECE/annual-early-childhood-education-census/annual-ece-census-2025-fact-sheets",
+      "series_identifier": null,
+      "supports": [
+        "2025 census-week counts: licensed services, children attending, teaching staff and education-and-care occupancy",
+        "The 2025 census factsheets remain the latest published ECE provider-structure measures as checked 14 December 2026",
+        "Education Counts documents the 2026 census return week as 22–28 June; no final 2026 structural factsheet or publication date is listed",
+        "The separate year-ended September 2026 prior-participation workbook is attendance-only, not provider structure"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_trade",
+      "publisher": "Stats NZ",
+      "title": "Overseas merchandise trade: October 2026",
+      "published_date": "2026-11-19",
+      "period": "Actual monthly goods trade, October 2025–October 2026; latest period October 2026",
+      "unit": "NZD; actual exports fob, imports cif, balance exports minus imports",
+      "url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+      "series_identifier": "Stats NZ Overseas merchandise trade, October 2026 monthly goods imports and exports",
+      "supports": [
+        "Actual monthly goods exports, imports and balance through October 2026; October year-on-year movements and aircraft-import context",
+        "Annual goods exports, imports and balance for the year ended October 2026",
+        "Recent monthly observations and revisions from Stats NZ Table 1.02"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_trade_annual_context",
+      "publisher": "Stats NZ",
+      "title": "Overseas merchandise trade: October 2026",
+      "published_date": "2026-11-19",
+      "period": "Year ended October 2026",
+      "unit": "NZD billion, converted from exact Stats NZ Table 1.02 NZD values",
+      "url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+      "series_identifier": "Stats NZ Table 1.02 total goods exports fob, imports cif and balance, 12 months ended October 2026",
+      "supports": [
+        "Exact annual goods imports, exports and balance for the year ended October 2026 from Stats NZ Table 1.02; context only"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "rbnz_ocr_history",
+      "publisher": "Reserve Bank of New Zealand",
+      "title": "Past monetary policy decisions — Official Cash Rate history",
+      "published_date": "2026-12-09",
+      "period": "OCR decision history since March 1999; quarter-end observations through September 2026 plus 9 December 2026 decision",
+      "unit": "Percent per annum",
+      "url": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-decisions",
+      "series_identifier": "RBNZ Official Cash Rate decision observations; latest decision 9 December 2026",
+      "supports": [
+        "Historical OCR values used in the quarter-end chart series"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "education_counts_ece_prior_participation",
+      "publisher": "Ministry of Education — Education Counts",
+      "title": "Prior participation in ECE (year-end September 2026)",
+      "published_date": "2026-11",
+      "period": "Year ended September 2026; rolling-year prior participation measure",
+      "unit": "Children and percent; prior participation in early learning",
+      "url": "https://www.educationcounts.govt.nz/statistics/participation",
+      "series_identifier": "Prior participation in ECE (year-end September 2026) workbook; prior-participation counts and rates",
+      "supports": [
+        "Confirms the latest listed prior-participation workbook period and its November 2026 update; not used for provider structural counts"
+      ],
+      "checked_date": "2026-12-15"
+    },
+    {
+      "id": "stats_nz_admin_population_2025",
+      "publisher": "Stats NZ",
+      "title": "Admin data-based statistics: Population measures 2025 (initial technical release; not official statistics)",
+      "published_date": "2026-12-09",
+      "period": "Annual reference date 30 June, 2006–2025; latest measure 30 June 2025",
+      "unit": "People (population counts); percent annual change for related tables",
+      "url": "https://www.stats.govt.nz/information-releases/admin-data-based-statistics-population-measures-2025/",
+      "series_identifier": "Population of New Zealand by population measure — admin resident population count, New Zealand total, annual at 30 June; no series code stated on the release page",
+      "supports": [
+        "Initial technical release of admin data-based population statistics; Stats NZ explicitly states that it is not a release of official statistics.",
+        "Population of New Zealand by population measure, 2006–2025, including annual admin resident population counts as at 30 June; different concept, period and method from official estimated resident population.",
+        "Context for why the release is not substituted for or combined with the official 30 September 2026 estimated resident population."
+      ],
+      "checked_date": "2026-12-15"
+    }
+  ]
+}

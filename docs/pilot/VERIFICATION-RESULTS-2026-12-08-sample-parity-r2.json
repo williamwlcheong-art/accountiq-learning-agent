@@ -1,0 +1,160 @@
+{
+  "verification_id": "accountiq-versioned-sample-parity-2026-12-08-r2",
+  "run_date": "2026-12-08",
+  "status": "passed",
+  "scope": "New immutable 8 December report samples after scenario appendix readability fixes; prior 8 December r1 sample files remain unchanged.",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+  "valuation_date": "2026-12-08",
+  "source_to_report_replay": "docs/pilot/VERIFICATION-RESULTS-2026-12-08-active-goal-source-to-report-r1.json",
+  "readability_fix": {
+    "duplicate_generic_scenario_caveat_removed_from_report_appendix": true,
+    "independent_not_audited_and_report_scope_limitations_retained": true,
+    "downside_table_column_widths": {
+      "forecast_period": 0.25,
+      "measure": 0.32,
+      "base_case": 0.215,
+      "downside_case": 0.215
+    },
+    "rendered_scenario_pages_visually_reviewed": {
+      "valuation": [
+        41
+      ],
+      "bank_credit": [
+        26
+      ]
+    },
+    "result": "Long measure labels and the base/downside values have visible separation. The generic limitation appears once in each report; neither rendered page clips or overlaps."
+  },
+  "versioned_artifacts": [
+    {
+      "report_type": "valuation",
+      "public_path": "web/public/pilot-synthetic-sample-2026-12-08-r2.pdf",
+      "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-08-r2.pdf",
+      "pages": 41,
+      "valuation_basis_date": "2026-12-08",
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "synthetic_watermark_every_page": true,
+      "scenario_caveat_deduplicated": true,
+      "sha256": "596ad5d7fd08566b1b8a2a9d897aa201a77ca7c4604bde0c5d005ccf7a675d6f"
+    },
+    {
+      "report_type": "bank_credit",
+      "public_path": "web/public/bank-credit-synthetic-sample-2026-12-08-r2.pdf",
+      "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-08-r2.pdf",
+      "pages": 26,
+      "prepared_date": "2026-12-08",
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "synthetic_watermark_every_page": true,
+      "scenario_caveat_deduplicated": true,
+      "sha256": "73be5a8d1b60025dcc4b7ad8036bd15df30432d3568e5a591383ae9b49639a9c"
+    }
+  ],
+  "previous_current_samples": {
+    "version": "2026-12-08 revision 1",
+    "status": "retained unchanged as archived samples",
+    "artifacts": [
+      {
+        "report_type": "valuation",
+        "public_path": "web/public/pilot-synthetic-sample-2026-12-08-r1.pdf",
+        "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-08-r1.pdf",
+        "sha256": "8556466d070633b80aef482db1e833c14837fe2c87fdf3a667fce8fadf879f06",
+        "pages": 41,
+        "valuation_basis_date": "2026-12-08",
+        "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+        "synthetic_watermark_every_page": true,
+        "updated_bfd_context_present": true,
+        "no_email_or_unreleased_preview_marker": true
+      },
+      {
+        "report_type": "bank_credit",
+        "public_path": "web/public/bank-credit-synthetic-sample-2026-12-08-r1.pdf",
+        "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-08-r1.pdf",
+        "sha256": "d0acc4b2956a3243bc430b8d3e5912e57746e7a350b6c8f78b53e385d65099c4",
+        "pages": 26,
+        "prepared_date": "2026-12-08",
+        "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+        "synthetic_watermark_every_page": true,
+        "updated_bfd_context_present": true,
+        "no_email_or_unreleased_preview_marker": true
+      }
+    ]
+  },
+  "customer_routes": [
+    "/",
+    "/pilot",
+    "/sample-guide"
+  ],
+  "limitations": "The samples use fictional statements and assumptions. They do not establish accuracy on unseen SME statements, independent owner/adviser usability, professional or lender acceptance, or hosted-production readiness.",
+  "checks": {
+    "source_to_report": {
+      "status": "passed",
+      "expected_source_period_rows": 84,
+      "conflicts_resolved": 6,
+      "scanned_fx_effects_reconciled": true,
+      "server_recomputed_base_downside_scenarios": true,
+      "unpaid_release_and_pre_release_download_blocked": true
+    },
+    "artifact_audits": {
+      "valuation_content_html_pdf": "passed",
+      "credit_html_pdf": "passed",
+      "sample_watermark_all_pages": "passed",
+      "public_archive_sha256_parity": "passed"
+    },
+    "focused_tests": {
+      "command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_report_rendering.py tests/test_report_generation_validation.py tests/test_public_sample_artifacts.py -q",
+      "status": "passed",
+      "passed": 160,
+      "failed": 0
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1249,
+      "failed": 0,
+      "skipped": 1,
+      "warning": "Existing Starlette/httpx TestClient deprecation warning."
+    },
+    "frontend": {
+      "typecheck": "passed",
+      "lint": "passed",
+      "production_build": "passed",
+      "pilot_contact_artifact_audit": "passed with public contact approval off"
+    },
+    "updated_build_full_production_browser": {
+      "production_build_command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_PILOT_MODE=false ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-scenario-readability-20261208 npm run test:e2e:prod",
+      "production_build_and_contact_audit": "passed",
+      "browser_command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-scenario-readability-20261208 ACCOUNTIQ_PILOT_MODE=false PLAYWRIGHT_FRONTEND_COMMAND='npm run start' PLAYWRIGHT_FRONTEND_PORT=3309 ACCOUNTIQ_E2E_BACKEND_PORT=8884 npx playwright test",
+      "total": 105,
+      "passed": 100,
+      "failed": 0,
+      "skipped": 5,
+      "status": "passed",
+      "coverage": [
+        "updated valuation and credit sample routes",
+        "owner/adviser workspaces",
+        "statement review and modeling",
+        "valuation and credit report flows",
+        "operator review",
+        "accessibility and responsive layouts"
+      ],
+      "public_contact": "blank; approval off"
+    },
+    "latest_focused_regressions": {
+      "command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_public_sample_artifacts.py -q",
+      "passed": 46,
+      "failed": 0,
+      "status": "passed"
+    }
+  },
+  "external_actions": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "cleanup": {
+    "isolated_next_output_removed": true,
+    "temporary_typescript_include_entries_removed": true,
+    "git_diff_check": "passed"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "verification_id": "2026-12-15-working-capital-schedule-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Year-specific gross operating current assets and liabilities in the editable financial scenario",
+  "model": {
+    "years": 3,
+    "net_working_capital_derived_from_gross_balances": true,
+    "cash_flow_and_balance_sheet_linked_in_base_and_downside": true,
+    "conflicting_recurring_ratios_and_invalid_schedules_rejected": true,
+    "report_appendices_show_assumptions_and_gross_balances": true,
+    "browser_draft_restoration_verified": true
+  },
+  "source_to_report_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output NEW_PRIVATE_TEMP_DIR --scenario-year-specific-working-capital --scenario-year-specific-operations --scenario-year-specific-funding --scenario-year-specific-repayments --scenario-opening-balance-difference-nzd 3000",
+    "source_period_rows_verified": 84,
+    "overlapping_source_conflicts_resolved": 6,
+    "base_and_downside_balance_sheets_reconciled": true,
+    "valuation_and_credit_html_pdf_audits": "passed",
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 29,
+    "valuation_pdf_sha256": "7da8d72663691393600ceca5500f88d2d76379d3f8901c62e44a023f872f7d6b",
+    "credit_pdf_sha256": "8b8d933f4b25469e49410ab83f5e15ef5aac45dd870dbaca9e861f5174d639aa",
+    "visual_review": "Valuation page 39 and credit page 26 were legible with no clipping observed."
+  },
+  "tests": {
+    "financial_scenario": { "passed": 85 },
+    "backend": { "passed": 1383, "skipped": 1, "deprecation_warnings": 1 },
+    "production_browser": { "passed": 113, "configuration_gated_skips": 7 },
+    "separately_configured_gates": { "passed": 7 },
+    "typecheck_lint_build_contact_audit": "passed",
+    "local_preview_health": "passed"
+  },
+  "limitations": [
+    "The schedule uses percentages of revenue and does not model individual receivable, inventory or payable days.",
+    "The replay uses fictional accounts and does not establish accuracy on unseen SME statements.",
+    "Independent owner/adviser sessions and commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ],
+  "external_actions": { "email_sent": false, "payment_processed": false, "deployed": false }
+}

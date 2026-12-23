@@ -1,0 +1,70 @@
+{
+  "verification_id": "pilot-contact-runtime-r1",
+  "date": "2026-11-29",
+  "scope": "Production runtime rendering of approved and unapproved private-pilot contact",
+  "finding": "The homepage and pilot proposal were statically pre-rendered, so runtime-approved contact settings could not appear in the production offer.",
+  "change": "Both routes now render on request, keeping the approved-contact decision at runtime and the test address out of build artifacts.",
+  "browser_tests": [
+    {
+      "command": "npm run test:e2e:pilot-prod",
+      "result": "passed",
+      "checks": [
+        "pilot-only sign-in explains operator access and closed registration",
+        "runtime-approved contact appears on the pilot proposal",
+        "the enquiry link is inspected without opening an email app or sending a message"
+      ],
+      "contact": "reserved .invalid test address"
+    },
+    {
+      "name": "unapproved pilot contact is omitted from production pages",
+      "result": "passed",
+      "checks": [
+        "public contact approval disabled",
+        "homepage and pilot proposal contain no mailto CTA"
+      ]
+    },
+    {
+      "name": "production marketing and scenario regression selection",
+      "result": "11 passed, 2 conditionally skipped",
+      "checks": [
+        "public scope, proposed pricing and sample disclosures",
+        "unapproved-contact omission",
+        "broad working-capital warning and complete three-year scenario model"
+      ],
+      "skipped": [
+        "contact instruction layout requires an approved contact link",
+        "private-pilot operator sign-in was run separately with approval enabled"
+      ]
+    },
+    {
+      "command": "npm run test:e2e:prod",
+      "result": "89 passed, 4 conditionally skipped, 0 failed",
+      "checks": [
+        "desktop and mobile marketing and owner journeys",
+        "financial extraction review, valuation/credit intake and scenario model",
+        "adviser workspace separation, admin review controls and report delivery"
+      ],
+      "skipped": [
+        "password reset requires test mail sink configuration",
+        "pilot enquiry instructions require an approved production contact",
+        "private-pilot operator sign-in requires pilot mode; it passed in a separate run",
+        "checkout-disabled route"
+      ]
+    }
+  ],
+  "build_and_static_checks": {
+    "homepage_and_pilot_route_rendering": "dynamic at request time",
+    "production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no local test address embedded",
+    "lint": "passed",
+    "typecheck": "passed",
+    "e2e_backend_storage": {
+      "default": "fresh temporary database and PDF directory outside the repository",
+      "cleanup": "verified the generated temporary directory was removed after the standard production-pilot test"
+    }
+  },
+  "limitations": [
+    "The .invalid address is only a test fixture; this does not approve a real public contact address.",
+    "This does not establish independent owner/adviser acceptance or hosted-pilot security and operations approval."
+  ]
+}

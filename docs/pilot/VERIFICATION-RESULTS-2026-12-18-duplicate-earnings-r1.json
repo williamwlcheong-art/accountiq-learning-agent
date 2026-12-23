@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "scope": "Duplicate source lines in shared EBITDA calculations",
+  "change": "Withhold conflicting same-key earnings inputs regardless of row order. Retain unambiguous reported EBITDA when supporting bridge lines conflict.",
+  "verification": {
+    "focused_financial_metrics_readiness_valuation_tests_passed": 186,
+    "backend_tests_passed": 1721,
+    "backend_tests_skipped": 3,
+    "backend_warnings": 1
+  },
+  "limitation": "Synthetic duplicate-line tests do not establish extraction accuracy on unseen statements."
+}

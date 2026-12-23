@@ -1,0 +1,10 @@
+{
+  "scope": "Preserve valid statement selections when another selected file fails browser validation",
+  "development_browser_passed": 3,
+  "production_browser_passed": 3,
+  "cases": ["Mixed valid and empty files", "Existing selection retained after empty file", "Oversized file rejected"],
+  "typecheck": "passed",
+  "lint": "passed",
+  "isolated_production_build_and_contact_audit": "passed",
+  "limitations": "Browser validation checks file metadata. The server still checks file contents and scan results before accepting the batch. No real statements were uploaded."
+}

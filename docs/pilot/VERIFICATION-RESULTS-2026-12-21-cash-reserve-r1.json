@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-21",
+  "scope": "Optional operating cash reserve assessment",
+  "changes": [
+    "Year-end headroom and reserve gaps are calculated for base and downside cases.",
+    "Available monthly timing shows the lowest month-end headroom.",
+    "The assessment is included in the optional report appendix and formula-linked Excel export. It does not change funding or cash flows.",
+    "Saved scenario results validate the reserve fields before restoration."
+  ],
+  "verification": {
+    "focused_financial_tests": {"passed": 163},
+    "full_backend": {"passed": 1815, "skipped": 3, "warnings": 1},
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_contact_audit": "passed",
+    "reserve_production_browser": {"passed": 1, "includes": "save and reload"},
+    "extended_scenario_production_browser": {"passed_on_retry": 1}
+  },
+  "limitations": [
+    "An earlier extended browser run timed out during draft polling and a subsequent server startup timed out. The isolated rerun passed.",
+    "Month-end balances can miss within-month cash needs. The reserve is an owner-entered planning target.",
+    "Independent owner and adviser acceptance and secure pilot delivery approval remain open."
+  ]
+}

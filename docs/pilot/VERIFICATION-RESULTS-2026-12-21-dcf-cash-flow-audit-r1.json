@@ -1,0 +1,18 @@
+{
+  "scope": "Independent fictional midpoint DCF cash-flow and terminal-value audit",
+  "status": "passed",
+  "audit": {
+    "forecast_years_checked": 5,
+    "midpoint_enterprise_value_nzd": 531806.27,
+    "terminal_fcff_nzd": 157813.40,
+    "discount_rate_pct": 27.633125047633843
+  },
+  "checks": {
+    "focused_audit_tests_passed": 23,
+    "source_to_report_replay": "passed",
+    "full_backend_passed": 1858,
+    "full_backend_skipped": 3,
+    "existing_deprecation_warnings": 1
+  },
+  "limitations": "The audit uses fictional unadjusted EBITDA, a depreciation-based maintenance-capex proxy and growth inferred from the displayed first forecast year. It allows for report rounding and does not validate a real business valuation."
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "scope": "Excel and application gross/net working-capital reconciliation",
+  "finding": "A small gross/net forecast mismatch could leave the workbook balance sheet available when the application withheld it.",
+  "fix": "Workbook checks gross less net working capital using the application arithmetic tolerance before exposing selected balances.",
+  "checks": {
+    "focused_workbook": {
+      "passed": 11
+    },
+    "libreoffice_boundary_cases": 3,
+    "sampled_base_downside_comparisons": 160,
+    "backend_full": {
+      "passed": 1708,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "updated_local_preview_http": 200,
+    "backend_health_http": 200
+  },
+  "limitations": [
+    "Sampled comparisons do not establish parity for every possible input",
+    "Independent owner/adviser acceptance and hosted release remain unverified"
+  ]
+}

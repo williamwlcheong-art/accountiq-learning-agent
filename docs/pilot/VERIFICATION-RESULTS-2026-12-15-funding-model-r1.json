@@ -1,0 +1,51 @@
+{
+  "verification_id": "2026-12-15-funding-model-r1",
+  "scope": "Explicit annual borrowing and owner capital contributions in the three-year scenario and report appendices",
+  "model": {
+    "annual_funding_repeats_each_year": true,
+    "default_funding": 0,
+    "repayments_capped_at_opening_debt": true,
+    "interest_basis": "Average opening and closing debt",
+    "contributions_increase_equity_and_financing_cash_flow": true,
+    "automatic_funding": false,
+    "funding_included_in_cash_available_for_debt_service": false
+  },
+  "fictional_replay": {
+    "status": "passed",
+    "source_period_rows": 84,
+    "annual_new_borrowing_nzd": 60000,
+    "annual_owner_contributions_nzd": 25000,
+    "opening_balance_difference_nzd": 3000,
+    "valuation_debt_and_funding_rows_verified": true,
+    "credit_debt_and_funding_rows_verified": true,
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "valuation_artifacts_passed": true,
+    "credit_artifacts_passed": true,
+    "base_year1_closing_cash_nzd": 254368.0,
+    "downside_year1_closing_cash_nzd": 231368.0,
+    "external_message_sent": false,
+    "live_payment": false
+  },
+  "tests": {
+    "backend": {
+      "passed": 1338,
+      "skipped": 1,
+      "deprecation_warnings": 1
+    },
+    "production_browser": {
+      "passed": 108,
+      "configuration_gated_skips": 7
+    },
+    "targeted_funding_browser": {
+      "passed": 1
+    },
+    "frontend_typecheck_lint_build_contact_audit": "passed"
+  },
+  "visual_review": "Valuation page 41 shows the equity roll-forward and scenario comparison without clipping.",
+  "limitations": [
+    "Funding amounts repeat annually. The model does not automatically cover shortfalls or model detailed debt facilities.",
+    "Synthetic verification does not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "Secure intake and delivery, reviewer authority, pricing and legal approvals, privacy and retention, and resilient hosting and recovery remain open."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "scope": "Credit readiness for mismatched annual revenue and earnings",
+  "finding": "Credit readiness could accept revenue and earnings from entirely different annual periods.",
+  "change": "Require at least one matching annual period and show source-selection guidance in the wizard.",
+  "verification": {
+    "focused_backend_tests_passed": 14,
+    "focused_browser_tests_passed": 1,
+    "backend_tests_passed": 1717,
+    "backend_tests_skipped": 3,
+    "backend_warnings": 1,
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed"
+  },
+  "limitation": "The browser regression uses a simulated readiness response. Independent owner and adviser acceptance remains unverified."
+}

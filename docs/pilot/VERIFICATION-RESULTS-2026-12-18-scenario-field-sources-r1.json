@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-18",
+  "scope": "Financial scenario input source links and edited-value guidance",
+  "changes": [
+    "Show the initial source-derived value and whether the current entry matches it.",
+    "Link each source line to its uploaded document and page when available.",
+    "Show all contributing lines for derived EBITDA, working capital, debt and source-based ratios."
+  ],
+  "verification": {
+    "focused_production_browser": "2 passed for source links, edits and the PBT earnings bridge",
+    "full_production_browser": "146 passed, 11 configuration-gated skips, no retries needed",
+    "typecheck_lint_build_contact_audit": "passed",
+    "backend": "Unchanged in this revision; preceding statement-arithmetic verification passed 1577 with 2 skipped."
+  },
+  "limitations": [
+    "Matching the prefill does not establish that the source classification or amount is correct.",
+    "Source links open the original document when its page is unavailable.",
+    "Independent owner and adviser acceptance and unseen-SME validation remain open."
+  ],
+  "release": "Loopback-only fictional-data preview. No public deployment or email sent."
+}

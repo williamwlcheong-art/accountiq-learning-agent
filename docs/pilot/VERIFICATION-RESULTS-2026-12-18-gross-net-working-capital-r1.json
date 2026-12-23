@@ -1,0 +1,19 @@
+{
+  "verification_id": "2026-12-18-gross-net-working-capital-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "finding": "The opening balance-sheet review tolerance could allow a small mismatch between forecast gross operating balances and the net working-capital assumption used in cash flow.",
+  "change": "Withhold the selected balance sheet when forecast gross balances and net working capital disagree beyond cent-level arithmetic precision. Keep income and cash flow available and guide the user to align the assumptions.",
+  "verification": {
+    "focused_scenario_and_workbook": "116 passed",
+    "full_backend": "1663 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "focused_development_browser": "2 passed across separate runs",
+    "focused_production_browser": "2 passed",
+    "full_production_browser": "150 passed, 11 configuration-gated skips",
+    "typecheck_lint_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "The scenario is an illustrative projection using entered assumptions.",
+    "Independent owner and adviser acceptance and unseen-SME accuracy remain unverified."
+  ]
+}

@@ -1,0 +1,117 @@
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+.review > * {
+  min-width: 0;
+}
+
+.notice {
+  border: 1px solid #9ab7c6;
+  border-radius: 0.75rem;
+  background: #edf6f9;
+  color: #173953;
+  padding: 1rem 1.25rem;
+}
+
+.notice p, .prompt {
+  margin: 0.4rem 0 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.85rem;
+}
+
+.review label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.review input, .review select, .review textarea {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.review textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.review .consent {
+  display: flex;
+  align-items: start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.consent input {
+  margin-top: 0.3rem;
+}
+
+.task {
+  border: 1px solid #cbd8df;
+  border-radius: 0.6rem;
+  padding: 0.9rem;
+  margin: 1rem 0;
+  min-width: 0;
+}
+
+.task legend {
+  font-weight: 700;
+  color: #173953;
+  padding: 0 0.3rem;
+}
+
+.task .prompt {
+  margin: 0 0 0.8rem;
+}
+
+.task > label {
+  margin-top: 0.85rem;
+}
+
+.actions, .records li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.records {
+  padding: 0;
+  list-style: none;
+}
+
+.records li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #dbe4e9;
+}
+
+.records li span {
+  flex: 1 1 12rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+.tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableWrap th, .tableWrap td {
+  padding: 0.55rem;
+  text-align: left;
+  border-bottom: 1px solid #dbe4e9;
+}

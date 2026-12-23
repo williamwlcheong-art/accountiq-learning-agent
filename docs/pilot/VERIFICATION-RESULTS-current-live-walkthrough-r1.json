@@ -1,0 +1,17 @@
+{
+  "scope": "Automated owner and adviser journeys against the current local walkthrough",
+  "preview": "http://127.0.0.1:3563/",
+  "checks": {
+    "valuation_and_comparison": "passed",
+    "credit_appendix": "passed",
+    "ocr_and_source_review": "passed",
+    "forecast_and_excel_export": "passed",
+    "saved_scenario_recovery": "passed",
+    "mobile_layout_and_sampled_accessibility": "passed"
+  },
+  "commands": [
+    "node scripts/verify_usability_preview.mjs http://127.0.0.1:3563/ --compare",
+    "node scripts/verify_usability_preview.mjs http://127.0.0.1:3563/ --credit --audit"
+  ],
+  "limitations": "Automated fictional accounts in a disposable local sandbox. Independent participant acceptance and commercial release approval remain unverified."
+}

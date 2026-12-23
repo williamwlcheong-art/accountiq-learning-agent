@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Linked base and downside comparison in exported financial scenario workbooks",
+  "checks": {
+    "workbook_and_public_scenario_tests": "16 passed",
+    "libreoffice_comparison_recalculation": "Passed against application projections with either selected case, missing downside inputs and cash shortfalls",
+    "full_backend": "1527 passed, 1 skipped",
+    "public_workbook_browser": "2 passed against isolated standalone preview",
+    "owner_model_browser": "1 passed against isolated simulated-extraction backend",
+    "git_diff_check": "passed"
+  },
+  "limitations": "The first owner browser attempt used the real-OCR sandbox and failed before the model appeared. The test passed in its intended simulated-extraction configuration. Workbook calculations require a spreadsheet application that recalculates formulas. No independent owner or adviser acceptance was performed."
+}

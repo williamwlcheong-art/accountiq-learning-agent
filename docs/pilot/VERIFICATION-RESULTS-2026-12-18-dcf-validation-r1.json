@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-18",
+  "scope": "DCF input and numeric output validation",
+  "changes": [
+    "Reject non-finite and non-numeric inputs, invalid forecast lengths and invalid rate domains",
+    "Require revenue when forecasting working-capital movements and reject negative asset spending inputs",
+    "Reject non-finite calculated outputs before they enter reports"
+  ],
+  "focused_backend": {"passed": 267},
+  "full_backend": {"passed": 1649, "skipped": 2, "warnings": 1},
+  "fictional_upload_to_reports": {
+    "status": "passed",
+    "source_transcription_verified": true,
+    "valuation_working_capital_verified": true,
+    "valuation_and_credit_artifact_audits": "passed",
+    "command": "venv/bin/python scripts/verify_pilot.py --output /tmp/accountiq-dcf-validation-replay-r2 --verify-source-transcription --verify-valuation-working-capital --valuation-industry 'Business & Consumer Services' --industry-rationale 'Fictional workshop case for formula verification.'"
+  },
+  "limitations": "Fictional statements and assumptions. Independent adviser acceptance and unseen SME accuracy remain unverified."
+}

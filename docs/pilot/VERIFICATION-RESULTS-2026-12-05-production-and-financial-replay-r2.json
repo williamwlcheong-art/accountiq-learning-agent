@@ -1,0 +1,74 @@
+{
+  "verification_id": "accountiq-production-and-financial-replay-2026-12-05-r2",
+  "run_date": "2026-12-05",
+  "status": "passed_with_manual_launch_gates_open",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261205-r2 --include-scanned-fx-effect",
+  "input_data": "Three fictional PDFs: two annual statement packs and one image-only cash-flow schedule containing the FX effect.",
+  "market_snapshot": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-05",
+    "as_of_date": "2026-12-05",
+    "next_review_date": "2026-12-08",
+    "valuation_and_credit_reports_used_same_snapshot": true,
+    "usage_boundary_retained": true
+  },
+  "statement_reading": {
+    "expected_source_period_rows": 84,
+    "all_rows_matched": true,
+    "overlap_choices_resolved": 6,
+    "all_statement_rows_verified": true,
+    "cash_generated_intermediate_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "cash_conversion_values_and_annual_period_alignment_verified": true,
+    "liability_maturity_values_verified": true,
+    "fx_effects_nzd": {
+      "FY2024": 1250,
+      "FY2025": 1000,
+      "FY2026": 4000
+    },
+    "cash_flow_reconciliations": "passed for all three years",
+    "balance_sheet_and_cash_flow_checks": "passed"
+  },
+  "reports": {
+    "valuation": {
+      "pdf_pages": 41,
+      "content_html_pdf_audits": "passed",
+      "source_rows_missing_urls": 0,
+      "thin_source_support_rows": 0
+    },
+    "bank_credit": {
+      "pdf_pages": 26,
+      "html_pdf_audits": "passed",
+      "historical_pnl_balance_sheet_and_cash_flow_checks": "passed"
+    }
+  },
+  "forecast_model": {
+    "server_recomputed_report_appendix": true,
+    "interactive_cash_flow_and_balance_sheet_scenarios": "passed",
+    "base_year_1_closing_cash_nzd": 171204,
+    "downside_year_1_closing_cash_nzd": 148636,
+    "base_and_downside_year_1_balance_checks_nzd": [0, 0],
+    "rendered_in_both_reports": true
+  },
+  "report_controls": {
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true,
+    "manual_review_gate_retained": true
+  },
+  "focused_regressions": {
+    "command": "venv/bin/python -m pytest tests/test_extraction.py tests/test_extraction_review.py tests/test_financial_metrics.py tests/test_financial_reconciliation.py tests/test_financial_scenario.py tests/test_valuation.py tests/test_report_generation_validation.py tests/test_report_readiness.py tests/test_report_rendering.py tests/test_report_quality.py tests/test_sample_credit_generators.py tests/test_public_sample_scenario.py -q",
+    "result": "570 passed"
+  },
+  "output_storage": "Private synthetic artifacts and generated test credentials are under the owner-only temporary directory /private/tmp/accountiq-pilot-verification-20261205-r2; no test output was added to the repository.",
+  "external_side_effects": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false
+  },
+  "limitations": [
+    "Synthetic fixtures do not prove extraction accuracy on unseen statement layouts or replace review of client accounts.",
+    "Automated checks do not establish professional sign-off, lender acceptance, or independent owner/adviser usability.",
+    "The private pilot remains operator-run, valuation-only, manually reviewed, and closed to public uploads and checkout."
+  ]
+}

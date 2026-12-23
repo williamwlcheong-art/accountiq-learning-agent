@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Plain-language final-period cash movement in the public sample and workspace forecast",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "sample_browser": "passed against local preview",
+    "wizard_browser": "passed with isolated simulated extraction and base/downside cases",
+    "optimized_build": "passed, including standalone preparation and contact audit",
+    "standalone_browser": "2 passed for the sample and workspace forecast"
+  },
+  "limitations": "The explanation uses existing model outputs. The wizard regression uses simulated source rows. Independent owner and adviser acceptance remains unverified."
+}

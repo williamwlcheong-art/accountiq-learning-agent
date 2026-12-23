@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "2026-11-29-scenario-margin-copy-r1",
+  "verified_at": "2026-11-29",
+  "area": "Owner-entered financial scenario usability",
+  "change": {
+    "files": [
+      "web/components/wizard/financial-scenario.tsx",
+      "web/e2e/wizard.spec.ts",
+      "docs/financial-modeling.md"
+    ],
+    "behavior": "A user can recompute the forecast EBITDA margin from the current base annual EBITDA divided by base annual revenue after editing either starting figure."
+  },
+  "verification": {
+    "production_browser": "1 passed: financial review runs an editable cash-flow and selected balance-sheet scenario",
+    "backend_suite": "1,126 passed, 1 skipped",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "optimized_production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact address embedded",
+    "git_diff_check": "passed"
+  },
+  "limits": [
+    "The regression uses synthetic statement figures and does not validate forecast assumptions against real business outcomes.",
+    "Independent owner/adviser sessions and hosted-pilot approvals remain open.",
+    "No email, payment, commit, push or deployment occurred."
+  ]
+}

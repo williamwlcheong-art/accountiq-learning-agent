@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "scope": "Valuation DCF growth sensitivity at supported input boundaries",
+  "change": "Keep three ordered growth cases and identify the actual base case at either boundary. Show sufficient precision for small growth steps.",
+  "verification": {
+    "focused_valuation_tests": {"passed": 195},
+    "backend_full": {"passed": 1510, "skipped": 1, "warnings": 1},
+    "git_diff_check": "passed"
+  },
+  "checks": [
+    "Compared base equity values against independently calculated DCF equity bridges across boundary cases",
+    "Checked invalid inputs and small-step table labels"
+  ],
+  "limitations": [
+    "Synthetic model tests do not establish accuracy on unseen business statements or independent owner and adviser acceptance.",
+    "Existing Starlette/httpx deprecation warning remains."
+  ]
+}

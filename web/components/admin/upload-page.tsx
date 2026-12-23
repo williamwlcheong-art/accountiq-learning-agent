@@ -4,7 +4,12 @@ import { ChangeEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { ApiError, apiFetch, postForm } from "@/lib/api-client";
-import { FINANCIAL_FILE_ACCEPT, validateFinancialFile } from "@/lib/upload-files";
+import {
+  FINANCIAL_FILE_ACCEPT,
+  formatFinancialUploadSize,
+  MAX_FINANCIAL_FILE_BYTES,
+  validateFinancialFile,
+} from "@/lib/upload-files";
 import type { DocumentRecord } from "@/types/domain";
 
 type UploadResult = {
@@ -168,10 +173,12 @@ export function UploadPage() {
             PDF
           </span>
           <strong>Click or drag file here</strong>
-          <span>PDF or Excel (.xlsx, .xls) - annual reports, compilations, management accounts</span>
+          <span>
+            PDF, Excel or Word - annual reports, compilations, management accounts. Maximum {formatFinancialUploadSize(MAX_FINANCIAL_FILE_BYTES)} per file.
+          </span>
           <input id="upload-file" type="file" accept={FINANCIAL_FILE_ACCEPT} onChange={chooseFile} />
         </label>
-        {file ? <p className="muted">Selected: {file.name}</p> : null}
+        {file ? <p className="muted">Selected: {file.name} ({formatFinancialUploadSize(file.size)})</p> : null}
         <button className="button button-primary" onClick={uploadFile} disabled={uploading}>
           {uploading ? "Uploading..." : "Upload & Ingest"}
         </button>

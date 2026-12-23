@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-19",
+  "scope": "Owner-facing profit to operating cash explanation",
+  "backend": {"focused_public_sample_passed": 11, "full_passed": 1790, "skipped": 3, "warnings": 1},
+  "frontend": {"typecheck": "passed", "lint": "passed", "standalone_build": "passed", "contact_audit": "passed"},
+  "browser": {
+    "sample_guide": "passed in development",
+    "workspace_scenario": "passed against isolated standalone build",
+    "development_workspace_startup": "timed out before test execution"
+  },
+  "checks": [
+    "Profit plus depreciation and financing-classified interest less the change in operating working capital reconciles to operating cash.",
+    "Local preview enquiry links verified without sending email."
+  ],
+  "limitations": ["Synthetic scenarios and automated browser checks do not establish independent owner/adviser acceptance or public release readiness."]
+}

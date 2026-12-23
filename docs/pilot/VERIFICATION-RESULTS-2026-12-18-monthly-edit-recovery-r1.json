@@ -1,0 +1,19 @@
+{
+  "verification_id": "2026-12-18-monthly-edit-recovery-r1",
+  "status": "passed",
+  "changes": [
+    "Retain unsaved monthly cash allocations while annual assumptions are recalculated on the same page.",
+    "Show a persistent warning and require saving or discarding edits before downloading or changing report attachment.",
+    "Warn on browser unload while allocation edits remain unsaved."
+  ],
+  "verification": {
+    "targeted_development_browser": "passed",
+    "targeted_standalone_production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "Unsaved allocation edits are held in the current page and are not restored after leaving the workspace. Previously attached appendices retain the last saved allocations."
+  ]
+}

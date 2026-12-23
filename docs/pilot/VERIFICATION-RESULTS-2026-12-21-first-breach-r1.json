@@ -1,0 +1,11 @@
+{
+  "scope": "First reserve breach timing in reverse stress results",
+  "change": "Show the first year and month below reserve alongside the lowest cash balance.",
+  "verification": {
+    "focused_backend": { "passed": 10 },
+    "focused_development_browser": { "passed": 1 },
+    "typecheck": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": "The complete backend and production browser suites in reverse-stress-r1 preceded this timing display change."
+}

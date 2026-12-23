@@ -1,0 +1,15 @@
+{
+  "scope": "Current code replay of fictional scanned statements through valuation and credit report delivery",
+  "command": "venv/bin/python scripts/verify_accounts_to_reports.py --spec tests/fixtures/synthetic-report-replay.json --output <new temporary directory>",
+  "fixture": "tests/fixtures/synthetic-report-replay.json",
+  "source_sha256": "9d67e33c79f94fcfdc5a156068554e9974f192509d8032272673256e42a6f930",
+  "status": "passed",
+  "engine": "evidence",
+  "reports": {
+    "valuation_advisory": {"pdf_pages": 43, "scenario_tables_checked": 4},
+    "bank_credit_paper": {"pdf_pages": 30, "scenario_tables_checked": 4}
+  },
+  "valuation_audit": {"forecast_years_checked": 5, "midpoint_enterprise_value": 531806.2740676571},
+  "credit_audit": {"source_ebitda": 210000, "annual_interest": 21250, "annual_principal": 50000, "schedule_years_checked": 5},
+  "limitations": "Fictional statements and assumptions. The replay uses a disposable local database and deterministic evidence mode. Independent owner and adviser acceptance and unseen SME accuracy remain unverified."
+}

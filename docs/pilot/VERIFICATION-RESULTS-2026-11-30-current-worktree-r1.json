@@ -1,0 +1,117 @@
+{
+  "verification_id": "accountiq-current-worktree-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "status": "passed_with_frontend_lint_unverified",
+  "input_scope": "entirely fictional generated statements, including an image-only cash-flow page read through OCR",
+  "source_to_report_command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261130-financial-r1 --include-scanned-fx-effect",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3",
+  "statement_extraction": {
+    "expected_period_key_rows": 84,
+    "all_rows_matched": true,
+    "resolved_overlaps": 6,
+    "scanned_fx_source_line_recognized": true,
+    "fx_cash_movement_checks": {
+      "FY2024": {"amount_nzd": 1250, "status": "reconciled"},
+      "FY2025": {"amount_nzd": 1000, "status": "reconciled"},
+      "FY2026": {"amount_nzd": 4000, "status": "reconciled"}
+    },
+    "cash_conversion": {
+      "FY2024": {"ratio": 1.7094, "status": "available"},
+      "FY2025": {"ratio": 1.3228, "status": "available"},
+      "FY2026": {"ratio": 1.3625, "status": "available"}
+    },
+    "balance_sheet_and_cash_flow_checks_verified": true,
+    "cash_generated_intermediate_subtotal_excluded": true
+  },
+  "financial_scenario": {
+    "server_recomputed_report_appendices": true,
+    "base_and_downside_selected_balance_sheets_reconciled": true,
+    "year_1_base_closing_cash_nzd": 171204,
+    "year_1_downside_closing_cash_nzd": 148636,
+    "year_1_base_cash_available_for_modelled_debt_service": 3.9373,
+    "year_1_downside_cash_available_for_modelled_debt_service": 3.0397,
+    "private_scenario_inputs_removed_from_report_context": true
+  },
+  "reports": {
+    "valuation": {"pdf_pages": 41, "content_html_pdf_audits_passed": true},
+    "bank_credit": {"pdf_pages": 26, "html_pdf_audits_passed": true},
+    "both_use_verified_market_snapshot": true,
+    "unreleased_download_blocked": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "automated_checks": {
+    "backend": {"command": "venv/bin/python -m pytest tests -q", "result": "1153 passed, 1 skipped", "exit_code": 0},
+    "frontend_typecheck": {"command": "cd web && npm run typecheck", "result": "passed", "exit_code": 0},
+    "frontend_production_build": {
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_PILOT_MODE=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false NEXT_SWC_PATH=/private/tmp/accountiq-next-swc npm run build",
+      "result": "passed",
+      "next_version": "16.2.9",
+      "private_pilot_mode": true,
+      "public_enquiry_contact": "blank",
+      "unapproved_contact_build_audit": "passed",
+      "routes_built": 18
+    },
+    "frontend_lint": {"result": "incomplete", "reason": "The full and source-directory ESLint runs remained active without diagnostics and were manually stopped; neither is counted as a pass. The warm-cache full run also exceeded five minutes without producing lint output."},
+    "frontend_lint_import_diagnostic": {
+      "command": "Timed ESM imports for eslint/config, eslint-config-next/core-web-vitals and eslint-config-next/typescript",
+      "result": "incomplete",
+      "eslint_core_import_seconds": 0,
+      "next_config_import": "eslint-config-next/core-web-vitals did not complete within about 120 seconds; the process was manually stopped",
+      "exit_code": 130
+    },
+    "frontend_lint_node24_trial": {
+      "runtime": "Node v24.22.3",
+      "typescript_eslint_import_seconds": 76.6,
+      "command": "node node_modules/eslint/bin/eslint.js",
+      "result": "incomplete",
+      "elapsed_seconds_before_manual_stop": 180,
+      "diagnostics": "none",
+      "exit_code": 130
+    },
+    "production_pilot_browser": {
+      "command": "NEXT_SWC_PATH=/private/tmp/accountiq-next-swc NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' npm run test:e2e:pilot-prod",
+      "result": "1 passed",
+      "journey": "Private-pilot sign-in routes prospective owners to the enquiry proposal",
+      "contact_used": "accountiq-pilot-test@example.invalid",
+      "registration_closed": true,
+      "enquiry_warning_visible": true,
+      "real_test_contact_embedded": false,
+      "email_sent": false
+    },
+    "full_standalone_production_browser_suite": {
+      "command": "NEXT_SWC_PATH=/private/tmp/accountiq-next-swc NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' npm run test:e2e:prod",
+      "result": "90 passed, 5 skipped",
+      "exit_code": 0,
+      "built_route_count": 18,
+      "admin_extraction_message_matches_e2e_local_mode": true,
+      "public_contact_artifact_audit_passed": true,
+      "email_sent": false
+    },
+    "user_supplied_local_contact_browser_check": {
+      "result": "1 passed",
+      "journey": "Private-pilot sign-in displayed the enquiry proposal with the exact user-supplied test address in the mailto href",
+      "email_opened_or_sent": false,
+      "deployed": false
+    },
+    "clean_production_rebuild_after_contact_check": {
+      "result": "passed",
+      "public_contact": "blank",
+      "contact_artifact_audit": "passed",
+      "routes_built": 18
+    },
+    "admin_e2e_expectation_correction": {
+      "file": "web/e2e/admin.spec.ts",
+      "reason": "The E2E backend runs with ACCOUNTIQ_E2E_MODE=true and a placeholder API key, so statement text is processed locally outside pilot mode too.",
+      "production_suite_after_correction": "90 passed, 5 skipped"
+    },
+    "development_enquiry_browser": {"result": "not_completed", "reason": "The temporary backend started, but the Next development server did not report ready within the Playwright 60-second webServer timeout."}
+  },
+  "external_side_effects": {"live_provider": false, "payment": false, "email_or_other_message": false},
+  "evidence_directory": "/private/tmp/accountiq-pilot-verification-20261130-financial-r1",
+  "limitations": [
+    "Synthetic statements do not establish accuracy on unseen business layouts or replace owner/adviser acceptance.",
+    "Frontend lint remains unverified. Under Node 25, importing eslint-config-next/core-web-vitals did not complete within about 120 seconds; under Node 24, importing typescript-eslint took 76.6 seconds and the full lint run produced no diagnostics before it was stopped at 180 seconds. The isolated production browser check using the user-supplied contact passed; a clean production rebuild with the contact blank also passed. A separate development-server browser check did not start within its 60-second timeout.",
+    "The run does not establish professional approval, lender acceptance, hosted production readiness, or independent usability."
+  ]
+}

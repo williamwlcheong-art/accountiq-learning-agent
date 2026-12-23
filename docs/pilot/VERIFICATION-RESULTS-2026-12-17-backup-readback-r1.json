@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-17",
+  "scope": "Encrypted pilot backup read-back and recovery rehearsal",
+  "change": "Added verify-backup to authenticate and validate an encrypted copy without installing a store. Updated operator runbook with private scratch requirements and cleanup guidance.",
+  "verification": {
+    "pilot_operator_tests": {
+      "passed": 14
+    },
+    "backend_full": {
+      "passed": 1498,
+      "skipped": 1,
+      "warnings": 1
+    },
+    "git_diff_check": "passed"
+  },
+  "checks": [
+    "Wrong passphrase rejected and scratch cleaned",
+    "Insecure scratch permissions rejected",
+    "Restored source paths rebased",
+    "Released report fingerprint survives restoration",
+    "Changed restored report cannot be delivered under old approval"
+  ],
+  "limitations": [
+    "Synthetic local rehearsal only. No off-device provider, device encryption, retention schedule or real recovery time has been verified.",
+    "Verification temporarily writes plaintext to operator-selected private scratch; interrupted runs may leave remnants."
+  ]
+}

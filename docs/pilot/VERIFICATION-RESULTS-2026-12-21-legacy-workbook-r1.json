@@ -1,0 +1,16 @@
+{
+  "scope": "Legacy Excel statement intake",
+  "changes": [
+    "Explain conversion to recalculated .xlsx before accepting legacy .xls files.",
+    "Hold previously stored .xls sources for review because formula caches cannot be checked."
+  ],
+  "verification": {
+    "focused_backend": "39 passed, 1 skipped",
+    "full_backend": "1880 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "typescript_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "focused_development_browser": "1 passed",
+    "focused_production_browser": "1 passed"
+  },
+  "limitations": "Legacy .xls files require conversion. Existing workbooks are not automatically converted."
+}

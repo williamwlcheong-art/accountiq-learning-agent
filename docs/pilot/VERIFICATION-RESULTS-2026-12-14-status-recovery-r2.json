@@ -1,0 +1,64 @@
+{
+  "verification_id": "accountiq-degraded-scan-browser-rerun-2026-12-14-r2",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "follow_up_of": "VERIFICATION-RESULTS-2026-12-14-status-recovery-r1.json",
+  "verification": {
+    "isolated_standalone_production_degraded_scan_browser": {
+      "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_REAL_INGESTION=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true PLAYWRIGHT_FRONTEND_COMMAND='npm run start' PLAYWRIGHT_FRONTEND_PORT=3446 ACCOUNTIQ_E2E_BACKEND_PORT=8846 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-prod-20261214-status-recovery-r2 npm run test:e2e -- e2e/wizard.spec.ts -g 'degraded scanned OCR shows'",
+      "passed": 1,
+      "failed": 0,
+      "test_duration_seconds": 8.1,
+      "total_runner_duration_seconds": 15.0,
+      "behavior_checked": [
+        "The fictional image-only financial statement completes local OCR and reaches owner review in the standalone production build.",
+        "After whole-currency scale confirmation, the FY2026 income reconciliation displays revenue of 440 and cost of sales of 720000.",
+        "The income statement mismatch is explained, clearer or corrected source pages are requested, the continue action stays disabled, and no report choice is offered."
+      ]
+    },
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "full_development_browser_suite": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3444 ACCOUNTIQ_E2E_BACKEND_PORT=8844 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-dev-20261214-status-recovery-r2 npm run test:e2e",
+      "passed": 104,
+      "skipped": 6,
+      "failed": 0,
+      "discovered": 110,
+      "duration_minutes": 6.0
+    },
+    "full_standalone_production_build_and_browser_suite": {
+      "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true PLAYWRIGHT_FRONTEND_COMMAND='npm run start' PLAYWRIGHT_FRONTEND_PORT=3445 ACCOUNTIQ_E2E_BACKEND_PORT=8845 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-prod-20261214-status-recovery-r2 npm run test:e2e:prod",
+      "passed": 104,
+      "skipped": 6,
+      "failed": 0,
+      "discovered": 110,
+      "duration_minutes": 3.7,
+      "build": "passed",
+      "contact_artifact_audit": "passed; no unapproved contact address was embedded"
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1297,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 167.02,
+      "warning": "Existing Starlette/httpx TestClient deprecation warning."
+    }
+  },
+  "suite_scope": {
+    "note": "Both current full browser runs include the real-ingestion case as a configuration-gated skip. That path was then run separately with isolated local OCR and passed against the standalone production build."
+  },
+  "test_environment": {
+    "data": "Fictional scanned-statement fixture and disposable E2E database/files.",
+    "network": "FastAPI and standalone Next.js bound to loopback only; no hosted service was used.",
+    "contact_value_recorded": false
+  },
+  "external_actions": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limitations": "This verifies one fictional scanned layout and one inconsistent OCR result. It does not establish accuracy across unseen SME statements, general OCR completion time, first-time owner/adviser comprehension, lender acceptance, or hosted production readiness."
+}

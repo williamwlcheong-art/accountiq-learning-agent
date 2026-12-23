@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17",
+  "scope": "Authenticated customer account isolation regression",
+  "checks": {
+    "other_customer_report_status_html_pdf": "passed",
+    "original_statement_owner_and_other_customer": "passed",
+    "draft_and_report_history_owner_scope": "passed",
+    "focused_tests_passed": 3,
+    "backend_tests_passed": 1476,
+    "backend_tests_skipped": 1,
+    "warnings": "Existing Starlette/httpx test client deprecation"
+  },
+  "limitations": "Local automated checks only. Hosted security and independent owner/adviser acceptance remain unverified."
+}

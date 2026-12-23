@@ -1,0 +1,19 @@
+{
+  "revision": "credit-compare-r1",
+  "scope": "Side-by-side published credit screening and facility schedules",
+  "data": "fictional",
+  "focused_backend": "4 passed",
+  "full_backend": {"passed": 1926, "skipped": 3},
+  "focused_production_browser": {
+    "passed": 4,
+    "coverage": ["credit comparison controls", "two generated credit papers", "valuation comparison controls", "two generated valuations"]
+  },
+  "full_production_browser": {"passed": 220, "gated_skips": 18, "failed": 0},
+  "frontend_typecheck_and_lint": "passed",
+  "production_build_and_contact_audit": "passed",
+  "preview": "http://127.0.0.1:3588/",
+  "limitations": [
+    "Credit comparisons preserve published values and explanations without calculating deltas.",
+    "Independent owner and adviser acceptance and secure customer intake remain unverified."
+  ]
+}

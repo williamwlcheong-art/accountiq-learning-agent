@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-29",
+  "revision": "downside-source-to-scenario-r1",
+  "status": "passed_with_open_pilot_gates",
+  "commercial_launch_approved": false,
+  "verification": "Two fictional annual statement PDFs were uploaded through the real application routes. Extracted values fed the base financial scenario and a downside sensitivity through the same calculation engine.",
+  "source_statements": {
+    "pnl_period": "Year ended 31 March 2026",
+    "balance_sheet_period": "As at 31 March 2026",
+    "expected_statement_period_rows": 81,
+    "all_expected_rows_matched": true,
+    "overlapping_source_conflicts_resolved": 6,
+    "balance_sheet_checks": "passed",
+    "cash_flow_checks": "passed"
+  },
+  "scenario": {
+    "forecast_periods": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "downside_changes_percentage_points": {
+      "revenue_growth": -5,
+      "ebitda_margin": -2,
+      "interest_rate": 2
+    },
+    "year_one_base": {
+      "closing_cash_nzd": 171204,
+      "closing_interest_bearing_debt_nzd": 120000,
+      "cash_available_for_debt_service_nzd": 122254,
+      "cash_available_to_debt_service_coverage": 3.9373,
+      "assets_nzd": 807564,
+      "liabilities_nzd": 287000,
+      "equity_nzd": 520564,
+      "balance_check_nzd": 0
+    },
+    "year_one_downside": {
+      "closing_cash_nzd": 148636,
+      "closing_interest_bearing_debt_nzd": 120000,
+      "cash_available_for_debt_service_nzd": 102286,
+      "cash_available_to_debt_service_coverage": 3.0397,
+      "assets_nzd": 771836,
+      "liabilities_nzd": 280000,
+      "equity_nzd": 491836,
+      "balance_check_nzd": 0
+    },
+    "base_and_downside_period_labels_verified": true,
+    "base_and_downside_balance_sheets_reconciled": true,
+    "all_other_assumptions_held_constant": true
+  },
+  "reports_and_controls": {
+    "valuation_pages": 37,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_pages": 22,
+    "credit_html_pdf_audits_passed": true,
+    "regular_download_before_review_blocked": true,
+    "unpaid_release_blocked": true,
+    "preview_watermark_verified": true
+  },
+  "tests": {
+    "focused_command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_wizard_endpoints.py tests/test_pilot.py -q",
+    "focused_result": "157 passed",
+    "full_backend_command": "venv/bin/python -m pytest tests -q",
+    "full_backend_result": "1101 passed, 1 skipped",
+    "full_backend_warning": "Existing Starlette/httpx TestClient deprecation warning",
+    "source_to_report_replay": "passed"
+  },
+  "boundary": "All accounts and assumptions were fictional; report generation used local evidence mode. No live AI, customer data, payment, outbound email, deployment, commit or push was used. This verifies the fixture path only, not unseen statement layouts, professional report quality, independent owner/adviser acceptance, or pilot approvals."
+}

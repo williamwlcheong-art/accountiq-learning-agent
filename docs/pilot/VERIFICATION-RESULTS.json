@@ -1,0 +1,73 @@
+{
+  "date": "2026-09-13",
+  "status": "local_preparation_complete",
+  "commercial_launch_approved": false,
+  "backend": {
+    "passed": 623,
+    "skipped": 1
+  },
+  "frontend": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "dev_browser_tests": 19,
+    "production_browser_tests": 19
+  },
+  "pilot_api": {
+    "data": "entirely fictional",
+    "engine": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "live_payment": false,
+    "external_message_sent": false,
+    "pdf_pages": 36,
+    "status": "passed",
+    "report_id": 1,
+    "upload": {
+      "company_id": 1,
+      "document_id": 2,
+      "document_ids": [
+        1,
+        2
+      ],
+      "filenames": [
+        "synthetic-accounts-2025.pdf",
+        "synthetic-accounts-2026.pdf"
+      ],
+      "status": "processing",
+      "demo_mode": false
+    },
+    "conflicts_resolved": 6,
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "watermark_verified": true
+  },
+  "pilot_operator_browser": {
+    "status": "passed",
+    "data": "entirely fictional",
+    "payments_taken": false,
+    "messages_sent": false,
+    "closed_registration": true,
+    "hold_blocks_download": true,
+    "waiver_recorded": true,
+    "review_release_download": true,
+    "manual_delivery_recorded": true,
+    "page_errors": []
+  },
+  "backup": {
+    "status": "passed",
+    "copied_files": 5,
+    "hashes_checked": true,
+    "restored_sqlite_integrity": "ok",
+    "counts": {
+      "users": 1,
+      "documents": 2,
+      "reports": 1,
+      "pilot_reviews": 1,
+      "pilot_events": 3
+    },
+    "scope": "Fictional stopped store only. Files and database restored to a temporary copy; live application restore to the original absolute path not exercised."
+  },
+  "sample_sha256": "9773f5f1bdac4b80a581c8cea8f6db562d06b0ad35f07173e7dc5d2ce56300bc",
+  "boundary": "Fictional technical proof; no real payment, outreach, public deployment or professional client approval."
+}

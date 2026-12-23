@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-18",
+  "scope": "Illustrative monthly cash timing in the financial scenario results",
+  "implementation": {
+    "basis": "Annual operating, investing and financing net cash movements from the calculated scenario",
+    "allocations": "Editable monthly percentages, each activity required to total 100%",
+    "checks": "Cent-based allocation, annual closing reconciliation, explicit rounding adjustment and numeric-range checks",
+    "limitations": [
+      "Exploratory allocations are temporary and excluded from saved scenarios, reports and Excel downloads.",
+      "Monthly timing does not recalculate interest, borrowing or the balance sheet.",
+      "Net activity and month-end balances can conceal intra-activity and intra-month shortfalls."
+    ]
+  },
+  "verification": {
+    "monthly_calculation_and_production_browser": "5 passed",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "isolated_production_build_and_contact_audit": "passed",
+    "full_production_browser": "144 passed, 11 configuration-gated skips",
+    "market_and_sector_backend": "27 passed",
+    "full_backend": "1533 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "phone_width_timing_region_and_keyboard_focus": "1 passed"
+  },
+  "release": "Loopback-only disposable synthetic-data preview; no public deployment, live intake or email sending."
+}

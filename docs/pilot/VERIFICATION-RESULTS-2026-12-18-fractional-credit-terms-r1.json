@@ -1,0 +1,26 @@
+{
+  "verification_id": "2026-12-18-fractional-credit-terms-r1",
+  "status": "passed",
+  "changes": [
+    "Prorate scheduled interest in final partial years and first-year service for short facilities.",
+    "Label annualised coverage and preserve fractional term precision.",
+    "Reject invalid, boolean and out-of-range credit inputs."
+  ],
+  "verification": {
+    "report_prompt_tests": 77,
+    "focused_intake_tests": 5,
+    "full_backend": {
+      "passed": 1696,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "development_credit_browser": 1,
+    "production_credit_browser": 1,
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "Annualised coverage uses opening-balance interest and straight-line principal. Actual payment dates and lender terms require confirmation. Interest-only maturity balloons remain separate."
+  ]
+}

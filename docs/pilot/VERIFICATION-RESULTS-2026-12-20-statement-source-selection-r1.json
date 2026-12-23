@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-20",
+  "scope": "Statement-specific source selection and scenario readiness",
+  "changes": [
+    "Source previews match statement, line key and period. Changed files do not inherit the previous source page or caption.",
+    "Reported figures use their corresponding statement type. Scenario modelling waits for unresolved sources to be rechecked.",
+    "Wizard step navigation scrolls immediately to avoid moving controls during interaction."
+  ],
+  "verification": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_contact_audit": "passed",
+    "focused_source_and_scenario_tests": 5,
+    "credit_intake_repeat_passes": 3,
+    "full_standalone_browser": {
+      "passed": 173,
+      "flaky_passed_on_retry": 3,
+      "skipped": 12,
+      "retries": 1
+    }
+  },
+  "limitations": [
+    "Source conflict edge cases used fictional responses. Independent owner/adviser acceptance and secure intake approval remain open."
+  ]
+}

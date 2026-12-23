@@ -1,0 +1,48 @@
+{
+  "verification_id": "accountiq-versioned-sample-parity-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Versioned public valuation and bank-credit sample PDFs, source/report parity, caveat wording, route links and visual page review.",
+  "source_replay": "VERIFICATION-RESULTS-2026-12-07-report-caveat-r1.json",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-05",
+  "artifacts": [
+    {
+      "public_path": "web/public/pilot-synthetic-sample-2026-12-07-r1.pdf",
+      "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-07-r1.pdf",
+      "sha256": "e448acac599c3e5d09b6a50593cd6d5c3ac79573f0bd8ad4ad3871ca97485140",
+      "pages": 41,
+      "valuation_basis_date": "2026-11-28",
+      "currency_caveat_heading": "Reporting currency limitation",
+      "synthetic_watermark_on_every_page": true,
+      "visual_review": "Pages 1, 16 and 41 rendered legibly. Cover valuation snapshot, historical financial trend/table and final scenario/limitations page show no clipping or overflow."
+    },
+    {
+      "public_path": "web/public/bank-credit-synthetic-sample-2026-12-07-r1.pdf",
+      "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-07-r1.pdf",
+      "sha256": "d9039c2084a7097104e9b22d6ce325d423537b866d2ec0b4055afd155d979b30",
+      "pages": 26,
+      "prepared_date": "2026-12-07",
+      "currency_caveat_heading": "Reporting currency limitation",
+      "fy2026_cash_flow_nzd": {
+        "operating": 155000,
+        "investing": -50000,
+        "financing": -94000,
+        "exchange_rate_effect": 4000,
+        "net_movement": 15000
+      },
+      "visual_review": "Pages 1, 9 and 26 rendered legibly. Cover, historical cash-flow and cash-conversion checks, and final scenario/limitations page show no clipping or overflow."
+    }
+  ],
+  "customer_routes": [
+    "/",
+    "/pilot",
+    "/sample-guide"
+  ],
+  "prior_2026_12_05_samples": "Retained unchanged; SHA-256 values are verified against the 5 December immutable sample-parity record.",
+  "external_actions": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment": false,
+    "deployed": false
+  }
+}

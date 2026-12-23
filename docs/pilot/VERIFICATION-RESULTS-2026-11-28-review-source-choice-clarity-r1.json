@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "revision": "review-source-choice-clarity-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "During overlapping-source review, selecting a different file changed the dropdown immediately but the derived metrics remained based on the last server-checked choices until the owner continued.",
+  "change": {
+    "unresolved_source_choices_show_last_checked_analysis_notice": true,
+    "notice_explains_continue_rechecks_and_refreshes_calculations": true,
+    "related_conflicts_keep_review_open_until_resolved": true,
+    "financial_calculation_logic_changed": false
+  },
+  "checks": {
+    "restored_review_submits_displayed_suggestion_on_first_continue": "passed",
+    "conflicting_source_selection_and_recheck_flow": "passed",
+    "targeted_playwright_tests": "2 passed",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "git_diff_check": "passed"
+  },
+  "test_boundary": "Playwright ran in an isolated temporary copy with a separate E2E database and local backend/frontend ports. It used the synthetic E2E PDF fixture; no live AI, client records, payment, email or deployment was used. The temporary copy was removed after the run.",
+  "warning": "Existing Next.js/Node NO_COLOR and FORCE_COLOR informational warnings during E2E startup.",
+  "boundary": "This makes the source-review state clearer but does not establish independent owner/adviser usability or hosted-pilot readiness."
+}

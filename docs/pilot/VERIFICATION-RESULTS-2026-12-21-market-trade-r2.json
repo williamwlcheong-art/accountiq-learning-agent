@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-21-r2",
+  "source": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-november-2026/",
+  "published_date": "2026-12-18",
+  "source_table": "Table 1.02",
+  "workbook_sha256": "b63b9024d8661e5a141d7f69b3e22750ee701063ccfb99dca36cfc214eb7be65",
+  "verification": {
+    "monthly_chart_observations": 39,
+    "annual_context_observations": 3,
+    "prior_revision_rejected_by_audit": true,
+    "market_and_sector_tests": "28 passed",
+    "full_backend": "1863 passed, 3 skipped, 1 Starlette deprecation warning",
+    "html_review": "regenerated and checked for November trade and current snapshot ID"
+  },
+  "limitations": "November trade is provisional. September BFD and 2025 ECE structural measures retain their prior periods. The first 21 December snapshot has incorrect annual column mapping and is superseded by r2."
+}

@@ -1,0 +1,74 @@
+{
+  "verification_id": "accountiq-synthetic-source-to-report-2026-12-08-active-goal-r1",
+  "run_date": "2026-12-08",
+  "status": "passed",
+  "command": "venv/bin/python scripts/verify_pilot.py --output <owner-only-private-output> --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-08",
+  "synthetic_only": true,
+  "environment": {
+    "engine": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "live_payment": false,
+    "external_message_sent": false
+  },
+  "market_snapshot": {
+    "id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+    "as_of_date": "2026-12-08"
+  },
+  "statement_reading": {
+    "source_period_rows_expected_and_matched": 84,
+    "all_extracted_rows_match_expected_source_keys": true,
+    "source_conflicts_resolved": 6,
+    "all_source_documents_match_selected_business": true,
+    "financial_statement_checks_verified": true,
+    "cash_generated_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "cash_flow_fx_reconciliations": {
+      "FY2024": {
+        "effect_of_exchange_rate_changes": 1250.0,
+        "cash_flow_check": "reconciled"
+      },
+      "FY2025": {
+        "effect_of_exchange_rate_changes": 1000.0,
+        "cash_flow_check": "reconciled"
+      },
+      "FY2026": {
+        "effect_of_exchange_rate_changes": 4000.0,
+        "cash_flow_check": "reconciled"
+      }
+    }
+  },
+  "scenario_model": {
+    "server_recomputed": true,
+    "base_and_downside_projection_match": true,
+    "opening_difference_nzd": 3000.0,
+    "base_year_one_balance_status": "within_review_tolerance",
+    "base_year_one_difference_nzd": 3000.0,
+    "base_year_one_review_tolerance_nzd": 4037.82,
+    "downside_year_one_balance_status": "within_review_tolerance",
+    "downside_year_one_difference_nzd": 3000.0,
+    "downside_year_one_review_tolerance_nzd": 3859.18,
+    "status_difference_and_tolerance_rendered_in_html_and_pdf": true
+  },
+  "reports": {
+    "valuation": {
+      "pages": 41,
+      "content_html_pdf_audits_passed": true
+    },
+    "bank_credit": {
+      "pages": 26,
+      "html_pdf_audits_passed": true
+    },
+    "unpaid_release_blocked": true,
+    "regular_download_blocked_before_release": true,
+    "synthetic_watermark_verified": true
+  },
+  "limitations": "Fictional statements exercise the current app route and mapped source periods. This does not establish accuracy on unseen SME statements, independent owner/adviser acceptance, professional review or lender acceptance.",
+  "external_actions": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

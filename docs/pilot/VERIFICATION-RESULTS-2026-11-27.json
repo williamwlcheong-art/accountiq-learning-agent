@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-27",
+  "status": "passed",
+  "commercial_launch_approved": false,
+  "backend_test_suite": {
+    "passed": 1023,
+    "skipped": 1,
+    "warning": "Existing Starlette/httpx TestClient deprecation."
+  },
+  "focused_report_tests": {
+    "passed": 288,
+    "scope": "credit prompts, report quality, rendering and generation validation"
+  },
+  "sample_artifact_tests": {
+    "passed": 4,
+    "scope": "public PDF and deterministic HTML/PDF generator"
+  },
+  "frontend": {
+    "production_build": "passed",
+    "typescript": "passed in production build",
+    "lint": "passed",
+    "production_marketing_browser": {
+      "passed": 8,
+      "skipped": 0,
+      "pilot_mode": true
+    }
+  },
+  "private_pilot_enquiry": {
+    "local_mailto_link_checked": true,
+    "email_client_opened": false,
+    "message_sent": false,
+    "deployment": false
+  },
+  "real_annual_statement_credit_replay": {
+    "status": "passed",
+    "financial_rows": 68,
+    "reviewed_classifications_reused": 5,
+    "balance_sheet_tieouts": 3,
+    "credit_report_pages": 21,
+    "html_audit_issues": 0,
+    "complete_debt_schedule": false,
+    "cash_flow_periods": 0,
+    "valuation_generated": false,
+    "artifacts": "/private/tmp/accountiq-towing-period-label-20261127-r1/output-r3/"
+  },
+  "synthetic_workflow_replay": {
+    "data": "entirely fictional",
+    "engine": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "live_payment": false,
+    "external_message_sent": false,
+    "all_extracted_statement_rows_verified": true,
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "pdf_pages": 37,
+    "status": "passed",
+    "report_id": 1,
+    "upload": {
+      "company_id": 1,
+      "document_id": 2,
+      "document_ids": [
+        1,
+        2
+      ],
+      "reused_document_ids": [],
+      "filenames": [
+        "synthetic-accounts-2025.pdf",
+        "synthetic-accounts-2026.pdf"
+      ],
+      "status": "processing",
+      "demo_mode": false
+    },
+    "conflicts_resolved": 6,
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "watermark_verified": true,
+    "valuation_earnings_source_verified": true,
+    "valuation_historical_pnl_and_balance_sheet_verified": true,
+    "valuation_artifact_audits": {
+      "content": {
+        "artifact": "valuation_report_content",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 21,
+          "expected_section_count": 21,
+          "table_section_count": 14,
+          "source_url_count": 10,
+          "source_rows_missing_url_count": 0,
+          "source_rows_thin_support_count": 0,
+          "comparable_url_count": 1,
+          "comparable_rows_missing_url_count": 0,
+          "comparable_caveat_missing": [],
+          "non_public_source_url_count": 0
+        }
+      },
+      "html": {
+        "artifact": "valuation_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "url_count": 11,
+          "non_public_source_url_count": 0,
+          "demo_mode": false,
+          "text_length": 74693
+        }
+      },
+      "pdf": {
+        "artifact": "valuation_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 37,
+          "url_count": 10,
+          "non_public_source_url_count": 0,
+          "demo_mode": false
+        }
+      }
+    },
+    "bank_credit_pdf_pages": 22,
+    "bank_credit_report_id": 2,
+    "bank_credit_evidence_report_generated": true,
+    "bank_credit_artifact_audits": {
+      "html": {
+        "artifact": "bank_credit_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 15,
+          "url_count": 9,
+          "demo_mode": false
+        }
+      },
+      "pdf": {
+        "artifact": "bank_credit_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 22,
+          "url_count": 3,
+          "demo_mode": false
+        }
+      }
+    },
+    "credit_historical_pnl_balance_sheet_and_cash_flow_verified": true,
+    "historical_balance_sheet_and_cash_flow_model_verified": true,
+    "interactive_cash_flow_scenario_verified": true,
+    "interactive_balance_sheet_scenario_verified": true,
+    "scenario_year1_balance_sheet": {
+      "year": 1,
+      "closing_cash": 171204.0,
+      "closing_operating_working_capital": 126000.0,
+      "closing_fixed_assets": 363360.0,
+      "gross_interest_bearing_debt": 120000.0,
+      "total_assets": 800564.0,
+      "total_liabilities": 260000.0,
+      "opening_equity": 420000.0,
+      "net_profit_after_tax": 120564.0,
+      "owner_distributions": 0.0,
+      "closing_equity": 540564.0,
+      "total_liabilities_and_equity": 800564.0,
+      "balance_check": 0.0,
+      "status": "balanced"
+    },
+    "scenario_opening_operating_working_capital": 120000.0,
+    "year1_projected_closing_cash": 171204.0,
+    "year1_cash_available_debt_service_coverage": 3.9373
+  },
+  "public_credit_sample": {
+    "path": "web/public/bank-credit-synthetic-sample.pdf",
+    "pages": 22,
+    "gross_screening_ceiling_wording_present": true,
+    "ambiguous_supportable_debt_wording_present": false,
+    "additional_headroom_caveat_present": true,
+    "content": "Preliminary draft - information outstanding. Answers are management representations. Source checks, model assumptions and professional review remain necessary before reliance.\n\nThis indicative credit paper uses uploaded financials, supplied proposed facility assumptions and approved public-source context. No commercial AI provider, open-web search or paid market database was used.\n\nThe gross screening debt ceiling before existing obligations is shown in the table below; it is not additional borrowing capacity or a credit approval. Additional borrowing headroom / shortfall is Not available.\n\nThe coverage and amortisation schedules test the proposed facility only. DSCR is an EBITDA proxy, before tax, capital expenditure and working-capital cash needs; it is not a cash-flow coverage assessment of all borrower debt. Existing classified borrowings in the uploaded accounts: $140,000. Additional borrowing headroom is not established. Reconcile retained, refinanced and subordinated balances, interest, repayments and security priority before concluding the request is supportable."
+  },
+  "remaining_launch_gates": [
+    "Approved contracting entity, reviewer authority and engagement terms/pricing.",
+    "Hosted operation plus approved secure intake, retention and backup.",
+    "Independent first-time owner/adviser feedback."
+  ],
+  "boundary": "All account-route acceptance artifacts are synthetic or private local test material. No live payment, provider call, external delivery or deployment occurred."
+}

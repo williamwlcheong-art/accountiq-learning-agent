@@ -55,8 +55,8 @@ def test_sample_html_generator_creates_current_browser_report_pack(tmp_path):
     assert '<main class="report">' in html
     assert '<section class="cover">' in html
     assert 'aria-label="Report basis"' in html
-    assert "Uploaded financials" in html
-    assert "Five private inputs" in html
+    assert "Fictional accounts" in html
+    assert "Fictional answers" in html
     assert "Public-source trail" in html
     assert "AccountIQ model" in html
     assert '<section class="report-page contents">' in html
@@ -76,9 +76,13 @@ def test_sample_html_generator_creates_current_browser_report_pack(tmp_path):
     assert "Report letter" in html
     assert "Prepared for" in html
     assert "Prepared by" in html
-    assert "AccountIQ valuation team" in html
+    assert "AccountIQ sample generator" in html
+    assert "illustrative valuation sample" in html
     assert "Preparer role" in html
     assert "Report channel" in html
+    assert "does not represent a live or secure customer workspace" in html
+    assert "AccountIQ valuation team" not in html
+    assert "Secure AccountIQ workspace" not in html
     assert "AIQ-VAL-000043" in html
     assert "Purpose and reliance" in html
     assert "Important limitation" in html
@@ -114,9 +118,14 @@ def test_sample_html_generator_creates_live_label_browser_report_pack(tmp_path):
     assert "Report letter" in html
     assert "Prepared for" in html
     assert "Prepared by" in html
-    assert "AccountIQ valuation team" in html
+    assert "<dt>Prepared by</dt>" in html
+    assert "<dd>AccountIQ</dd>" in html
+    assert "operator review is required before customer release" in html
     assert "Preparer role" in html
     assert "Report channel" in html
+    assert "Engagement delivery channel to be agreed" in html
+    assert "verified hosted service" in html
+    assert "Secure AccountIQ workspace" not in html
     assert "AIQ-VAL-000044" in html
     assert "Purpose and reliance" in html
     assert "Important limitation" in html

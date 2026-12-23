@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-16",
+  "scope": "Valuation working-capital source completeness and report disclosure",
+  "status": "passed",
+  "changes": [
+    "Combined receivables or payables captions no longer produce a partial historical working-capital estimate.",
+    "One-sided balances, missing cash or current debt for the totals method, and unreconciled current components require review.",
+    "The valuation review warns about the zero forecast assumption and directs advisers to the supported-ratio input.",
+    "The balance-sheet summary marks unavailable working capital and NTOA as not available."
+  ],
+  "verification": {
+    "focused_backend": "447 passed",
+    "full_backend": "1448 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "source_to_report": "Fictional PDF/OCR replay matched 84 source-period rows. Both report HTML/PDF audits passed, with 43-page valuation and 30-page credit PDFs.",
+    "browser": "Real fictional mixed-caption PDF uploaded at 390px. The valuation review displayed the warning without horizontal overflow. The new isolated Playwright regression passed.",
+    "typecheck_and_lint": "passed"
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3554/",
+    "scope": "Disposable fictional data only",
+    "test_enquiry_contact": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The zero forecast ratio remains an explicit assumption until an adviser provides a supported ratio.",
+    "The synthetic replay and browser test do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "Commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ]
+}

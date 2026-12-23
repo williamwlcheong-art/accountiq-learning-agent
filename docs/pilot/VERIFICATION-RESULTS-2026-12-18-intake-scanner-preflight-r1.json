@@ -1,0 +1,18 @@
+{
+  "verification_id": "2026-12-18-intake-scanner-preflight-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "changes": [
+    "Add an operator command to verify the local ClamD version, clean stream and EICAR detection.",
+    "Document remaining scanner configuration and intake approval checks."
+  ],
+  "verification": {
+    "focused_default": "29 passed, 1 opt-in skipped",
+    "focused_unix_socket": "31 passed with a simulated scanner over a real Unix socket",
+    "full_backend": "1680 passed, 3 skipped, 1 Starlette/httpx deprecation warning"
+  },
+  "limitations": [
+    "Initial full run failed because new tests attempted Unix socket binding without permission. Tests were corrected and the final full run passed.",
+    "ClamAV is not installed in this environment. A deployed scanner, signature freshness, limits and operational approval remain unverified."
+  ]
+}

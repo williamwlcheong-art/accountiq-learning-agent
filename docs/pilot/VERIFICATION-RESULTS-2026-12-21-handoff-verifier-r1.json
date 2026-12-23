@@ -1,0 +1,10 @@
+{
+  "scope": "Local handoff ZIP verification",
+  "verification": {
+    "released_handoff_pdf_checksums": "passed",
+    "modified_pdf_rejected": "passed",
+    "incorrect_report_id_rejected": "passed",
+    "full_backend": { "passed": 1849, "skipped": 3, "warnings": 1 }
+  },
+  "limitations": "Checksums establish consistency with the included manifest. They do not authenticate the sender or replace recipient and release verification."
+}

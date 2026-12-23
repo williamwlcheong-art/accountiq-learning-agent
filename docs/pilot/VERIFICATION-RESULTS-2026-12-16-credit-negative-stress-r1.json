@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-16",
+  "scope": "Loss-making business EBITDA downside in the separate credit paper",
+  "status": "passed",
+  "changes": [
+    "Downside subtracts 10% or 20% of the absolute base EBITDA, so a loss becomes larger under stress.",
+    "Debt-service and interest coverage use the same stressed EBITDA values.",
+    "The report discloses the absolute-base method for nonpositive EBITDA. Validation requires the disclosure and still checks other narrative figures."
+  ],
+  "verification": {
+    "focused_credit_and_report_tests": "239 passed",
+    "source_to_report_regression": "A fictional two-page PDF was extracted in evidence mode with demo mode off. The credit HTML and 23-page PDF showed base EBITDA of -NZ$100,000, downside EBITDA of -NZ$110,000 and -NZ$120,000, and coverage multiples of -1.31x and -1.43x.",
+    "full_backend": "1455 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "repeatable_pdf_to_credit_regression": "1 passed"
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3555/",
+    "scope": "Loopback-only disposable sandbox using fictional data",
+    "test_enquiry_contact_configured": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The replay uses fictional statements and deterministic evidence mode. It does not establish accuracy on unseen SME statements.",
+    "Independent owner and adviser acceptance and commercial, privacy, reviewer and hosted-operation approvals remain open.",
+    "The test contact is not approved for public production use."
+  ]
+}

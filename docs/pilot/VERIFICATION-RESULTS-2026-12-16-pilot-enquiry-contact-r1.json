@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-16",
+  "scope": "Verify the private-pilot enquiry contact and responsive instructions in the local application",
+  "status": "passed",
+  "test_command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<owner-supplied local test address> ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-pilot-contact-20261216-r1 PLAYWRIGHT_FRONTEND_PORT=3567 ACCOUNTIQ_E2E_BACKEND_PORT=8891 npm run test:e2e -- e2e/marketing.spec.ts -g 'private pilot enquiry link uses only a configured public email address|private pilot enquiry instructions stay below the call to action on desktop and mobile' --project=chromium",
+  "results": {
+    "private_pilot_enquiry_link_uses_configured_address": "passed",
+    "desktop_and_mobile_enquiry_instructions": "passed",
+    "tests_passed": 2,
+    "tests_failed": 0
+  },
+  "contact_boundary": {
+    "address_source": "Owner-supplied address in ignored local web configuration and one-run test environment",
+    "public_contact_approval": false,
+    "mail_application_opened": false,
+    "external_message_sent": false,
+    "address_in_tracked_evidence": false
+  },
+  "limitations": [
+    "This local browser check does not approve the address for production or constitute public contact approval.",
+    "Independent owner/adviser acceptance, secure intake and delivery, privacy and service terms, and hosted operations remain open."
+  ]
+}

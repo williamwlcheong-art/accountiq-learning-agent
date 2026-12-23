@@ -1,0 +1,46 @@
+{
+  "snapshot_id": "2026-11-29-pnl-arithmetic-guard-r1",
+  "verified_at": "2026-11-29",
+  "area": "OCR gross-profit arithmetic and private-pilot test enquiry",
+  "finding": {
+    "fixture": "tests/fixtures/synthetic-nz-financial-statements-degraded-scan.pdf",
+    "fixture_scope": "Synthetic three-page scan with localized blur over the FY2026 revenue cell",
+    "ocr_result": {
+      "period": "FY2026",
+      "revenue": 440,
+      "cost_of_sales": -720000,
+      "reported_gross_profit": 720000,
+      "currency": "NZD",
+      "unit": "whole"
+    },
+    "expected_revenue_from_source": 1440000,
+    "prior_risk": "The mismatched but high-impact extracted figures could reach valuation and credit report preparation without an arithmetic review."
+  },
+  "change": {
+    "check": "Revenue less absolute cost of sales equals reported gross profit",
+    "scope": "Only when all three reconciled rows share a reporting period and currency",
+    "rounding_tolerance": "0.5% of revenue, with a minimum tolerance of one currency unit",
+    "behavior": "Material mismatches require statement review and block both report types before queueing and in the report worker. No extracted amount is corrected or inferred.",
+    "partial_inputs": "A warning states when a partial line set prevents the arithmetic check."
+  },
+  "verification": {
+    "focused_backend": "57 passed across reconciliation and scanned-statement tests",
+    "full_backend": "1108 passed, 1 skipped",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "focused_chromium": "2 passed: OCR arithmetic review and configured local pilot enquiry link",
+    "diff_check": "passed"
+  },
+  "pilot_contact": {
+    "local_test_setting_matches_user_supplied_address": true,
+    "email_opened_or_sent": false,
+    "production_contact_approval": false
+  },
+  "limits": [
+    "This arithmetic check does not prove every extracted statement amount is correct.",
+    "A wrong figure may pass when the three checked lines still balance.",
+    "Missing or incomparable lines prevent the check and still need source review.",
+    "Synthetic OCR tests do not replace owner or adviser acceptance on real statement formats.",
+    "No production build, hosted operation, commit, push or deployment was performed."
+  ]
+}

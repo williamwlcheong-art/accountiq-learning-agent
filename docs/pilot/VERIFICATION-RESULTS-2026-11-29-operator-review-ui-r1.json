@@ -1,0 +1,37 @@
+{
+  "verification": "private-pilot-operator-review-browser-journey",
+  "date": "2026-11-29",
+  "fixture": {
+    "business": "Fictional Workshop Ltd",
+    "report_id": 301,
+    "synthetic": true,
+    "report_api": "Playwright route-mocked operator report; no real report or client record"
+  },
+  "results": {
+    "development_browser": "1 passed",
+    "production_build_browser": "1 passed",
+    "pilot_backend_regressions": "27 passed",
+    "eslint": "passed",
+    "typescript": "passed",
+    "production_contact_artifact_audit": "passed; unapproved local contact omitted"
+  },
+  "browser_flow": [
+    "release remained disabled before payment evidence",
+    "fictional waiver evidence recorded",
+    "release remained disabled until every review checklist item was selected",
+    "reviewed version released for manual delivery",
+    "manual delivery record saved",
+    "separate hold reason required before placing the report on hold",
+    "released download control disappeared after hold"
+  ],
+  "external_actions": {
+    "email_sent": false,
+    "payment_taken": false,
+    "client_delivery_occurred": false,
+    "deployment_performed": false
+  },
+  "limitations": [
+    "The browser report API is mocked; real authorization, stale-version, payment-evidence, release, hold, download and audit controls are covered by backend tests.",
+    "Synthetic checks do not constitute a professional approval or independent owner/adviser acceptance."
+  ]
+}

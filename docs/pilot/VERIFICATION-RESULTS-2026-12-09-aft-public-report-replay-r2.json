@@ -1,0 +1,113 @@
+{
+  "id": "aft-public-annual-report-reader-credit-replay-r2",
+  "date": "2026-12-09",
+  "purpose": "Verify a supporting cash-flow reconciliation D&A schedule through statement extraction, EBITDA derivation and the credit-report output",
+  "source": {
+    "entity": "AFT Pharmaceuticals Limited",
+    "title": "AFT Pharmaceuticals Annual Report 2025",
+    "publication_date": "2025-05-22",
+    "board_approval_date": "2025-05-22",
+    "official_announcement_url": "https://www.nzx.com/announcements/452011",
+    "official_pdf_url": "https://api.nzx.com/public/announcement/452011/attachment/443928/452011-443928.pdf",
+    "sha256": "b51558064bf22afe2c6847341b1080fd7036179cdbebe70574b1a6b8e3bcd7c4",
+    "reporting_periods": ["Years ended 31 March 2025 and 31 March 2024"],
+    "currency": "NZD",
+    "unit": "thousands",
+    "cash_flow_reconciliation": {
+      "printed_page": 72,
+      "pdf_page": 74,
+      "heading": "Reconciliation of profit after tax with net cash flow from operating activities",
+      "source_periods": ["2025", "2024"],
+      "source_captions": ["Depreciation", "Depreciation ROU assets", "Amortisation"],
+      "components_nzd_thousands": {
+        "2025": {"depreciation": 163, "depreciation_rou_assets": 831, "amortisation": 1675, "total": 2669},
+        "2024": {"depreciation": 201, "depreciation_rou_assets": 802, "amortisation": 1010, "total": 2013}
+      },
+      "ebitda_bridge_nzd_thousands": {
+        "2025": {"operating_profit": 17648, "supplemental_depreciation_and_amortisation": 2669, "derived_ebitda": 20317},
+        "2024": {"operating_profit": 24235, "supplemental_depreciation_and_amortisation": 2013, "derived_ebitda": 26248}
+      }
+    }
+  },
+  "execution": {
+    "script": "scripts/verify_accounts_to_reports.py",
+    "mode": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "pilot_mode": false,
+    "source_extraction": "rule_based",
+    "openai_provider_used": false,
+    "smtp_configured": false,
+    "isolated_output_directory": "/private/tmp/accountiq-aft-2025-credit-report-r10"
+  },
+  "results": {
+    "expected_financial_rows": 47,
+    "expected_rows_matched_within_nzd_1": 47,
+    "currency_review": "ready; NZD identified from source",
+    "unit_review": "ready; thousands identified from source",
+    "financial_review_status": "ready",
+    "unresolved_value_conflicts": 0,
+    "unresolved_source_line_conflicts": 0,
+    "supplemental_depreciation_addback": {
+      "extracted_as": "cf.depreciation_addback",
+      "source_page_linked": true,
+      "source_periods_retained": true,
+      "used_in_ebitda_bridge_only_when_period_and_currency_align": true,
+      "pnl_depreciation_takes_priority": true,
+      "included_in_cash_flow_activity_reconciliation": false
+    },
+    "credit_report_status": "done in isolated evidence-mode verifier",
+    "credit_information_review": {
+      "status": "needs_information",
+      "answered_items": 0,
+      "total_items": 14,
+      "blocking_gaps": 0
+    },
+    "credit_report_pages": 24,
+    "credit_html_audit": {
+      "passed": true,
+      "issues": [],
+      "supplemental_ebitda_source_note_visible": true
+    },
+    "credit_pdf_text_check": {
+      "passed": true,
+      "supplemental_ebitda_source_note_visible": true,
+      "source_caption_visible": true,
+      "source_period_visible": true,
+      "source_filename_and_pdf_page_visible": true,
+      "not_pnl_reported_subtotal_caveat_visible": true,
+      "cash_flow_activity_exclusion_visible": true
+    }
+  },
+  "corrected_reader_cases": [
+    "A narrowly titled cash-flow reconciliation schedule maps depreciation, right-of-use depreciation and amortisation to a supplemental D&A add-back; a generic cash-flow page does not qualify.",
+    "The explicit totals are retained by source period: NZD 2.669m for FY2025 and NZD 2.013m for FY2024.",
+    "EBITDA derives from operating profit plus supplemental D&A only with compatible source currency and reporting period. The credit report calls it derived, reproduces the source captions, exact period, file and PDF page, and states that it is not a P&L subtotal.",
+    "The supplemental D&A row is not classified as operating, investing, financing or net cash movement; the existing cash-flow activity reconciliation is unchanged.",
+    "The source note is displayed as supplemental schedule data rather than as a P&L line or cash-flow activity."
+  ],
+  "source_limitations_preserved": [
+    "Trade and other receivables and trade and other payables remain combined captions and are excluded from pure AR/AP, working-capital, NTOA and borrowing-base calculations until composition is confirmed.",
+    "The credit paper uses fictional internal QA facility assumptions; its completed generation status is not a credit decision, lender recommendation or approval.",
+    "The valuation route was not exercised on this listed issuer. The source replay does not establish accuracy on unseen SME statements or valuation suitability."
+  ],
+  "test_results": {
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1284,
+      "skipped": 1,
+      "warnings": 1,
+      "warning": "Existing Starlette/httpx TestClient deprecation warning."
+    },
+    "real_source_to_report_replay": {
+      "command": "venv/bin/python scripts/verify_accounts_to_reports.py --spec /private/tmp/accountiq-aft-2025-spec-r7.json --output /private/tmp/accountiq-aft-2025-credit-report-r10",
+      "status": "passed",
+      "expected_source_rows_matched": 47,
+      "html_and_pdf_source_assertions_passed": true
+    }
+  },
+  "scope_limitations": [
+    "The source is one public NZX-listed issuer and one annual-report PDF layout; this is not an SME acceptance sample and does not prove unseen-statement accuracy.",
+    "The isolated replay used a temporary database, fictional facility assumptions and no customer data, commercial AI provider, SMTP, payment, deployment, publication, commit or push."
+  ]
+}

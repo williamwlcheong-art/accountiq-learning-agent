@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "build": "passed",
+  "contact_audit": "passed",
+  "typecheck": "passed",
+  "lint": "passed",
+  "production_browser": {
+    "initial_passed": 118,
+    "initial_failed": 1,
+    "configuration_skipped": 9,
+    "failure": "Stale assertion for updated balance label",
+    "corrected_assertion_rerun": "passed on same build"
+  },
+  "limitations": [
+    "Configuration-gated tests were skipped in this run. Independent owner and adviser acceptance remains outstanding."
+  ]
+}

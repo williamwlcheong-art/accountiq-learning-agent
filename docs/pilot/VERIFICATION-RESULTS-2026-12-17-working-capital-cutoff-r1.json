@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "scope": "Valuation working-capital reporting cutoff",
+  "finding": "A balance sheet without matching positive annual revenue could use a zero forecast working-capital ratio without a clear readiness warning.",
+  "change": "Readiness and valuation compilation now explain the missing matching cutoff and the need for a supported adviser assumption. Historical working-capital amounts remain separate from the forecast ratio.",
+  "verification": {
+    "focused_valuation_working_capital_and_report_tests": {"passed": 234},
+    "financial_scenario_workbook_and_valuation_tests": {"passed": 171},
+    "full_backend": {"passed": 1519, "skipped": 1, "warnings": 1},
+    "git_diff_check": "passed"
+  },
+  "limitations": "The new cutoff warning is covered by a readiness regression. The full report compilation path was exercised by the existing suite; independent owner/adviser acceptance remains unverified."
+}

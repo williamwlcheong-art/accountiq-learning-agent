@@ -1,0 +1,67 @@
+{
+  "verification_id": "2026-12-15-turners-current-credit-replay-r2",
+  "verified_at": "2026-12-15T06:17:18+13:00",
+  "scope": "Follow-up current-code public-source statement identity, extraction, credit compilation and rendered-report replay",
+  "source": {
+    "issuer": "Turners Automotive Group Limited",
+    "title": "Annual Report 2026",
+    "official_url": "https://www.turnersautogroup.co.nz/wp-content/uploads/2026/06/Turners-Annual-Report-2026_electronic.pdf",
+    "publication_or_authorisation_date": "2026-06-25",
+    "sha256": "b36db4147377e85a86c6b4412347f0b6b4997e24f00a9cc4e84eeac50729ca0e",
+    "page_count": 100,
+    "currency": "NZD",
+    "unit": "NZD thousands",
+    "source_periods": [
+      "For the year ended 31 March 2026; comparative year 2025",
+      "Balance sheet at 31 March 2026 and comparative 2025"
+    ],
+    "identity_evidence": {
+      "cover_page": "No explicit legal suffix was detected on PDF page 1.",
+      "auditor_report_page": 40,
+      "first_financial_statement_page": 45,
+      "legal_name_on_statement_page": "Turners Automotive Group Limited"
+    }
+  },
+  "identity_change": {
+    "behavior": "When the cover does not show a legal entity, identity review now accepts one unambiguous legal-name line close to a formal financial-statement heading. Auditor-report pages and name mentions in notes alone are not treated as the business identity. Conflicting nearby legal-name candidates remain unresolved.",
+    "financial_review_status": "matched",
+    "detected_entity_name": "Turners Automotive Group Limited",
+    "source_page": 45,
+    "mismatch_gate": "A different selected business remains blocked until the owner confirms only a same-business legal/trading-name difference; group, subsidiary and predecessor relationships remain invalid.",
+    "report_disclosure": "No source-identity limitation was present in the new report JSON, HTML or PDF."
+  },
+  "current_code_replay": {
+    "engine": "Evidence mode; no commercial AI or external email delivery",
+    "expected_source_rows_tied": 13,
+    "balance_sheet_identity": "Assets equal liabilities plus equity for FY2026 and FY2025.",
+    "cash_flow_identity": "Operating plus investing plus financing activity equals reported net cash movement for FY2026 and FY2025.",
+    "credit_readiness": "ready; no extraction warnings",
+    "html_audit": "passed with no issues",
+    "pdf_content_audit": "passed",
+    "pdf_pages": 23,
+    "visual_review": {
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "result": "The cover, contents and executive-summary pages remain readable with no clipping or overlap."
+    },
+    "email_sent": false,
+    "valuation_report_generated": false
+  },
+  "tests": {
+    "identity_and_extraction_review_backend": "40 passed",
+    "owner_identity_review_browser_flow": "1 passed",
+    "full_backend_suite": "1303 passed, 1 skipped",
+    "frontend_lint": "passed",
+    "optimized_build_and_typescript": "passed",
+    "production_contact_artifact_audit": "passed; local test contact was not embedded with public-contact approval off",
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "limitations": [
+    "This is one listed-company source case and does not establish accuracy on unseen SME statements or owner/adviser acceptance.",
+    "The facility values are illustrative QA inputs, not a borrower request, lender offer or approval.",
+    "Historical DSCR remains uncalculated because comparable historical cash available for debt service and scheduled principal/interest are not established by these inputs."
+  ]
+}

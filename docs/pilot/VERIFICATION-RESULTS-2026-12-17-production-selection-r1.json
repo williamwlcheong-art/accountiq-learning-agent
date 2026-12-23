@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17",
+  "scope": "Report selection and scenario input guide accessibility",
+  "finding": "Scenario input guide links failed the production accessibility target-size check.",
+  "change": "Enlarged the clickable areas and exposed selected report state and continuation guidance to assistive technology.",
+  "verification": {
+    "production_build_and_contact_audit": "passed",
+    "focused_production_accessibility": "passed",
+    "full_production_browser": {"passed": 134, "skipped": 10, "failed": 0},
+    "typescript": "passed",
+    "lint": "passed"
+  },
+  "limitations": "Browser tests use isolated test data and configuration. Independent owner and adviser acceptance remains unverified."
+}

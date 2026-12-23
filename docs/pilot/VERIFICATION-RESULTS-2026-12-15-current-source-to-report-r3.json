@@ -1,0 +1,114 @@
+{
+  "verification_id": "2026-12-15-current-source-to-report-r3",
+  "verified_on": "2026-12-15",
+  "scope": "Fresh current-code fictional upload-to-valuation, credit and financial-model replay",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261215-goal-continuation-r5 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-15",
+  "test_data": {
+    "classification": "entirely fictional",
+    "statements": [
+      {
+        "file": "synthetic-accounts-2025.pdf",
+        "sha256": "c5f5732587896ed522d0d0bf778f5005100ecf9a8f1da7b88e77b6b7975659b2"
+      },
+      {
+        "file": "synthetic-accounts-2026.pdf",
+        "sha256": "ddda06beea6f4e98bf9e41671e5eff2665091b149d987144ba06b88a9df87df1"
+      },
+      {
+        "file": "synthetic-cash-flow-fx-scan.pdf",
+        "sha256": "363457cedd765a507fd5aacbd3be198e548f02c22b36c296e52491c6a2504eeb"
+      }
+    ],
+    "output_directory": "/private/tmp/accountiq-pilot-verification-20261215-goal-continuation-r5",
+    "output_directory_mode": "0700",
+    "external_messages_sent": false,
+    "payments_processed": false
+  },
+  "source_review": {
+    "selected_entity_matched_all_documents": true,
+    "expected_source_period_rows": 84,
+    "all_extracted_statement_rows_verified": true,
+    "overlapping_conflicts_resolved": 6,
+    "source_balance_sheet_and_cash_flow_checks_passed": true,
+    "cash_fx_effects_nzd": {
+      "FY2024": 1250,
+      "FY2025": 1000,
+      "FY2026": 4000
+    },
+    "cash_fx_reconciliations_passed": true,
+    "period_guard": {
+      "fy2025_reported_ebitda_retained": true,
+      "fy2025_pbt_bridge_withheld_for_mixed_period_labels": true,
+      "fy2025_historical_credit_ratios_withheld": [
+        "Gross debt / EBITDA",
+        "Net debt / EBITDA",
+        "Operating cash flow / EBITDA"
+      ],
+      "withholding_reason_visible": "Exact source-period alignment is not established; no ratio calculated."
+    }
+  },
+  "market_context": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-15",
+    "as_of_date": "2026-12-15",
+    "next_review_date": "2026-12-17",
+    "valuation_and_credit_snapshot_references_verified": true,
+    "sector_boundary_warning_retained": true
+  },
+  "model_and_reports": {
+    "historical_balance_sheet_and_cash_flow_model_verified": true,
+    "interactive_cash_flow_scenario_verified": true,
+    "interactive_balance_sheet_scenario_verified": true,
+    "base_and_downside_recomputed_and_reconciled": true,
+    "three_forecast_periods_checked": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "opening_balance_difference_nzd": 3000,
+    "balance_status": "within_review_tolerance",
+    "difference_and_tolerance_visible_in_both_reports": true,
+    "forecast_year_debt_schedule_rows_checked_in_both_reports": true,
+    "valuation_report": {
+      "pages": 41,
+      "content_html_pdf_audits_passed": true,
+      "sha256": "de29fa3d22c3bfc33b3f6902835df70cad778892619a53c2c2022daaecab63d5"
+    },
+    "bank_credit_report": {
+      "pages": 28,
+      "html_pdf_audits_passed": true,
+      "sha256": "a5c2256410edb03a79ac7c67620028ef77b13921018662be2e00fc44dd9d14f5"
+    }
+  },
+  "cross_checks": {
+    "independent_schedule_arithmetic": {
+      "passed": true,
+      "checks": [
+        "EBITDA and PBT bridges",
+        "operating cash flow and net cash movement",
+        "closing cash and debt roll-forward",
+        "cash available for debt service and coverage ratio",
+        "base and downside balance-sheet residuals and tolerance statuses"
+      ],
+      "count": 12
+    },
+    "visual_review": {
+      "passed": true,
+      "valuation_pages": [1, 39, 40, 41],
+      "credit_pages": [1, 26, 27, 28],
+      "result": "No clipping or overlap; forecast periods, report basis, balance residuals, tolerance and scenario limitations are legible."
+    }
+  },
+  "safety_controls": {
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true,
+    "live_payment": false,
+    "deployment": false
+  },
+  "result": "passed",
+  "limitations": [
+    "This replay uses fictional accounts and does not establish accuracy on unseen SME statements.",
+    "It does not replace independent owner/adviser usability sessions or professional acceptance.",
+    "Reviewer authority, approved service terms and fees, privacy and retention, secure intake and delivery, and hosted operations and recovery remain open."
+  ]
+}

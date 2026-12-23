@@ -1,0 +1,24 @@
+{
+  "scope": "Independent fictional credit-paper arithmetic audit",
+  "status": "passed",
+  "source": "FY2026 reviewed fictional EBITDA",
+  "credit_bridge": {
+    "source_ebitda_nzd": 210000,
+    "requested_facility_nzd": 250000,
+    "annual_interest_nzd": 21250,
+    "annual_principal_nzd": 50000,
+    "coverage_cases_checked": 4,
+    "schedule_years_checked": 5,
+    "capacity_limits_checked": 3
+  },
+  "checks": {
+    "focused_tests_passed": 107,
+    "full_backend_passed": 1852,
+    "full_backend_skipped": 3,
+    "existing_deprecation_warnings": 1,
+    "source_to_report_replay": "passed",
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 29
+  },
+  "limitations": "The independent credit audit covers a positive-EBITDA whole-year principal-and-interest example. It does not verify unseen SME accounts or establish lender approval."
+}

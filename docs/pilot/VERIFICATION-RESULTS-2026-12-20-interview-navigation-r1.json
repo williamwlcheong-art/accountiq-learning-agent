@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-20",
+  "scope": "Interview navigation, report comparison and current-code fictional report replay",
+  "changes": [
+    "Interview step navigation scrolls immediately to reduce motion and avoid unstable controls.",
+    "Browser helpers use the owner-facing mark-unanswered action and report comparison checks target the specific equity explanation.",
+    "Credit report browser test allows up to 90 seconds for report completion."
+  ],
+  "verification": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "standalone_browser": {"passed_first_attempt": 162, "passed_on_retry": 6, "skipped": 12, "retries_allowed": 1},
+    "fictional_source_to_report_replay": {
+      "status": "passed", "valuation_pdf_pages": 38, "credit_pdf_pages": 25,
+      "html_and_pdf_audits": "passed", "valuation_bridge_audit": "passed",
+      "website_provenance_checked": false
+    }
+  },
+  "limitations": [
+    "Six browser cases needed a retry. The suite does not establish stable first-attempt execution.",
+    "The replay uses fictional statements and no public website. Independent owner/adviser acceptance and hosted release remain unverified.",
+    "The preview is loopback-only and uses the supplied enquiry address for local drafts."
+  ]
+}

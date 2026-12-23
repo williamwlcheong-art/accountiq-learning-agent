@@ -3,16 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
-    "start": "npm run prepare:standalone && PORT=3000 HOSTNAME=localhost node .next/standalone/server.js",
-    "lint": "eslint",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build --webpack && node scripts/verify-pilot-contact-build.mjs",
+    "start": "npm run prepare:standalone && node scripts/start-standalone.mjs",
+    "lint": "eslint app components lib types e2e scripts next.config.ts playwright.config.ts eslint.config.mjs",
     "typecheck": "tsc --noEmit",
+    "test:contact-audit": "node --test scripts/verify-pilot-contact-build.test.mjs",
     "openapi:fetch": "node scripts/fetch-openapi.mjs",
     "openapi:types": "openapi-typescript openapi.json -o types/api.ts",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
-    "test:e2e:prod": "npm run build && PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" playwright test",
+    "test:e2e:prod": "ACCOUNTIQ_E2E_MODE=true npm run build && ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" playwright test",
+    "test:e2e:pilot-prod": "ACCOUNTIQ_E2E_MODE=true npm run build && ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_PILOT_MODE=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL=accountiq-pilot-test@example.invalid PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" playwright test e2e/marketing.spec.ts -g \"private-pilot sign-in routes prospective owners to the enquiry proposal\"",
     "prepare:standalone": "node scripts/prepare-standalone.mjs"
   },
   "dependencies": {
@@ -21,6 +23,7 @@
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "axe-core": "^4.12.1",
     "@playwright/test": "^1.61.1",
     "@types/node": "^20",
     "@types/react": "^19",

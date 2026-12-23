@@ -1,0 +1,60 @@
+{
+  "verification_id": "accountiq-source-confirmed-owner-statements-2026-11-29-r1",
+  "date": "2026-11-29",
+  "scope": "Run three source-reviewed signed annual financial statement PDFs through current upload, extraction, review, reconciliation, valuation and bank-credit report routes.",
+  "data_handling": {
+    "source_identity_and_amounts_embedded_in_this_evidence": false,
+    "raw_source_and_report_outputs": "Owner-only temporary directory; directory permission 0700 and files 0600.",
+    "original_source_files_modified": false,
+    "openai_api_key_configured": false,
+    "smtp_configured": false,
+    "payment_taken": false,
+    "report_delivered_externally": false
+  },
+  "source_review": {
+    "source_statement_files": 3,
+    "reporting_years": [2023, 2024, 2025],
+    "expected_financial_tie_out_checks": 5,
+    "all_source_tie_out_checks_passed": true,
+    "currency": "NZD",
+    "currency_evidence": "Identified in each source file.",
+    "unit": "whole currency units",
+    "unit_evidence": "User-confirmed for each exact source file in a prior source review; file hashes were matched before the confirmation was reused.",
+    "confirmed_line_classifications_reused_on_repeat_upload": 18,
+    "financial_review_completed": true
+  },
+  "source_scope_choice": {
+    "public_urls_supplied": 0,
+    "test_input": "No public business link was supplied for this run.",
+    "company_background_facts_retained": 0
+  },
+  "reports": {
+    "generation_mode": "evidence",
+    "demo_mode": false,
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29",
+    "valuation_advisory": {
+      "status": "done",
+      "html_audit": "passed, zero issues",
+      "pdf_audit": "passed, zero issues",
+      "pdf_pages": 37,
+      "expected_content_checks": "passed"
+    },
+    "bank_credit_paper": {
+      "status": "done",
+      "html_audit": "passed, zero issues",
+      "pdf_audit": "passed, zero issues",
+      "pdf_pages": 23,
+      "expected_content_checks": "passed"
+    }
+  },
+  "preflight_safeguards": [
+    "The first run was held because the older test specification omitted unit confirmation; no report was generated.",
+    "The second run was held because the no-public-link choice was not explicit; no report was generated.",
+    "The successful run reused recorded whole-unit confirmations only after matching all three exact source files, and explicitly recorded that no public link was supplied for this test."
+  ],
+  "coverage_limits": [
+    "This is one business and one three-year statement set; it does not establish accuracy on other businesses or unseen layouts.",
+    "The source tie-out expectations are limited to the five figures in the private acceptance spec.",
+    "No independent owner/adviser acceptance, professional report approval, lender acceptance or hosted-pilot operation is demonstrated."
+  ]
+}

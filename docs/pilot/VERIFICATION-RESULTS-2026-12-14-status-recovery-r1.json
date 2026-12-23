@@ -1,0 +1,65 @@
+{
+  "verification_id": "accountiq-extraction-status-recovery-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed_with_real_ocr_browser_limit",
+  "issue_found": {
+    "description": "A temporary failure while polling extraction status left a generic error visible after later status polls succeeded.",
+    "risk": "An owner could think statement processing was still failing even when the service had recovered and was continuing to read the file."
+  },
+  "change": "A successful extraction-status response now clears the earlier polling error while processing continues. The accessibility audit now waits for each page's main heading after DOM content loads instead of waiting for network idle across dynamic routes.",
+  "verification": {
+    "status_recovery_browser_test": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3433 ACCOUNTIQ_E2E_BACKEND_PORT=8833 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-degraded-ocr-20261214 PLAYWRIGHT_REUSE_EXISTING_SERVERS=true npm run test:e2e -- e2e/wizard.spec.ts -g 'temporary extraction-status error clears'",
+      "passed": 1,
+      "failed": 0,
+      "behavior_checked": "One temporary 503 is followed by a successful processing response; the transient error clears and the actual sample upload continues to report review."
+    },
+    "full_development_browser_suite": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3440 ACCOUNTIQ_E2E_BACKEND_PORT=8840 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-dev-20261214-status-recovery-r2 npm run test:e2e",
+      "passed": 104,
+      "skipped": 5,
+      "failed": 0,
+      "discovered": 109,
+      "behavior_checked": "The complete current development browser suite passed after the accessibility navigation wait was corrected. The five skips are configuration-gated paths that require separate settings."
+    },
+    "full_standalone_production_browser_suite": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3443 ACCOUNTIQ_E2E_BACKEND_PORT=8843 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-prod-current-20261214-r1 npm run test:e2e:prod",
+      "passed": 104,
+      "skipped": 5,
+      "failed": 0,
+      "discovered": 109,
+      "behavior_checked": "The optimized standalone production build passed the full browser suite after the retry and accessibility-wait changes. The five skips require configuration-gated standalone runs."
+    },
+    "degraded_scan_backend_integration": {
+      "command": "venv/bin/python -m pytest tests/test_wizard_endpoints.py -k 'degraded_ocr_upload_blocks_both_reports' -q",
+      "passed": 1,
+      "failed": 0,
+      "deselected": 128,
+      "behavior_checked": "The image-only degraded-scan fixture is parsed through upload and owner review; its inconsistent OCR values keep valuation and credit report generation blocked."
+    },
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "optimized_production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact address embedded in the development or standalone production output",
+    "git_diff_check": "passed"
+  },
+  "real_ocr_browser_replay": {
+    "status": "inconclusive",
+    "observation": "One real scanned-PDF browser replay exceeded its 90-second test limit while local extraction remained in processing. A transient status request also returned a server error before later polls succeeded.",
+    "follow_up": "Repeat the full scanned-PDF browser journey in a quiet, isolated environment before using this run to characterize interactive OCR completion time."
+  },
+  "test_environment": {
+    "data": "Synthetic statement fixtures and disposable E2E storage.",
+    "network": "Loopback-only test servers; no hosted service was used.",
+    "cleanup": "Playwright removed the disposable database and uploaded files. Only generated per-run tsconfig type entries were removed; earlier project entries were retained.",
+    "contact_value_recorded": false
+  },
+  "external_actions": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limitations": "This verifies one transient status-recovery path and one degraded synthetic OCR integration case. It does not establish OCR completion time on all statement layouts, unseen-SME accuracy, first-time owner/adviser comprehension, lender acceptance, or hosted production readiness."
+}

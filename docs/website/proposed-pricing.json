@@ -1,0 +1,181 @@
+{
+  "as_of": "2026-10-02",
+  "status": "proposed_service_pricing_not_live_offer",
+  "currency": "NZD",
+  "tax_policy": "All AccountIQ proposed fees exclude GST where applicable. Confirm GST applicability, final tax-inclusive total and terms before engagement.",
+  "positioning": "Reviewed indicative report service priced about 11\u201312% below the user-selected Bizval NZ turnover bands. This does not establish equivalent professional status or lowest-market pricing.",
+  "products": [
+    {
+      "product": "Indicative valuation report and human review",
+      "price": 1995,
+      "price_basis": "starting fee; see turnover tiers",
+      "tiers": [
+        {
+          "tier": "Small",
+          "annual_turnover": "under NZ$2m",
+          "price": 1995,
+          "from_price": false,
+          "bizval_published_fee": 2250,
+          "amount_lower": 255,
+          "percent_lower": 11.33
+        },
+        {
+          "tier": "Medium",
+          "annual_turnover": "NZ$2m\u2013NZ$10m",
+          "price": 2995,
+          "from_price": false,
+          "bizval_published_fee": 3400,
+          "amount_lower": 405,
+          "percent_lower": 11.91
+        },
+        {
+          "tier": "Large",
+          "annual_turnover": "over NZ$10m",
+          "price": 3995,
+          "from_price": true,
+          "bizval_published_fee": 4500,
+          "amount_lower": 505,
+          "percent_lower": 11.22
+        }
+      ],
+      "scope": [
+        "One operating business",
+        "Up to three financial years",
+        "Financial history, client website context and available supporting public sources",
+        "DCF, earnings-multiple cross-check, assumptions and sensitivity",
+        "Human check of inputs and assumptions and one findings discussion",
+        "Browser report and PDF"
+      ],
+      "condition": "Appoint a suitable reviewer and agree capacity, scope and timing before engagement. Larger businesses require suitability review."
+    },
+    {
+      "product": "Credit paper and human review",
+      "price": 1495,
+      "price_basis": "provisional service fee; not a verified competitor discount",
+      "scope": [
+        "One borrower and one proposed facility",
+        "Up to three financial years",
+        "Business and borrowing purpose",
+        "Repayment, proposed security, risks and conditions",
+        "Human check of inputs and assumptions and one findings discussion",
+        "Browser report and PDF"
+      ],
+      "basis": "Commercial judgement for a standard scoped lending pack. No like-for-like public standalone fee was verified. Validate with actual review hours and customer interviews before launch.",
+      "condition": "Credit service availability and human review are proposed engagement terms; no new automated credit-review/release workflow was implemented in this pricing change."
+    }
+  ],
+  "exclusions": [
+    "Formal independent valuation opinion or professional sign-off",
+    "Court/dispute use",
+    "Start-ups and complex groups without separate scoping",
+    "Paid third-party datasets",
+    "Loan placement, negotiation or approval"
+  ],
+  "separate_pilot": {
+    "url": "/pilot",
+    "price": 1995,
+    "price_basis": "starts at the same proposed valuation turnover tiers; retired the conflicting NZ$495 default",
+    "scope": "Existing private operator valuation workflow; reviewer authority and commercial terms still require agreement."
+  },
+  "research": [
+    {
+      "provider": "Bizval New Zealand",
+      "url": "https://www.bizval.co.nz/affordable-business-valuations/",
+      "currency": "NZD",
+      "tax_basis": "excluding GST",
+      "prices": {
+        "under_2m_turnover": 2250,
+        "2m_to_10m_turnover": 3400,
+        "over_10m_turnover": 4500,
+        "court_standard": 5200
+      },
+      "scope": "Professional valuation service with business context, analysis and a valuer statement. Small, medium and large are turnover bands.",
+      "use": "User-selected positioning anchor; not proof of equivalent credentials or report reliance."
+    },
+    {
+      "provider": "Bizval New Zealand scope",
+      "url": "https://www.bizval.co.nz/quality-business-valuations/",
+      "scope": "Reports compiled by qualified Chartered Accountants. AccountIQ does not currently claim equivalent independent professional sign-off."
+    },
+    {
+      "provider": "Fealty independent valuation service",
+      "url": "https://fealty.co.nz/business-valuation/",
+      "currency": "NZD",
+      "tax_basis": "excluding GST",
+      "prices": {
+        "shareholder_or_pre_sale": 4900,
+        "dispute_or_relationship_property": 9900
+      },
+      "scope": "Independent professional reports; stronger reliance scope than the proposed AccountIQ indicative service."
+    },
+    {
+      "provider": "BusinessValuations.co.nz",
+      "url": "https://businessvaluations.co.nz/",
+      "currency": "NZD",
+      "tax_basis": "excluding GST",
+      "price": 1250,
+      "scope": "Advertised independent valuation service.",
+      "use": "Lower-priced counterexample: AccountIQ must not claim lowest price or that every competitor is more expensive."
+    },
+    {
+      "provider": "Fealty self-service software",
+      "url": "https://fealty.co.nz/business-valuation-software/",
+      "currency": "NZD",
+      "tax_basis": "excluding GST",
+      "prices": {
+        "launch": 149,
+        "normal": 490
+      },
+      "scope": "One company, 31 days of access, user-led input and valuation workflow. The current launch page also offers a CVA review without an extra fee.",
+      "use": "Shows cheaper software and promotional offers exist; not the target anchor for the reviewed AccountIQ service."
+    },
+    {
+      "provider": "ValuAdder",
+      "url": "https://www.valuadder.com/product/buy.html",
+      "currency": "USD",
+      "tax_basis": "No NZ GST-inclusive total inferred",
+      "prices": {
+        "software_only": 375,
+        "report_builder_only": 185,
+        "pro_package_pay_now": 504
+      },
+      "scope": "Reusable desktop software licence; Pro combines software and report-builder tools for unlimited valuations. It is not a fee for preparing one client report.",
+      "use": "Application comparator; no foreign exchange conversion or like-for-like service claim."
+    },
+    {
+      "provider": "Equidam",
+      "url": "https://www.equidam.com/pricing/",
+      "currency": "EUR as displayed on retrieved page",
+      "tax_basis": "excluding VAT on the retrieved page",
+      "prices": {
+        "advanced_displayed": 291.35,
+        "expert_displayed": 742.35
+      },
+      "scope": "Two-month access window; Advanced valuation exports and benchmarks, Expert adds review and a discussion.",
+      "caveat": "Regional pricing and page variants differ. These are observed displayed fees, not a verified NZ quote or a stable global USD price.",
+      "regional_pricing_source": "https://support.equidam.com/en/articles/16976932-how-equidam-pricing-works-access-days-valuation-cycles-one-time-fees-and-refunds"
+    },
+    {
+      "provider": "Aloan credit memo platform",
+      "url": "https://aloan.ai/pricing",
+      "price": null,
+      "scope": "Custom institutional pricing based on document volume and feature scope; credit memos are included in Professional.",
+      "use": "No public standalone per-credit-paper fee. Cannot support a numeric discount for AccountIQ."
+    }
+  ],
+  "prior_proposal": {
+    "date": "2026-10-01",
+    "valuation": 295,
+    "credit_paper": 395,
+    "pilot": 495,
+    "status": "superseded; not active offer prices"
+  },
+  "validation_before_launch": [
+    "Confirm reviewer, qualifications, authority and professional reliance wording",
+    "Measure actual processing and human-review costs",
+    "Validate willingness to pay against both full-service and lower-priced software alternatives",
+    "Agree contracting entity, GST, engagement and delivery terms",
+    "Confirm production intake, retention, payment and release arrangements"
+  ],
+  "evidence_claims": "Reports identify the sources actually retrieved. Website statements provide context, not independent verification. Live transaction multiples and paid databases are not implied. Missing data and model assumptions must remain disclosed."
+}

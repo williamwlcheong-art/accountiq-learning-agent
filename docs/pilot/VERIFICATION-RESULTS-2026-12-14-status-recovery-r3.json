@@ -1,0 +1,102 @@
+{
+  "verification_id": "accountiq-current-user-friendly-state-2026-12-14-r3",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "follow_up_of": "VERIFICATION-RESULTS-2026-12-14-status-recovery-r2.json",
+  "changes": [
+    "Added a real scanned-statement browser journey that confirms the source scale before exposing ratios, working capital, debt and cash-flow analysis.",
+    "Raised disabled-action text contrast on mobile by removing opacity fading and applying readable slate colors.",
+    "Regenerated the quarterly sector-library HTML from the current immutable market snapshot."
+  ],
+  "verification": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "focused_accessibility_browser": {
+      "passed": 1,
+      "failed": 0,
+      "coverage": "Public and authenticated owner pages at 1365px and 390px passed the WCAG/axe audit, including login controls while disabled during hydration."
+    },
+    "full_development_browser_suite": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3455 ACCOUNTIQ_E2E_BACKEND_PORT=8855 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-dev-20261214-status-recovery-r4 npm run test:e2e",
+      "passed": 104,
+      "skipped": 7,
+      "failed": 0,
+      "discovered": 111,
+      "duration_minutes": 5.5
+    },
+    "full_standalone_production_build_and_browser_suite": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3456 ACCOUNTIQ_E2E_BACKEND_PORT=8856 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-prod-20261214-status-recovery-r1 npm run test:e2e:prod",
+      "passed": 104,
+      "skipped": 7,
+      "failed": 0,
+      "discovered": 111,
+      "duration_minutes": 3.3,
+      "build": "passed",
+      "contact_artifact_audit": "passed; no unapproved enquiry address was embedded"
+    },
+    "isolated_real_ingestion_browser": {
+      "passed": 3,
+      "failed": 0,
+      "duration_seconds": 16.4,
+      "behaviors_checked": [
+        "Conflicting P&L captions remain withheld until reviewed.",
+        "A degraded image-only OCR result shows its mismatched figures, blocks continuation and withholds report choices.",
+        "A valid fictional scanned statement withholds ratio and report access until scale confirmation; after confirmation, FY2026 revenue is 1,440,000, profit after tax is 113,760, current ratio is 2.12x, net working capital is 180,000, and operating cash flow is 155,000. The selected current-asset and current-liability source inputs are 340,000 and 160,000. No page error or mobile overflow occurred."
+      ]
+    },
+    "local_enquiry_draft_browser": {
+      "passed": 2,
+      "failed": 0,
+      "duration_seconds": 4.8,
+      "behavior_checked": [
+        "The homepage and pilot proposal use the supplied address only in the prepared mailto draft.",
+        "The draft includes scope-only instructions and warns against attaching statements, client information or credentials.",
+        "The enquiry instructions fit desktop and mobile layouts."
+      ],
+      "contact_value_recorded": false,
+      "email_app_opened": false,
+      "email_sent": false
+    },
+    "market_and_sector_tests": {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+      "passed": 25,
+      "failed": 0,
+      "duration_seconds": 1.0
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1297,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 78.28,
+      "warning": "Existing Starlette/httpx TestClient deprecation warning."
+    },
+    "quarterly_snapshot": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-14",
+      "immutable_snapshot_created_in_this_run": false,
+      "current_index_verified": true,
+      "principal_latest_periods": [
+        "September 2026 Business Financial Data remains the latest sector-turnover vintage; all eight scale entries retain broad-boundary and inter-industry-sales caveats.",
+        "October 2026 year provisional net migration is +22,501 (release headline rounds to +22,500).",
+        "OCR is 3.0% following the 9 December decision; further increases are described as likely.",
+        "Official estimated resident population remains 5,372,400 at 30 September 2026; the separate 2025 technical admin-data release is not official statistics.",
+        "ECE provider structure remains based on the 2025 census week with a stale-period warning; broad Education and Training turnover is a low-fit comparator.",
+        "September GDP and November merchandise trade are recorded as scheduled for 17 and 18 December respectively."
+      ],
+      "sector_library_html": "regenerated with scripts/generate_sector_research_review.py"
+    }
+  },
+  "test_environment": {
+    "records": "Fictional statements and disposable E2E databases/files only.",
+    "network": "FastAPI and Next.js bound to loopback only; no hosted service was used.",
+    "personal_contact_in_evidence": false
+  },
+  "external_actions": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limitations": "These checks establish behavior on synthetic statements and one fictional scan. They do not prove accuracy on unseen SME records, independent owner/adviser acceptance, lender acceptance, professional reviewer authority, or hosted production readiness. Public registration, client uploads and checkout remain closed."
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "build": ".next-release-20261218-review-actions-r1",
+  "checks": {
+    "full_standalone_browser": "140 passed, 10 configuration-gated skips, 0 failures (150 discovered)",
+    "real_pdf_and_ocr": "5 passed in a separate real-ingestion configuration",
+    "password_recovery": "1 passed with stubbed requests and an unreachable local SMTP sink",
+    "closed_checkout": "1 passed with isolated registration and checkout disabled",
+    "private_pilot_enquiry": "3 passed with a reserved .invalid test contact",
+    "pilot_access_failure_and_recovery": "1 passed with the versioned loopback-only test proxy",
+    "market_and_sector_tests": "27 passed",
+    "full_backend": "1532 passed, 1 skipped, 1 Starlette/httpx deprecation warning"
+  },
+  "proxy": "scripts/e2e_pilot_config_proxy.py --backend-port 58753 --listen-port 58754; set PLAYWRIGHT_BACKEND_ORIGIN=http://127.0.0.1:58754 and ACCOUNTIQ_TEST_PROXY_CONTROL=http://127.0.0.1:58754/__test_control for e2e/pilot-access.spec.ts",
+  "limitations": "Automated tests use disposable data and simulated or fictional statements. No email or payment was sent. Independent owner/adviser acceptance and secure hosted intake remain unverified."
+}

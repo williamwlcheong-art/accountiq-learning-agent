@@ -1,0 +1,36 @@
+{
+  "verification_id": "accountiq-local-enquiry-sandbox-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "change": "The disposable usability launcher accepts an optional local-only enquiry test address and uses a dedicated Next.js output directory. Public-contact approval and SMTP remain disabled.",
+  "sandbox": {
+    "url": "http://127.0.0.1:3431",
+    "backend_health": "200",
+    "storage": "Temporary synthetic-data directory outside the repository",
+    "contact_value_recorded": false,
+    "public_contact_approval": false,
+    "smtp_configured": false,
+    "live_ai_configured": false
+  },
+  "browser_checks": {
+    "marketing_spec": {
+      "passed": 10,
+      "skipped": 2,
+      "discovered": 12,
+      "status": "passed"
+    },
+    "home_and_pilot_pages": "Rendered the configured local-only scope enquiry links with explicit no-attachment/no-record-intake instructions.",
+    "desktop_and_mobile_layout": "Enquiry instructions remained below the CTA at 390px and 1280px; the responsive marketing assertions passed.",
+    "operator_or_test_sign_in_navigation": "Passed with the local test-account label.",
+    "mailto_action": "Href and prefilled safety text inspected; link not activated and email application not opened."
+  },
+  "test_quality_fix": "Two stale marketing assertions assumed public-mode labels and prior pilot copy. They now check the local sandbox label and current scope/intake disclosures. The current configured-contact marketing run passes.",
+  "limitations": "This verifies a local draft link and marketing copy only. No email was sent, no public contact was approved, and no independent owner/adviser session or market launch was performed.",
+  "external_actions": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

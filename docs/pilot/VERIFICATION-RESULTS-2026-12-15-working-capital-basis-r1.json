@@ -1,0 +1,38 @@
+{
+  "verification_id": "2026-12-15-working-capital-basis-r1",
+  "verified_at": "2026-12-15",
+  "scope": "Clarify the historical balance-sheet working-capital calculation for owners and advisers",
+  "finding": {
+    "metric_key": "working_capital",
+    "existing_calculation": "total current assets less total current liabilities",
+    "risk": "The label 'Net working capital' could be read as operating working capital used in forecast, valuation or NTOA calculations, although the historical subtotal includes cash, current debt and grouped current balances present in the statement totals."
+  },
+  "change": {
+    "ui": "Added a visible definition beside the historical metrics table: net working capital is total current assets less total current liabilities; it includes cash, current debt and grouped current balances, and is distinct from operating working capital used in forecasts, valuation or NTOA.",
+    "calculation": "Unchanged. Source selection, period alignment and source links are unchanged."
+  },
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "browser": {
+      "result": "1 passed in 14.2 seconds",
+      "project": "chromium",
+      "test": "scanned statements unlock source-linked financial analysis only after scale confirmation",
+      "fixture": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+      "checks": [
+        "The analysis remained gated until the owner confirmed statement scale.",
+        "The new working-capital definition appeared beside the table.",
+        "Historical working capital remained linked to current-asset and current-liability source lines.",
+        "Historical balance-sheet and cash-flow values remained source-linked.",
+        "The mobile layout had no horizontal overflow."
+      ],
+      "storage": "Playwright temporary E2E database and data directory; removed at teardown.",
+      "next_build_directory": "web/.next-e2e-goal-wc-20261215-r1"
+    },
+    "recent_backend_suite_reference": "1,314 passed, 1 skipped; one existing Starlette/httpx TestClient deprecation warning (15 December 2026)."
+  },
+  "limitations": [
+    "The scan is fictional and covers one layout; this does not establish accuracy or comprehension for unseen SME accounts.",
+    "Independent first-time owner/adviser sessions remain unrun."
+  ]
+}

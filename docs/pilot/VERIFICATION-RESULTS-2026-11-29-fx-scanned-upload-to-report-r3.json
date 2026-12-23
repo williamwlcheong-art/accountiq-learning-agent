@@ -1,0 +1,78 @@
+{
+  "verification_id": "accountiq-fx-scanned-upload-to-report-2026-11-29-r3",
+  "date": "2026-11-29",
+  "scope": "Re-run the synthetic statement upload, extraction, review, reconciliation, scenario and valuation/credit report paths against the current workspace, including an image-only cash-flow statement.",
+  "fixture": {
+    "business": "Fictional Workshop",
+    "source_files": [
+      "Two generated annual accounts PDFs with native text layers.",
+      "One generated image-only annual cash-flow PDF processed through OCR."
+    ],
+    "storage": "Isolated temporary SQLite database and PDF directory with 0700 directory and 0600 evidence-file permissions.",
+    "raw_evidence_directory": "/private/tmp/accountiq-pilot-verification-20261129-settings-followup-r1"
+  },
+  "statement_reading": {
+    "expected_statement_period_rows": 84,
+    "all_expected_rows_matched": true,
+    "overlap_conflicts_resolved": 6,
+    "currency_source_reviewed_and_confirmed": true,
+    "cash_generated_intermediate_subtotal_held_for_review": true,
+    "net_operating_cash_flow_used_in_reports": true,
+    "fx_cash_effects": {
+      "FY2024": {"amount_nzd": 1250, "cash_flow_check": "reconciled"},
+      "FY2025": {"amount_nzd": 1000, "cash_flow_check": "reconciled"},
+      "FY2026": {"amount_nzd": 4000, "cash_flow_check": "reconciled"}
+    },
+    "cash_conversion": {
+      "FY2024": {"ratio": 1.7094, "status": "available"},
+      "FY2025": {"ratio": 1.3228, "status": "available"},
+      "FY2026": {"ratio": 1.3625, "status": "available"}
+    },
+    "balance_sheet_and_cash_flow_checks": "passed"
+  },
+  "modeling": {
+    "historical_balance_sheet_and_cash_flow_model": "passed",
+    "three_year_base_and_downside_scenarios": "passed",
+    "forecast_periods": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "year_one_base_closing_cash_nzd": 171204,
+    "year_one_base_cash_available_for_debt_service_coverage": 3.9373,
+    "year_one_downside_closing_cash_nzd": 148636,
+    "year_one_downside_cash_available_for_debt_service_coverage": 3.0397,
+    "base_and_downside_projected_balance_sheets": "balanced"
+  },
+  "reports": {
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29",
+    "valuation": {
+      "historical_profit_and_loss_and_balance_sheet_values": "matched to source expectations",
+      "content_audit": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "pdf_pages": 37
+    },
+    "bank_credit": {
+      "historical_profit_and_loss_balance_sheet_and_cash_flow_values": "matched to source expectations",
+      "content_and_cash_flow_checks": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "pdf_pages": 23
+    },
+    "pre_release_download_blocked": true,
+    "unpaid_release_blocked": true,
+    "synthetic_sample_watermark_verified": true
+  },
+  "external_side_effects": {
+    "live_ai_provider_call": false,
+    "live_payment": false,
+    "external_message_sent": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "coverage_limits": [
+    "All source documents and values are generated and fictional; OCR confidence was 0.70 on the generated image-only document.",
+    "This run does not establish accuracy on real or unseen statement layouts, live-provider report quality, independent professional approval, lender acceptance, or hosted-pilot readiness."
+  ]
+}

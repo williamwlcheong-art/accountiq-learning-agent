@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "scope": "Recurring repayment caps and downside-only alerts in financial scenarios and reports",
+  "verification": {
+    "focused_scenario_and_report_tests": "136 passed",
+    "full_backend": "1407 passed, 1 skipped",
+    "production_browser": "116 passed, 8 configuration-gated skips",
+    "isolated_gated_browser": "8 passed",
+    "owner_scenario_browser_regression": "passed",
+    "typecheck_and_lint": "passed",
+    "valuation_and_credit_html_pdf_alert_rendering": "passed"
+  },
+  "synthetic_replay": {
+    "status": "passed",
+    "source_period_rows": 84,
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "debt_rollforwards_and_artifact_audits": "passed"
+  },
+  "regressions": {
+    "recurring_repayment_cap": "Requested and modelled amounts disclosed in base and downside alerts",
+    "downside_only_shortfall": "Reported separately in HTML and PDF scenario appendices"
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3542/",
+    "scope": "Loopback-only disposable sandbox",
+    "test_enquiry_draft_verified": true,
+    "external_email_sent": false,
+    "deployed": false
+  },
+  "limitations": [
+    "Report alert rendering was verified with fictional scenarios.",
+    "Independent owner and adviser acceptance and unseen-SME accuracy remain unverified.",
+    "Commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ]
+}

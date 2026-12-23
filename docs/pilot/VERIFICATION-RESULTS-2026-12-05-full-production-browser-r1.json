@@ -1,0 +1,74 @@
+{
+  "verification_id": "accountiq-full-production-browser-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "production_build": {
+    "command": "npm run test:e2e:prod",
+    "next_version": "16.2.9",
+    "result": "passed",
+    "typescript_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact embedded"
+  },
+  "default_browser_suite": {
+    "collected": 96,
+    "passed": 91,
+    "configuration_gated_skips": 5,
+    "failed": 0,
+    "duration": "4.6 minutes",
+    "coverage": [
+      "Public marketing and sample PDFs",
+      "Owner and adviser workspaces",
+      "Accessibility and mobile layouts",
+      "Statement extraction, source review and financial reconciliation",
+      "Balance-sheet and cash-flow scenarios",
+      "Valuation and credit intake and report controls",
+      "Operator review, release and hold"
+    ]
+  },
+  "gated_browser_cases": [
+    {
+      "case": "Private-pilot enquiry layout and sign-in to proposal",
+      "result": "2 passed",
+      "configuration": "Pilot mode with reserved accountiq-pilot-test@example.invalid; no email app opened and no message sent"
+    },
+    {
+      "case": "Password recovery flow",
+      "result": "1 passed",
+      "configuration": "Fake unreachable loopback SMTP sink and browser-stubbed reset APIs"
+    },
+    {
+      "case": "Closed-checkout owner route",
+      "result": "1 passed",
+      "configuration": "Registration enabled only for isolated E2E database; payment configuration disabled"
+    },
+    {
+      "case": "Conflicting P&L captions through real local PDF ingestion to owner review",
+      "result": "1 passed",
+      "configuration": "Fictional fixture and isolated local E2E storage; conflicting values remained withheld until owner classification"
+    }
+  ],
+  "unique_browser_case_coverage": {
+    "default_cases": 96,
+    "passed_in_default_run": 91,
+    "passed_in_isolated_configurations": 5,
+    "total_covered": 96
+  },
+  "e2e_configuration_note": "The first closed-checkout rerun kept self-registration disabled and stopped at the registration helper. Rerunning with registration enabled only in the throwaway E2E database passed; no product or customer setting was changed.",
+  "boundaries": {
+    "customer_data_used": false,
+    "outbound_email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "independent_owner_adviser_sessions_completed": false,
+    "secure_client_intake_approved": false
+  },
+  "related_evidence": [
+    "VERIFICATION-RESULTS-2026-12-05-sample-parity-r1.json",
+    "VERIFICATION-RESULTS-2026-12-05-production-and-financial-replay-r1.json"
+  ],
+  "limitations": [
+    "The browser suite uses synthetic accounts, statements and fixtures; it does not prove accuracy on unseen client records.",
+    "Passing automation is not independent owner/adviser acceptance or professional approval.",
+    "Real client uploads and public commercial launch remain gated on the open decisions in READINESS.md."
+  ]
+}

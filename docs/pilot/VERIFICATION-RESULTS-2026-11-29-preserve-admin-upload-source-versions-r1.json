@@ -1,0 +1,35 @@
+{
+  "verification_id": "accountiq-preserve-admin-upload-source-versions-2026-11-29-r1",
+  "date": "2026-11-29",
+  "finding": "The admin document-upload route wrote same-name source revisions to the original filepath before inserting a second document record. The prior source bytes could be overwritten, followed by a unique-filepath database error.",
+  "change": {
+    "temporary_company_name_extraction": "Each PDF name-extraction request now uses a unique temporary directory, preventing concurrent same-name files from sharing a staging path.",
+    "final_storage": "Both the admin upload route and owner wizard use shared versioned-name selection that checks stored filenames and existing files. The admin route streams to an exclusively created path and retries with the next version if a concurrent upload claims the candidate.",
+    "response": "The admin upload response now returns the resolved company name when a company ID is supplied."
+  },
+  "regression": {
+    "initial_result": "failed as expected: the second source revision could not be inserted after the shared path was reused",
+    "final_result": "passed",
+    "assertions": [
+      "Two same-name source PDFs receive distinct document IDs and versioned filenames.",
+      "The first and revised document paths contain their respective original bytes.",
+      "Both uploads resolve to the same company and return its name."
+    ]
+  },
+  "tests": {
+    "focused_upload_and_isolation_suite": "17 passed",
+    "full_backend_suite": "1,124 passed, 1 skipped, 1 existing Starlette/httpx TestClient deprecation warning",
+    "git_diff_check": "passed"
+  },
+  "coverage_limits": [
+    "The files were fictional and stored under a temporary test directory.",
+    "The exclusive-create retry is implemented for concurrent filename races; this regression does not load-test concurrent uploads."
+  ],
+  "external_side_effects": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

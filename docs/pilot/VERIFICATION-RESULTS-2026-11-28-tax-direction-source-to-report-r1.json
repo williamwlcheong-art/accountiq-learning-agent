@@ -1,0 +1,83 @@
+{
+  "snapshot_id": "2026-11-28-tax-direction-source-to-report-r1",
+  "created_on": "2026-11-28",
+  "area": "tax source-sign fidelity through statement review and report compilation",
+  "fixture": {
+    "business": "Fictional Workshop Ltd",
+    "statement_files": 2,
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "currency": "NZD",
+    "source_tax_caption": "Income tax expense",
+    "source_tax_amounts": {
+      "FY2024": 18200,
+      "FY2025": 35280,
+      "FY2026": 44240
+    }
+  },
+  "finding_and_resolution": {
+    "finding": "The source-to-report verifier still expected expense-normalized negative tax values after ingestion was changed to preserve the source sign.",
+    "resolution": "The source-review expectation now matches the positive amount printed under the explicit expense caption; the valuation P&L expectation separately checks that the report shows it as a deduction.",
+    "source_sign_retained": true,
+    "explicit_tax_expense_reported_as_deduction": true
+  },
+  "verification": {
+    "all_expected_statement_period_rows_matched": 81,
+    "source_conflicts_resolved": 6,
+    "balance_sheet_checks": "passed",
+    "cash_flow_checks": "passed",
+    "valuation": {
+      "pdf_pages": 37,
+      "content_audit": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed"
+    },
+    "credit_paper": {
+      "pdf_pages": 22,
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "fy2026_net_operating_cash_flow": 155000,
+      "pre_tax_cash_generated_subtotal_excluded": true
+    },
+    "scenario": {
+      "year_one_total_assets": 807564,
+      "year_one_liabilities_and_equity": 807564,
+      "year_one_balance_difference": 0,
+      "year_one_closing_cash": 171204,
+      "cash_available_for_debt_service_coverage": 3.9373
+    },
+    "release_controls": {
+      "pre_release_download_blocked": true,
+      "unpaid_release_blocked": true,
+      "synthetic_watermark_verified": true
+    }
+  },
+  "tests": {
+    "focused": {
+      "command": "venv/bin/python -m pytest tests/test_pilot.py -q",
+      "passed": 15
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1095,
+      "skipped": 1,
+      "warnings": ["Existing Starlette/httpx TestClient deprecation warning"]
+    },
+    "source_to_report_replay": {
+      "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-continuation-20261128-tax-r3",
+      "status": "passed",
+      "evidence": "/private/tmp/accountiq-continuation-20261128-tax-r3/verification.json"
+    }
+  },
+  "execution_boundaries": {
+    "generation_mode": "evidence",
+    "synthetic_data_only": true,
+    "external_ai_used": false,
+    "live_payment_used": false,
+    "external_message_sent": false,
+    "deployment_or_commit": false
+  },
+  "limitations": [
+    "This replay verifies the deterministic synthetic fixture, not unseen statement layouts or provider-backed extraction quality.",
+    "It does not replace independent owner/adviser usability sessions, professional review, lender acceptance, or hosted-pilot approval."
+  ]
+}

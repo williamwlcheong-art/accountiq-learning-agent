@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "scope": "Local synthetic-data usability and production-browser readiness verification",
+  "backend": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1179,
+    "skipped": 1,
+    "warnings": [
+      "Existing Starlette/httpx TestClient deprecation warning"
+    ]
+  },
+  "focused_backend_regressions": {
+    "command": "venv/bin/python -m pytest tests/test_document_status_consistency.py tests/test_financial_metrics.py tests/test_financial_scenario.py tests/test_valuation.py tests/test_report_generation_validation.py -q",
+    "passed": 239
+  },
+  "frontend": {
+    "production_build": "passed; final isolated output .next-prod-e2e-dec07r4",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact embedded",
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "production_browser": {
+    "collected": 100,
+    "passed": 95,
+    "skipped": 5,
+    "failed": 0,
+    "full_suite_build": ".next-prod-e2e-dec07r3",
+    "skips": "Configuration-gated cases",
+    "final_build_auth_hydration_regression": "1 passed on .next-prod-e2e-dec07r4"
+  },
+  "changes_verified": [
+    "Authenticated browser API reads use cache: no-store so report status and financial reads refresh.",
+    "The standalone test launcher serves the configured isolated build directory.",
+    "Horizontally scrollable sample tables display a visible keyboard focus outline.",
+    "Credit interview report generation, auth hydration, and mobile table keyboard access passed focused production checks."
+  ],
+  "contact_and_data": {
+    "test_contact": "Configured only in ignored local settings for pilot enquiry drafts.",
+    "email_sent": false,
+    "customer_data_used": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  },
+  "release_status": "Private, manually reviewed valuation pilot only. Independent owner/adviser acceptance, reviewer authority, approved service/privacy terms, secure hosted intake and delivery, retention/deletion, backup recovery, and hosted operations remain open."
+}

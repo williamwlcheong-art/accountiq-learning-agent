@@ -1,0 +1,64 @@
+{
+  "verification_id": "accountiq-current-code-source-to-report-2026-12-07-r2",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "checks": {
+    "net_cash_scenario_label": {
+      "command": "venv/bin/python -m pytest tests/test_financial_scenario.py -q",
+      "passed": 38,
+      "failed": 0,
+      "assertion": "A negative closing net debt / EBITDA ratio remains numerically negative and is labelled as net cash in the report appendix."
+    },
+    "complete_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1238,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": ["Starlette/httpx TestClient deprecation warning"]
+    },
+    "synthetic_upload_to_report_replay": {
+      "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261207-continuation-r6 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000",
+      "source_periods": ["FY2024", "FY2025", "FY2026"],
+      "expected_source_period_rows": 84,
+      "all_expected_source_rows_matched": true,
+      "resolved_source_conflicts": 6,
+      "scanned_fx_effects_nzd": {
+        "FY2024": 1250,
+        "FY2025": 1000,
+        "FY2026": 4000
+      },
+      "valuation_pdf_pages": 41,
+      "credit_pdf_pages": 26,
+      "valuation_content_html_pdf_audit": "passed",
+      "credit_html_pdf_audit": "passed",
+      "report_scenario_server_recomputed": true,
+      "unpaid_release_and_unreleased_download_blocked": true,
+      "synthetic_watermark_verified": true
+    },
+    "visual_pdf_review": {
+      "valuation_pages": [40, 41],
+      "credit_pages": [25, 26],
+      "reviewed_for": ["ratio label readability", "balance-check residual and tolerance", "warnings", "clipping", "overlap"],
+      "result": "The negative-net-debt label, balance-check residual and warnings were legible with no clipping or overlap."
+    }
+  },
+  "synthetic_model_case": {
+    "opening_balance_sheet_difference_nzd": 3000,
+    "base_year_one_balance_check_nzd": 3000,
+    "base_year_one_balance_tolerance_nzd": 4037.82,
+    "base_year_one_status": "within_review_tolerance",
+    "downside_year_one_balance_check_nzd": 3000,
+    "downside_year_one_balance_tolerance_nzd": 3859.18,
+    "downside_year_one_status": "within_review_tolerance",
+    "ratio_arithmetic_changed": false
+  },
+  "isolation_and_safety": {
+    "records": "fictional only",
+    "output_directory": "/private/tmp/accountiq-pilot-verification-20261207-continuation-r6",
+    "external_message_sent": false,
+    "payment_processed": false,
+    "customer_records_used": false,
+    "deployed": false
+  },
+  "limitations": "This verifies the declared synthetic source formats and scenario only. It does not establish accuracy on unseen business statements, independent owner/adviser usability, professional or lender acceptance, or hosted-production readiness."
+}

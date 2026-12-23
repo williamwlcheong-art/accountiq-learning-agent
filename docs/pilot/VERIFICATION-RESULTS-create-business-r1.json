@@ -1,0 +1,13 @@
+{
+  "scope": "Create an account-scoped business profile before financial statements are available",
+  "preview": "http://127.0.0.1:3582/",
+  "checks": {
+    "focused_backend": "6 passed, including concurrent creation and upload, duplicate names, account isolation and pilot gating",
+    "full_backend": "1920 passed, 3 skipped, 1 existing Starlette/httpx deprecation warning",
+    "focused_production_browser": "3 passed, including creation, later upload, empty state and accessibility",
+    "full_production_browser": "216 passed, 18 configuration-gated skips, against final backend",
+    "accessibility": "Desktop and 320px phone scans passed for creation and profile forms",
+    "typecheck_lint_build_contact_audit": "passed"
+  },
+  "limitations": "The preview uses temporary storage and fictional data. Independent owner/adviser acceptance and secure intake, hosting and commercial approvals remain outstanding. No email, payment or deployment was performed."
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-17",
+  "scope": "Financial scenario discovery from report selection",
+  "change": "The report selection screen links directly to the interactive scenario model and clarifies that the separate professional forecast report is planned.",
+  "verification": {
+    "real_ocr_browser_journey": "passed",
+    "shortcut_opens_model_and_moves_keyboard_focus": "passed",
+    "saved_model_resume_and_excel_export": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": "The browser journey uses fictional statements. The separate professional forecast report remains unavailable. Independent owner and adviser acceptance remains unverified."
+}

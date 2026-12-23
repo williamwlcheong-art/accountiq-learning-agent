@@ -1,0 +1,56 @@
+{
+  "id": "full-production-browser-r2",
+  "date": "2026-12-07",
+  "environment": "Standalone Next.js production build with FastAPI E2E backend",
+  "command": "ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_BACKEND_PORT=8882 PLAYWRIGHT_FRONTEND_PORT=3202 ACCOUNTIQ_E2E_DIST_DIR=.next PLAYWRIGHT_FRONTEND_COMMAND='npm run start' npx playwright test",
+  "result": {
+    "total": 100,
+    "passed": 95,
+    "skipped": 5,
+    "failed": 0
+  },
+  "coverage": [
+    "Owner and adviser workspaces",
+    "Statement extraction, source review and reconciliation",
+    "Historical balance-sheet and cash-flow analysis",
+    "Editable cash-flow and balance-sheet scenarios",
+    "Valuation and credit intake and report routes",
+    "Versioned sample report links",
+    "Accessibility, responsive marketing pages and mobile wizard"
+  ],
+  "skips": [
+    {
+      "test": "Password recovery accepts an emailed token",
+      "reason": "Fake SMTP and ACCOUNTIQ_E2E_PASSWORD_RESET were not enabled."
+    },
+    {
+      "test": "Private-pilot enquiry instructions fit desktop and mobile",
+      "reason": "No enquiry address was compiled into this production build."
+    },
+    {
+      "test": "Private-pilot sign-in routes to the enquiry proposal",
+      "reason": "ACCOUNTIQ_PILOT_MODE was false for the standard E2E run."
+    },
+    {
+      "test": "Closed checkout guides signed-in owners to the pilot proposal",
+      "reason": "This case requires its separate non-E2E mode."
+    },
+    {
+      "test": "Uploaded conflicting P&L captions are withheld and can be reviewed",
+      "reason": "ACCOUNTIQ_E2E_REAL_INGESTION was false; the suite used demo ingestion."
+    }
+  ],
+  "safety": {
+    "data": "Synthetic E2E data only",
+    "email_sent": false,
+    "payment_processed": false,
+    "customer_uploads_enabled": false,
+    "production_contact_approval": false,
+    "deployment_performed": false
+  },
+  "notes": [
+    "The suite ran on temporary isolated loopback ports 3202 and 8882.",
+    "Five tests skipped by explicit configuration gates; no browser test failed.",
+    "This verifies scripted flows, not independent owner/adviser acceptance or unseen-statement accuracy."
+  ]
+}

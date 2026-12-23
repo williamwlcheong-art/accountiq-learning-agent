@@ -1,0 +1,19 @@
+{
+  "scope": "Make valuation report comparison selections visible across filters and restrict selection to one business",
+  "backend": {
+    "focused": "3 passed",
+    "full": "1772 passed, 3 skipped, 1 Starlette/httpx deprecation warning",
+    "checks": ["History returns the account-owned business ID", "Comparison retains server-side ownership and same-business checks"]
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "production_account_suite": "17 passed",
+    "checks": ["Selection remains visible after filtering", "Different-business selection disabled", "Individual removal and clear selection work"]
+  },
+  "limitations": [
+    "Browser comparison data was mocked; backend comparison and account isolation were tested separately.",
+    "Local preview is for fictional data. Independent owner and adviser acceptance and hosted release controls remain unverified."
+  ]
+}

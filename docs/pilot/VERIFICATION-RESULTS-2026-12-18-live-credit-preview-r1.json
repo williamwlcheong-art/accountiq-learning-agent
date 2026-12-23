@@ -1,0 +1,14 @@
+{
+  "scope": "Fictional credit-paper walkthrough on the local usability sandbox",
+  "checks": {
+    "statement_ocr_and_review": "passed",
+    "base_downside_and_excel": "passed",
+    "saved_scenario_recovery": "passed",
+    "credit_intake": "passed",
+    "debt_scope": "Requested facility excluded, existing debt included, fictional reference retained",
+    "credit_html": "Scenario heading, downside figure and unverified debt-scope disclosure verified",
+    "credit_pdf": "HTTP 200 and PDF signature verified",
+    "mobile_overflow": "none at 390px"
+  },
+  "limitations": "Credit access was enabled by the local E2E test configuration. Credit papers remain outside the private valuation pilot offer. Automated fictional-data testing does not establish independent adviser acceptance or lender approval."
+}

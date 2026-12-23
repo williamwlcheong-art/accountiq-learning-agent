@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-16",
+  "scope": "Re-run the current fictional statement-to-valuation-and-credit report path",
+  "status": "passed",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-market-readiness-replay-20261216-r1 --include-scanned-fx-effect --verify-source-transcription --verify-financed-valuation --verify-valuation-working-capital --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-16 --valuation-industry 'Business & Consumer Services' --industry-rationale 'Fictional workshop case for formula verification.' --scenario-year-specific-funding --scenario-year-specific-operations --scenario-year-specific-repayments --scenario-year-specific-working-capital",
+  "data_boundary": {
+    "source_statements": "Entirely fictional PDFs",
+    "evidence_mode": true,
+    "demo_mode": false,
+    "live_payment": false,
+    "external_message_sent": false
+  },
+  "verification": {
+    "expected_source_period_rows_matched": 84,
+    "resolved_source_conflicts": 6,
+    "reviewed_source_transcription_correction_disclosed": true,
+    "scanned_cash_flow_fx_effect": {
+      "included": true,
+      "FY2024": 1250,
+      "FY2025": 1000,
+      "FY2026": 4000,
+      "cash_flow_reconciled": true
+    },
+    "balance_sheet_and_cash_flow_checks": "passed",
+    "financed_valuation": "WACC, forecast tax and funding basis tied and disclosed",
+    "valuation_working_capital": "source/date, forecast and sensitivity tied",
+    "year_specific_scenario_schedules": [
+      "funding",
+      "operations",
+      "repayments",
+      "gross operating working capital"
+    ],
+    "opening_balance_residual": {
+      "difference": 3000,
+      "status": "within_review_tolerance",
+      "visible_in_valuation_and_credit": true
+    },
+    "fixed_asset_da_limitation": {
+      "present_in_valuation_report_content": true,
+      "present_in_credit_report_content": true,
+      "present_in_valuation_html": true,
+      "present_in_credit_html": true
+    },
+    "visual_review": {
+      "valuation_pdf_page": 44,
+      "credit_pdf_page": 30,
+      "fixed_asset_da_limitation_visible_and_readable": true,
+      "layout_issue_observed": false,
+      "rendering": "Poppler at 100 dpi"
+    },
+    "terminal_growth_reinvestment": "matched schedule and valuation outputs",
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-16",
+    "valuation_artifact_audits": "content, HTML and PDF passed; 44 pages",
+    "credit_artifact_audits": "content, HTML and PDF passed; 30 pages",
+    "unpaid_release_gate_and_watermark": "verified"
+  },
+  "limitations": [
+    "This synthetic replay does not establish extraction or report accuracy on unseen SME statements.",
+    "Independent owner/adviser acceptance, reviewer authority, approved service and privacy terms, secure intake/delivery, and hosted operations/recovery remain open."
+  ]
+}

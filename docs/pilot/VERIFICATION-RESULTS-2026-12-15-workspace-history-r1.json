@@ -1,0 +1,34 @@
+{
+  "verification_id": "2026-12-15-workspace-history-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Account-scoped business history and adviser workspace navigation",
+  "changes": {
+    "workspace": [
+      "Search business names, sectors and countries, filter by activity, and sort by name or recent activity.",
+      "Recent activity accounts for statements, reports and saved applications.",
+      "Display operator review and payment status for the latest report."
+    ],
+    "history": [
+      "List owned statements with source links and report summaries for each business.",
+      "Page older reports using a descending ID cursor and support retry after a failed request.",
+      "Enforce account ownership and private-pilot operator access on the server."
+    ]
+  },
+  "tests": {
+    "backend": { "passed": 1362, "skipped": 1, "deprecation_warnings": 1 },
+    "production_browser": { "passed": 112, "configuration_gated_skips": 7 },
+    "separately_configured_gates": { "passed": 7 },
+    "additional_upload_history_browser_test": { "default": "passed", "local_extraction": "passed" },
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "preview_smoke": "Public pages 200, workspace redirects to login, unauthenticated history 401, backend health 200."
+  },
+  "limitations": [
+    "Browser search and pagination scenarios use controlled responses; backend tests verify actual account scoping and pagination, and a separate browser test uploads and opens a fictional PDF.",
+    "The local preview uses a disposable store and a local-only enquiry draft destination.",
+    "Independent owner/adviser acceptance, unseen-SME accuracy and commercial, privacy, reviewer and hosted-operation approvals remain unverified."
+  ],
+  "external_actions": { "email_sent": false, "payment_processed": false, "deployed": false }
+}

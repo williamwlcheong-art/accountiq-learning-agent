@@ -3,18 +3,22 @@ from __future__ import annotations
 
 import html
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import (
     BaseDocTemplate,
+    CondPageBreak,
     Frame,
     Flowable,
+    KeepInFrame,
     NextPageTemplate,
     PageBreak,
     PageTemplate,
@@ -43,7 +47,7 @@ FINANCIAL_TREND_VISUAL_SUBTITLE = (
     "Revenue and EBITDA trend from the uploaded-financials schedule."
 )
 SENSITIVITY_SPREAD_VISUAL_SUBTITLE = (
-    "Downside, base and upside adjusted enterprise value from AccountIQ's sensitivity analysis."
+    "Downside, base and upside indicated equity value after the marketability discount from AccountIQ's sensitivity analysis."
 )
 
 
@@ -114,9 +118,31 @@ def report_reference_code(report_id: int, report_type: str = "valuation_advisory
     return f"{prefix}-{number:06d}"
 
 
-def _running_header_label(company_name: str, report_label: str, max_chars: int = 82) -> str:
+def _running_header_label(
+    company_name: str,
+    report_label: str,
+    max_chars: int = 82,
+    *,
+    max_width: float | None = None,
+    font_name: str = "Helvetica",
+    font_size: float = 6.5,
+) -> str:
     """Return a compact repeated PDF page header label."""
     label = f"{_normalize_pdf_text(report_label)} | {_normalize_pdf_text(company_name)}".strip(" |")
+    if max_width is not None:
+        if stringWidth(label, font_name, font_size) <= max_width:
+            return label
+        suffix = "..."
+        content_width = max_width - stringWidth(suffix, font_name, font_size)
+        if content_width <= 0:
+            return ""
+        compact_label = ""
+        for character in label:
+            candidate = compact_label + character
+            if stringWidth(candidate, font_name, font_size) > content_width:
+                break
+            compact_label = candidate
+        return compact_label.rstrip() + suffix
     if len(label) <= max_chars:
         return label
     return label[: max_chars - 3].rstrip() + "..."
@@ -139,7 +165,12 @@ def valuation_basis_of_preparation(
         else "Public research and source trail"
     )
     purpose = valuation_purpose.strip() or "Not specified"
-    valuation_date = report_display_date(generated_at)
+    selected_valuation_date = (intake_answers or {}).get("valuation_date")
+    valuation_date = (
+        report_display_date(selected_valuation_date)
+        if selected_valuation_date
+        else report_generation_date(generated_at)
+    )
     prepared_for = company_name.strip() or "The business reviewed"
     prepared_report_label = report_label.strip() or "Indicative Valuation Report"
     reference = (
@@ -147,14 +178,90 @@ def valuation_basis_of_preparation(
         if report_id not in (None, "")
         else "Not assigned"
     )
+    if demo_mode:
+        preparer_name = "AccountIQ sample generator"
+        preparer_role = "Generated from fictional sample inputs for demonstration; no human or professional review."
+        report_channel = "Illustrative PDF sample; it does not represent a live or secure customer workspace."
+        report_narrative = (
+            f"This illustrative valuation sample shows the AccountIQ report format for {prepared_for} "
+            "using fictional business data. It demonstrates how a valuation range, evidence limitations "
+            "and model assumptions are presented; it is not a client result, sale-price indication or "
+            "professional valuation opinion."
+        )
+        relied_upon = (
+            "Fictional sample financial statements and business-context answers, simulated public research "
+            "and AccountIQ valuation calculations. No customer records are used."
+        )
+        management_input_title = "Five fictional business-context answers"
+        management_input_description = (
+            "Show how an actual engagement would capture purpose, owner or key-person dependency, "
+            "customer concentration, revenue predictability and revenue outlook."
+        )
+        preparation_basis = (
+            "This front-matter explains how fictional sample financial information, business-context "
+            "answers, simulated public research and AccountIQ valuation calculations are organized. "
+            "Technical assumptions such as discount rate, terminal growth and forecast horizon are "
+            "model-derived and disclosed rather than selected by management."
+        )
+        information_basis = (
+            "Fictional sample financial statements, fictional sample answers for business context, simulated public "
+            "research and AccountIQ valuation calculations. No customer records or engagement are represented."
+        )
+    else:
+        preparer_name = "AccountIQ"
+        preparer_role = (
+            "Indicative report preparation and evidence synthesis; operator review is required before "
+            "customer release. This is not a formal independent valuation opinion or professional sign-off."
+        )
+        report_channel = (
+            "Engagement delivery channel to be agreed; this draft does not represent a verified hosted service."
+        )
+        report_narrative = (
+            f"AccountIQ has prepared this indicative valuation report draft for {prepared_for} for the "
+            f"stated purpose: {purpose}. It presents source-linked calculations and assumptions for "
+            "discussion and operator review before release. It is not a formal independent valuation "
+            "opinion or professional sign-off."
+        )
+        relied_upon = (
+            "Uploaded financial statements, management-provided private responses, the earnings-adjustment "
+            "review, public-source research and AccountIQ valuation calculations. Management responses are "
+            "representations and are not independently verified by this report."
+        )
+        management_input_title = "Five management-provided private responses"
+        management_input_description = (
+            "Capture purpose, owner or key-person dependency, customer concentration, revenue predictability "
+            "and revenue outlook; responses remain management representations and unknown answers remain gaps."
+        )
+        preparation_basis = (
+            "This front-matter explains how the report draft draws on uploaded financial information, "
+            "management-provided responses, public-source evidence and AccountIQ valuation calculations. Technical "
+            "assumptions such as discount rate, terminal growth and forecast horizon are model-derived and "
+            "disclosed rather than selected by management."
+        )
+        information_basis = (
+            "Uploaded financial statements, management-provided private responses, the earnings-adjustment "
+            "review, public-source research and AccountIQ valuation calculations available at the valuation date. "
+            "Management responses are representations and are not independently verified by this report."
+        )
     evidence_rows = [
         [
             "Uploaded financial statements",
             "Used for historical revenue, profitability, balance sheet items, working capital, candidate normalisations and financial ratio analysis.",
         ],
         [
-            "Five management-confirmed private inputs",
-            "Used for purpose, owner or key-person dependency, customer concentration, revenue predictability and the realistic 12-24 month revenue outlook.",
+            management_input_title,
+            management_input_description,
+        ],
+        [
+            "Additional management interview",
+            (
+                "Fictional context is included only to demonstrate report structure; no real management "
+                "information is used."
+                if demo_mode
+                else "Records current trading, business commitments and report-specific support. Supplied answers "
+                     "remain management representations; missing information and outstanding review requirements "
+                     "are shown in the report."
+            ),
         ],
         [
             "Earnings-adjustment review",
@@ -165,7 +272,10 @@ def valuation_basis_of_preparation(
             "Used only to match the correct business and guide research. They are not required from management and are treated as source hints until corroborated.",
         ],
     ]
-    management_input_rows = _valuation_management_input_rows(intake_answers)
+    management_input_rows = _valuation_management_input_rows(
+        intake_answers,
+        demo_mode=demo_mode,
+    )
     research_hint_summary = _valuation_research_hint_summary(intake_answers)
     if research_hint_summary:
         evidence_rows.append(
@@ -198,37 +308,25 @@ def valuation_basis_of_preparation(
     return {
         "report_letter": {
             "title": "Report letter",
-            "narrative": (
-                f"AccountIQ has prepared this indicative valuation report for {prepared_for} "
-                f"as a professional valuation report pack for {prepared_report_label}. It is intended to "
-                "give the reader a clear valuation range, the evidence relied upon, the key "
-                "limitations and the management-confirmed assumptions without requiring the "
-                "owner to complete a long technical valuation questionnaire."
-            ),
+            "narrative": report_narrative,
             "table": {
                 "headers": ["Letter item", "Report position"],
                 "rows": [
                     ["Prepared for", prepared_for],
-                    ["Prepared by", "AccountIQ valuation team"],
-                    ["Preparer role", "Valuation report preparation and evidence synthesis"],
+                    ["Prepared by", preparer_name],
+                    ["Preparer role", preparer_role],
                     ["Organisation", "AccountIQ"],
-                    ["Report channel", "Secure AccountIQ workspace and downloadable PDF"],
+                    ["Report channel", report_channel],
                     ["Report type", prepared_report_label],
                     ["Reference", reference],
                     ["Purpose and reliance", purpose],
-                    ["Information relied upon", "Uploaded financial statements, five management-confirmed private inputs, the earnings-adjustment review, public-source research and AccountIQ valuation calculations."],
+                    ["Information relied upon", relied_upon],
                     ["Work performed", "AccountIQ prepared DCF, discount-rate, sensitivity, multiples and enterprise-to-equity schedules and used those outputs to draft the valuation narrative."],
                     ["Important limitation", "This is an indicative valuation report only and is not an audit or assurance engagement, legal advice, tax advice, a fairness opinion or a buyer-specific synergy assessment."],
                 ],
             },
         },
-        "narrative": (
-            "This front-matter explains how AccountIQ prepared the indicative valuation from "
-            "uploaded financial information, management-confirmed private inputs, public research and "
-            "AccountIQ valuation calculations. Technical assumptions such as discount rate, "
-            "terminal growth and forecast horizon are derived and disclosed rather than selected "
-            "by management, so the reader can see what each conclusion relies on."
-        ),
+        "narrative": preparation_basis,
         "scope_table": {
             "headers": ["Scope item", "Value"],
             "rows": [
@@ -244,7 +342,7 @@ def valuation_basis_of_preparation(
                 ],
                 [
                     "Information basis",
-                    "Prepared from uploaded financial statements, the five management-confirmed private inputs, the earnings-adjustment review, public-source research and AccountIQ valuation calculations available at the valuation date.",
+                    information_basis,
                 ],
                 [
                     "Scope exclusions",
@@ -263,8 +361,12 @@ def valuation_basis_of_preparation(
     }
 
 
-def _valuation_management_input_rows(intake_answers: dict | None) -> list[list[str]]:
-    """Return front-matter rows showing how the five private answers affect the report."""
+def _valuation_management_input_rows(
+    intake_answers: dict | None,
+    *,
+    demo_mode: bool = False,
+) -> list[list[str]]:
+    """Return front-matter rows while distinguishing fictional and supplied answers."""
     if not isinstance(intake_answers, dict):
         return []
 
@@ -276,8 +378,14 @@ def _valuation_management_input_rows(intake_answers: dict | None) -> list[list[s
         rows.append(
             [
                 f"Management input - {label}",
-                "Management-confirmed private input",
-                f"{report_answer_label(field_name, str(raw_value))}. {treatment}",
+                "Fictional sample" if demo_mode else "Management response",
+                (
+                    f"{report_answer_label(field_name, str(raw_value))}. Fictional sample only; not a real "
+                    f"management representation. {treatment}"
+                    if demo_mode
+                    else f"{report_answer_label(field_name, str(raw_value))}. Management representation; "
+                         f"review against supporting evidence where material. {treatment}"
+                ),
             ]
         )
     return rows
@@ -369,6 +477,25 @@ def report_display_date(value: object) -> str:
     except ValueError:
         return text
     return f"{parsed.day} {_MONTH_NAMES[parsed.month - 1]} {parsed.year}"
+
+
+def report_generation_date(value: object) -> str:
+    """Display UTC report timestamps in the application's New Zealand timezone."""
+    text = _normalize_pdf_text(value).strip()
+    if not text:
+        return "Prepared date"
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return report_display_date(text)
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return text
+    if parsed.tzinfo is None:
+        # SQLite datetime('now') and the generation worker both store UTC as
+        # naive timestamps, so interpret those values consistently.
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    local = parsed.astimezone(ZoneInfo("Pacific/Auckland"))
+    return report_display_date(local.date().isoformat())
 
 
 def _inline_markup(text: str) -> str:
@@ -471,6 +598,75 @@ def _right_aligned_pdf_columns(headers: list, rows: list[list], column_count: in
     return right_aligned
 
 
+def split_historical_cash_flow_display_tables(table_data: dict) -> list[tuple[str, dict]]:
+    """Split a wide historical cash-flow schedule into readable display tables.
+
+    The persisted report schedule remains unchanged. This view helper separates
+    cash movements from conversion/reconciliation diagnostics so narrow PDF
+    columns do not fragment financial labels or status text.
+    """
+    headers = table_data.get("headers") if isinstance(table_data, dict) else None
+    rows = table_data.get("rows") if isinstance(table_data, dict) else None
+    if not isinstance(headers, list) or not isinstance(rows, list):
+        return [("Historical cash-flow statement analysis", table_data)]
+
+    header_indexes = {
+        str(header).strip().casefold(): index
+        for index, header in enumerate(headers)
+    }
+    period_index = header_indexes.get("source period")
+    movement_headers = (
+        ("Operating cash flow", "Operating CF"),
+        ("Investing cash flow", "Investing CF"),
+        ("Financing cash flow", "Financing CF"),
+        ("Exchange-rate effect on cash", "FX effect"),
+        ("Net change in cash", "Net change"),
+    )
+    movement_indexes = [
+        (header_indexes[source.casefold()], display)
+        for source, display in movement_headers
+        if source.casefold() in header_indexes
+    ]
+    diagnostic_headers = (
+        ("Operating CF / net profit", "Operating CF / net profit"),
+        ("Cash-flow check", "Cash-flow check"),
+    )
+    diagnostic_indexes = [
+        (header_indexes[source.casefold()], display)
+        for source, display in diagnostic_headers
+        if source.casefold() in header_indexes
+    ]
+
+    # Leave compact, unavailable, or unfamiliar tables alone. Only split when
+    # both sides can be represented without dropping any source columns.
+    expected_indexes = {index for index, _ in movement_indexes + diagnostic_indexes}
+    expected_indexes.add(period_index) if period_index is not None else None
+    if (
+        len(headers) < 6
+        or period_index is None
+        or not movement_indexes
+        or not diagnostic_indexes
+        or expected_indexes != set(range(len(headers)))
+    ):
+        return [("Historical cash-flow statement analysis", table_data)]
+
+    def project(indexes: list[tuple[int, str]]) -> dict:
+        selected = [(period_index, "Source period"), *indexes]
+        return {
+            "headers": [label for _index, label in selected],
+            "rows": [
+                [row[index] if index < len(row) else "" for index, _label in selected]
+                for row in rows
+                if isinstance(row, list)
+            ],
+        }
+
+    return [
+        ("Historical cash-flow statement analysis", project(movement_indexes)),
+        ("Cash-conversion and reconciliation checks", project(diagnostic_indexes)),
+    ]
+
+
 def _report_table(table_data: dict, available_width: float, styles: dict) -> Table | None:
     headers = table_data.get("headers", []) or []
     rows = table_data.get("rows", []) or []
@@ -493,7 +689,65 @@ def _report_table(table_data: dict, available_width: float, styles: dict) -> Tab
     horizontal_padding = 5 if compact_table else 7
     vertical_padding = 4.5 if compact_table else 7
 
-    if column_count == 5:
+    normalised_headers = tuple(_normalize_pdf_text(value).strip().casefold() for value in headers)
+    if normalised_headers == ("case", "forecast period", "lowest month-end cash", "month", "first shortfall", "year-end cash"):
+        col_widths = [available_width * fraction for fraction in (0.10, 0.22, 0.22, 0.09, 0.17, 0.20)]
+    elif normalised_headers == ("constraint", "gross screening limit", "basis", "binding", "caveat"):
+        # The credit-capacity table has short numeric/binding columns and a
+        # longer caveat. Give its debt heading enough room to wrap at the
+        # space, while preserving width for the explanatory caveat.
+        col_widths = [
+            available_width * 0.20,
+            available_width * 0.22,
+            available_width * 0.18,
+            available_width * 0.11,
+            available_width * 0.29,
+        ]
+    elif normalised_headers == ("period", "revenue", "ebitda", "net profit", "ebitda margin"):
+        # Keep full-dollar values in the five-column trend table on one line;
+        # the generic five-column layout gives revenue only 11% of the page.
+        col_widths = [
+            available_width * 0.22,
+            available_width * 0.195,
+            available_width * 0.195,
+            available_width * 0.195,
+            available_width * 0.195,
+        ]
+    elif normalised_headers == (
+        "source period", "operating cf", "investing cf", "financing cf", "net change"
+    ):
+        # Historical cash movements contain long dollar values in each of the
+        # four numeric columns. Give them equal width instead of squeezing the
+        # first amount and leaving excess space in the final column.
+        col_widths = [
+            available_width * 0.22,
+            available_width * 0.195,
+            available_width * 0.195,
+            available_width * 0.195,
+            available_width * 0.195,
+        ]
+    elif normalised_headers == (
+        "source period", "operating cf", "investing cf", "financing cf", "fx effect", "net change"
+    ):
+        col_widths = [
+            available_width * 0.20,
+            available_width * 0.16,
+            available_width * 0.16,
+            available_width * 0.16,
+            available_width * 0.16,
+            available_width * 0.16,
+        ]
+    elif normalised_headers == ("forecast period", "measure", "base case", "downside case"):
+        # The scenario sensitivity table has long measure labels and compact
+        # financial values. Give the label room to scan without squeezing the
+        # two numeric comparison columns.
+        col_widths = [
+            available_width * 0.25,
+            available_width * 0.32,
+            available_width * 0.215,
+            available_width * 0.215,
+        ]
+    elif column_count == 5:
         col_widths = [
             available_width * 0.27,
             available_width * 0.11,
@@ -574,6 +828,8 @@ def _cover_valuation_snapshot(sections: dict) -> tuple[list[str], list[tuple[str
         priority_terms = (
             "enterprise value",
             "net debt",
+            "net cash",
+            "marketability discount",
             "equity value",
             "indicative equity",
         )
@@ -589,6 +845,38 @@ def _cover_valuation_snapshot(sections: dict) -> tuple[list[str], list[tuple[str
                 snapshot_rows.append((label, values))
 
         if scenario_headers and snapshot_rows:
+            final_equity = next(
+                (
+                    item for item in snapshot_rows
+                    if "equity value after marketability discount" in item[0].lower()
+                    or "equity value after marketability" in item[0].lower()
+                    or "indicative equity value" in item[0].lower()
+                ),
+                None,
+            )
+            if final_equity:
+                enterprise_row = next((
+                    item for item in snapshot_rows
+                    if "enterprise value" in item[0].lower()
+                    and "before marketability" in item[0].lower()
+                ), None)
+                debt_row = next((
+                    item for item in snapshot_rows
+                    if ("net debt" in item[0].lower() or "net cash" in item[0].lower())
+                ), None)
+                discount_row = next((
+                    item for item in snapshot_rows
+                    if item[0].strip().lower() == "marketability discount"
+                ), None)
+                selected = []
+                if enterprise_row:
+                    selected.append(("Enterprise value", enterprise_row[1]))
+                if debt_row:
+                    selected.append((debt_row[0], debt_row[1]))
+                if discount_row:
+                    selected.append(("Marketability discount", discount_row[1]))
+                selected.append(("Indicative equity value", final_equity[1]))
+                return scenario_headers, selected
             return scenario_headers, snapshot_rows[:3]
     return None
 
@@ -632,8 +920,8 @@ def executive_valuation_highlights(sections: dict) -> list[tuple[str, str, str]]
         return _normalize_pdf_text(row[index]).strip()
 
     enterprise_row = find_row("enterprise", "value")
-    equity_row = find_row("equity", "value")
-    net_debt_row = find_row("net", "debt")
+    equity_row = find_row("equity", "value", "after", "marketability") or find_row("indicative", "equity", "value")
+    net_debt_row = find_row("net", "debt") or find_row("net", "cash")
 
     highlights: list[tuple[str, str, str]] = []
     enterprise_low = cell(enterprise_row, low_index)
@@ -644,7 +932,7 @@ def executive_valuation_highlights(sections: dict) -> list[tuple[str, str, str]]
             (
                 "Enterprise value range",
                 f"{enterprise_low} - {enterprise_high}",
-                "Primary DCF valuation range after the private-company illiquidity adjustment.",
+                "Primary DCF operating-business value before the equity marketability adjustment.",
             )
         )
     if enterprise_mid:
@@ -661,14 +949,14 @@ def executive_valuation_highlights(sections: dict) -> list[tuple[str, str, str]]
             (
                 "Midpoint equity value",
                 equity_mid,
-                "Central shareholder-value indication after the enterprise-to-equity bridge.",
+                "Central shareholder-value indication after debt, cash, surplus assets and marketability adjustment.",
             )
         )
     net_debt_mid = cell(net_debt_row, mid_index)
     if net_debt_mid:
         highlights.append(
             (
-                "Net debt adjustment",
+                "Net cash adjustment" if net_debt_row and "cash" in str(net_debt_row[0]).lower() else "Net debt adjustment",
                 net_debt_mid,
                 "Bridge item applied consistently across the valuation scenarios.",
             )
@@ -694,9 +982,10 @@ def valuation_range_visual(sections: dict) -> tuple[str, list[dict[str, object]]
             "Operating-business value before the net-debt bridge.",
         ),
         (
-            "Indicative equity value",
-            _find_table_row(table, "equity", "value"),
-            "Shareholder-value range after debt, cash and surplus assets.",
+            "Equity after marketability discount",
+            _find_table_row(table, "equity", "value", "after", "marketability")
+            or _find_table_row(table, "indicative", "equity", "value"),
+            "Shareholder-value range after the equity bridge.",
         ),
     ]
 
@@ -736,21 +1025,38 @@ def equity_bridge_visual(sections: dict) -> tuple[str, dict[str, object]] | None
         return None
 
     enterprise_label = _table_cell(_find_table_row(table, "midpoint", "enterprise", "value"), 1)
-    net_debt_row = _find_table_row(table, "less", "net", "debt") or _find_table_row(table, "net", "debt")
+    net_debt_row = (
+        _find_table_row(table, "less", "net", "debt")
+        or _find_table_row(table, "add", "net", "cash")
+        or _find_table_row(table, "net", "debt")
+        or _find_table_row(table, "net", "cash")
+    )
     net_debt_label = _table_cell(net_debt_row, 1)
     surplus_label = _table_cell(_find_table_row(table, "surplus", "assets"), 1)
-    equity_label = _table_cell(_find_table_row(table, "midpoint", "equity", "value"), 1)
+    equity_before_label = _table_cell(_find_table_row(table, "equity", "value", "before", "marketability"), 1)
+    marketability_discount_label = _table_cell(_find_exact_table_row(table, "Marketability discount"), 1)
+    equity_label = _table_cell(_find_table_row(table, "equity", "value", "after", "marketability"), 1)
 
     enterprise_value = _money_value(enterprise_label)
     net_debt_value = _money_value(net_debt_label)
     surplus_value = _money_value(surplus_label)
+    equity_before_value = _money_value(equity_before_label)
+    marketability_discount_value = _money_value(marketability_discount_label)
     equity_value = _money_value(equity_label)
-    if enterprise_value is None or net_debt_value is None or equity_value is None:
+    if enterprise_value is None or net_debt_value is None or equity_before_value is None or equity_value is None:
         return None
 
     if surplus_value is None:
         surplus_value = 0.0
         surplus_label = "$0"
+
+    bridge_is_net_cash = net_debt_value > 0
+    bridge_label = "Add net cash" if bridge_is_net_cash else "Less net debt"
+    bridge_note = (
+        "Cash exceeds interest-bearing debt by this amount, increasing the value attributable to shareholders."
+        if bridge_is_net_cash
+        else "Interest-bearing debt less available cash."
+    )
 
     return (
         "Enterprise-to-equity visual",
@@ -759,11 +1065,19 @@ def equity_bridge_visual(sections: dict) -> tuple[str, dict[str, object]] | None
             "enterprise_value": enterprise_value,
             "net_debt_label": net_debt_label,
             "net_debt_value": net_debt_value,
+            "bridge_label": bridge_label,
+            "bridge_operator": "+" if bridge_is_net_cash else "-",
+            "bridge_amount_label": _money_cell(abs(net_debt_value)),
+            "bridge_note": bridge_note,
             "surplus_label": surplus_label,
             "surplus_value": surplus_value,
+            "equity_before_label": equity_before_label,
+            "equity_before_value": equity_before_value,
+            "marketability_discount_label": marketability_discount_label or "$0",
+            "marketability_discount_value": marketability_discount_value or 0.0,
             "equity_label": equity_label,
             "equity_value": equity_value,
-            "note": "Shows how operating-business value converts to shareholder value using existing balance-sheet inputs.",
+            "note": "Shows the enterprise-to-equity bridge from operating-business value to shareholder value using balance-sheet inputs for interest-bearing debt, available cash and surplus assets, then applies the marketability discount to positive equity.",
         },
     )
 
@@ -828,26 +1142,36 @@ def dcf_value_build_visual(sections: dict) -> tuple[str, dict[str, object]] | No
 
     scenario_indexes = _scenario_column_indexes(table)
     mid_index = scenario_indexes.get("mid", 2)
-    ev_before_label = _table_cell(
-        _find_table_row(table, "enterprise", "value", "before", "illiquidity"),
+    enterprise_value_label = _table_cell(_find_table_row(table, "enterprise", "value"), mid_index)
+    bridge_row = (
+        _find_table_row(table, "less", "net", "debt")
+        or _find_table_row(table, "add", "net", "cash")
+        or _find_table_row(table, "net", "debt")
+        or _find_table_row(table, "net", "cash")
+    )
+    net_debt_label = _table_cell(bridge_row, mid_index)
+    net_debt_value = _money_value(net_debt_label)
+    bridge_is_net_cash = (net_debt_value or 0.0) > 0
+    surplus_assets_label = _table_cell(_find_table_row(table, "add", "surplus", "assets"), mid_index)
+    equity_before_label = _table_cell(_find_table_row(table, "equity", "value", "before", "marketability"), mid_index)
+    marketability_discount_label = _table_cell(_find_table_row(table, "marketability", "discount", "amount"), mid_index)
+    equity_after_label = _table_cell(
+        _find_table_row(table, "indicated", "equity", "value", "after", "marketability"),
         mid_index,
     )
-    adjusted_ev_label = _table_cell(_find_table_row(table, "adjusted", "enterprise", "value"), mid_index)
-    ev_before_value = _money_value(ev_before_label)
-    adjusted_ev_value = _money_value(adjusted_ev_label)
+    enterprise_value = _money_value(enterprise_value_label)
     discounted_fcff_row = _find_table_row(cash_flow_schedule, "discounted", "free", "cash", "flow")
     explicit_fcff_values = [
         value
         for cell in (discounted_fcff_row or [])[1:]
         if (value := _money_value(cell)) is not None
     ]
-    if ev_before_value is None or adjusted_ev_value is None or not explicit_fcff_values:
+    if enterprise_value is None or not explicit_fcff_values:
         return None
 
     explicit_fcff_value = sum(explicit_fcff_values)
-    terminal_value = ev_before_value - explicit_fcff_value
-    illiquidity_discount_value = ev_before_value - adjusted_ev_value
-    if terminal_value < 0 or illiquidity_discount_value < 0:
+    terminal_value = enterprise_value - explicit_fcff_value
+    if terminal_value < 0:
         return None
 
     return (
@@ -857,13 +1181,22 @@ def dcf_value_build_visual(sections: dict) -> tuple[str, dict[str, object]] | No
             "explicit_fcff_value": explicit_fcff_value,
             "terminal_value_label": _money_cell(terminal_value),
             "terminal_value": terminal_value,
-            "ev_before_illiquidity_label": ev_before_label,
-            "ev_before_illiquidity_value": ev_before_value,
-            "illiquidity_discount_label": _money_cell(illiquidity_discount_value),
-            "illiquidity_discount_value": illiquidity_discount_value,
-            "adjusted_ev_label": adjusted_ev_label,
-            "adjusted_ev_value": adjusted_ev_value,
-            "note": "Shows how the mid-case discounted cash flows and terminal value convert to adjusted enterprise value.",
+            "enterprise_value_label": enterprise_value_label,
+            "enterprise_value": enterprise_value,
+            "net_debt_label": net_debt_label or "$0",
+            "bridge_label": "Add net cash" if bridge_is_net_cash else "Less net debt",
+            "bridge_operator": "+" if bridge_is_net_cash else "-",
+            "bridge_amount_label": _money_cell(abs(net_debt_value or 0.0)),
+            "bridge_note": (
+                "Cash exceeds interest-bearing debt, adding to shareholder value."
+                if bridge_is_net_cash
+                else "Interest-bearing debt less cash reduces shareholder value."
+            ),
+            "surplus_assets_label": surplus_assets_label or "$0",
+            "equity_before_label": equity_before_label,
+            "marketability_discount_label": marketability_discount_label or "$0",
+            "equity_after_label": equity_after_label,
+            "note": "Shows discounted cash flows building enterprise value before the equity bridge, then applies debt, cash and surplus assets to show equity before the marketability discount and final indicated equity.",
         },
     )
 
@@ -878,9 +1211,36 @@ def wacc_build_visual(sections: dict) -> tuple[str, dict[str, object]] | None:
     mid_index = scenario_indexes.get("mid", 2)
     risk_free_label = _table_cell(_find_table_row(table, "risk-free", "rate"), mid_index)
     erp_label = _table_cell(_find_table_row(table, "equity", "risk", "premium"), mid_index)
-    beta_label = _table_cell(_find_table_row(table, "industry", "total", "beta"), mid_index)
-    wacc_label = _table_cell(_find_table_row(table, "wacc"), mid_index)
-    illiquidity_label = _table_cell(_find_table_row(table, "illiquidity", "discount"), mid_index)
+    beta_row = (
+        _find_table_row(table, "total", "unlevered", "beta")
+        or _find_table_row(table, "industry", "total", "beta")
+        or _find_table_row(table, "industry", "beta")
+    )
+    beta_label = _table_cell(beta_row, mid_index)
+    rate_row = _find_table_row(table, "unlevered", "required", "return") or _find_table_row(table, "wacc")
+    wacc_label = _table_cell(rate_row, mid_index)
+    weight_row = _find_table_row(table, "equity / debt weights")
+    illiquidity_label = _table_cell(
+        _find_table_row(table, "marketability", "discount", "rate")
+        or _find_table_row(table, "illiquidity", "discount"),
+        mid_index,
+    )
+    if weight_row and _table_cell(weight_row, mid_index) != "100.0% / 0.0%":
+        equity_cost = _table_cell(_find_table_row(table, "cost of equity"), mid_index)
+        debt_cost = _table_cell(_find_table_row(table, "pre-tax cost of debt"), mid_index)
+        tax = _table_cell(_find_table_row(table, "tax rate used"), mid_index)
+        weighted_equity = _table_cell(_find_table_row(table, "weighted cost of equity"), mid_index)
+        weighted_debt = _table_cell(_find_table_row(table, "weighted after-tax cost of debt"), mid_index)
+        if not all((equity_cost, debt_cost, tax, wacc_label, weighted_equity, weighted_debt)):
+            return None
+        return "Discount rate build visual", {
+            "financed": True, "equity_cost_label": equity_cost, "debt_cost_label": debt_cost,
+            "tax_label": tax, "weights_label": _table_cell(weight_row, mid_index),
+            "weighted_equity_label": weighted_equity, "weighted_debt_label": weighted_debt,
+            "rate_label": "Mid WACC", "wacc_label": wacc_label, "illiquidity_label": illiquidity_label,
+            "erp_label": erp_label, "beta_label": beta_label,
+            "note": "The mid-case discount rate build weights documented inputs at target market values. The marketability discount is separate. Displayed inputs are rounded.",
+        }
 
     risk_free_value = _money_value(risk_free_label)
     erp_value = _money_value(erp_label)
@@ -894,7 +1254,7 @@ def wacc_build_visual(sections: dict) -> tuple[str, dict[str, object]] | None:
         return None
 
     return (
-        "WACC build visual",
+        "Discount rate build visual",
         {
             "risk_free_label": risk_free_label,
             "risk_free_value": risk_free_value,
@@ -904,17 +1264,18 @@ def wacc_build_visual(sections: dict) -> tuple[str, dict[str, object]] | None:
             "beta_value": beta_value,
             "beta_adjusted_premium_label": f"{beta_adjusted_premium_value:.1f}%",
             "beta_adjusted_premium_value": beta_adjusted_premium_value,
+            "rate_label": "Mid unlevered return" if "unlevered" in str(rate_row).lower() else "Mid WACC",
             "wacc_label": wacc_label,
             "wacc_value": wacc_value,
             "illiquidity_label": illiquidity_label,
-            "note": "Shows the mid-case discount-rate build from public market inputs before the separate illiquidity discount.",
+            "note": "Shows the mid-case discount-rate build from the documented inputs before the separate marketability discount applied to positive equity.",
             "premium_note": f"Derived from {beta_label} total beta and {erp_label} equity risk premium.",
         },
     )
 
 
 def implied_multiple_reconciliation(sections: dict) -> tuple[str, dict[str, object]] | None:
-    """Return DCF-implied multiples versus the researched market cross-check range."""
+    """Return DCF-implied multiples versus the selected EV/EBITDA cross-check range."""
     multiples_table = _section_table(sections, "multiples_crosscheck")
     valuation_table = _section_table(sections, "valuation_summary")
     dcf_table = _section_table(sections, "dcf_analysis")
@@ -942,62 +1303,47 @@ def implied_multiple_reconciliation(sections: dict) -> tuple[str, dict[str, obje
     if normalised_ebitda in (None, 0) or market_low is None or market_high is None:
         return None
 
-    pre_values: list[float] = []
-    post_values: list[float] = []
-    pre_mid_value: float | None = None
-    post_mid_value: float | None = None
-
+    enterprise_values: list[float] = []
+    midpoint_enterprise_value: float | None = None
     if valuation_table is not None:
         enterprise_value_index = _column_index_by_terms(valuation_table, "enterprise", default=2)
-        adjusted_ev_index = _column_index_by_terms(valuation_table, "adjusted", default=3)
         dcf_rows = [
             _find_table_row(valuation_table, "dcf", "high"),
             _find_table_row(valuation_table, "dcf", "mid"),
             _find_table_row(valuation_table, "dcf", "low"),
         ]
-        for row in dcf_rows:
-            pre_value = _money_value(_table_cell(row, enterprise_value_index))
-            post_value = _money_value(_table_cell(row, adjusted_ev_index))
-            if pre_value is not None:
-                pre_values.append(pre_value)
-            if post_value is not None:
-                post_values.append(post_value)
-        dcf_mid_row = _find_table_row(valuation_table, "dcf", "mid")
-        pre_mid_value = _money_value(_table_cell(dcf_mid_row, enterprise_value_index))
-        post_mid_value = _money_value(_table_cell(dcf_mid_row, adjusted_ev_index))
+        enterprise_values = [
+            value
+            for row in dcf_rows
+            if (value := _money_value(_table_cell(row, enterprise_value_index))) is not None
+        ]
+        midpoint_enterprise_value = _money_value(
+            _table_cell(_find_table_row(valuation_table, "dcf", "mid"), enterprise_value_index)
+        )
 
-    if dcf_table is not None and (not pre_values or not post_values):
+    if not enterprise_values and dcf_table is not None:
         scenario_indexes = _scenario_column_indexes(dcf_table)
         high_index = scenario_indexes.get("high", 1)
         mid_index = scenario_indexes.get("mid", 2)
         low_index = scenario_indexes.get("low", 3)
-        pre_row = _find_table_row(dcf_table, "enterprise", "value", "before", "illiquidity")
-        post_row = _find_table_row(dcf_table, "adjusted", "enterprise", "value")
-        pre_values = [
+        ev_row = _find_table_row(dcf_table, "enterprise", "value")
+        enterprise_values = [
             value
             for index in (high_index, mid_index, low_index)
-            if (value := _money_value(_table_cell(pre_row, index))) is not None
+            if (value := _money_value(_table_cell(ev_row, index))) is not None
         ]
-        post_values = [
-            value
-            for index in (high_index, mid_index, low_index)
-            if (value := _money_value(_table_cell(post_row, index))) is not None
-        ]
-        pre_mid_value = _money_value(_table_cell(pre_row, mid_index))
-        post_mid_value = _money_value(_table_cell(post_row, mid_index))
+        midpoint_enterprise_value = _money_value(_table_cell(ev_row, mid_index))
 
-    if not pre_values or not post_values or pre_mid_value is None or post_mid_value is None:
+    if not enterprise_values or midpoint_enterprise_value is None:
         return None
 
-    pre_multiples = [value / normalised_ebitda for value in pre_values]
-    post_multiples = [value / normalised_ebitda for value in post_values]
-    pre_mid_multiple = pre_mid_value / normalised_ebitda
-    post_mid_multiple = post_mid_value / normalised_ebitda
+    dcf_multiples = [value / normalised_ebitda for value in enterprise_values]
+    dcf_mid_multiple = midpoint_enterprise_value / normalised_ebitda
     gap_label = ""
     if market_mid is not None:
-        gap = post_mid_multiple - market_mid
+        gap = dcf_mid_multiple - market_mid
         if abs(gap) >= 0.05:
-            gap_label = f"{_multiple_cell(abs(gap))} {'above' if gap > 0 else 'below'} market midpoint"
+            gap_label = f"{_multiple_cell(abs(gap))} {'above' if gap > 0 else 'below'} cross-check midpoint"
 
     return (
         "Implied multiple reconciliation",
@@ -1005,12 +1351,10 @@ def implied_multiple_reconciliation(sections: dict) -> tuple[str, dict[str, obje
             "normalised_ebitda_label": normalised_ebitda_label,
             "market_range_label": f"{_multiple_cell(min(market_low, market_high))} - {_multiple_cell(max(market_low, market_high))}",
             "market_mid_label": market_mid_label,
-            "dcf_pre_range_label": f"{_multiple_cell(min(pre_multiples))} - {_multiple_cell(max(pre_multiples))}",
-            "dcf_pre_mid_label": _multiple_cell(pre_mid_multiple),
-            "dcf_post_range_label": f"{_multiple_cell(min(post_multiples))} - {_multiple_cell(max(post_multiples))}",
-            "dcf_post_mid_label": _multiple_cell(post_mid_multiple),
+            "dcf_range_label": f"{_multiple_cell(min(dcf_multiples))} - {_multiple_cell(max(dcf_multiples))}",
+            "dcf_mid_label": _multiple_cell(dcf_mid_multiple),
             "midpoint_gap_label": gap_label,
-            "note": "Compares the primary DCF output with the researched EV/EBITDA cross-check range.",
+            "note": "Compares the primary DCF output with the selected EV/EBITDA cross-check range.",
         },
     )
 
@@ -1024,7 +1368,7 @@ def valuation_method_selection(sections: dict) -> tuple[str, list[dict[str, str]
 
     dcf_range_label = ""
     if valuation_table is not None:
-        adjusted_ev_index = _column_index_by_terms(valuation_table, "adjusted", default=3)
+        enterprise_value_index = _column_index_by_terms(valuation_table, "enterprise", default=2)
         dcf_values = [
             value
             for row in (
@@ -1032,13 +1376,13 @@ def valuation_method_selection(sections: dict) -> tuple[str, list[dict[str, str]
                 _find_table_row(valuation_table, "dcf", "mid"),
                 _find_table_row(valuation_table, "dcf", "low"),
             )
-            if (value := _money_value(_table_cell(row, adjusted_ev_index))) is not None
+            if (value := _money_value(_table_cell(row, enterprise_value_index))) is not None
         ]
         if dcf_values:
             dcf_range_label = f"{_money_cell(min(dcf_values))} - {_money_cell(max(dcf_values))}"
     if not dcf_range_label and dcf_table is not None:
         scenario_indexes = _scenario_column_indexes(dcf_table)
-        adjusted_ev_row = _find_table_row(dcf_table, "adjusted", "enterprise", "value")
+        enterprise_value_row = _find_table_row(dcf_table, "enterprise", "value")
         dcf_values = [
             value
             for index in (
@@ -1046,7 +1390,7 @@ def valuation_method_selection(sections: dict) -> tuple[str, list[dict[str, str]
                 scenario_indexes.get("mid", 2),
                 scenario_indexes.get("low", 3),
             )
-            if (value := _money_value(_table_cell(adjusted_ev_row, index))) is not None
+            if (value := _money_value(_table_cell(enterprise_value_row, index))) is not None
         ]
         if dcf_values:
             dcf_range_label = f"{_money_cell(min(dcf_values))} - {_money_cell(max(dcf_values))}"
@@ -1058,7 +1402,7 @@ def valuation_method_selection(sections: dict) -> tuple[str, list[dict[str, str]
     market_range_label = f"{low_multiple} - {high_multiple}" if low_multiple and high_multiple else ""
 
     midpoint_equity_value = _table_cell(
-        _find_table_row(balance_sheet_table, "midpoint", "equity", "value"),
+        _find_table_row(balance_sheet_table, "midpoint", "equity", "value", "after", "marketability"),
         1,
     )
 
@@ -1068,7 +1412,7 @@ def valuation_method_selection(sections: dict) -> tuple[str, list[dict[str, str]
             "role": "Adopted as primary",
             "rationale": "Best matches a going-concern SME where value is driven by expected maintainable free cash flow.",
             "report_treatment": (
-                f"Primary adjusted enterprise-value range: {dcf_range_label}."
+                f"Primary enterprise-value range before the marketability adjustment: {dcf_range_label}."
                 if dcf_range_label
                 else "Primary valuation range is calculated from the DCF schedules."
             ),
@@ -1076,11 +1420,11 @@ def valuation_method_selection(sections: dict) -> tuple[str, list[dict[str, str]
         {
             "approach": "Market approach - EV/EBITDA",
             "role": "Reasonableness cross-check",
-            "rationale": "Useful for market orientation, but not applied mechanically because public and transaction evidence differs in scale, liquidity, growth and participant-specific context.",
+            "rationale": "Provides an EV/EBITDA reasonableness check. Public and transaction evidence can differ in scale, liquidity, growth and participant-specific context; when suitable evidence is unavailable, the selected range remains an explicit model assumption.",
             "report_treatment": (
-                f"Cross-check range: {market_range_label} EV/EBITDA."
+                f"Selected EV/EBITDA cross-check range: {market_range_label}."
                 if market_range_label
-                else "Market evidence is retained as a qualitative reasonableness cross-check."
+                else "No selected EV/EBITDA range is available for a multiple cross-check."
             ),
         },
         {
@@ -1175,7 +1519,7 @@ def sensitivity_spread_visual(sections: dict) -> tuple[str, list[dict[str, objec
         "Sensitivity spread visual",
         [
             {
-                "label": "Adjusted enterprise value sensitivity",
+                "label": "Indicated equity value sensitivity after marketability discount",
                 "low_label": downside_label,
                 "mid_label": base_label,
                 "high_label": upside_label,
@@ -1312,6 +1656,13 @@ def _last_data_cell(row: list | None) -> str:
     return ""
 
 
+def _data_range(first: str, last: str) -> str:
+    """Format a period range without repeating one identical or unavailable value."""
+    if not first or not last:
+        return ""
+    return first if first == last else f"{first} to {last}"
+
+
 def _latest_actual_cell(table: dict | None, row: list | None) -> str:
     """Return the latest value under a header labelled Actual, or the last row value."""
     headers = table.get("headers") if isinstance(table, dict) else None
@@ -1413,6 +1764,14 @@ def _column_index_by_terms(table: dict | None, *terms: str, default: int = 1) ->
     return default
 
 
+def _market_multiple_evidence_missing(sections: dict) -> bool:
+    evidence = str(sections.get("comparable_evidence") or {}).lower()
+    return any(marker in evidence for marker in (
+        "no comparable transaction evidence", "no independent comparable", "not independently corroborated",
+        "no commercial transaction", "model convention only",
+    ))
+
+
 def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, list[tuple[str, str, str]]] | None:
     """Return compact interpretation panels sourced from computed valuation tables."""
     if section_key == "business_overview":
@@ -1468,6 +1827,7 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
             marker in support_text
             for marker in ("ev/ebitda", "benchmark", "market multiple", "sector", "comparable")
         )
+        market_benchmark_supported = market_benchmark_supported and not _market_multiple_evidence_missing(sections)
         public_profile_supported = any(
             marker in support_text
             for marker in ("company public-profile", "public-profile", "companies office", "public claims")
@@ -1476,6 +1836,7 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
             marker in support_text
             for marker in ("not directly comparable", "broad", "larger", "more liquid", "limitation")
         )
+        comparability_caveat = comparability_caveat or _market_multiple_evidence_missing(sections)
         rows = [
             (
                 "Public sources retained",
@@ -1518,7 +1879,7 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         wacc_table = _section_table(sections, "wacc_assumptions")
         multiples_table = _section_table(sections, "multiples_crosscheck")
         balance_sheet_table = _section_table(sections, "balance_sheet_summary")
-        wacc_row = _find_table_row(wacc_table, "wacc")
+        wacc_row = _find_table_row(wacc_table, "unlevered", "required", "return") or _find_table_row(wacc_table, "wacc")
         wacc_indexes = _scenario_column_indexes(wacc_table)
         low_discount_rate = _table_cell(wacc_row, wacc_indexes.get("high", 1))
         high_discount_rate = _table_cell(wacc_row, wacc_indexes.get("low", 3))
@@ -1543,16 +1904,16 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                     if low_discount_rate and high_discount_rate
                     else ""
                 ),
-                "High, midpoint and low WACC scenarios create the valuation range.",
+                "High, midpoint and low discount-rate scenarios create the valuation range.",
             ),
             (
-                "Market cross-check",
+                "Selected multiple cross-check",
                 (
                     f"{low_multiple} - {high_multiple} EV/EBITDA"
                     if low_multiple and high_multiple
                     else ""
                 ),
-                "Researched market multiples are used as a reasonableness check.",
+                "The selected EV/EBITDA range is used as a reasonableness check; its evidence basis is stated in the report.",
             ),
             (
                 "Equity bridge",
@@ -1608,59 +1969,53 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         rows = [
             (
                 "Revenue bridge",
-                f"{revenue_first} to {revenue_last}" if revenue_first and revenue_last else "",
+                _data_range(revenue_first, revenue_last),
                 "Top-line progression across the historical and forecast period shown in the report.",
             ),
             (
                 "Direct-cost bridge",
                 (
-                    f"{direct_cost_first} to {direct_cost_last}"
-                    if direct_cost_first and direct_cost_last
-                    else ""
+                    _data_range(direct_cost_first, direct_cost_last)
                 ),
                 "Shows the cost-of-sales deduction used to move from revenue to gross profit.",
             ),
             (
                 "Gross profit bridge",
                 (
-                    f"{gross_profit_first} to {gross_profit_last}"
-                    if gross_profit_first and gross_profit_last
-                    else ""
+                    _data_range(gross_profit_first, gross_profit_last)
                 ),
                 "Shows the trading margin available before overheads and other operating expenses.",
             ),
             (
                 "Operating expense bridge",
                 (
-                    f"{operating_expense_first} to {operating_expense_last}"
-                    if operating_expense_first and operating_expense_last
-                    else ""
+                    _data_range(operating_expense_first, operating_expense_last)
                 ),
                 "Shows the overhead deduction used to reconcile gross profit to EBITDA.",
             ),
             (
                 "Wages and salaries",
-                f"{wages_first} to {wages_last}" if wages_first and wages_last else "",
-                "Highlights the main people-cost component inside operating expenses.",
+                _data_range(wages_first, wages_last),
+                "Shows the people-cost line from the source accounts; it may sit in direct costs or overheads.",
             ),
             (
                 "Rent and occupancy",
-                f"{rent_first} to {rent_last}" if rent_first and rent_last else "",
+                _data_range(rent_first, rent_last),
                 "Highlights the main premises or occupancy cost inside operating expenses.",
             ),
             (
                 "Other operating expenses",
-                f"{other_opex_first} to {other_opex_last}" if other_opex_first and other_opex_last else "",
+                _data_range(other_opex_first, other_opex_last),
                 "Residual or other material overheads shown so EBITDA is easier to trace.",
             ),
             (
                 "EBITDA bridge",
-                f"{ebitda_first} to {ebitda_last}" if ebitda_first and ebitda_last else "",
+                _data_range(ebitda_first, ebitda_last),
                 "Operating earnings progression before the normalisation schedule is applied.",
             ),
             (
                 "EBITDA margin bridge",
-                f"{margin_first} to {margin_last}" if margin_first and margin_last else "",
+                _data_range(margin_first, margin_last),
                 "Shows whether operating leverage is improving, stable or weakening across the period.",
             ),
             (
@@ -1741,17 +2096,17 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         rows = [
             (
                 "Confirmed adjustments",
-                str(len(adjustment_rows)) if adjustment_rows else "",
+                str(len(adjustment_rows)),
                 "Management-reviewed normalisation items included in the maintainable earnings bridge.",
             ),
             (
                 "Net EBITDA adjustment",
-                _money_cell(net_adjustment) if adjustment_rows else "",
+                _money_cell(net_adjustment),
                 "Net add-back or deduction applied before the valuation earnings base.",
             ),
             (
                 "Largest adjustment",
-                f"{largest_adjustment[0]} - {_money_cell(largest_adjustment[1])}" if largest_adjustment else "",
+                f"{largest_adjustment[0]} - {_money_cell(largest_adjustment[1])}" if largest_adjustment else "None - $0",
                 "Largest individual normalisation item for adviser or management review.",
             ),
             (
@@ -1772,8 +2127,8 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         stock = _table_cell(_find_exact_table_row(table, "Inventory / stock"), 1)
         fixed_assets = _table_cell(_find_exact_table_row(table, "Fixed assets (net)"), 1)
         accounts_payable = _table_cell(_find_exact_table_row(table, "Accounts payable / trade creditors"), 1)
-        short_term_loans = _table_cell(_find_exact_table_row(table, "Short-term loans / current borrowings"), 1)
-        long_term_loans = _table_cell(_find_exact_table_row(table, "Long-term loans / borrowings"), 1)
+        short_term_loans = _table_cell(_find_exact_table_row(table, "Current debt / borrowings"), 1)
+        long_term_loans = _table_cell(_find_exact_table_row(table, "Non-current debt / borrowings"), 1)
         total_assets = _table_cell(_find_exact_table_row(table, "Total assets"), 1)
         total_liabilities = _table_cell(_find_exact_table_row(table, "Total liabilities"), 1)
         net_assets = _table_cell(
@@ -1783,10 +2138,23 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         )
         ntoa = _table_cell(_find_exact_table_row(table, "Net tangible operating assets (NTOA)"), 1)
         enterprise_mid = _table_cell(_find_table_row(table, "midpoint", "enterprise", "value"), 1)
-        less_net_debt = _table_cell(_find_table_row(table, "less", "net", "debt"), 1)
-        if not less_net_debt:
-            less_net_debt = _table_cell(_find_table_row(table, "net", "debt"), 1)
-        equity_mid = _table_cell(_find_table_row(table, "midpoint", "equity", "value"), 1)
+        bridge_row = (
+            _find_table_row(table, "less", "net", "debt")
+            or _find_table_row(table, "add", "net", "cash")
+            or _find_table_row(table, "net", "debt")
+            or _find_table_row(table, "net", "cash")
+        )
+        bridge_value = _table_cell(bridge_row, 1)
+        bridge_is_net_cash = "net cash" in _normalize_pdf_text(bridge_row[0]).casefold() if bridge_row else False
+        equity_before_mid = _table_cell(
+            _find_table_row(table, "midpoint", "equity", "value", "before", "marketability"),
+            1,
+        )
+        marketability_discount = _table_cell(_find_exact_table_row(table, "Marketability discount"), 1)
+        equity_mid = _table_cell(
+            _find_table_row(table, "midpoint", "equity", "value", "after", "marketability"),
+            1,
+        )
         rows = [
             (
                 "Operating asset detail",
@@ -1803,13 +2171,13 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 "Shows the main operating payable deducted in the NTOA position.",
             ),
             (
-                "Loan detail",
+                "Debt detail",
                 (
-                    f"{short_term_loans} current loans and {long_term_loans} long-term loans"
+                    f"{short_term_loans} current debt and {long_term_loans} non-current debt"
                     if short_term_loans and long_term_loans
                     else ""
                 ),
-                "Shows borrowings separately from operating assets and liabilities.",
+                "Shows classified debt separately from operating assets and liabilities; amounts may include lease liabilities where source captions are grouped.",
             ),
             (
                 "NTOA position",
@@ -1845,14 +2213,28 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 "Operating-business value before the debt, cash and surplus-asset bridge.",
             ),
             (
-                "Net debt bridge",
-                less_net_debt,
-                "Debt exceeds cash by this amount, reducing the value attributable to shareholders.",
+                "Net cash bridge" if bridge_is_net_cash else "Net debt bridge",
+                bridge_value,
+                (
+                    "Cash exceeds interest-bearing debt by this amount, increasing the value attributable to shareholders."
+                    if bridge_is_net_cash
+                    else "Interest-bearing debt exceeds available cash by this amount, reducing the value attributable to shareholders."
+                ),
+            ),
+            (
+                "Equity value before marketability discount",
+                equity_before_mid,
+                "Shareholder equity after debt, cash and surplus assets, before the marketability adjustment.",
+            ),
+            (
+                "Marketability discount",
+                marketability_discount,
+                "Applied after the enterprise-to-equity bridge to positive equity value.",
             ),
             (
                 "Midpoint equity value",
                 equity_mid,
-                "Central shareholder-value indication after the bridge from enterprise value.",
+                "Central shareholder-value indication after the bridge and marketability discount.",
             ),
         ]
         rows = [row for row in rows if row[1]]
@@ -1902,6 +2284,11 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 or "management input" in source
             )
         )
+        fictional_input_count = sum(
+            1
+            for source in source_cells
+            if "fictional sample answer" in source or "fictional answer" in source
+        )
         model_count = sum(
             1
             for source in source_cells
@@ -1933,9 +2320,13 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 "Assumptions supported by public market, inflation or discount-rate evidence.",
             ),
             (
-                "Management-confirmed inputs",
-                str(management_input_count) if management_input_count else "",
-                "Management-supplied private inputs used for business-specific assumptions.",
+                "Fictional sample answers" if fictional_input_count else "Management-confirmed inputs",
+                str(fictional_input_count or management_input_count) if (fictional_input_count or management_input_count) else "",
+                (
+                    "Invented examples; no real owner or management confirmation is represented."
+                    if fictional_input_count
+                    else "Management-supplied private inputs used for business-specific assumptions."
+                ),
             ),
             (
                 "Technical model inputs",
@@ -1949,8 +2340,8 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
 
     if section_key == "wacc_assumptions":
         table = _section_table(sections, section_key)
-        wacc_row = _find_table_row(table, "wacc")
-        illiquidity_row = _find_table_row(table, "illiquidity", "discount")
+        wacc_row = _find_table_row(table, "unlevered", "required", "return") or _find_table_row(table, "wacc")
+        illiquidity_row = _find_table_row(table, "marketability", "discount", "rate") or _find_table_row(table, "illiquidity", "discount")
         scenario_indexes = _scenario_column_indexes(table)
         high_wacc = _table_cell(wacc_row, scenario_indexes.get("high", 1))
         mid_wacc = _table_cell(wacc_row, scenario_indexes.get("mid", 2))
@@ -1960,7 +2351,7 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
             (
                 "High valuation discount rate",
                 high_wacc,
-                "Lower WACC means forecast cash flows are discounted less heavily, producing the upper valuation case.",
+                "A lower discount rate means forecast cash flows are discounted less heavily, producing the upper valuation case.",
             ),
             (
                 "Mid valuation discount rate",
@@ -1970,10 +2361,10 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
             (
                 "Low valuation discount rate",
                 low_wacc,
-                "Higher WACC reflects more risk and produces the lower valuation case.",
+                "A higher discount rate reflects more risk and produces the lower valuation case.",
             ),
             (
-                "Illiquidity discount",
+                "Marketability discount rate",
                 illiquidity_mid,
                 "Private-company marketability discount shown explicitly rather than hidden in the conclusion.",
             ),
@@ -1999,14 +2390,14 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         high_value = _table_cell(enterprise_value_row, high_index)
         rows = [
             (
-                "Market multiple range",
+                "Selected EV/EBITDA cross-check range",
                 f"{low_multiple} - {high_multiple}" if low_multiple and high_multiple else "",
-                "Indicative EV/EBITDA range from researched comparable evidence.",
+                "The basis for this selected multiple range is described in this section.",
             ),
             (
                 "Maintainable EBITDA applied",
                 mid_earnings,
-                "Earnings base used consistently across the market cross-check.",
+                "Earnings base used consistently across the selected multiple cross-check.",
             ),
             (
                 "Implied enterprise value range",
@@ -2014,14 +2405,14 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 "Reasonableness range used to cross-check, not replace, the primary DCF conclusion.",
             ),
             (
-                "Midpoint market indication",
+                "Midpoint cross-check indication",
                 mid_value,
-                "Central market-multiple indication before the enterprise-to-equity bridge.",
+                "Central selected-multiple indication before the enterprise-to-equity bridge.",
             ),
         ]
         rows = [row for row in rows if row[1]]
         if rows:
-            return "How the market cross-check is used", rows
+            return "How the selected multiple cross-check is used", rows
 
     if section_key == "dcf_analysis":
         table = _section_table(sections, section_key)
@@ -2030,26 +2421,36 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         high_index = scenario_indexes.get("high", 1)
         mid_index = scenario_indexes.get("mid", 2)
         low_index = scenario_indexes.get("low", 3)
-        adjusted_enterprise_row = _find_table_row(table, "adjusted", "enterprise", "value")
+        enterprise_value_row = _find_table_row(table, "enterprise", "value")
+        equity_after_row = _find_table_row(table, "indicated", "equity", "value", "after", "marketability")
         revenue_row = _find_table_row(cash_flow_schedule, "revenue")
         fcff_row = _find_table_row(cash_flow_schedule, "free", "cash", "flow", "firm")
-        high_value = _table_cell(adjusted_enterprise_row, high_index)
-        mid_value = _table_cell(adjusted_enterprise_row, mid_index)
-        low_value = _table_cell(adjusted_enterprise_row, low_index)
-        revenue_year_1 = _table_cell(revenue_row, 1)
-        revenue_year_5 = _table_cell(revenue_row, 5)
-        fcff_year_1 = _table_cell(fcff_row, 1)
-        fcff_year_5 = _table_cell(fcff_row, 5)
+        high_value = _table_cell(enterprise_value_row, high_index)
+        mid_value = _table_cell(enterprise_value_row, mid_index)
+        low_value = _table_cell(enterprise_value_row, low_index)
+        def money_at(row, index):
+            value = _money_value(_table_cell(row, index))
+            return _money_cell(value) if value is not None else ""
+
+        revenue_year_1 = money_at(revenue_row, 1)
+        revenue_year_5 = money_at(revenue_row, 5)
+        fcff_year_1 = money_at(fcff_row, 1)
+        fcff_year_5 = money_at(fcff_row, 5)
         rows = [
             (
-                "Adjusted enterprise value range",
+                "DCF enterprise value range",
                 f"{low_value} - {high_value}" if low_value and high_value else "",
-                "DCF valuation range after the private-company illiquidity adjustment.",
+                "Operating-business value before debt, cash and the equity marketability adjustment.",
             ),
             (
-                "Midpoint adjusted enterprise value",
+                "Midpoint enterprise value",
                 mid_value,
-                "Central DCF indication before the enterprise-to-equity bridge.",
+                "Central DCF operating-business indication before the enterprise-to-equity bridge.",
+            ),
+            (
+                "Midpoint equity value",
+                _table_cell(equity_after_row, mid_index),
+                "Shareholder equity after the net-debt bridge and marketability discount.",
             ),
             (
                 "Revenue forecast bridge",
@@ -2070,8 +2471,13 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         table = _section_table(sections, section_key)
         if table is None:
             return None
-        adjusted_ev_index = _column_index_by_terms(table, "adjusted", default=3)
-        equity_value_index = _column_index_by_terms(table, "equity", default=4)
+        enterprise_value_index = _column_index_by_terms(table, "enterprise", default=2)
+        equity_value_index = _column_index_by_terms(
+            table,
+            "indicated",
+            "equity",
+            default=max(0, len(table.get("headers") or []) - 1),
+        )
         dcf_high_row = _find_table_row(table, "dcf", "high")
         dcf_mid_row = _find_table_row(table, "dcf", "mid")
         dcf_low_row = _find_table_row(table, "dcf", "low")
@@ -2079,16 +2485,16 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
         multiples_mid_row = _find_table_row(table, "multiples", "mid")
         multiples_high_row = _find_table_row(table, "multiples", "high")
 
-        dcf_low_adjusted_ev = _table_cell(dcf_low_row, adjusted_ev_index)
-        dcf_high_adjusted_ev = _table_cell(dcf_high_row, adjusted_ev_index)
-        dcf_mid_adjusted_ev = _table_cell(dcf_mid_row, adjusted_ev_index)
+        dcf_low_enterprise_value = _table_cell(dcf_low_row, enterprise_value_index)
+        dcf_high_enterprise_value = _table_cell(dcf_high_row, enterprise_value_index)
+        dcf_mid_enterprise_value = _table_cell(dcf_mid_row, enterprise_value_index)
         dcf_mid_equity_value = _table_cell(dcf_mid_row, equity_value_index)
         multiples_low_equity_value = _table_cell(multiples_low_row, equity_value_index)
         multiples_high_equity_value = _table_cell(multiples_high_row, equity_value_index)
-        multiples_mid_adjusted_ev = _table_cell(multiples_mid_row, adjusted_ev_index)
+        multiples_mid_enterprise_value = _table_cell(multiples_mid_row, enterprise_value_index)
 
-        dcf_mid_value = _money_value(dcf_mid_adjusted_ev)
-        multiples_mid_value = _money_value(multiples_mid_adjusted_ev)
+        dcf_mid_value = _money_value(dcf_mid_enterprise_value)
+        multiples_mid_value = _money_value(multiples_mid_enterprise_value)
         midpoint_gap = ""
         if dcf_mid_value is not None and multiples_mid_value is not None:
             gap = dcf_mid_value - multiples_mid_value
@@ -2099,30 +2505,32 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
             (
                 "Primary DCF range",
                 (
-                    f"{dcf_low_adjusted_ev} - {dcf_high_adjusted_ev}"
-                    if dcf_low_adjusted_ev and dcf_high_adjusted_ev
+                    f"{dcf_low_enterprise_value} - {dcf_high_enterprise_value}"
+                    if dcf_low_enterprise_value and dcf_high_enterprise_value
                     else ""
                 ),
-                "Primary enterprise-value range after the private-company illiquidity adjustment.",
+                "Primary DCF enterprise-value range before the equity marketability adjustment.",
             ),
             (
                 "Midpoint equity value",
                 dcf_mid_equity_value,
-                "Central shareholder-value indication after the net-debt bridge.",
+                "Central shareholder-value indication after the net-debt bridge and marketability discount.",
             ),
             (
-                "Market cross-check range",
+                "Selected multiple cross-check range",
                 (
                     f"{multiples_low_equity_value} - {multiples_high_equity_value}"
                     if multiples_low_equity_value and multiples_high_equity_value
                     else ""
                 ),
-                "Market multiples provide an independent reasonableness check, not the selected conclusion.",
+                "The multiple range is an uncorroborated model assumption, not independent market evidence."
+                if _market_multiple_evidence_missing(sections)
+                else "The selected range provides an independent reasonableness check, not the selected conclusion.",
             ),
             (
                 "DCF vs multiple midpoint",
                 midpoint_gap,
-                "Shows where the primary DCF midpoint sits relative to the market cross-check midpoint.",
+                "Shows where the primary DCF midpoint sits relative to the selected multiple cross-check midpoint.",
             ),
         ]
         rows = [row for row in rows if row[1]]
@@ -2171,9 +2579,9 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 "Midpoint case using the base growth assumption and mid WACC scenario.",
             ),
             (
-                "Quantified EV span",
+                "Quantified equity span",
                 f"{downside_value} - {upside_value}" if downside_value and upside_value else "",
-                "Full adjusted enterprise-value span across the WACC and growth matrix.",
+                "Full indicated equity-value span after the marketability discount across WACC and growth cases.",
             ),
             (
                 "Growth cases tested",
@@ -2201,6 +2609,7 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
             marker in support_text
             for marker in ("ev/ebitda", "ebitda benchmark", "market multiple", "multiple")
         )
+        market_multiple_supported = market_multiple_supported and not _market_multiple_evidence_missing(sections)
         comparability_caveat = any(
             marker in support_text
             for marker in (
@@ -2211,6 +2620,7 @@ def valuation_reader_guidance(sections: dict, section_key: str) -> tuple[str, li
                 "corroboration",
             )
         )
+        comparability_caveat = comparability_caveat or _market_multiple_evidence_missing(sections)
         rows = [
             (
                 "Evidence rows",
@@ -2554,6 +2964,7 @@ def _cover_report_brief_table(
     report_id: int,
     report_type: str = "valuation_advisory",
     generated_at: str = "",
+    intake_answers: dict | None = None,
     valuation_purpose: str = "",
     demo_mode: bool = False,
     available_width: float,
@@ -2561,7 +2972,12 @@ def _cover_report_brief_table(
 ) -> Table:
     """Return a compact professional front-cover details panel."""
     purpose = _normalize_pdf_text(valuation_purpose).strip() or "Not specified"
-    report_date = report_display_date(generated_at)
+    selected_valuation_date = (intake_answers or {}).get("valuation_date")
+    report_date = report_display_date(
+        selected_valuation_date
+        if report_type == "valuation_advisory" and selected_valuation_date
+        else report_generation_date(generated_at)
+    )
     if report_type == "bank_credit_paper":
         reliance = (
             "Demo credit paper only - not for reliance."
@@ -2873,7 +3289,7 @@ def _normalised_ebitda_bridge_visual_flowable(
                 card(
                     "Normalised EBITDA",
                     row["normalised_ebitda_label"],
-                    "Maintainable earnings base carried into DCF and market-multiple checks.",
+                    "Maintainable earnings base carried into DCF and the selected multiple cross-check.",
                 ),
             ],
             [
@@ -2964,11 +3380,11 @@ def _equity_bridge_visual_flowable(
                     row["enterprise_label"],
                     "Operating-business value before debt, cash and surplus assets.",
                 ),
-                Paragraph("-", styles["highlight_value"]),
+                Paragraph(row["bridge_operator"], styles["highlight_value"]),
                 card(
-                    "Less net debt",
-                    row["net_debt_label"],
-                    "Interest-bearing debt less available cash.",
+                    row["bridge_label"],
+                    row["bridge_amount_label"],
+                    row["bridge_note"],
                 ),
                 Paragraph("+", styles["highlight_value"]),
                 card(
@@ -2978,9 +3394,9 @@ def _equity_bridge_visual_flowable(
                 ),
                 Paragraph("=", styles["highlight_value"]),
                 card(
-                    "Midpoint equity value",
-                    row["equity_label"],
-                    "Indicative shareholder value after the balance-sheet bridge.",
+                    "Equity before marketability discount",
+                    row["equity_before_label"],
+                    "Shareholder equity after the balance-sheet bridge.",
                 ),
             ]
         ],
@@ -3009,11 +3425,36 @@ def _equity_bridge_visual_flowable(
         ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
     ]))
 
+    marketability_table = Table(
+        [[
+            card("Equity before marketability discount", row["equity_before_label"], "After the net-debt and surplus-asset bridge."),
+            Paragraph("-", styles["highlight_value"]),
+            card("Marketability discount", row["marketability_discount_label"], "Applied to positive equity value."),
+            Paragraph("=", styles["highlight_value"]),
+            card("Indicated equity value", row["equity_label"], "Equity value after the marketability adjustment."),
+        ]],
+        colWidths=[inner_width * 0.30, inner_width * 0.05, inner_width * 0.25, inner_width * 0.05, inner_width * 0.35],
+        hAlign="LEFT",
+    )
+    marketability_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FBFF")),
+        ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#BFDBFE")),
+        ("INNERGRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#D7DEE8")),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("ALIGN", (1, 0), (1, 0), "CENTER"),
+        ("ALIGN", (3, 0), (3, 0), "CENTER"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+        ("TOPPADDING", (0, 0), (-1, -1), 7),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+    ]))
+
     wrapper = Table(
         [
             [Paragraph(html.escape(title), styles["subheading"])],
             [Paragraph(html.escape(_normalize_pdf_text(row["note"])), styles["highlight_note"])],
             [bridge_table],
+            [marketability_table],
         ],
         colWidths=[available_width],
         hAlign="LEFT",
@@ -3047,22 +3488,14 @@ def _dcf_value_build_visual_flowable(
             Paragraph(html.escape(_normalize_pdf_text(note)), styles["highlight_note"]),
         ]
 
-    def equation_row(
-        left: list[Paragraph],
-        operator_1: str,
-        middle: list[Paragraph],
-        operator_2: str,
-        right: list[Paragraph],
-    ) -> Table:
+    def equation_row(items: list[list[Paragraph] | str]) -> Table:
+        card_count = sum(not isinstance(item, str) for item in items)
+        operator_count = len(items) - card_count
+        operator_width = 0.045 if operator_count == 3 else 0.06
+        card_width = (1.0 - operator_width * operator_count) / card_count
         table = Table(
-            [[left, Paragraph(operator_1, styles["highlight_value"]), middle, Paragraph(operator_2, styles["highlight_value"]), right]],
-            colWidths=[
-                inner_width * 0.29,
-                inner_width * 0.055,
-                inner_width * 0.29,
-                inner_width * 0.055,
-                inner_width * 0.31,
-            ],
+            [[item if not isinstance(item, str) else Paragraph(item, styles["highlight_value"]) for item in items]],
+            colWidths=[inner_width * (operator_width if isinstance(item, str) else card_width) for item in items],
             hAlign="LEFT",
         )
         table.setStyle(TableStyle([
@@ -3070,8 +3503,7 @@ def _dcf_value_build_visual_flowable(
             ("BOX", (0, 0), (-1, -1), 0.45, colors.HexColor("#BFDBFE")),
             ("INNERGRID", (0, 0), (-1, -1), 0.25, colors.HexColor("#D7DEE8")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("ALIGN", (1, 0), (1, 0), "CENTER"),
-            ("ALIGN", (3, 0), (3, 0), "CENTER"),
+            ("ALIGN", (0, 0), (-1, 0), "CENTER"),
             ("LEFTPADDING", (0, 0), (-1, -1), 7),
             ("RIGHTPADDING", (0, 0), (-1, -1), 7),
             ("TOPPADDING", (0, 0), (-1, -1), 7),
@@ -3079,7 +3511,7 @@ def _dcf_value_build_visual_flowable(
         ]))
         return table
 
-    row_one = equation_row(
+    row_one = equation_row([
         card(
             "PV explicit FCFF",
             row["explicit_fcff_label"],
@@ -3093,30 +3525,55 @@ def _dcf_value_build_visual_flowable(
         ),
         "=",
         card(
-            "EV before illiquidity",
-            row["ev_before_illiquidity_label"],
-            "Mid-case DCF enterprise value before the private-company discount.",
+            "Enterprise value",
+            row["enterprise_value_label"],
+            "Mid-case DCF enterprise value before the equity bridge.",
         ),
-    )
-    row_two = equation_row(
+    ])
+    row_two = equation_row([
         card(
-            "EV before illiquidity",
-            row["ev_before_illiquidity_label"],
-            "Starting point for the marketability adjustment.",
+            "Enterprise value",
+            row["enterprise_value_label"],
+            "DCF operating-business value before the equity bridge.",
         ),
-        "-",
+        row["bridge_operator"],
         card(
-            "Illiquidity discount",
-            row["illiquidity_discount_label"],
-            "Explicit private-company marketability adjustment.",
+            row["bridge_label"],
+            row["bridge_amount_label"],
+            row["bridge_note"],
+        ),
+        "+",
+        card(
+            "Surplus assets",
+            row["surplus_assets_label"],
+            "Non-operating assets added to shareholder value.",
         ),
         "=",
         card(
-            "Adjusted enterprise value",
-            row["adjusted_ev_label"],
-            "Mid-case operating-business value used in the valuation summary.",
+            "Equity before marketability discount",
+            row["equity_before_label"],
+            "Enterprise value bridged for net debt and surplus assets.",
         ),
-    )
+    ])
+    row_three = equation_row([
+        card(
+            "Equity before marketability discount",
+            row["equity_before_label"],
+            "Shareholder equity after the enterprise-to-equity bridge.",
+        ),
+        "-",
+        card(
+            "Marketability discount",
+            row["marketability_discount_label"],
+            "Applied to positive equity after the debt and surplus-asset bridge.",
+        ),
+        "=",
+        card(
+            "Indicated equity value",
+            row["equity_after_label"],
+            "Equity value after the private-company marketability adjustment.",
+        ),
+    ])
 
     wrapper = Table(
         [
@@ -3124,6 +3581,7 @@ def _dcf_value_build_visual_flowable(
             [Paragraph(html.escape(_normalize_pdf_text(row["note"])), styles["highlight_note"])],
             [row_one],
             [row_two],
+            [row_three],
         ],
         colWidths=[available_width],
         hAlign="LEFT",
@@ -3157,8 +3615,27 @@ def _wacc_build_visual_flowable(
             Paragraph(html.escape(_normalize_pdf_text(note)), styles["highlight_note"]),
         ]
 
-    build_table = Table(
-        [
+    if row.get("financed"):
+        build_rows = [
+            [
+                card("Weighted cost of equity", row["weighted_equity_label"],
+                     f"Cost of equity {row['equity_cost_label']} × target equity weight."),
+                Paragraph("+", styles["highlight_value"]),
+                card("Weighted after-tax debt cost", row["weighted_debt_label"],
+                     f"Pre-tax cost {row['debt_cost_label']}, reduced by {row['tax_label']} tax, then weighted."),
+                Paragraph("=", styles["highlight_value"]),
+                card("Mid WACC", row["wacc_label"], f"Discount rate applied to mid-case forecast cash flows. Target equity / debt {row['weights_label']}."),
+            ],
+            [
+                card("Marketability discount", row.get("illiquidity_label", ""), "Separate adjustment to positive equity."),
+                "",
+                card("Source inputs", f"ERP {row['erp_label']} / beta {row['beta_label']}", "Source evidence and model assumptions are distinguished in the discount-rate section."),
+                "",
+                card("Technical inputs", "Derived", "The selected beta, return formula and scenario assumptions are disclosed below."),
+            ],
+        ]
+    else:
+        build_rows = [
             [
                 card(
                     "Risk-free rate",
@@ -3173,14 +3650,14 @@ def _wacc_build_visual_flowable(
                 ),
                 Paragraph("=", styles["highlight_value"]),
                 card(
-                    "Mid WACC",
+                    row.get("rate_label", "Mid WACC"),
                     row["wacc_label"],
                     "Discount rate applied to the mid-case forecast cash flows.",
                 ),
             ],
             [
                 card(
-                    "Illiquidity discount",
+            "Marketability discount rate",
                     row.get("illiquidity_label", ""),
                     "Separate private-company marketability adjustment applied after DCF value.",
                 ),
@@ -3188,16 +3665,18 @@ def _wacc_build_visual_flowable(
                 card(
                     "Source inputs",
                     f"ERP {row['erp_label']} / beta {row['beta_label']}",
-                    "Public research inputs are disclosed as part of the valuation evidence trail.",
+                    "Source evidence and model assumptions are distinguished in the discount-rate section.",
                 ),
                 "",
                 card(
                     "Technical inputs",
                     "Derived",
-                    "WACC, beta and equity-risk-premium assumptions are derived and disclosed as valuation-model inputs.",
+                    "The selected beta, return formula and scenario assumptions are disclosed below.",
                 ),
             ],
-        ],
+        ]
+    build_table = Table(
+        build_rows,
         colWidths=[
             inner_width * 0.30,
             inner_width * 0.05,
@@ -3228,6 +3707,7 @@ def _wacc_build_visual_flowable(
         ],
         colWidths=[available_width],
         hAlign="LEFT",
+        splitByRow=0,
     )
     wrapper.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FBFF")),
@@ -3261,32 +3741,27 @@ def _implied_multiple_reconciliation_flowable(
         card(
             "Normalised EBITDA",
             row["normalised_ebitda_label"],
-            "Maintainable earnings base used for the market and DCF implied multiple checks.",
+            "Maintainable earnings base used for the selected multiple and DCF implied multiple checks.",
         ),
         card(
-            "Market EV/EBITDA range",
+            "Selected EV/EBITDA range",
             row["market_range_label"],
-            "Researched market range used as a reasonableness cross-check.",
+            "Selected range used as a reasonableness cross-check; its evidence or assumption basis is stated in the report.",
         ),
         card(
-            "DCF post-illiquidity range",
-            row["dcf_post_range_label"],
-            "Primary DCF adjusted enterprise-value range expressed as an EV/EBITDA multiple.",
+            "DCF implied EV/EBITDA range",
+            row["dcf_range_label"],
+            "Primary DCF enterprise-value range divided by normalised EBITDA, before any equity marketability adjustment.",
         ),
         card(
-            "DCF pre-illiquidity range",
-            row["dcf_pre_range_label"],
-            "DCF enterprise-value range before the private-company marketability discount.",
-        ),
-        card(
-            "DCF midpoint multiple",
-            row["dcf_post_mid_label"],
-            "Midpoint adjusted DCF enterprise value divided by normalised EBITDA.",
+            "DCF midpoint EV/EBITDA",
+            row["dcf_mid_label"],
+            "Midpoint DCF enterprise value divided by normalised EBITDA.",
         ),
         card(
             "Cross-check tension",
             row.get("midpoint_gap_label", "") or "In range",
-            "Shows whether the selected DCF midpoint sits above or below the market midpoint.",
+            "Shows whether the selected DCF midpoint sits above or below the multiple cross-check midpoint.",
         ),
     ]
     card_table = Table(
@@ -3384,7 +3859,7 @@ def _valuation_method_selection_flowable(
             [Paragraph(html.escape(title), styles["subheading"])],
             [
                 Paragraph(
-                    "Explains why the report adopts DCF, uses market multiples as a cross-check and does not rely on a net-asset method.",
+                    "Explains why the report adopts DCF, uses the selected EV/EBITDA range as a reasonableness check, and does not rely on a net-asset method.",
                     styles["highlight_note"],
                 )
             ],
@@ -3506,6 +3981,21 @@ def _financial_trend_visual_flowable(
     return _FinancialTrendVisualFlowable(rows, available_width)
 
 
+_MARKET_CHART_LEGEND_LABELS = {
+    "ocr at quarter end and latest decision": "OCR",
+    "annual wage inflation (lci, all sectors)": "Wage inflation (LCI)",
+    "goods exports (fob)": "Exports (FOB)",
+    "goods imports (cif)": "Imports (CIF)",
+    "goods trade balance (exports fob less imports cif)": "Trade balance",
+}
+
+
+def market_chart_legend_label(name: str) -> str:
+    """Return a short chart legend label while the source series name stays in the report data."""
+    cleaned = _normalize_pdf_text(str(name or "Series")).strip()
+    return _MARKET_CHART_LEGEND_LABELS.get(cleaned.casefold(), cleaned[:32])
+
+
 class _MarketLineChartFlowable(Flowable):
     """Draw a sourced, report-ready line chart from quarterly intelligence."""
 
@@ -3570,7 +4060,7 @@ class _MarketLineChartFlowable(Flowable):
             canvas.rect(legend_x, legend_y, 4 * mm, 1.7 * mm, fill=1, stroke=0)
             canvas.setFillColor(MUTED)
             canvas.setFont("Helvetica", 5.8)
-            label = _normalize_pdf_text(str(series.get("name") or "Series"))[:32]
+            label = market_chart_legend_label(str(series.get("name") or "Series"))
             canvas.drawString(legend_x + 5 * mm, legend_y, label)
             legend_x += min(50 * mm, 12 * mm + len(label) * 1.8 * mm)
 
@@ -3754,6 +4244,7 @@ def write_report_pdf(
     report_id: int,
     generated_at: str,
     demo_mode: bool = False,
+    operator_preview: bool = False,
 ) -> None:
     """Build a paginated A4 report from structured report content."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -3768,6 +4259,14 @@ def write_report_pdf(
     is_credit_paper = report_type == "bank_credit_paper"
     cover_snapshot = _cover_valuation_snapshot(sections) if report_type == "valuation_advisory" else None
     reference_code = report_reference_code(report_id, report_type)
+
+    def operator_banner(canvas):
+        if operator_preview:
+            canvas.setFillColor(colors.white)
+            canvas.rect(0, 0, page_width, 22, fill=1, stroke=0)
+            canvas.setFillColor(colors.HexColor("#A01414"))
+            canvas.setFont("Helvetica-Bold", 8)
+            canvas.drawCentredString(page_width / 2, 9, "UNRELEASED OPERATOR PREVIEW - NOT FOR CLIENT DELIVERY")
 
     doc = _AccountIQDocTemplate(
         str(temporary_path),
@@ -3810,23 +4309,48 @@ def write_report_pdf(
         canvas.setFillColor(BLUE)
         canvas.setFont("Helvetica-Bold", 6.5)
         canvas.drawString(strip_x + 7 * mm, strip_y + strip_h - 7 * mm, "REPORT BASIS")
-        cover_basis_items = (
-            [
-                ("Uploaded financials", "Trading, EBITDA and balance sheet"),
-                ("Lender inputs", "LVR, funding cost, term and security"),
-                ("Public client context", "Business and sector research"),
-                ("Debt-capacity model", "DSCR, ICR, leverage and NTOA"),
-            ]
-            if is_credit_paper
-            else [
-                ("Uploaded financials", "Revenue, earnings and balance sheet"),
-                ("Five private inputs", "Only facts management can confirm"),
-                ("Public-source trail", "Research URLs retained for review"),
-                ("AccountIQ model", "DCF, WACC, multiples and sensitivity"),
-            ]
-        )
+        if demo_mode:
+            cover_basis_items = (
+                [
+                    ("Fictional accounts", "Invented trading and balance-sheet figures"),
+                    ("Sample facility", "Illustrative rate, term and security inputs"),
+                    ("Sector context", "Public sources identified in the sample"),
+                    ("Credit model", "Coverage proxy; EBITDA interest cover; leverage; NTOA"),
+                ]
+                if is_credit_paper
+                else [
+                    ("Fictional accounts", "Invented revenue, earnings and balance sheet"),
+                    ("Fictional answers", "Illustrative owner inputs only"),
+                    ("Public-source trail", "Research URLs retained for review"),
+                    ("AccountIQ model", "DCF, WACC, multiples and sensitivity"),
+                ]
+            )
+        else:
+            cover_basis_items = (
+                [
+                    ("Uploaded financials", "Trading, EBITDA and balance sheet"),
+                    ("Lender inputs", "LVR, funding cost, term and security"),
+                    ("Business and sector context", "Public-source research where available"),
+                    ("Debt-capacity model", "EBITDA interest cover; facility coverage proxy; leverage; NTOA"),
+                ]
+                if is_credit_paper
+                else [
+                    ("Uploaded financials", "Revenue, earnings and balance sheet"),
+                    ("Five private inputs", "Only facts management can confirm"),
+                    ("Public-source trail", "Research URLs retained for review"),
+                    ("AccountIQ model", "DCF, WACC, multiples and sensitivity"),
+                ]
+            )
         item_width = (strip_w - 14 * mm) / len(cover_basis_items)
         item_y = strip_y + 7.6 * mm
+        note_bottom = strip_y + 5 * mm
+        note_style = ParagraphStyle(
+            "cover_basis_note",
+            fontName="Helvetica",
+            fontSize=5.8,
+            leading=6.5,
+            textColor=MUTED,
+        )
         for index, (label, note) in enumerate(cover_basis_items):
             x_pos = strip_x + 7 * mm + index * item_width
             if index:
@@ -3835,9 +4359,16 @@ def write_report_pdf(
             canvas.setFillColor(NAVY)
             canvas.setFont("Helvetica-Bold", 7.0)
             canvas.drawString(x_pos, item_y + 4.3 * mm, label)
-            canvas.setFillColor(MUTED)
-            canvas.setFont("Helvetica", 5.8)
-            canvas.drawString(x_pos, item_y, note)
+            note_paragraph = Paragraph(
+                html.escape(_normalize_pdf_text(note)),
+                note_style,
+            )
+            note_width = item_width - 7 * mm
+            _, note_height = note_paragraph.wrap(note_width, strip_h)
+            max_note_height = item_y + 2.5 * mm - note_bottom
+            if note_height > max_note_height:
+                raise ValueError(f"Report basis note does not fit on the cover: {label}")
+            note_paragraph.drawOn(canvas, x_pos, note_bottom)
         if cover_snapshot:
             scenario_headers, snapshot_rows = cover_snapshot
             card_x = left
@@ -3861,14 +4392,14 @@ def write_report_pdf(
                 card_x + card_w - (len(scenario_headers) - index) * scenario_width - 3 * mm
                 for index in range(len(scenario_headers))
             ]
-            header_y = card_y + card_h - 17 * mm
+            header_y = card_y + card_h - 15.5 * mm
             canvas.setFillColor(MUTED)
             canvas.setFont("Helvetica-Bold", 6.8)
             canvas.drawString(metric_x, header_y, "Output")
             for label, x_pos in zip(scenario_headers, scenario_x, strict=False):
                 canvas.drawRightString(x_pos + scenario_width - 5 * mm, header_y, label)
 
-            row_y = header_y - 10 * mm
+            row_y = header_y - 8.5 * mm
             for label, values in snapshot_rows:
                 canvas.setStrokeColor(LINE)
                 canvas.line(metric_x, row_y + 5.5 * mm, card_x + card_w - 7 * mm, row_y + 5.5 * mm)
@@ -3878,31 +4409,42 @@ def write_report_pdf(
                 canvas.setFont("Helvetica-Bold", 8.1)
                 for value, x_pos in zip(values, scenario_x, strict=False):
                     canvas.drawRightString(x_pos + scenario_width - 5 * mm, row_y, value)
-                row_y -= 9.2 * mm
+                row_y -= 8.2 * mm
 
             canvas.setFillColor(MUTED)
             canvas.setFont("Helvetica", 6.6)
             canvas.drawString(
                 metric_x,
-                card_y + 6.5 * mm,
+                card_y + 2 * mm,
                 "Computed from the same valuation table used in the body of this report.",
             )
+        operator_banner(canvas)
         canvas.restoreState()
 
     def report_page(canvas, _doc):
         canvas.saveState()
-        header_label = _running_header_label(company_name, report_label)
+        header_font_size = 6.5
+        header_right = page_width - right
+        if demo_mode:
+            demo_label = "DEMO DATA - NOT FOR RELIANCE"
+            header_right -= stringWidth(demo_label, "Helvetica-Bold", header_font_size) + 3 * mm
+        header_label = _running_header_label(
+            company_name,
+            report_label,
+            max_width=header_right - left,
+            font_size=header_font_size,
+        )
         if header_label:
             canvas.setFillColor(MUTED)
-            canvas.setFont("Helvetica", 6.5)
+            canvas.setFont("Helvetica", header_font_size)
             canvas.drawString(left, page_height - 10 * mm, header_label)
         if demo_mode:
             canvas.setFillColor(colors.HexColor("#A4670A"))
-            canvas.setFont("Helvetica-Bold", 6.5)
+            canvas.setFont("Helvetica-Bold", header_font_size)
             canvas.drawRightString(
                 page_width - right,
                 page_height - 10 * mm,
-                "DEMO DATA - NOT FOR RELIANCE",
+                demo_label,
             )
         canvas.setStrokeColor(NAVY)
         canvas.setLineWidth(0.6)
@@ -3921,6 +4463,7 @@ def write_report_pdf(
                 8.5 * mm,
                 "DEMO DATA - NOT FOR RELIANCE",
             )
+        operator_banner(canvas)
         canvas.restoreState()
 
     frame = Frame(left, bottom, available_width, page_height - top - bottom, id="content")
@@ -3940,23 +4483,34 @@ def write_report_pdf(
         report_type=report_type,
         report_id=report_id,
         generated_at=generated_at,
+        intake_answers=intake_answers,
         valuation_purpose=valuation_purpose,
         demo_mode=demo_mode,
         available_width=available_width,
         styles=styles,
     )
 
-    story: list = [
-        Spacer(1, 170 * mm),
-        Paragraph(
+    cover_kicker = Paragraph(
             "DEMO DATA - NOT FOR RELIANCE"
             if demo_mode
             else "CONFIDENTIAL - INDICATIVE ONLY",
             styles["cover_kicker"],
-        ),
-        cover_title,
+        )
+    # A long entity name or purpose must not push the reliance panel onto a
+    # second cover. Keep the identification panel within its remaining space.
+    inner_width = available_width - 12  # Frame's default horizontal padding.
+    remaining_cover_height = page_height - top - bottom - 12 - 170 * mm
+    for item in (cover_kicker, cover_title):
+        remaining_cover_height -= item.wrap(inner_width, page_height)[1] + item.getSpaceAfter()
+    cover_identity = KeepInFrame(inner_width, max(20 * mm, remaining_cover_height - 2), [
         Paragraph(html.escape(_normalize_pdf_text(company_name)), styles["cover_company"]),
         cover_brief,
+    ], mode="shrink")
+    story: list = [
+        Spacer(1, 170 * mm),
+        cover_kicker,
+        cover_title,
+        cover_identity,
         NextPageTemplate("report"),
         PageBreak(),
         Paragraph("REPORT NAVIGATION", styles["section_kicker"]),
@@ -4043,6 +4597,10 @@ def write_report_pdf(
     for index, key in enumerate(visible_sections, start=1):
         content = sections.get(key, "")
         title = section_titles.get(key, key.replace("_", " ").title())
+        if index > 1:
+            # Let shorter sections share a page. Reserve enough room for the
+            # next section heading and opening content to avoid orphaned titles.
+            story.extend([Spacer(1, 7 * mm), CondPageBreak(36 * mm)])
         section_kicker = (
             "ACCOUNTIQ BANK CREDIT PAPER"
             if report_type == "bank_credit_paper"
@@ -4168,21 +4726,51 @@ def write_report_pdf(
                 story.append(guidance_table)
         for sub_key, subtable in extra_tables.items():
             subheading = {
+                "terminal_cash_flow_schedule": "Terminal-year cash-flow build",
+                "beta_source_table": "Total beta source audit",
+                "industry_constituents_table": "Regional industry constituents (indname.xls)",
+                "peer_activity_table": "Researched activity cross-checks",
                 "cash_flow_schedule": "Mid-case forecast cash-flow schedule",
+                "historical_cash_flow_table": "Historical cash-flow statement analysis",
+                "historical_movement_table": "Historical financial movements",
                 "specific_risk_factors": "Specific risk factors",
                 "debt_capacity_table": "Debt-capacity constraints",
-                "amortisation_profile_table": "P&I leverage profile",
+                "amortisation_profile_table": "Repayment and deleveraging profile",
+                "historical_credit_ratio_table": "Historical leverage and cash-conversion ratios",
+                "modelled_cash_coverage_table": "Illustrative cash coverage of modelled debt",
+                "modelled_debt_scope_table": "User-reported scope of modelled debt",
+                "management_funds_flow_table": "Management-supplied funds flow",
                 "sector_scale_table": "Sector scale and boundary",
                 "market_sources_table": "Market data sources",
+                "income_scenario_table": "Three-year indicative income scenario",
+                "cash_flow_scenario_table": "Three-year indicative cash-flow scenario",
+                "operating_cash_bridge_table": "Base case · profit to operating cash",
+                "downside_operating_cash_bridge_table": "Downside · profit to operating cash",
+                "downside_cash_difference_table": "Why closing cash differs · downside less base",
+                "debt_service_scenario_table": "Three-year indicative debt-service and coverage scenario",
+                "selected_balance_sheet_scenario_table": "Selected balance-sheet scenario",
+                "downside_sensitivity_scenario_table": "Optional downside sensitivity",
+                "monthly_cash_allocation_table": "Monthly cash timing allocations",
+                "monthly_financing_allocation_table": "Monthly financing component allocations",
+                "monthly_cash_timing_table": "Illustrative month-end liquidity",
+                "monthly_funding_summary_table": "Three-year funding overview",
+                "cash_reserve_table": "Operating cash reserve headroom",
+                "cash_reserve_basis_table": "Operating cash reserve target",
+                "cash_reserve_reverse_stress_table": "Cash reserve reverse stress",
+                "market_data_availability_table": "Market data periods and stale-period warnings",
+                "limitations_table": "Scenario limitations and warnings",
             }.get(sub_key, sub_key.replace("_", " ").title())
-            story.append(Spacer(1, 5 * mm))
-            story.append(Paragraph(html.escape(_normalize_pdf_text(subheading)), styles["subheading"]))
-            table = _report_table(subtable, available_width, styles)
-            if table is not None:
-                story.append(table)
-
-        if index < len(visible_sections):
-            story.append(PageBreak())
+            display_tables = (
+                split_historical_cash_flow_display_tables(subtable)
+                if sub_key == "historical_cash_flow_table"
+                else [(subheading, subtable)]
+            )
+            for display_heading, display_table in display_tables:
+                story.append(Spacer(1, 5 * mm))
+                story.append(Paragraph(html.escape(_normalize_pdf_text(display_heading)), styles["subheading"]))
+                table = _report_table(display_table, available_width, styles)
+                if table is not None:
+                    story.append(table)
 
     doc.multiBuild(story)
     temporary_path.replace(output_path)

@@ -225,6 +225,28 @@ async def test_upload_to_other_users_company_rejected(client, fresh_all_db):
         )
 
 
+async def test_admin_upload_rejects_oversized_file_before_creating_records(client, fresh_all_db, monkeypatch):
+    import aiosqlite
+    import main as main_module
+
+    monkeypatch.setattr(main_module, "MAX_FINANCIAL_FILE_BYTES", 10)
+    await _register_admin(client, "large-admin-upload@test.com")
+
+    response = await client.post(
+        "/documents/upload",
+        data={"company_name": "Oversized Admin Upload Ltd"},
+        files={"file": ("large.pdf", b"%PDF-1.4 too large", "application/pdf")},
+    )
+
+    assert response.status_code == 413, response.text
+    assert "25 MB or smaller" in response.json()["detail"]
+    async with aiosqlite.connect(main_module.DB_PATH) as db:
+        async with db.execute("SELECT COUNT(*) FROM companies") as cur:
+            assert (await cur.fetchone())[0] == 0
+        async with db.execute("SELECT COUNT(*) FROM documents") as cur:
+            assert (await cur.fetchone())[0] == 0
+
+
 # ---------------------------------------------------------------------------
 # SC-1: Cross-user financial row access is blocked
 # AUTH-07: GET /documents/{id}/rows and GET /financials/{company_id}

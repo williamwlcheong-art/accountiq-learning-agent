@@ -1,0 +1,57 @@
+{
+  "verification_id": "accountiq-source-to-report-synthetic-2026-12-07-r2",
+  "date": "2026-12-07",
+  "status": "passed",
+  "method": "scripts/verify_pilot.py --include-scanned-fx-effect processed fictional FY2024-FY2026 accounts and an image-only cash-flow/FX schedule through statement ingestion, OCR, reconciliation, modeling, valuation, credit and release-control routes",
+  "run_output": "output/verification/20261207-report-market-context-ocr-r1/verification.json",
+  "source_periods": ["FY2024", "FY2025", "FY2026"],
+  "currency": "NZD, stated in the synthetic source and confirmed from an explicit source",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-07",
+  "source_row_checks": {
+    "expected_period_rows": 84,
+    "all_expected_keys_matched": true,
+    "overlapping_source_conflicts_resolved": 6,
+    "scanned_fx_line_recognized": true,
+    "fx_effects_reconciled": {"FY2024": 1250, "FY2025": 1000, "FY2026": 4000},
+    "cash_conversion_ratio_by_period": {"FY2024": 1.7094, "FY2025": 1.3228, "FY2026": 1.3625},
+    "liability_maturities_verified": true
+  },
+  "financial_model_checks": {
+    "historical_balance_sheet_and_cash_flow_verified": true,
+    "interactive_cash_flow_scenario_verified": true,
+    "interactive_balance_sheet_scenario_verified": true,
+    "base_and_downside_balance_sheets_balanced": true,
+    "forecast_period": "Year ending 31 March 2027",
+    "base_closing_cash_nzd": 171204,
+    "base_cash_available_for_debt_service_coverage": 3.9373,
+    "downside_assumptions_percentage_points": {
+      "revenue_growth": -5,
+      "ebitda_margin": -2,
+      "interest_rate": 2
+    },
+    "downside_closing_cash_nzd": 148636,
+    "downside_cash_available_for_debt_service_coverage": 3.0397
+  },
+  "reports": {
+    "valuation_pdf_pages": 41,
+    "credit_pdf_pages": 26,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_html_pdf_audits_passed": true,
+    "cash_generated_intermediate_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used_in_credit": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "local_pilot_enquiry": {
+    "homepage_and_pilot_link_checks": "2 Playwright tests passed",
+    "contact_setting": "ignored web/.env.local only; no production approval",
+    "email_app_opened_or_message_sent": false
+  },
+  "external_actions": {
+    "real_client_records_used": false,
+    "external_message_sent": false,
+    "live_payment": false,
+    "deployment": false
+  },
+  "boundary": "All statements, amounts and assumptions were synthetic. This verifies the declared regression case only; it does not establish accuracy on unseen client statements or independent owner/adviser acceptance. The market snapshot is generic and does not establish subject-company market share, addressable market, equity value or enterprise value."
+}

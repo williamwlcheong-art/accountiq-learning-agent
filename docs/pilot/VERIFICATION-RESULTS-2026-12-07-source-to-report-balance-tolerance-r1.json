@@ -1,0 +1,46 @@
+{
+  "verification_id": "accountiq-source-to-report-balance-tolerance-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261207-tolerance-r1 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000",
+  "method": "Fictional PDF financial statements processed through real local upload, OCR, reconciliation, valuation and credit generation, operator review, and HTML/PDF artifacts. The owner-editable scenario opening equity was reduced by NZD 3,000 to exercise the in-tolerance reporting path.",
+  "source_checks": {
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "expected_source_period_rows": 84,
+    "all_expected_rows_matched": true,
+    "source_conflicts_resolved": 6,
+    "image_only_fx_effect_recognized_and_reconciled": true,
+    "annual_cash_flow_checks_reconciled": true,
+    "source_balance_sheet_checks_reconciled": true
+  },
+  "scenario_balance_tolerance": {
+    "opening_balance_difference_nzd": 3000,
+    "opening_balance_tolerance_nzd": 3500,
+    "base_year_one_status": "within_review_tolerance",
+    "base_year_one_difference_nzd": 3000,
+    "base_year_one_tolerance_nzd": 4037.82,
+    "downside_year_one_status": "within_review_tolerance",
+    "downside_year_one_difference_nzd": 3000,
+    "downside_year_one_tolerance_nzd": 3859.18,
+    "warning_and_residual_carried_through_forecast": true,
+    "status_difference_and_tolerance_present_in_valuation_html_and_pdf": true
+  },
+  "reports": {
+    "valuation_pdf_pages": 41,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_pdf_pages": 26,
+    "credit_html_pdf_audits_passed": true,
+    "synthetic_watermark_verified": true,
+    "regular_download_blocked_before_review_release": true,
+    "unpaid_release_blocked": true
+  },
+  "verification_harness": "Added a bounded synthetic-only command option to lower opening equity by up to NZD 3,000 and assert review-tolerance labels in compiled artifacts. The standard exact-balance case also passed separately.",
+  "external_actions": {
+    "real_client_data_used": false,
+    "email_sent": false,
+    "external_message_sent": false,
+    "live_payment": false,
+    "deployment": false
+  },
+  "limitation": "The source statements themselves are fictional and exactly reconcile; the NZD 3,000 residual is introduced only in editable scenario inputs. This verifies the report presentation path for one synthetic tolerance case, not unseen-statement accuracy or independent owner/adviser acceptance."
+}

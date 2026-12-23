@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Recorded upload hashes in encrypted backup and recovery",
+  "focused_recovery_tests": {"passed": 40},
+  "full_backend": {"passed": 1652, "skipped": 2, "warnings": 1},
+  "verified": [
+    "Changed uploaded statement blocks backup publication",
+    "Older mismatched archive is rejected during read-back verification and restore",
+    "Valid upload bytes and stored path survive relocation",
+    "Existing synthetic login, review and released PDF recovery tests pass"
+  ],
+  "limitations": "Legacy documents without recorded hashes cannot be checked against their original upload. Approved off-device storage and hosted recovery remain unverified."
+}

@@ -7,6 +7,40 @@ import sys
 from pathlib import Path
 
 
+def test_financial_trend_audit_uses_actual_periods_and_values_instead_of_demo_numbers():
+    from report_quality import _missing_visual_panel_concepts
+    valid = (
+        'Financial trend visual Revenue and EBITDA trend from the uploaded-financials schedule. '
+        'Revenue EBITDA FY2027 EBITDA margin 15.0% $2,000,000 $300,000 '
+        'FY2028 EBITDA margin 18.0% $3,000,000 $540,000 '
+        'Financial Performance detailed schedule'
+    )
+    assert _missing_visual_panel_concepts(valid) == []
+    assert any('series' in issue for issue in _missing_visual_panel_concepts(valid.replace('$540,000', 'missing')))
+    assert any('margin context' in issue for issue in _missing_visual_panel_concepts(valid.replace('18.0%', 'missing')))
+
+
+def test_multiple_crosscheck_visual_requires_evidence_or_assumption_context():
+    from report_quality import _missing_visual_panel_concepts
+
+    valid = (
+        "Implied multiple reconciliation Compares the primary DCF output with the selected EV/EBITDA cross-check range. "
+        "Normalised EBITDA $899,127 Selected EV/EBITDA range 3.5x - 5.0x "
+        "Selected range used as a reasonableness cross-check; its evidence or assumption basis is stated in the report. "
+        "DCF implied EV/EBITDA range 2.5x - 2.8x Primary DCF enterprise-value range divided by normalised EBITDA, before any equity marketability adjustment. "
+        "DCF midpoint EV/EBITDA 2.6x Midpoint DCF enterprise value divided by normalised EBITDA. "
+        "Cross-check tension 0.9x below cross-check midpoint."
+    )
+
+    assert "Implied multiple reconciliation: selected EV/EBITDA cross-check range" not in _missing_visual_panel_concepts(valid)
+    assert "Implied multiple reconciliation: selected EV/EBITDA cross-check range" in _missing_visual_panel_concepts(
+        valid.replace(
+            "Selected range used as a reasonableness cross-check; its evidence or assumption basis is stated in the report.",
+            "Range shown without supporting context.",
+        )
+    )
+
+
 BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
@@ -54,6 +88,30 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
         cover = ""
 
     demo_label = "DEMO DATA - NOT FOR RELIANCE" if demo_mode else ""
+    preparer = "AccountIQ sample generator" if demo_mode else "AccountIQ"
+    preparer_role = (
+        "Generated from fictional sample inputs for demonstration; no human or professional review."
+        if demo_mode
+        else "Indicative report preparation and evidence synthesis; operator review is required before customer release."
+    )
+    report_channel = (
+        "Illustrative PDF sample; it does not represent a live or secure customer workspace."
+        if demo_mode
+        else "Engagement delivery channel to be agreed; this draft does not represent a verified hosted service."
+    )
+    management_basis = "Fictional sample" if demo_mode else "Management response"
+    management_disclosure = (
+        "No customer records are used."
+        if demo_mode
+        else "Management responses are representations and are not independently verified by this report."
+    )
+    management_input_rows = [
+        f"Management input - Valuation purpose {management_basis} Frames the report scope, reliance wording and valuation conclusion.",
+        f"Management input - Owner or key-person dependency {management_basis} Informs continuity, handover risk, transition risk and specific-risk commentary.",
+        f"Management input - Largest-customer concentration {management_basis} Informs revenue-retention risk, diligence focus and concentration commentary.",
+        f"Management input - Revenue predictability {management_basis} Informs cash-flow reliability, contract-security commentary and forecast support.",
+        f"Management input - Revenue outlook {management_basis} Informs the short-term growth assumption or the decision to derive growth from uploaded financial history.",
+    ]
     return "\n".join(
         [
             demo_label,
@@ -65,30 +123,32 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
             "AccountIQ model DCF, WACC, multiples and sensitivity",
             "VALUATION SNAPSHOT",
             "Output High Mid Low",
-            "Enterprise value $2,831,000 $2,314,000 $1,898,000",
-            "Less: net debt $65,000 $65,000 $65,000",
-            "Indicative equity value $2,766,000 $2,249,000 $1,833,000",
+            "Enterprise value $1,283,338 $1,221,559 $1,165,269",
+            "Less: net debt ($65,000) ($65,000) ($65,000)",
+            "Marketability discount $119,075 $113,037 $107,536",
+            "Indicative equity value $1,099,263 $1,043,522 $992,733",
             "Contents",
             "Basis of preparation",
             "Report letter",
             "Prepared for Example Limited",
-            "Prepared by AccountIQ valuation team",
-            "Preparer role Valuation report preparation and evidence synthesis",
+            f"Prepared by {preparer}",
+            f"Preparer role {preparer_role}",
             "Organisation AccountIQ",
-            "Report channel Secure AccountIQ workspace and downloadable PDF",
+            f"Report channel {report_channel}",
             "Purpose and reliance Understand what the business may be worth",
-            "Information relied upon uploaded financial statements, five management-confirmed private inputs, the earnings-adjustment review, public-source research and AccountIQ valuation calculations.",
+            "Information relied upon Uploaded financial statements, management-provided private responses, the earnings-adjustment review, public-source research and AccountIQ valuation calculations.",
             "Important limitation This is an indicative valuation report only and is not an audit or assurance engagement, legal advice, tax advice, a fairness opinion or a buyer-specific synergy assessment.",
             "Information basis",
-            "Prepared from uploaded financial statements, management-confirmed private inputs, public-source research and AccountIQ valuation calculations.",
+            (
+                "Uploaded financial statements, fictional sample answers, the earnings-adjustment review, public-source research and AccountIQ valuation calculations available at the valuation date."
+                if demo_mode
+                else "Uploaded financial statements, management-provided private responses, the earnings-adjustment review, public-source research and AccountIQ valuation calculations available at the valuation date."
+            ),
             "Scope exclusions",
             "Does not constitute an audit, assurance engagement, legal advice, tax advice, transaction fairness opinion or buyer-specific synergy assessment.",
             "Management input trail",
-            "Management input - Valuation purpose Management-confirmed private input Frames the report scope, reliance wording and valuation conclusion.",
-            "Management input - Owner or key-person dependency Management-confirmed private input Informs continuity, handover risk, transition risk and specific-risk commentary.",
-            "Management input - Largest-customer concentration Management-confirmed private input Informs revenue-retention risk, diligence focus and concentration commentary.",
-            "Management input - Revenue predictability Management-confirmed private input Informs cash-flow reliability, contract-security commentary and forecast support.",
-            "Management input - Revenue outlook Management-confirmed private input Informs the short-term growth assumption or the decision to derive growth from uploaded financial history.",
+            *management_input_rows,
+            management_disclosure,
             "Evidence and model basis",
             "Derived technical assumptions",
             "Discount rate, terminal growth and forecast horizon are derived by the AccountIQ valuation model and disclosed in the report rather than selected by management.",
@@ -105,14 +165,14 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
             "09 Normalisations",
             "10 Balance Sheet Summary",
             "Valuation conclusion at a glance",
-            "Enterprise value range $1,898,000 - $2,831,000 Primary DCF valuation range after the private-company illiquidity adjustment.",
-            "Midpoint enterprise value $2,314,000 Central indication before the net debt and surplus asset bridge.",
-            "Midpoint equity value $2,249,000 Central shareholder-value indication after the enterprise-to-equity bridge.",
+            "Enterprise value range $1,165,269 - $1,283,338 Primary DCF operating-business range before the net-debt bridge.",
+            "Midpoint enterprise value $1,221,559 Central indication before the net debt and surplus asset bridge.",
+            "Midpoint equity value $1,043,522 Central shareholder-value indication after debt, cash, surplus assets and marketability adjustment.",
             "Net debt adjustment $65,000 Bridge item applied consistently across the valuation scenarios.",
             "Valuation range visual",
             "Low, midpoint and high cases from AccountIQ's valuation schedules.",
-            "Mid $2,314,000 Enterprise value Operating-business value before the net-debt bridge. $1,898,000 $2,831,000",
-            "Mid $2,249,000 Indicative equity value Shareholder-value range after debt, cash and surplus assets. $1,833,000 $2,766,000",
+            "Mid $1,221,559 Enterprise value Operating-business value before the net-debt bridge. $1,165,269 $1,283,338",
+            "Mid $1,043,522 Indicative equity value Shareholder-value range after debt, cash, surplus assets and the marketability adjustment. $992,733 $1,099,263",
             "Business context at a glance",
             "Owner or key-person dependency Responsibility is shared across leadership and team Management-supplied context used to frame transition and key-person risk.",
             "Customer concentration 10% to 25% Management-supplied context highlighting whether revenue is exposed to large customers.",
@@ -125,14 +185,14 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
             "Comparability caveat Limitations explain the evidence is contextual, not direct pricing Explains that public evidence is used for context and cross-checking, not a direct price.",
             "Methodology at a glance",
             "Primary valuation method Discounted cash flow Forecast free cash flows are the primary valuation basis.",
-            "Discount-rate range 9.9% - 13.4% High, midpoint and low WACC scenarios create the valuation range.",
-            "Market cross-check 5.0x - 7.0x EV/EBITDA Researched market multiples are used as a reasonableness check.",
-            "Equity bridge $2,249,000 Enterprise value is bridged to shareholder value using debt, cash and surplus assets.",
+            "Unlevered required-return range 20.3% - 22.5% High, midpoint and low private-owner return cases create the valuation range.",
+            "Selected multiple cross-check 5.0x - 7.0x EV/EBITDA The selected EV/EBITDA range is used as a reasonableness check; its evidence basis is stated in the report.",
+            "Equity bridge $1,043,522 Enterprise value is bridged to shareholder value using debt, cash, surplus assets and the marketability discount.",
             "Valuation approach selection",
             "Explains why the report adopts DCF, uses market multiples as a cross-check and does not rely on a net-asset method.",
-            "Income approach - DCF Adopted as primary Best matches a going-concern SME where value is driven by expected maintainable free cash flow. Primary adjusted enterprise-value range: $1,898,000 - $2,831,000.",
+            "Income approach - DCF Adopted as primary Best matches a going-concern SME where value is driven by expected maintainable free cash flow. Primary enterprise-value range before the equity bridge: $1,165,269 - $1,283,338.",
             "Market approach - EV/EBITDA Reasonableness cross-check Useful for market orientation, but not applied mechanically because public and transaction evidence differs in scale, liquidity, growth and participant-specific context. Cross-check range: 5.0x - 7.0x EV/EBITDA.",
-            "Asset approach / net assets Not primary The report values the operating business as a going concern rather than on a liquidation or asset-accumulation basis. Balance-sheet inputs are used for the enterprise-to-equity bridge; midpoint equity value is $2,249,000.",
+            "Asset approach / net assets Not primary The report values the operating business as a going concern rather than on a liquidation or asset-accumulation basis. Balance-sheet inputs are used for the enterprise-to-equity bridge; midpoint equity value is $1,043,522.",
             "Trading performance at a glance",
             "Revenue bridge $980,000 to $1,350,000 Top-line progression across the historical and forecast period shown in the report.",
             "Direct-cost bridge ($392,000) to ($499,500) Shows the cost-of-sales deduction used to move from revenue to gross profit.",
@@ -161,48 +221,47 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
             "Shows how uploaded operating earnings convert to the maintainable EBITDA used in the valuation.",
             "Uploaded EBITDA basis $240,000 Starting earnings base from the uploaded financial statements.",
             "Net normalisation $47,000 Management-reviewed add-backs or deductions confirmed before valuing maintainable earnings.",
-            "Normalised EBITDA $287,000 Maintainable earnings base carried into DCF and market-multiple checks.",
+            "Normalised EBITDA $287,000 Maintainable earnings base carried into DCF and the selected multiple cross-check.",
             "Owner review 2 adjustments The earnings bridge comes from the earnings-adjustment review and uploaded accounts.",
             "Source basis Accounts + review The bridge is calculated from uploaded accounts and confirmed adjustment rows.",
             "Valuation use DCF and multiples The same normalised EBITDA is used consistently across valuation methods.",
             "How the discount rate drives the range",
-            "High valuation discount rate Lower WACC means forecast cash flows are discounted less heavily, producing the upper valuation case.",
-            "Mid valuation discount rate Base discount-rate case used for the central valuation conclusion.",
-            "Low valuation discount rate Higher WACC reflects more risk and produces the lower valuation case.",
-            "Illiquidity discount Private-company marketability discount shown explicitly rather than hidden in the conclusion.",
-            "WACC build visual",
-            "Shows the mid-case discount-rate build from public market inputs before the separate illiquidity discount.",
+            "High valuation discount rate Lower unlevered required return means forecast cash flows are discounted less heavily, producing the upper valuation case.",
+            "Mid valuation discount rate Base unlevered required-return case used for the central valuation conclusion.",
+            "Low valuation discount rate Higher unlevered required return reflects more risk and produces the lower valuation case.",
+            "Marketability discount Private-company marketability adjustment shown explicitly after the positive-equity bridge.",
+            "Discount rate build visual",
+            "Shows the mid-case discount-rate build from documented inputs before the separate marketability discount applied to positive equity.",
             "Risk-free rate 4.4% Public market base return before company and sector risk.",
-            "Beta-adjusted risk premium 7.1% Derived from 1.20 total beta and 5.9% equity risk premium.",
-            "Mid WACC 11.5% Discount rate applied to the mid-case forecast cash flows.",
-            "Illiquidity discount 11.8% Separate private-company marketability adjustment applied after DCF value.",
-            "Source inputs ERP 5.9% / beta 1.20 Public research inputs are disclosed as part of the valuation evidence trail.",
-            "Technical inputs Derived WACC, beta and equity-risk-premium assumptions are derived and disclosed as valuation-model inputs.",
+            "Beta-adjusted risk premium 17.0% Derived from 2.882775 total unlevered beta and 5.9% equity risk premium.",
+            "Mid unlevered return 21.4% Discount rate applied to the mid-case forecast cash flows.",
+            "Marketability discount 9.77% Separate private-company adjustment applied to positive equity after the bridge.",
+            "Source inputs ERP 5.9% / total beta 2.882775 Public research inputs are disclosed as part of the valuation evidence trail.",
+            "Technical inputs Derived unlevered return, total beta and equity-risk-premium assumptions are derived and disclosed as valuation-model inputs.",
             "Enterprise-to-equity bridge",
             "Enterprise-to-equity visual",
-            "Shows how operating-business value converts to shareholder value using existing balance-sheet inputs.",
+            "Shows the enterprise-to-equity bridge from operating-business value to shareholder value using balance-sheet inputs for debt, cash and surplus assets, then applies the marketability discount to positive equity.",
             "Current balance sheet position $370,000 current assets vs $260,000 current liabilities Summarises short-term balance-sheet scale before the valuation bridge.",
             "Total asset and liability base $850,000 total assets vs $420,000 total liabilities Shows the reported balance-sheet base used as context, not as the primary valuation method.",
             "Reported net assets $430,000 Book equity is shown as context and should not be read as the going-concern valuation conclusion.",
-            "Midpoint enterprise value $2,314,000 Operating-business value before debt, cash and surplus assets.",
+            "Midpoint enterprise value $1,221,559 Operating-business value before debt, cash and surplus assets.",
             "Less net debt ($65,000) Interest-bearing debt less available cash.",
             "Surplus assets $0 Separately identified non-operating assets added back.",
-            "Midpoint equity value $2,249,000 Indicative shareholder value after the balance-sheet bridge.",
-            "How the market cross-check is used",
-            "Market multiple range Indicative EV/EBITDA range from researched comparable evidence.",
-            "Maintainable EBITDA applied Earnings base used consistently across the market cross-check.",
+            "Midpoint equity value before marketability discount $1,156,559. Marketability discount $113,037 at 9.77%. Midpoint equity value after marketability discount $1,043,522, the shareholder indication after the bridge.",
+            "How the selected multiple cross-check is used",
+            "Selected EV/EBITDA cross-check range The basis for this selected multiple range is described in this section.",
+            "Maintainable EBITDA applied Earnings base used consistently across the selected multiple cross-check.",
             "Implied enterprise value range Reasonableness range used to cross-check, not replace, the primary DCF conclusion.",
-            "Midpoint market indication Central market-multiple indication before the enterprise-to-equity bridge.",
+            "Midpoint cross-check indication Central selected-multiple indication before the enterprise-to-equity bridge.",
             "Implied multiple reconciliation",
             "Compares the primary DCF output with the researched EV/EBITDA cross-check range.",
-            "Normalised EBITDA $287,000 Maintainable earnings base used for the market and DCF implied multiple checks.",
-            "Market EV/EBITDA range 5.0x - 7.0x Researched market range used as a reasonableness cross-check.",
-            "DCF post-illiquidity range 6.6x - 9.9x Primary DCF adjusted enterprise-value range expressed as an EV/EBITDA multiple.",
-            "DCF pre-illiquidity range 7.5x - 11.2x DCF enterprise-value range before the private-company marketability discount.",
-            "DCF midpoint multiple 8.1x Midpoint adjusted DCF enterprise value divided by normalised EBITDA.",
-            "Cross-check tension 2.1x above market midpoint Shows whether the selected DCF midpoint sits above or below the market midpoint.",
+            "Normalised EBITDA $287,000 Maintainable earnings base used for the selected multiple and DCF implied multiple checks.",
+            "Selected EV/EBITDA range 5.0x - 7.0x Selected range used as a reasonableness cross-check; its evidence or assumption basis is stated in the report.",
+            "DCF implied EV/EBITDA range 4.1x - 4.5x Primary DCF enterprise-value range divided by normalised EBITDA, before any equity marketability adjustment.",
+            "DCF midpoint EV/EBITDA 4.3x Midpoint DCF enterprise value divided by normalised EBITDA.",
+            "Cross-check tension 1.7x below cross-check midpoint Shows whether the selected DCF midpoint sits above or below the multiple cross-check midpoint.",
             "11 Valuation Approach and Assumptions",
-            "12 Weighted Average Cost of Capital",
+            "12 Discount Rate and Cost of Capital",
             "Assumption basis at a glance",
             "Maintainable earnings base $287,000 Normalised EBITDA used as the valuation earnings base.",
             "Growth assumption 8.0% Forecast growth assumption disclosed with its source.",
@@ -211,32 +270,33 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
             "Technical model inputs 1 Valuation-model conventions disclosed with the assumption basis.",
             "13 Discounted Cash Flow Analysis",
             "DCF value build visual",
-            "Shows how the mid-case discounted cash flows and terminal value convert to adjusted enterprise value.",
-            "PV explicit FCFF $836,951 Present value of the five-year forecast cash flows.",
-            "PV terminal value $1,787,049 Implied continuing value after the explicit forecast period.",
-            "EV before illiquidity $2,624,000 Mid-case DCF enterprise value before the private-company discount.",
-            "Illiquidity discount $310,000 Explicit private-company marketability adjustment.",
-            "Adjusted enterprise value $2,314,000 Mid-case operating-business value used in the valuation summary.",
+            "Shows how the mid-case discounted cash flows and terminal value build to enterprise value before the equity bridge.",
+            "PV explicit FCFF $656,550 Present value of the five-year forecast cash flows.",
+            "PV terminal value $565,009 Implied continuing value after the explicit forecast period.",
+            "Enterprise value before equity bridge $1,221,559 Mid-case DCF operating-business value before debt, cash and surplus assets.",
+            "Equity value before marketability discount $1,156,559 after the net-debt and surplus-asset bridge.",
+            "Marketability discount amount $113,037 at 9.77%, applied to positive equity after the bridge.",
+            "Indicated equity value $1,043,522 after the equity bridge and marketability discount.",
             "DCF forecast bridge at a glance",
-            "Adjusted enterprise value range $1,898,000 - $2,831,000 DCF valuation range after the private-company illiquidity adjustment.",
-            "Midpoint adjusted enterprise value $2,314,000 Central DCF indication before the enterprise-to-equity bridge.",
+            "Enterprise-value range before marketability adjustment $1,165,269 - $1,283,338 primary Dcf range before debt and equity adjustments.",
+            "Midpoint enterprise value $1,221,559 Central DCF indication before the enterprise-to-equity bridge.",
             "Revenue forecast bridge $1,350,000 to $1,836,660 Mid-case revenue progression across the explicit five-year forecast period.",
             "Free cash flow bridge $198,731 to $270,372 Mid-case free cash flow to firm after tax, capex and working-capital reinvestment.",
             "14 Indicative Valuation Summary",
             "Valuation range at a glance",
-            "Primary DCF range $1,898,000 - $2,831,000 Primary enterprise-value range after the private-company illiquidity adjustment.",
-            "Midpoint equity value $2,249,000 Central shareholder-value indication after the net-debt bridge.",
-            "Market cross-check range $1,370,000 - $1,944,000 Market multiples provide an independent reasonableness check, not the selected conclusion.",
-            "DCF vs multiple midpoint $592,000 above Shows where the primary DCF midpoint sits relative to the market cross-check midpoint.",
+            "Primary DCF range $1,165,269 - $1,283,338 Primary enterprise-value range before the equity bridge.",
+            "Midpoint equity value $1,043,522 Central shareholder-value indication after the net-debt bridge and marketability discount.",
+            "Selected multiple cross-check range $1,435,000 - $2,009,000 The selected range provides an independent reasonableness check, not the selected conclusion.",
+            "DCF vs multiple midpoint $500,441 below Shows where the primary DCF midpoint sits relative to the selected multiple cross-check midpoint.",
             "15 Multiples Cross-check",
             "16 Sensitivity and Specific Risks",
             "Sensitivity spread visual",
-            "Downside, base and upside adjusted enterprise value from AccountIQ's sensitivity analysis.",
-            "Base $2,314,000 Adjusted enterprise value sensitivity Across 6.0% to 10.0% growth and WACC cases.",
-            "$1,765,000 $3,054,000",
+            "Downside, base and upside indicated equity value from AccountIQ's sensitivity analysis.",
+            "Base $1,043,522 indicated equity value sensitivity Across 6.0% to 10.0% growth and unlevered required-return cases.",
+            "$925,077 $1,180,675",
             "Sensitivity takeaway at a glance",
-            "Base sensitivity case $2,314,000 Midpoint case using the base growth assumption and mid WACC scenario.",
-            "Quantified EV span $1,765,000 - $3,054,000 Full adjusted enterprise-value span across the WACC and growth matrix.",
+            "Base sensitivity case $1,043,522 Midpoint case using the base growth assumption and mid unlevered return scenario.",
+            "Quantified equity span $925,077 - $1,180,675 Full indicated-equity span across the unlevered-return and growth matrix.",
             "Growth cases tested 6.0% to 10.0% Growth sensitivity range tested without asking management for extra valuation inputs.",
             "Specific risk factors 5 Qualitative risk factors carried into the report from the short management intake.",
             "17 Comparable Evidence Appendix",
@@ -271,7 +331,7 @@ def _otherwise_complete_pdf_text(*, cover_brief: bool = True, demo_mode: bool = 
             "09 Normalisations",
             "10 Balance Sheet Summary",
             "11 Valuation Approach and Assumptions",
-            "12 Weighted Average Cost of Capital",
+            "12 Discount Rate and Cost of Capital",
             "13 Discounted Cash Flow Analysis",
             "14 Indicative Valuation Summary",
             "15 Multiples Cross-check",
@@ -312,7 +372,7 @@ def _current_demo_browser_report_html() -> str:
             '<aside class="demo-banner">Demo data - not for reliance.</aside>',
             '<a class="viewer-download" href="./pdf">Download PDF</a>',
             '<section class="cover">',
-            _render_cover_report_basis_html(),
+            _render_cover_report_basis_html(demo_mode=True),
             _render_cover_valuation_snapshot_html(sections),
             "Demo data - not for reliance",
             "Demo Indicative Valuation Report",
@@ -358,6 +418,68 @@ def test_valuation_report_content_audit_passes_current_demo_pack():
     assert audit.issues == ()
     assert audit.metadata["section_count"] == 21
     assert audit.metadata["source_url_count"] >= 2
+
+
+def test_valuation_report_content_audit_accepts_valid_optional_scenario_appendix():
+    from financial_scenario_report import build_financial_scenario_report_appendix
+
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    content["financial_scenario_appendix"] = build_financial_scenario_report_appendix({
+        "base": {
+            "revenue": 1_000_000,
+            "ebitda": 200_000,
+            "cash": 100_000,
+            "debt": 300_000,
+            "operating_working_capital": 100_000,
+            "currency": "NZD",
+            "pnl_period": "Year ended 31 March 2025",
+            "balance_sheet_period": "As at 31 March 2025",
+        },
+        "assumptions": {
+            "revenue_growth_pct": 10,
+            "ebitda_margin_pct": 20,
+            "depreciation_pct": 5,
+            "cash_tax_rate_pct": 28,
+            "capex_pct": 3,
+            "operating_working_capital_pct": 10,
+            "interest_rate_pct": 10,
+            "annual_principal_repayment": 30_000,
+        },
+    })
+
+    audit = audit_valuation_report_content(content)
+
+    assert audit.passed is True
+    assert audit.metadata["section_count"] == 21
+    assert audit.metadata["optional_section_count"] == 1
+
+
+def test_valuation_report_content_audit_rejects_malformed_optional_scenario_appendix():
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    content["financial_scenario_appendix"] = {"narrative": "Scenario forecast"}
+
+    audit = audit_valuation_report_content(content)
+
+    assert audit.passed is False
+    assert "invalid_optional_section" in {issue.code for issue in audit.issues}
+
+
+def test_valuation_report_content_audit_ignores_private_information_review_metadata():
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    content["executive_summary"]["_information_review"] = {
+        "status": "needs_information",
+        "gaps": [
+            {"key": "initial_owner_dependency"},
+            {"key": "initial_customer_concentration"},
+            {"key": "initial_revenue_quality"},
+            {"key": "initial_revenue_outlook"},
+        ],
+    }
+
+    audit = audit_valuation_report_content(content)
+
+    assert audit.passed is True
+    assert audit.issues == ()
 
 
 def test_valuation_report_content_audit_requires_complete_cash_flow_schedule_rows():
@@ -419,7 +541,10 @@ def test_valuation_report_content_audit_rejects_revenue_outlook_conflict_before_
 
 
 def test_valuation_report_html_audit_passes_current_demo_browser_pack():
-    audit = audit_valuation_report_html(_current_demo_browser_report_html(), demo_mode=True)
+    html = _current_demo_browser_report_html()
+    assert "Equity after marketability discount" in html
+
+    audit = audit_valuation_report_html(html, demo_mode=True)
 
     assert audit.passed is True
     assert audit.issues == ()
@@ -440,7 +565,7 @@ def test_valuation_report_html_audit_requires_cover_valuation_snapshot():
 
 
 def test_valuation_report_html_audit_requires_cover_report_basis_strip():
-    html = _current_demo_browser_report_html().replace(_render_cover_report_basis_html(), "")
+    html = _current_demo_browser_report_html().replace(_render_cover_report_basis_html(demo_mode=True), "")
 
     audit = audit_valuation_report_html(html, demo_mode=True)
 
@@ -451,9 +576,10 @@ def test_valuation_report_html_audit_requires_cover_report_basis_strip():
 def test_valuation_report_html_audit_requires_cover_valuation_snapshot_detail():
     html = _current_demo_browser_report_html()
     old = (
-        "<tbody><tr><td>Enterprise value</td><td>$2,831,000</td><td>$2,314,000</td><td>$1,898,000</td></tr>"
-        "<tr><td>Less: net debt</td><td>$65,000</td><td>$65,000</td><td>$65,000</td></tr>"
-        "<tr><td>Indicative equity value</td><td>$2,766,000</td><td>$2,249,000</td><td>$1,833,000</td></tr></tbody>"
+        "<tbody><tr><td>Enterprise value</td><td>$1,283,338</td><td>$1,221,559</td><td>$1,165,269</td></tr>"
+        "<tr><td>Less: net debt</td><td>($65,000)</td><td>($65,000)</td><td>($65,000)</td></tr>"
+        "<tr><td>Marketability discount</td><td>$119,075</td><td>$113,037</td><td>$107,536</td></tr>"
+        "<tr><td>Indicative equity value</td><td>$1,099,263</td><td>$1,043,522</td><td>$992,733</td></tr></tbody>"
     )
     assert old in html
     html = html.replace(old, "<tbody><tr><td>Summary values shown later in the report</td></tr></tbody>")
@@ -472,7 +598,7 @@ def test_valuation_report_html_audit_requires_cover_valuation_snapshot_detail():
 
 def test_valuation_report_html_audit_requires_cover_net_debt_bridge():
     html = _current_demo_browser_report_html()
-    old = "<tr><td>Less: net debt</td><td>$65,000</td><td>$65,000</td><td>$65,000</td></tr>"
+    old = "<tr><td>Less: net debt</td><td>($65,000)</td><td>($65,000)</td><td>($65,000)</td></tr>"
     assert old in html
     html = html.replace(old, "")
 
@@ -491,13 +617,16 @@ def test_valuation_report_html_audit_requires_cover_net_debt_bridge():
 def test_valuation_report_html_audit_requires_cover_snapshot_values():
     html = _current_demo_browser_report_html()
     for value in (
-        "$2,831,000",
-        "$2,314,000",
-        "$1,898,000",
-        "$65,000",
-        "$2,766,000",
-        "$2,249,000",
-        "$1,833,000",
+        "$1,283,338",
+        "$1,221,559",
+        "$1,165,269",
+        "($65,000)",
+        "$119,075",
+        "$113,037",
+        "$107,536",
+        "$1,099,263",
+        "$1,043,522",
+        "$992,733",
     ):
         html = html.replace(value, "Value not shown")
     html = html.replace(
@@ -517,14 +646,14 @@ def test_valuation_report_html_audit_requires_cover_snapshot_values():
 
 def test_valuation_report_html_audit_requires_complete_high_mid_low_cover_snapshot_values():
     html = _current_demo_browser_report_html()
-    html = html.replace("<td>$65,000</td><td>$65,000</td><td>$65,000</td>", "<td>$65,000</td><td>Not shown</td><td>Not shown</td>")
+    html = html.replace("<td>($65,000)</td><td>($65,000)</td><td>($65,000)</td>", "<td>($65,000)</td><td>Not shown</td><td>Not shown</td>")
 
     audit = audit_valuation_report_html(html, demo_mode=True)
 
     assert audit.passed is False
     assert any(
         issue.code == "thin_html_cover_snapshot_values"
-        and "Found 7 dollar values" in issue.message
+        and "Found 10 dollar values" in issue.message
         for issue in audit.issues
     )
 
@@ -532,7 +661,7 @@ def test_valuation_report_html_audit_requires_complete_high_mid_low_cover_snapsh
 def test_valuation_report_html_audit_requires_values_on_each_cover_snapshot_row():
     html = _current_demo_browser_report_html()
     html = html.replace(
-        "<tr><td>Less: net debt</td><td>$65,000</td><td>$65,000</td><td>$65,000</td></tr>",
+        "<tr><td>Less: net debt</td><td>($65,000)</td><td>($65,000)</td><td>($65,000)</td></tr>",
         "<tr><td>Extra valuation values</td><td>$65,000</td><td>$65,000</td><td>$65,000</td></tr>"
         "<tr><td>Less: net debt</td><td>Not shown</td><td>Not shown</td><td>Not shown</td></tr>",
     )
@@ -929,7 +1058,7 @@ def test_valuation_report_html_audit_requires_interpretation_panel_detail():
     assert audit.passed is False
     assert any(
         issue.code == "incomplete_html_interpretation_panels"
-        and "How the market cross-check is used" in issue.message
+        and "How the selected multiple cross-check is used" in issue.message
         and "reasonableness not primary conclusion" in issue.message
         for issue in audit.issues
     )
@@ -937,7 +1066,7 @@ def test_valuation_report_html_audit_requires_interpretation_panel_detail():
 
 def test_valuation_report_html_audit_requires_executive_conclusion_panel_detail():
     html = _current_demo_browser_report_html()
-    old = "Central shareholder-value indication after the enterprise-to-equity bridge."
+    old = "Central shareholder-value indication after debt, cash, surplus assets and marketability adjustment."
     assert old in html
     html = html.replace(old, "Central indication shown in the table.")
 
@@ -1096,7 +1225,7 @@ def test_valuation_report_html_audit_requires_dcf_forecast_bridge_glance_panel_d
 
 def test_valuation_report_html_audit_requires_valuation_range_glance_panel_detail():
     html = _current_demo_browser_report_html()
-    old = "Market multiples provide an independent reasonableness check, not the selected conclusion."
+    old = "The selected range provides an independent reasonableness check, not the selected conclusion."
     assert old in html
     html = html.replace(old, "Market multiple range shown for comparison.")
 
@@ -1106,7 +1235,7 @@ def test_valuation_report_html_audit_requires_valuation_range_glance_panel_detai
     assert any(
         issue.code == "incomplete_html_glance_panels"
         and "Valuation range at a glance" in issue.message
-        and "market cross-check range" in issue.message
+        and "selected multiple cross-check range" in issue.message
         for issue in audit.issues
     )
 
@@ -1187,7 +1316,7 @@ def test_valuation_report_html_audit_requires_dcf_value_build_visual_detail():
 
 def test_valuation_report_html_audit_requires_wacc_build_visual_detail():
     html = _current_demo_browser_report_html()
-    old = "Derived from 1.20 total beta and 5.9% equity risk premium."
+    old = "Derived from 2.882775 total beta and 5.9% equity risk premium."
     assert old in html
     html = html.replace(old, "Derived from public market evidence.")
 
@@ -1196,7 +1325,7 @@ def test_valuation_report_html_audit_requires_wacc_build_visual_detail():
     assert audit.passed is False
     assert any(
         issue.code == "incomplete_html_visual_panels"
-        and "WACC build visual" in issue.message
+        and "Discount rate build visual" in issue.message
         and "beta-adjusted premium input" in issue.message
         for issue in audit.issues
     )
@@ -1289,7 +1418,7 @@ def test_valuation_report_html_audit_requires_valuation_approach_selection_detai
 
 def test_valuation_report_html_audit_requires_implied_multiple_reconciliation_detail():
     html = _current_demo_browser_report_html()
-    old = "Primary DCF adjusted enterprise-value range expressed as an EV/EBITDA multiple."
+    old = "Primary DCF enterprise-value range divided by normalised EBITDA, before any equity marketability adjustment."
     assert old in html
     html = html.replace(old, "DCF multiple range shown for comparison.")
 
@@ -1299,7 +1428,7 @@ def test_valuation_report_html_audit_requires_implied_multiple_reconciliation_de
     assert any(
         issue.code == "incomplete_html_visual_panels"
         and "Implied multiple reconciliation" in issue.message
-        and "DCF post-illiquidity range" in issue.message
+        and "DCF implied EV/EBITDA range" in issue.message
         for issue in audit.issues
     )
 
@@ -1574,6 +1703,21 @@ def test_valuation_report_content_audit_catches_draft_language():
     assert "draft_language" in {issue.code for issue in audit.issues}
 
 
+def test_interview_information_limit_is_allowed_only_with_an_evidence_schedule():
+    from adaptive_intake import attach_interview_to_report
+    from report_quality import _draft_language_markers
+    content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
+    attach_interview_to_report(content, "valuation_advisory", {})
+    assert "draft_language" not in {issue.code for issue in audit_valuation_report_content(content).issues}
+    disclosure = "Preliminary draft - information outstanding. Answers are management representations. Information needed Why it matters"
+    assert _draft_language_markers(disclosure.lower()) == []
+    assert _draft_language_markers("preliminary draft - information outstanding") == ["preliminary draft"]
+    html = _current_demo_browser_report_html() + "<p>" + disclosure + "</p>"
+    assert "html_draft_language" not in {issue.code for issue in audit_valuation_report_html(html, demo_mode=True).issues}
+    pdf = _otherwise_complete_pdf_text() + "\n" + disclosure
+    assert "pdf_draft_language" not in {issue.code for issue in audit_valuation_pdf_text(pdf, page_count=25, demo_mode=True).issues}
+
+
 def test_valuation_report_content_audit_catches_legacy_owner_dependency_language():
     content = copy.deepcopy(_e2e_report_content("valuation_advisory"))
     content["business_overview"] += "\n\nOwner dependency remains a specific diligence issue."
@@ -1665,6 +1809,14 @@ def test_valuation_report_html_audit_catches_draft_language():
 
     assert audit.passed is False
     assert "html_draft_language" in {issue.code for issue in audit.issues}
+
+
+def test_glance_audit_accepts_an_explicitly_uncorroborated_multiple_range():
+    html = _current_demo_browser_report_html()
+    supported = "The selected range provides an independent reasonableness check, not the selected conclusion."
+    assert supported in html
+    html = html.replace(supported, "The multiple range is an uncorroborated model assumption, not independent market evidence.")
+    assert "incomplete_html_glance_panels" not in {issue.code for issue in audit_valuation_report_html(html, demo_mode=True).issues}
 
 
 def test_valuation_report_html_audit_catches_legacy_owner_dependency_language():
@@ -1884,7 +2036,7 @@ def test_valuation_pdf_text_audit_rejects_repeated_adjacent_narrative_sentences(
 
 def test_valuation_pdf_text_audit_requires_interpretation_panel_detail():
     text = _otherwise_complete_pdf_text().replace(
-        "Lower WACC means forecast cash flows are discounted less heavily, producing the upper valuation case.",
+        "Lower unlevered required return means forecast cash flows are discounted less heavily, producing the upper valuation case.",
         "High valuation case shown.",
     )
 
@@ -1901,7 +2053,7 @@ def test_valuation_pdf_text_audit_requires_interpretation_panel_detail():
 
 def test_valuation_pdf_text_audit_requires_executive_conclusion_panel_detail():
     text = _otherwise_complete_pdf_text().replace(
-        "Central shareholder-value indication after the enterprise-to-equity bridge.",
+        "Central shareholder-value indication after debt, cash, surplus assets and marketability adjustment.",
         "Central indication shown in the table.",
     )
 
@@ -2060,7 +2212,7 @@ def test_valuation_pdf_text_audit_requires_dcf_forecast_bridge_glance_panel_deta
 
 def test_valuation_pdf_text_audit_requires_valuation_range_glance_panel_detail():
     text = _otherwise_complete_pdf_text().replace(
-        "Market multiples provide an independent reasonableness check, not the selected conclusion.",
+        "The selected range provides an independent reasonableness check, not the selected conclusion.",
         "Market multiple range shown for comparison.",
     )
 
@@ -2070,7 +2222,7 @@ def test_valuation_pdf_text_audit_requires_valuation_range_glance_panel_detail()
     assert any(
         issue.code == "incomplete_pdf_glance_panels"
         and "Valuation range at a glance" in issue.message
-        and "market cross-check range" in issue.message
+        and "selected multiple cross-check range" in issue.message
         for issue in audit.issues
     )
 
@@ -2151,7 +2303,7 @@ def test_valuation_pdf_text_audit_requires_dcf_value_build_visual_detail():
 
 def test_valuation_pdf_text_audit_requires_wacc_build_visual_detail():
     text = _otherwise_complete_pdf_text().replace(
-        "Derived from 1.20 total beta and 5.9% equity risk premium.",
+        "Derived from 2.882775 total unlevered beta and 5.9% equity risk premium.",
         "Derived from public market evidence.",
     )
 
@@ -2160,7 +2312,7 @@ def test_valuation_pdf_text_audit_requires_wacc_build_visual_detail():
     assert audit.passed is False
     assert any(
         issue.code == "incomplete_pdf_visual_panels"
-        and "WACC build visual" in issue.message
+        and "Discount rate build visual" in issue.message
         and "beta-adjusted premium input" in issue.message
         for issue in audit.issues
     )
@@ -2253,7 +2405,7 @@ def test_valuation_pdf_text_audit_requires_valuation_approach_selection_detail()
 
 def test_valuation_pdf_text_audit_requires_implied_multiple_reconciliation_detail():
     text = _otherwise_complete_pdf_text().replace(
-        "Primary DCF adjusted enterprise-value range expressed as an EV/EBITDA multiple.",
+        "Primary DCF enterprise-value range divided by normalised EBITDA, before any equity marketability adjustment.",
         "DCF multiple range shown for comparison.",
     )
 
@@ -2263,7 +2415,7 @@ def test_valuation_pdf_text_audit_requires_implied_multiple_reconciliation_detai
     assert any(
         issue.code == "incomplete_pdf_visual_panels"
         and "Implied multiple reconciliation" in issue.message
-        and "DCF post-illiquidity range" in issue.message
+        and "DCF implied EV/EBITDA range" in issue.message
         for issue in audit.issues
     )
 
@@ -2602,9 +2754,10 @@ def test_valuation_pdf_text_audit_requires_cover_brief_before_contents():
 
 def test_valuation_pdf_text_audit_requires_cover_valuation_snapshot_detail():
     text = _otherwise_complete_pdf_text().replace(
-        "Enterprise value $2,831,000 $2,314,000 $1,898,000\n"
-        "Less: net debt $65,000 $65,000 $65,000\n"
-        "Indicative equity value $2,766,000 $2,249,000 $1,833,000",
+        "Enterprise value $1,283,338 $1,221,559 $1,165,269\n"
+        "Less: net debt ($65,000) ($65,000) ($65,000)\n"
+        "Marketability discount $119,075 $113,037 $107,536\n"
+        "Indicative equity value $1,099,263 $1,043,522 $992,733",
         "Summary values shown later in the report",
     )
 
@@ -2622,7 +2775,7 @@ def test_valuation_pdf_text_audit_requires_cover_valuation_snapshot_detail():
 
 def test_valuation_pdf_text_audit_requires_cover_net_debt_bridge():
     text = _otherwise_complete_pdf_text().replace(
-        "Less: net debt $65,000 $65,000 $65,000\n",
+        "Less: net debt ($65,000) ($65,000) ($65,000)\n",
         "",
     )
 
@@ -2641,13 +2794,16 @@ def test_valuation_pdf_text_audit_requires_cover_net_debt_bridge():
 def test_valuation_pdf_text_audit_requires_cover_snapshot_values():
     text = _otherwise_complete_pdf_text()
     for value in (
-        "$2,831,000",
-        "$2,314,000",
-        "$1,898,000",
-        "$65,000",
-        "$2,766,000",
-        "$2,249,000",
-        "$1,833,000",
+        "$1,283,338",
+        "$1,221,559",
+        "$1,165,269",
+        "($65,000)",
+        "$119,075",
+        "$113,037",
+        "$107,536",
+        "$1,099,263",
+        "$1,043,522",
+        "$992,733",
     ):
         text = text.replace(value, "Value not shown")
     text = text.replace(
@@ -2667,8 +2823,8 @@ def test_valuation_pdf_text_audit_requires_cover_snapshot_values():
 
 def test_valuation_pdf_text_audit_requires_complete_high_mid_low_cover_snapshot_values():
     text = _otherwise_complete_pdf_text().replace(
-        "Less: net debt $65,000 $65,000 $65,000",
-        "Less: net debt $65,000 Not shown Not shown",
+        "Less: net debt ($65,000) ($65,000) ($65,000)",
+        "Less: net debt ($65,000) Not shown Not shown",
     )
 
     audit = audit_valuation_pdf_text(text, page_count=25, demo_mode=True)
@@ -2676,16 +2832,16 @@ def test_valuation_pdf_text_audit_requires_complete_high_mid_low_cover_snapshot_
     assert audit.passed is False
     assert any(
         issue.code == "thin_pdf_cover_snapshot_values"
-        and "Found 7 dollar values" in issue.message
+        and "Found 10 dollar values" in issue.message
         for issue in audit.issues
     )
 
 
 def test_valuation_pdf_text_audit_requires_values_on_each_cover_snapshot_row():
     text = _otherwise_complete_pdf_text().replace(
-        "Enterprise value $2,831,000 $2,314,000 $1,898,000\n"
-        "Less: net debt $65,000 $65,000 $65,000",
-        "Enterprise value $2,831,000 $2,314,000 $1,898,000 Extra valuation values $65,000 $65,000 $65,000\n"
+        "Enterprise value $1,283,338 $1,221,559 $1,165,269\n"
+        "Less: net debt ($65,000) ($65,000) ($65,000)",
+        "Enterprise value $1,283,338 $1,221,559 $1,165,269 Extra valuation values $65,000 $65,000 $65,000\n"
         "Less: net debt Not shown Not shown Not shown",
     )
 
@@ -2701,11 +2857,11 @@ def test_valuation_pdf_text_audit_requires_values_on_each_cover_snapshot_row():
 
 def test_valuation_pdf_text_audit_requires_management_input_trail():
     text = _otherwise_complete_pdf_text().replace(
-        "Management input - Valuation purpose Management-confirmed private input Frames the report scope, reliance wording and valuation conclusion.\n"
-        "Management input - Owner or key-person dependency Management-confirmed private input Informs continuity, handover risk, transition risk and specific-risk commentary.\n"
-        "Management input - Largest-customer concentration Management-confirmed private input Informs revenue-retention risk, diligence focus and concentration commentary.\n"
-        "Management input - Revenue predictability Management-confirmed private input Informs cash-flow reliability, contract-security commentary and forecast support.\n"
-        "Management input - Revenue outlook Management-confirmed private input Informs the short-term growth assumption or the decision to derive growth from uploaded financial history.\n",
+        "Management input - Valuation purpose Fictional sample Frames the report scope, reliance wording and valuation conclusion.\n"
+        "Management input - Owner or key-person dependency Fictional sample Informs continuity, handover risk, transition risk and specific-risk commentary.\n"
+        "Management input - Largest-customer concentration Fictional sample Informs revenue-retention risk, diligence focus and concentration commentary.\n"
+        "Management input - Revenue predictability Fictional sample Informs cash-flow reliability, contract-security commentary and forecast support.\n"
+        "Management input - Revenue outlook Fictional sample Informs the short-term growth assumption or the decision to derive growth from uploaded financial history.\n",
         "",
     )
 
@@ -2739,7 +2895,7 @@ def test_valuation_pdf_text_audit_requires_management_input_rationale():
 
 def test_valuation_pdf_text_audit_requires_management_input_basis():
     text = _otherwise_complete_pdf_text().replace(
-        "Management input - Owner or key-person dependency Management-confirmed private input Informs continuity, handover risk, transition risk and specific-risk commentary.",
+        "Management input - Owner or key-person dependency Fictional sample Informs continuity, handover risk, transition risk and specific-risk commentary.",
         "Management input - Owner or key-person dependency Informs continuity, handover risk, transition risk and specific-risk commentary.",
     )
 
@@ -2749,22 +2905,22 @@ def test_valuation_pdf_text_audit_requires_management_input_basis():
     assert any(
         issue.code == "incomplete_pdf_management_input_trail_detail"
         and "Owner or key-person dependency" in issue.message
-        and "management-confirmed private input basis" in issue.message
+        and "fictional sample answer disclosure" in issue.message
         for issue in audit.issues
     )
 
 
 def test_valuation_pdf_text_audit_requires_separated_front_matter_blocks():
     owner_rows = (
-        "Management input - Valuation purpose Management-confirmed private input Frames the report scope, reliance wording and valuation conclusion.\n"
-        "Management input - Owner or key-person dependency Management-confirmed private input Informs continuity, handover risk, transition risk and specific-risk commentary.\n"
-        "Management input - Largest-customer concentration Management-confirmed private input Informs revenue-retention risk, diligence focus and concentration commentary.\n"
-        "Management input - Revenue predictability Management-confirmed private input Informs cash-flow reliability, contract-security commentary and forecast support.\n"
-        "Management input - Revenue outlook Management-confirmed private input Informs the short-term growth assumption or the decision to derive growth from uploaded financial history.\n"
+        "Management input - Valuation purpose Fictional sample Frames the report scope, reliance wording and valuation conclusion.\n"
+        "Management input - Owner or key-person dependency Fictional sample Informs continuity, handover risk, transition risk and specific-risk commentary.\n"
+        "Management input - Largest-customer concentration Fictional sample Informs revenue-retention risk, diligence focus and concentration commentary.\n"
+        "Management input - Revenue predictability Fictional sample Informs cash-flow reliability, contract-security commentary and forecast support.\n"
+        "Management input - Revenue outlook Fictional sample Informs the short-term growth assumption or the decision to derive growth from uploaded financial history.\n"
     )
     text = _otherwise_complete_pdf_text().replace(
-        "Management input trail\n" + owner_rows + "Evidence and model basis",
-        owner_rows + "Management input trail\nEvidence and model basis",
+        "Management input trail\n" + owner_rows + "No customer records are used.\nEvidence and model basis",
+        owner_rows + "Management input trail\nNo customer records are used.\nEvidence and model basis",
     )
 
     audit = audit_valuation_pdf_text(text, page_count=25, demo_mode=True)

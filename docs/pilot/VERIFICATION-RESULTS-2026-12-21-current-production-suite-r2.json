@@ -1,0 +1,25 @@
+{
+  "scope": "AccountIQ standalone production browser regression",
+  "browser": {
+    "discovered": 218,
+    "passed": 201,
+    "skipped": 17,
+    "failed": 0,
+    "configuration": "Isolated E2E backend and existing standalone production build"
+  },
+  "walkthrough": {
+    "homepage_http": 200,
+    "usability_review_http": 200,
+    "data": "Disposable fictional statements only"
+  },
+  "real_pdf_ingestion_browser": {
+    "passed": 9,
+    "failed": 0,
+    "scope": "Conflicting captions, source corrections and recovery, scanned OCR, and combined working capital"
+  },
+  "limitations": [
+    "Skipped cases require separate configuration gates.",
+    "Automated checks do not establish independent owner or adviser acceptance.",
+    "No public deployment, customer intake, payment or email sending occurred."
+  ]
+}

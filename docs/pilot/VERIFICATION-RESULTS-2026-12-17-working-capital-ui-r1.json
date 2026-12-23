@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-17",
+  "scope": "Owner scenario working-capital assumptions",
+  "change": "Show the net percentage implied by gross operating balances and let the owner explicitly copy it into the recurring net assumption.",
+  "verification": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "isolated_production_build_and_contact_audit": "passed",
+    "focused_development_browser": {"passed": 1},
+    "focused_production_browser": {"passed": 1}
+  },
+  "checks": [
+    "Changed gross and net inputs show a mismatch",
+    "Copy action updates the net assumption",
+    "The check is hidden when the yearly gross schedule is selected"
+  ],
+  "limitations": [
+    "The browser checks use fictional data. Independent owner and adviser acceptance remains unverified."
+  ]
+}

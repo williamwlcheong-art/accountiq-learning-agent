@@ -1,0 +1,70 @@
+{
+  "snapshot_id": "2026-11-28-financial-model-source-to-report-r1",
+  "created_on": "2026-11-28",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "area": "financial statement extraction, reconciliation, modeling and report compilation",
+  "fixture": {
+    "business": "Fictional Workshop Ltd",
+    "statement_files": 2,
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "currency": "NZD",
+    "expected_statement_period_rows": 81
+  },
+  "verification": {
+    "all_expected_statement_period_rows_matched": true,
+    "source_conflicts_resolved": 6,
+    "balance_sheet_and_cash_flow_checks": "passed",
+    "short_and_long_term_liabilities_preserved": true,
+    "credit_report_fy2026_net_operating_cash_flow": 155000,
+    "pre_tax_cash_generated_subtotal_excluded_from_operating_cash_flow": true,
+    "valuation": {
+      "pdf_pages": 37,
+      "content_audit": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed"
+    },
+    "credit_paper": {
+      "pdf_pages": 22,
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "historical_pnl_balance_sheet_cash_flow_and_working_capital": "verified"
+    },
+    "interactive_scenario": {
+      "year_one_total_assets": 807564,
+      "year_one_liabilities_and_equity": 807564,
+      "year_one_balance_difference": 0,
+      "year_one_closing_cash": 171204,
+      "opening_operating_working_capital": 120000,
+      "cash_available_for_debt_service_coverage": 3.9373
+    },
+    "release_controls": {
+      "pre_release_download_blocked": true,
+      "unpaid_release_blocked": true,
+      "synthetic_watermark_verified": true
+    }
+  },
+  "tests": {
+    "focused_financial_suites": {
+      "command": "venv/bin/python -m pytest tests/test_financial_reconciliation.py tests/test_financial_metrics.py tests/test_financial_scenario.py tests/test_ingestion_no_key.py -q",
+      "passed": 111,
+      "failed": 0
+    },
+    "source_to_report_replay": {
+      "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-continuation-20261128-financial-model-r1",
+      "status": "passed"
+    }
+  },
+  "execution_boundaries": {
+    "generation_mode": "evidence",
+    "synthetic_data_only": true,
+    "external_ai_used": false,
+    "live_payment_used": false,
+    "external_message_sent": false,
+    "deployment_or_commit": false
+  },
+  "limitations": [
+    "This replay verifies the deterministic synthetic fixture, not unseen statement layouts or provider-backed extraction quality.",
+    "It does not replace independent owner/adviser usability sessions, professional review, lender acceptance, or hosted-pilot approval."
+  ]
+}

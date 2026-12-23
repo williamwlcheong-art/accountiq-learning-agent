@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-16",
+  "status": "passed",
+  "scope": "Plain-language forecast summaries and New Zealand quarterly market refresh",
+  "forecast": {
+    "changes": [
+      "The workspace and fictional sample show final cash and debt, first modelled shortfalls, and the balance-sheet review status.",
+      "Browser checks cover balanced, within-tolerance and unavailable balance sheets, along with cash and debt-service shortfalls.",
+      "The scenario figures are supplied by the existing calculation engine."
+    ],
+    "focused_browser": "3 passed",
+    "production_browser": "119 passed, 8 configuration-gated skips",
+    "isolated_gates": "All 8 passed separately, including real PDF/OCR, password recovery, private-pilot contact and closed checkout.",
+    "visual_review": "Desktop summary inspected and 390px preview checked for overflow.",
+    "typecheck_lint_build_contact_audit": "passed"
+  },
+  "market": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-16",
+    "prior_snapshot_sha256": "267a7436488f420c22ff4b18b8d8ffbeeb04630084cf7cb881617c37f1bf3585",
+    "previous_snapshot_unchanged": true,
+    "corrections": "October imports increased by NZ$3 and monthly and annual trade balances decreased by NZ$4 against Stats NZ Table 1.02. Annual imports increased by NZ$4.",
+    "source_comparisons": {
+      "stats_nz_cpi_chart": 9,
+      "stats_nz_gdp_chart": 8,
+      "stats_nz_migration_chart": 13,
+      "stats_nz_lci_chart": 9,
+      "stats_nz_unemployment_chart": 9,
+      "stats_nz_bfd_component_and_direct_observations": 144,
+      "stats_nz_trade_monthly_chart": 39,
+      "stats_nz_trade_annual_context": 3,
+      "rbnz_ocr_and_education_counts_ece": "Official pages and published figures checked."
+    },
+    "release_status": "September GDP is scheduled for 17 December and November goods trade for 18 December. The 2025 ECE census remains the latest listed structural factsheet; 2026 structural factsheets are unavailable.",
+    "cache_regression": "A running loader selects the new registered snapshot after the index changes.",
+    "review_html": "Regenerated output/html/sector-research-library-review.html",
+    "focused_tests": "26 passed"
+  },
+  "backend": "1435 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+  "local_preview": {
+    "url": "http://127.0.0.1:3552/",
+    "scope": "Separate disposable loopback sandbox for fictional data",
+    "test_enquiry_links_verified": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "Automated checks do not establish accuracy on unseen SME statements or independent owner and adviser acceptance.",
+    "Commercial terms, privacy, reviewer authority, secure intake and hosted operations remain unapproved."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-28",
+  "revision": "fresh-synthetic-accounts-to-report-r3",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "verifier": "scripts/verify_pilot.py",
+  "execution": {
+    "generation_mode": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "external_ai": false,
+    "live_payment": false,
+    "external_message_sent": false,
+    "fixture": "two fabricated annual financial-statement PDFs for Fictional Workshop Ltd"
+  },
+  "statement_reconciliation": {
+    "expected_source_period_rows": 81,
+    "all_rows_matched": true,
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "resolved_overlaps": 6,
+    "balance_sheet_checks": "passed",
+    "cash_flow_checks": "passed",
+    "cash_generated_intermediate_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "current_liabilities": "NZ$40,000 classified as current for FY2024–FY2026",
+    "noncurrent_liabilities": "NZ$20,000 classified as non-current for FY2024–FY2026"
+  },
+  "valuation_report": {
+    "pages": 37,
+    "historical_pnl_and_balance_sheet_source_values_verified": true,
+    "earnings_source_verified": true,
+    "content_audit": "passed",
+    "html_audit": "passed",
+    "pdf_audit": "passed"
+  },
+  "credit_report": {
+    "pages": 22,
+    "historical_pnl_balance_sheet_and_cash_flow_verified": true,
+    "operating_working_capital": "NZ$120,000 at 31 March 2026",
+    "gross_interest_bearing_debt": "NZ$140,000 at 31 March 2026",
+    "net_debt": "NZ$60,000 at 31 March 2026",
+    "fy2026_net_operating_cash_flow": "NZ$155,000",
+    "html_audit": "passed",
+    "pdf_audit": "passed"
+  },
+  "scenario_model": {
+    "interactive_cash_flow_scenario": "passed",
+    "interactive_balance_sheet_scenario": "passed",
+    "year_one_closing_cash": "NZ$171,204",
+    "year_one_total_assets": "NZ$807,564",
+    "year_one_liabilities_and_equity": "NZ$807,564",
+    "year_one_balance_difference": "NZ$0",
+    "cash_available_for_debt_service_coverage": "3.9373x"
+  },
+  "release_controls": {
+    "regular_download_blocked_before_operator_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "full_backend_tests": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1086,
+    "skipped": 1,
+    "warnings": ["Existing Starlette/httpx TestClient deprecation warning"]
+  },
+  "private_evidence_directory": "/private/tmp/accountiq-source-to-report-LLirXP/pilot-evidence",
+  "credential_file_mode": "0600",
+  "limitations": "This is deterministic synthetic evidence only. It does not establish accuracy on unseen real statement formats, provider-backed extraction quality, professional or lender acceptance, independent owner/adviser usability, hosted security, backup restoration to the production path, or commercial approval."
+}

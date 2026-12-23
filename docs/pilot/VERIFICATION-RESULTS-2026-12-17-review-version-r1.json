@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "scope": "Operator review version changes",
+  "change": "Refresh clears review checks and conclusion when the report fingerprint changes.",
+  "verification": {
+    "development_browser": "passed",
+    "standalone_production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build": "passed",
+    "contact_audit": "passed"
+  },
+  "scenario": "A synthetic report changes after review; release is rejected, refresh clears prior approval inputs, and the operator must review again.",
+  "limitations": [
+    "Browser responses were simulated. Independent reviewer approval and secure delivery remain outstanding."
+  ]
+}

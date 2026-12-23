@@ -1,0 +1,10 @@
+{
+  "scope": "Saved report page recovery",
+  "change": "Temporary status service failures show the retryable status card. Missing or inaccessible reports retain the not found response.",
+  "verification": {
+    "isolated_fault_proxy_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "limitations": "The browser check simulated a status outage and a missing report. The full production suite was not rerun."
+}

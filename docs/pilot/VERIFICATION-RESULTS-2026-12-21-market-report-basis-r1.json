@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-21-r2",
+  "as_of_date": "2026-12-21",
+  "trade": {
+    "period": "November 2026",
+    "value": -1341.327357,
+    "unit": "NZD million",
+    "publication_date": "2026-12-18",
+    "source_url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-november-2026/"
+  },
+  "synthetic_replay": {
+    "command": "venv/bin/python scripts/verify_accounts_to_reports.py --spec tests/fixtures/synthetic-report-replay.json --output <fresh-private-directory>",
+    "valuation_pages": 42,
+    "credit_pages": 29,
+    "checks": ["persisted market snapshot and trade row", "HTML and PDF snapshot identifier and trade observation", "valuation and credit bridges", "scenario appendices"]
+  },
+  "focused_tests": {"passed": 45, "after_final_verifier_change": true},
+  "full_backend": {"passed": 1866, "skipped": 3, "warnings": 1, "before_final_verifier_only_change": true},
+  "limitations": ["Fictional statements and assumptions", "No independent owner or adviser acceptance established", "No deployment or customer intake enabled"]
+}

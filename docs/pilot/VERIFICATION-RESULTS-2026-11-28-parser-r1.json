@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-28",
+  "revision": "parser-r1",
+  "record_type": "current verification summary",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "extractor_regression": {
+    "year_end_headings_excluded_from_account_lines": true,
+    "service_receipts_mapped_to_revenue": true,
+    "operating_expenses_label_mapped": true,
+    "rows_per_synthetic_statement_file": 26,
+    "test_scope": "Profit and loss, balance sheet, and cash-flow statements"
+  },
+  "synthetic_statement_to_report": {
+    "data": "entirely fictional",
+    "engine": "evidence",
+    "exact_source_period_key_set_match": true,
+    "all_statement_rows_verified": true,
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "overlapping_year_conflicts_resolved": 6,
+    "valuation": {
+      "content_html_pdf_audits": "passed",
+      "pdf_pages": 37
+    },
+    "bank_credit": {
+      "html_pdf_audits": "passed",
+      "pdf_pages": 22
+    },
+    "scenario_year_1": {
+      "total_assets_nzd": 807564,
+      "total_liabilities_nzd": 267000,
+      "total_equity_nzd": 540564,
+      "balance_check_nzd": 0,
+      "closing_cash_nzd": 171204,
+      "cash_available_debt_service_coverage": 3.9373
+    },
+    "release_checks": {
+      "unpaid_release_blocked": true,
+      "pre_release_download_blocked": true,
+      "synthetic_watermark_verified": true
+    }
+  },
+  "current_automated_checks": {
+    "backend_suite": {
+      "passed": 1070,
+      "skipped": 1,
+      "warning": "Existing Starlette/httpx TestClient deprecation."
+    },
+    "focused_extractor_and_upload_suite": {
+      "passed": 41
+    },
+    "mobile_owner_review": {
+      "status": "passed",
+      "source_scale_confirmation_required": true,
+      "balance_sheet_and_cash_flow_model_visible_after_confirmation": true,
+      "overlapping_year_source_choices_visible": true,
+      "report_generated": false
+    }
+  },
+  "remaining_launch_gates": [
+    "Approved contracting entity, reviewer authority, price/GST treatment, and engagement terms.",
+    "Approved secure intake, privacy notice, retention/deletion policy, and encrypted independent backup.",
+    "Secure hosted-pilot operation and deployment configuration.",
+    "Independent first-time owner/adviser usability sessions and professional review.",
+    "Approved public enquiry contact; the supplied contact remains local test configuration."
+  ],
+  "boundary": "Local verification only. No real client data, commercial AI provider, payment, email, external delivery, commit, push, or deployment. The mobile UI review stopped before report generation; report generation and artifact audits were separately verified by scripts/verify_pilot.py."
+}

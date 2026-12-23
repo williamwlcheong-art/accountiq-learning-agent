@@ -1,0 +1,15 @@
+{
+  "scope": "Historical balance-sheet and cash-flow movements in financial review",
+  "preview": "http://127.0.0.1:3565/",
+  "build": ".next-release-movements-r2",
+  "checks": {
+    "focused_financial_metrics_and_movement_tests": "67 passed",
+    "full_backend_suite": "1902 passed, 3 skipped, 1 existing deprecation warning; final mixed-period regression checked in focused suite",
+    "frontend_typecheck_and_lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "standalone_browser_dated_and_comparative_views": "2 passed",
+    "fictional_ocr_to_valuation_and_excel": "passed",
+    "fictional_ocr_to_credit_and_comparative_warning": "passed"
+  },
+  "limitations": "Year-only comparative columns require a shared source document and are labelled with an unconfirmed cutoff. No dates are inferred. Independent owner and adviser acceptance remains unverified."
+}

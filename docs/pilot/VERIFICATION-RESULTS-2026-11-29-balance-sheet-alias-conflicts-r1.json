@@ -1,0 +1,69 @@
+{
+  "checked_on": "2026-11-29",
+  "change": {
+    "problem": "When recognized balance-sheet captions described the same measure but disagreed, selected analysis and report paths could silently use one source row.",
+    "resolution": [
+      "Detect material value differences, currency disagreement, and incompatible source-period labels across recognized balance-sheet aliases.",
+      "Withhold affected historical metrics and label their status source_conflict.",
+      "Withhold conflicted values from valuation snapshots and mark affected balance-sheet details unavailable in credit-report prompts.",
+      "Show owners a Review source lines status and an actionable warning."
+    ],
+    "examples": [
+      "cash_and_bank versus cash_and_equivalents or cash",
+      "total_debt versus borrowings or bank_debt",
+      "short-term, long-term, current-asset, current-liability, receivable, payable, inventory, fixed-asset and equity aliases"
+    ]
+  },
+  "fixture_scope": {
+    "period": "Synthetic FY2025",
+    "source_data": "Generated test rows; no external source or customer statement was used.",
+    "coverage_limit": "Tests cover selected alias groups and conflict conditions; they do not establish general extraction accuracy."
+  },
+  "tests": {
+    "focused_backend": {
+      "command": "venv/bin/python -m pytest tests/test_financial_metrics.py tests/test_valuation.py tests/test_report_prompts.py -q",
+      "passed": 180,
+      "failed": 0
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1131,
+      "skipped": 1,
+      "failed": 0,
+      "warnings": [
+        "Existing StarletteDeprecationWarning concerning httpx with starlette.testclient."
+      ]
+    },
+    "frontend": {
+      "commands": [
+        "cd web && npm run lint",
+        "cd web && npm run typecheck",
+        "cd web && npm run build"
+      ],
+      "lint": "passed",
+      "typecheck": "passed",
+      "production_build": "passed",
+      "pilot_contact_artifact_audit": "passed"
+    },
+    "production_browser": {
+      "test": "web/e2e/wizard.spec.ts: financial analysis labels conflicting balance-sheet aliases for source review",
+      "passed": 1,
+      "failed": 0,
+      "environment": "Standalone production build in an isolated temporary project copy with temporary E2E storage and dedicated loopback ports."
+    },
+    "repository_hygiene": {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  },
+  "safety": [
+    "No customer statements, credentials, payments, email delivery or hosted services were used.",
+    "Temporary project files and the E2E database were removed after the browser run.",
+    "No commit, push or deployment occurred."
+  ],
+  "limitations": [
+    "This verifies selected reconciliation cases and the visible warning path only.",
+    "Owners and advisers still need to verify extracted statement amounts against original pages before relying on valuation or credit reports.",
+    "Private-pilot privacy, legal, reviewer-authority, secure-hosting, retention and backup gates remain open."
+  ]
+}

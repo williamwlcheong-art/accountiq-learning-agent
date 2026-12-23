@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Three-year monthly funding overview in the authenticated financial scenario",
+  "checks": {
+    "independent_shortfall_example_and_invalid_allocations": "passed",
+    "development_focused_playwright": "8 passed",
+    "standalone_production_focused_playwright": "2 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "optimized_build_and_contact_audit": "passed"
+  },
+  "limitations": "The overview uses the current illustrative allocations, including unsaved edits. It excludes financing costs and within-month needs. Automated tests do not establish independent owner or adviser acceptance."
+}

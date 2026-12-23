@@ -1,0 +1,10 @@
+{
+  "scope": "Reviewed valuation handoff file verification",
+  "change": "The ZIP includes a text file listing the two PDFs and their SHA-256 checksums.",
+  "verification": {
+    "pilot_suite": { "passed": 27 },
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "limitations": "Checksums help verify file integrity. The ZIP remains unencrypted and the agreed secure delivery channel is required. Full suites were not rerun."
+}

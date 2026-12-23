@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-27",
+  "revision": "r2",
+  "record_type": "current verification summary",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "synthetic_statement_to_report": {
+    "data": "entirely fictional",
+    "engine": "evidence",
+    "exact_source_period_key_set_match": true,
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "conflicts_resolved": 6,
+    "valuation": {
+      "content_html_pdf_audits": "passed",
+      "pdf_pages": 37
+    },
+    "bank_credit": {
+      "html_pdf_audits": "passed",
+      "pdf_pages": 22
+    },
+    "scenario_year_1": {
+      "total_assets_nzd": 807564,
+      "total_liabilities_nzd": 267000,
+      "total_equity_nzd": 540564,
+      "balance_check_nzd": 0,
+      "closing_cash_nzd": 171204,
+      "cash_available_debt_service_coverage": 3.9373
+    },
+    "release_checks": {
+      "unpaid_release_blocked": true,
+      "pre_release_download_blocked": true,
+      "synthetic_watermark_verified": true
+    },
+    "evidence_directory": "/private/tmp/accountiq-pilot-verification-20261127-owner-market-readiness/"
+  },
+  "current_automated_checks": {
+    "backend_suite": {
+      "passed": 1052,
+      "skipped": 1,
+      "warning": "Existing Starlette/httpx TestClient deprecation."
+    },
+    "pilot_operator_suite": {
+      "passed": 9
+    },
+    "private_pilot_browser": {
+      "passed": 11,
+      "skipped": 1,
+      "scope": "Pilot offer, fictional samples, closed intake and checkout, configured enquiry link, and pilot-mode sign-in."
+    },
+    "owner_missing_input_browser": {
+      "passed": 2,
+      "scope": "No extracted cash-flow statement and incomplete interest-bearing debt; owner guidance and required debt/cash confirmation."
+    },
+    "credit_missing_cash_flow_tests": {
+      "passed": 2,
+      "scope": "Historical cash flow is explicitly unavailable; repayment source remains unconfirmed and a supported cash budget is requested."
+    },
+    "patch_hygiene": "git diff --check passed; no trailing whitespace in changed files."
+  },
+  "real_account_limitations": {
+    "valuation_generated": false,
+    "reason": "The annual replay did not establish a complete interest-bearing debt amount; no cash-flow statement period was extracted.",
+    "credit_paper_cash_flow_status": "Unavailable - no cash-flow statement period extracted",
+    "repayment_source": "Not confirmed; verify against a supported cash budget",
+    "owner_interface_guidance_checked": true,
+    "interface_check_data": "synthetic fixtures; this does not resolve the real-account missing inputs",
+    "details": "See docs/accounts-to-report-acceptance.md."
+  },
+  "remaining_launch_gates": [
+    "Approved contracting entity, reviewer authority, price/GST treatment, and engagement terms.",
+    "Approved secure intake, retention/deletion policy, and encrypted independent backup.",
+    "Secure hosted-pilot operation and deployment configuration.",
+    "Independent first-time owner/adviser usability sessions and professional review."
+  ],
+  "boundary": "Local verification only. No client data in the synthetic replay, no provider call, payment, email, external delivery, commit, or deployment. The supplied enquiry email remains local test configuration."
+}

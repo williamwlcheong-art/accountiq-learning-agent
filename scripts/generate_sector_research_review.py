@@ -37,11 +37,56 @@ def labelled_list(title: str, values: object) -> str:
     )
 
 
+def availability_alerts(snapshot: dict) -> str:
+    sources = {
+        str(item.get("id") or ""): item
+        for item in snapshot.get("sources", [])
+        if isinstance(item, dict)
+    }
+    rows = []
+    stale_statuses = {"stale", "stale_period", "delayed", "unavailable", "prior_period_retained"}
+    for item in snapshot.get("data_availability", []):
+        if not isinstance(item, dict):
+            continue
+        warning = str(item.get("warning") or "").strip()
+        status = str(item.get("status") or "").strip().lower()
+        if not warning.upper().startswith("STALE-PERIOD NOTE:") and status not in stale_statuses:
+            continue
+        source = sources.get(str(item.get("source_id") or ""), {})
+        publisher = str(source.get("publisher") or "").strip()
+        title = str(source.get("title") or item.get("source_id") or "Source").strip()
+        source_label = " — ".join(value for value in (publisher, title) if value)
+        retained = str(item.get("retained_period") or "Period not stated")
+        expected = str(item.get("next_expected_release") or "No release date published")
+        rows.append(
+            "<tr>"
+            f"<th>{esc(source_label)}</th>"
+            f"<td>{esc(retained)}<br><small>Next expected: {esc(expected)}</small></td>"
+            f"<td>{esc(warning)}</td>"
+            "</tr>"
+        )
+    if not rows:
+        return ""
+    return f"""
+      <section class="availability-panel" aria-labelledby="market-data-availability-title">
+        <h3 id="market-data-availability-title">Data periods to treat with care</h3>
+        <p>These source measures remain anchored to earlier periods until the next release or structural update is available. Check each period before using it in a company-specific conclusion.</p>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Market data availability warnings">
+          <table>
+            <thead><tr><th>Source</th><th>Retained period and timing</th><th>Availability note</th></tr></thead>
+            <tbody>{''.join(rows)}</tbody>
+          </table>
+        </div>
+      </section>
+    """
+
+
 def display_measure(value: object, unit: object) -> str:
     number = float(value or 0)
     unit_text = str(unit or "")
     if unit_text == "%":
-        return f"{number:.1f}%"
+        formatted = f"{number:.2f}".rstrip("0").rstrip(".")
+        return f"{formatted}%"
     if unit_text == "% q/q":
         return f"{number:+.1f}% q/q"
     if unit_text in {"people", "services", "children"}:
@@ -125,6 +170,8 @@ def line_chart(chart: dict) -> str:
         "stats_nz_cpi": "Stats NZ",
         "stats_nz_gdp": "Stats NZ",
         "stats_nz_migration": "Stats NZ",
+        "stats_nz_unemployment": "Stats NZ",
+        "stats_nz_labour": "Stats NZ",
         "stats_nz_bfd": "Stats NZ Business Financial Data",
         "rbnz_ocr": "Reserve Bank of New Zealand",
     }
@@ -144,11 +191,11 @@ def line_chart(chart: dict) -> str:
         </svg>
         <p>{esc(source_text)}Unit: {esc(chart.get("unit"))}. {esc(chart.get("note"))}</p>
       </figure>
-    """
+    """.rstrip() + "\n"
 
 
 def quarterly_overview(snapshot: dict) -> str:
-    indicators = "".join(
+    indicators = "\n".join(
         f"""
         <article class="macro-card">
           <span>{esc(item.get("label"))}</span>
@@ -157,18 +204,22 @@ def quarterly_overview(snapshot: dict) -> str:
           <p>{esc(item.get("commentary"))}</p>
         </article>
         """
+        .strip()
         for item in snapshot.get("macro_indicators", [])
     )
     charts = "".join(line_chart(chart) for chart in snapshot.get("charts", []))
+    availability = availability_alerts(snapshot)
     economy = snapshot["economy_summary"]
     return f"""
     <section class="quarterly-overview">
       <div class="quarterly-heading">
         <span class="eyebrow">Quarterly intelligence · {esc(snapshot.get("quarter"))}</span>
         <h2>New Zealand economy and market dynamics</h2>
+        <p><small>Snapshot {esc(snapshot.get("snapshot_id"))} · As at {esc(snapshot.get("as_of_date"))} · Next review {esc(snapshot.get("next_review_date"))}</small></p>
         <p>{esc(economy.get("headline"))}</p>
       </div>
       <div class="macro-grid">{indicators}</div>
+      {availability}
       <div class="economy-grid">
         <article><h3>Current setting</h3>{paragraph_text(economy.get("narrative"))}</article>
         <article><h3>Valuation lens</h3>{paragraph_text(economy.get("valuation_implications"))}</article>
@@ -506,6 +557,12 @@ def generate() -> Path:
     .macro-card > strong {{ display: block; margin: 7px 0 3px; color: var(--navy); font: 700 27px/1 Georgia, serif; }}
     .macro-card small {{ color: var(--teal); font-weight: 700; }}
     .macro-card p {{ margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }}
+    .availability-panel {{ margin: 0 0 18px; padding: 20px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: #fffaf1; }}
+    .availability-panel h3 {{ margin: 0 0 8px; color: var(--navy); font-size: 17px; }}
+    .availability-panel > p {{ margin: 0 0 12px; color: var(--muted); line-height: 1.5; }}
+    .availability-panel .table-wrap {{ margin: 0; }}
+    .availability-panel table {{ min-width: 980px; }}
+    .availability-panel td small {{ display: inline-block; margin-top: 4px; color: var(--muted); }}
     .economy-grid {{ display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; }}
     .economy-grid article {{ padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: white; line-height: 1.65; }}
     .economy-grid h3 {{ margin: 0 0 10px; color: var(--navy); font-size: 16px; }}
@@ -657,6 +714,7 @@ def generate() -> Path:
 </body>
 </html>
 """
+    document = "\n".join(line.rstrip() for line in document.splitlines()) + "\n"
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(document, encoding="utf-8")
     return OUTPUT_PATH

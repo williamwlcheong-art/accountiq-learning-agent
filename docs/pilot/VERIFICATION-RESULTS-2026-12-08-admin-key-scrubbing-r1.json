@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-08",
+  "title": "Admin settings API-key exposure reduction",
+  "change": "The settings response no longer returns any API-key prefix or suffix. The admin page shows only whether a live key is configured.",
+  "regressions": [
+    "With a synthetic configured key, GET /settings reports api_key_set=true, does not include api_key_preview, and does not include the synthetic key.",
+    "With the E2E placeholder, GET /settings reports api_key_set=false and does not include the placeholder or an API-key preview field."
+  ],
+  "verification": {
+    "focused_backend": "venv/bin/python -m pytest tests/test_admin_gate.py -q — 25 passed",
+    "full_backend": "venv/bin/python -m pytest tests -q — 1,249 passed, 1 skipped",
+    "admin_browser": "npx playwright test e2e/admin.spec.ts --project=chromium — 1 passed",
+    "frontend_typecheck": "npm run typecheck — passed",
+    "frontend_lint": "npm run lint — passed",
+    "diff_check": "git diff --check — passed"
+  },
+  "warning": "The full backend suite emitted the existing Starlette/httpx TestClient deprecation warning.",
+  "scope": "Synthetic test credentials only. This does not configure a hosted secret manager or verify a production service. Private-pilot settings remain read-only. Non-pilot settings persistence is for local development only."
+}

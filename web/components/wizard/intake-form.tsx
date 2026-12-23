@@ -2,7 +2,11 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, postJson } from "@/lib/api-client";
+import { ProfileAdjustmentNotes } from "@/components/wizard/profile-adjustment-notes";
+import { ProfileContextPicker } from "@/components/wizard/profile-context-picker";
+import { describeReadinessIssues } from "@/lib/report-readiness";
+import type { Interview } from "@/components/wizard/adaptive-interview";
 import type {
   ReportReadiness,
   WizardReportType,
@@ -27,10 +31,19 @@ type ProfileStatus = {
   total: number;
 };
 
+type ValuationIndustries = {
+  as_of_date: string;
+  geography: string;
+  industries: string[];
+};
+
 type ValuationStage = "questions" | "earnings-review";
 type CreditStage = "research-hints" | "facility-questions";
 
 export type IntakeDraft = {
+  interview?: Interview;
+  interviewGroup?: number;
+  preparedAnswers?: Record<string, unknown>;
   valuationStage?: ValuationStage;
   valuationAnswers?: Record<string, unknown>;
   valuationReviewAnswers?: Record<string, unknown>;
@@ -43,7 +56,7 @@ type IntakeFormProps = {
   reportType: WizardReportType;
   companyId: number;
   demoMode?: boolean;
-  sourceHintsRequired?: boolean;
+  publicSourceChoiceRequired?: boolean;
   reportReadiness?: ReportReadiness;
   initialDraft?: IntakeDraft;
   onDraftChange?: (draft: IntakeDraft) => void;
@@ -116,11 +129,15 @@ const valuationOptionalSummary = [
   ["company_location", "Main location"],
   ["public_source_urls", "Helpful public links"],
   ["private_context", "Private valuation context"],
+  ["damodaran_industry", "Valuation industry for review"],
+  ["damodaran_industry_rationale", "Industry selection reason"],
 ] as const;
 
 const valuationOptionalMoneyOverrides = [
   ["replacement_manager_cost", "Replacement manager cost"],
+  ["owner_remuneration_replaced", "Owner remuneration being replaced"],
   ["debt_override", "Interest-bearing debt at valuation date"],
+  ["cash_override", "Cash at valuation date"],
   ["surplus_assets", "Surplus or non-operating assets"],
 ] as const;
 
@@ -205,8 +222,8 @@ const creditCovenantOptions = [
   },
   {
     value: "min_interest_cover",
-    label: "Minimum interest cover",
-    help: "Protects against interest-rate pressure.",
+    label: "Minimum EBITDA interest cover",
+    help: "This draft uses EBITDA ÷ proposed cash interest. Confirm the lender's contractual covenant definition.",
   },
   {
     value: "max_senior_leverage",
@@ -433,6 +450,9 @@ function normaliseValuationSourceHints(answers: Record<string, unknown>): { answ
   const sourceLinks = normalisePublicSourceUrls(normalised.public_source_urls);
   if (sourceLinks.error) return { answers, error: sourceLinks.error };
   normalised.public_source_urls = sourceLinks.urls;
+  normalised.public_source_unavailable = sourceLinks.urls.length || website.url
+    ? false
+    : normalised.public_source_unavailable === true || normalised.public_source_unavailable === "true";
 
   const location = normaliseOptionalText(normalised.company_location, "Main location", 120);
   if (location.error) return { answers, error: location.error };
@@ -441,6 +461,15 @@ function normaliseValuationSourceHints(answers: Record<string, unknown>): { answ
   const privateContext = normaliseOptionalText(normalised.private_context, "Private valuation context", 1200);
   if (privateContext.error) return { answers, error: privateContext.error };
   if ("private_context" in normalised || privateContext.text) normalised.private_context = privateContext.text;
+
+  const industry = normaliseOptionalText(normalised.damodaran_industry, "Valuation industry for review", 120);
+  if (industry.error) return { answers, error: industry.error };
+  if ("damodaran_industry" in normalised || industry.text) normalised.damodaran_industry = industry.text;
+  const industryReason = normaliseOptionalText(normalised.damodaran_industry_rationale, "Industry selection reason", 600);
+  if (industryReason.error) return { answers, error: industryReason.error };
+  if ("damodaran_industry_rationale" in normalised || industryReason.text) {
+    normalised.damodaran_industry_rationale = industry.text ? industryReason.text : "";
+  }
 
   for (const [field, label, maxLength] of [
     ["business_address", "Business / premises address", 240],
@@ -475,6 +504,9 @@ function normaliseCreditSourceHints(answers: Record<string, unknown>): { answers
   const sourceLinks = normalisePublicSourceUrls(normalised.public_source_urls);
   if (sourceLinks.error) return { answers, error: sourceLinks.error };
   normalised.public_source_urls = sourceLinks.urls;
+  normalised.public_source_unavailable = sourceLinks.urls.length || website.url
+    ? false
+    : normalised.public_source_unavailable === true || normalised.public_source_unavailable === "true";
 
   const location = normaliseOptionalText(normalised.company_location, "Main location", 120);
   if (location.error) return { answers, error: location.error };
@@ -519,18 +551,36 @@ function IntakeEvidencePanel({
   if (!readiness) return null;
 
   const isCredit = reportType === "bank_credit_paper";
-  const heading = readiness.ready
+  const requiresDebtConfirmation = !isCredit && readiness.requires_debt_confirmation;
+  const requiresCashConfirmation = !isCredit && readiness.requires_cash_confirmation;
+  const needsBridgeConfirmation = requiresDebtConfirmation || requiresCashConfirmation;
+  const debtConfirmationText = readiness.debt_periods?.length
+    ? "The latest balance sheet includes borrowing lines but does not establish a complete interest-bearing debt total."
+    : "No interest-bearing debt line was identified in the latest balance sheet.";
+  const heading = needsBridgeConfirmation
+    ? requiresDebtConfirmation && requiresCashConfirmation
+      ? "Confirm debt and cash before preparing the valuation"
+      : requiresDebtConfirmation
+        ? "Confirm existing debt before preparing the valuation"
+        : "Confirm cash before preparing the valuation"
+    : readiness.ready
     ? isCredit
       ? "Prepare a first-pass credit paper, or add lender evidence now"
       : "The valuation can be prepared from this upload"
     : isCredit
       ? "Add the missing financial information before preparing the credit paper"
       : "Add the missing financial information before preparing the valuation";
-  const summary = readiness.ready
+  const summary = needsBridgeConfirmation
+    ? requiresDebtConfirmation && requiresCashConfirmation
+      ? `The uploaded earnings support the valuation. ${debtConfirmationText} No cash line was identified either. Check the accounts and debt schedule, then confirm both balances below. Enter $0 only for a balance you have verified is nil. Both figures affect equity value.`
+      : requiresDebtConfirmation
+        ? `The uploaded earnings support the valuation. ${debtConfirmationText} Check the latest accounts or debt schedule and confirm the total below. Enter $0 only if you have verified there are no borrowings. Debt affects equity value.`
+        : "The uploaded earnings support the valuation, but no cash line was identified for the latest balance sheet. Confirm the balance below, or enter $0 if there is no cash. This figure affects the equity value."
+    : readiness.ready
     ? isCredit
       ? "The uploaded statements are enough for the initial calculations. The paper will remain screening-only until the lender evidence below is obtained and checked."
       : "The uploaded statements are enough to start. The items below will strengthen the valuation range and the support for maintainable earnings."
-    : `AccountIQ needs ${readiness.issues.join(", ")} before it can prepare a useful report. It will not fill these gaps with assumptions.`;
+    : `AccountIQ needs ${describeReadinessIssues(readiness.issues)} before it can prepare a useful report. It will not fill these gaps with assumptions.`;
 
   return (
     <section
@@ -600,7 +650,7 @@ export function IntakeForm({
   reportType,
   companyId,
   demoMode = false,
-  sourceHintsRequired = false,
+  publicSourceChoiceRequired = false,
   reportReadiness,
   initialDraft,
   onDraftChange,
@@ -612,6 +662,11 @@ export function IntakeForm({
   const formRef = useRef<HTMLFormElement>(null);
   const [normalisations, setNormalisations] = useState<NormalisationRow[]>(initialDraft?.normalisations ?? []);
   const [profileStatus, setProfileStatus] = useState<ProfileStatus | null>(null);
+  const [valuationIndustries, setValuationIndustries] = useState<ValuationIndustries | null>(null);
+  const [valuationIndustriesError, setValuationIndustriesError] = useState("");
+  const [industryRequest, setIndustryRequest] = useState(0);
+  const [reviewedIndustry, setReviewedIndustry] = useState(String(initialDraft?.valuationAnswers?.damodaran_industry ?? ""));
+  const [industryRationale, setIndustryRationale] = useState(String(initialDraft?.valuationAnswers?.damodaran_industry_rationale ?? ""));
   const [valuationStage, setValuationStage] = useState<ValuationStage>(initialDraft?.valuationStage ?? "questions");
   const [valuationAnswers, setValuationAnswers] = useState<Record<string, unknown>>(
     initialDraft?.valuationAnswers ?? {},
@@ -622,9 +677,28 @@ export function IntakeForm({
   const [valuationReviewAnswers, setValuationReviewAnswers] = useState<Record<string, unknown>>(
     initialDraft?.valuationReviewAnswers ?? {},
   );
+  const [financingBasis, setFinancingBasis] = useState(
+    String(initialDraft?.valuationReviewAnswers?.finance_basis ?? "all_equity"),
+  );
+  const [financingDetailsOpen, setFinancingDetailsOpen] = useState(
+    initialDraft?.valuationReviewAnswers?.finance_basis === "market_value_financed",
+  );
+  const [useReviewedWorkingCapital, setUseReviewedWorkingCapital] = useState(
+    Boolean(reportReadiness?.working_capital_review_required)
+      || initialDraft?.valuationReviewAnswers?.wc_basis === "adviser_estimate",
+  );
+  const [workingCapitalDetailsOpen, setWorkingCapitalDetailsOpen] = useState(
+    initialDraft?.valuationReviewAnswers?.wc_basis === "adviser_estimate" || Boolean(reportReadiness?.working_capital_review_required),
+  );
   const [creditStage, setCreditStage] = useState<CreditStage>(initialDraft?.creditStage ?? "research-hints");
   const [creditAnswers, setCreditAnswers] = useState<Record<string, unknown>>(
     initialDraft?.creditAnswers ?? {},
+  );
+  const [creditRepaymentProfile, setCreditRepaymentProfile] = useState(
+    String(initialDraft?.creditAnswers?.repayment_profile ?? ""),
+  );
+  const [creditInterestOnlyPeriodYears, setCreditInterestOnlyPeriodYears] = useState(
+    String(initialDraft?.creditAnswers?.interest_only_period_years ?? ""),
   );
   const [creditCovenantPackageLevel, setCreditCovenantPackageLevel] = useState<string>(
     normaliseCreditCovenantPackageLevel(initialDraft?.creditAnswers?.covenant_package_level),
@@ -633,6 +707,12 @@ export function IntakeForm({
     selectedCreditCovenantsFromDraft(initialDraft?.creditAnswers ?? {}),
   );
   const [error, setError] = useState("");
+  const [industryCheck, setIndustryCheck] = useState<{
+    status: string; message: string; industry?: string; source_date?: string;
+    total_unlevered_beta?: number; geography?: string; source_firm_count?: number; source_cell?: string;
+  } | null>(null);
+  const [industryChecking, setIndustryChecking] = useState(false);
+  const industryCheckSequence = useRef(0);
   const answeredRequiredValuationAnswers = valuationRequiredAnswers.filter(({ name }) =>
     String(valuationQuestionSnapshot[name] ?? valuationAnswers[name] ?? "").trim(),
   ).length;
@@ -650,6 +730,22 @@ export function IntakeForm({
       value: creditOptionalAnswerText(name, creditAnswers[name]),
     }))
     .filter((item) => item.value);
+
+  useEffect(() => {
+    if (reportType !== "valuation_advisory") return;
+    let cancelled = false;
+    apiFetch<ValuationIndustries>("/wizard/valuation-industries")
+      .then((catalogue) => {
+        if (!cancelled) {
+          setValuationIndustries(catalogue);
+          setValuationIndustriesError("");
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setValuationIndustriesError("The published industry list could not be loaded. You can leave this optional choice blank or retry.");
+      });
+    return () => { cancelled = true; };
+  }, [reportType, industryRequest]);
 
   useEffect(() => {
     let cancelled = false;
@@ -696,18 +792,76 @@ export function IntakeForm({
   function visibleFormAnswers({ includeEmpty = false }: { includeEmpty?: boolean } = {}): Record<string, unknown> {
     const form = formRef.current;
     if (!form) return {};
-    return answersFromFormData(new FormData(form), { includeEmpty });
+    const answers = answersFromFormData(new FormData(form), { includeEmpty });
+    const noPublicSourceChoice = form.querySelector<HTMLInputElement>('input[name="public_source_unavailable"]');
+    if (noPublicSourceChoice) answers.public_source_unavailable = noPublicSourceChoice.checked;
+    const financingConfirmation = form.querySelector<HTMLInputElement>('input[name="finance_confirmed"]');
+    if (financingConfirmation) answers.finance_confirmed = financingConfirmation.checked;
+    const workingCapitalConfirmation = form.querySelector<HTMLInputElement>('input[name="wc_confirmed"]');
+    if (workingCapitalConfirmation) answers.wc_confirmed = workingCapitalConfirmation.checked;
+    return answers;
   }
 
   function persistDraft(nextDraft: IntakeDraft) {
     onDraftChange?.(nextDraft);
   }
 
+  function invalidateIndustryCheck() {
+    industryCheckSequence.current += 1;
+    setIndustryCheck(null);
+    setIndustryChecking(false);
+  }
+
+  async function checkValuationIndustry() {
+    const sequence = ++industryCheckSequence.current;
+    const answers = { ...valuationAnswers, ...visibleFormAnswers({ includeEmpty: true }) };
+    setIndustryChecking(true);
+    setIndustryCheck(null);
+    try {
+      const result = await postJson<NonNullable<typeof industryCheck>>(
+        `/wizard/company/${companyId}/valuation-industry-check`,
+        { industry: String(answers.damodaran_industry ?? ""), operations: String(answers.operations_and_services ?? ""),
+          valuation_date: String(answers.valuation_date ?? "") || null },
+      );
+      if (sequence === industryCheckSequence.current) setIndustryCheck(result);
+    } catch {
+      if (sequence === industryCheckSequence.current) setIndustryCheck({ status: "error", message: "The industry check is unavailable. Please try again." });
+    } finally {
+      if (sequence === industryCheckSequence.current) setIndustryChecking(false);
+    }
+  }
+
+  function saveVisibleDraft() {
+    const visible = visibleFormAnswers({ includeEmpty: true });
+    if (reportType === "bank_credit_paper") {
+      persistDraft({ creditStage, creditAnswers: { ...creditAnswers, ...visible } });
+    } else if (reportType === "valuation_advisory") {
+      const currentRows = [...(formRef.current?.querySelectorAll<HTMLDivElement>(".normalisation-row") ?? [])].map((element, index) => {
+        const inputs = element.querySelectorAll("input");
+        return { id: normalisations[index].id, label: inputs[0].value, amount: inputs[1].value, rationale: inputs[2].value };
+      });
+      persistDraft({ valuationStage,
+        valuationAnswers: valuationStage === "questions" ? { ...valuationAnswers, ...visible } : valuationAnswers,
+        valuationReviewAnswers: valuationStage === "earnings-review" ? { ...valuationReviewAnswers, ...visible } : valuationReviewAnswers,
+        normalisations: valuationStage === "earnings-review" ? currentRows : normalisations,
+      });
+    }
+  }
+
   function addNormalisation() {
-    setNormalisations((rows) => [
-      ...rows,
+    const rows = [
+      ...normalisations,
       { id: `new-${Date.now()}`, label: "", amount: "", rationale: "" },
-    ]);
+    ];
+    setNormalisations(rows);
+    persistDraft({ ...initialDraft, normalisations: rows });
+  }
+
+  function addProfileNormalisation(row: NormalisationRow) {
+    if (normalisations.length >= 50 || normalisations.some((item) => item.id === row.id)) return;
+    const rows = [...normalisations, row];
+    setNormalisations(rows);
+    persistDraft({ ...initialDraft, normalisations: rows });
   }
 
   function updateNormalisation(id: string, key: keyof NormalisationRow, value: string) {
@@ -715,7 +869,9 @@ export function IntakeForm({
   }
 
   function removeNormalisation(id: string) {
-    setNormalisations((rows) => rows.filter((row) => row.id !== id));
+    const rows = normalisations.filter((row) => row.id !== id);
+    setNormalisations(rows);
+    persistDraft({ ...initialDraft, normalisations: rows });
   }
 
   function updateValuationQuestionSnapshot(name: string, value: string) {
@@ -724,8 +880,11 @@ export function IntakeForm({
 
   function updateCreditCovenantPackage(level: string) {
     const nextLevel = normaliseCreditCovenantPackageLevel(level);
+    const nextCovenants = [...creditCovenantPackageDefaults[nextLevel]];
     setCreditCovenantPackageLevel(nextLevel);
-    setSelectedCreditCovenants([...creditCovenantPackageDefaults[nextLevel]]);
+    setSelectedCreditCovenants(nextCovenants);
+    persistDraft({ creditStage, creditAnswers: { ...creditAnswers, ...visibleFormAnswers({ includeEmpty: true }),
+      covenant_package_level: nextLevel, selected_covenants: nextCovenants } });
   }
 
   function toggleCreditCovenant(value: string, checked: boolean) {
@@ -743,12 +902,35 @@ export function IntakeForm({
 
     const formData = new FormData(event.currentTarget);
     const visibleAnswers = answersFromFormData(formData, { includeEmpty: reportType === "valuation_advisory" });
+    const noPublicSourceChoice = event.currentTarget.querySelector<HTMLInputElement>('input[name="public_source_unavailable"]');
+    if (noPublicSourceChoice) visibleAnswers.public_source_unavailable = noPublicSourceChoice.checked;
+    const financingConfirmation = event.currentTarget.querySelector<HTMLInputElement>('input[name="finance_confirmed"]');
+    if (financingConfirmation) visibleAnswers.finance_confirmed = financingConfirmation.checked;
+    const workingCapitalConfirmation = event.currentTarget.querySelector<HTMLInputElement>('input[name="wc_confirmed"]');
+    if (workingCapitalConfirmation) visibleAnswers.wc_confirmed = workingCapitalConfirmation.checked;
 
     if (reportType === "valuation_advisory") {
       let answers = { ...valuationAnswers, ...valuationReviewAnswers, ...visibleAnswers };
       const missingAnswer = valuationRequiredAnswers.find(({ name }) => !answers[name]);
       if (missingAnswer) {
         setError(`Please tell us ${missingAnswer.missingLabel}.`);
+        return;
+      }
+
+      if (
+        valuationStage === "earnings-review"
+        && reportReadiness?.requires_debt_confirmation
+        && String(answers.debt_override ?? "").trim() === ""
+      ) {
+        setError("Confirm interest-bearing debt at the valuation date, or enter 0 if the business has no borrowings.");
+        return;
+      }
+      if (
+        valuationStage === "earnings-review"
+        && reportReadiness?.requires_cash_confirmation
+        && String(answers.cash_override ?? "").trim() === ""
+      ) {
+        setError("Confirm cash at the valuation date, or enter 0 if the business has no cash balance.");
         return;
       }
 
@@ -759,7 +941,19 @@ export function IntakeForm({
       }
       answers = sourceHintResult.answers;
 
+      const selectedIndustry = String(answers.damodaran_industry ?? "");
+      if (selectedIndustry && !valuationIndustries?.industries.includes(selectedIndustry)) {
+        setError("Choose a valuation industry from the published list, or leave it blank to use business evidence.");
+        return;
+      }
+
       if (valuationStage === "questions") {
+        if (publicSourceChoiceRequired && !String(answers.company_website ?? "").trim()
+          && !(Array.isArray(answers.public_source_urls) && answers.public_source_urls.length)
+          && answers.public_source_unavailable !== true) {
+          setError("Add a public business link, or confirm that none is available. The report will state when company background could not be independently verified.");
+          return;
+        }
         setValuationAnswers(answers);
         setValuationQuestionSnapshot(answers);
         persistDraft({
@@ -769,7 +963,7 @@ export function IntakeForm({
           normalisations,
         });
         setValuationStage("earnings-review");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
 
@@ -786,6 +980,11 @@ export function IntakeForm({
           return;
         }
       }
+      if (answers.owner_remuneration_replaced !== undefined && answers.owner_remuneration_replaced !== ""
+          && (answers.replacement_manager_cost === undefined || answers.replacement_manager_cost === "")) {
+        setError("Enter the annual replacement manager cost when providing owner remuneration to replace.");
+        return;
+      }
 
       const customGrowth = answers.custom_growth_rate;
       if (
@@ -796,6 +995,66 @@ export function IntakeForm({
         setError("The optional supported revenue-growth view must be between -50 and 100.");
         return;
       }
+      if (reportReadiness?.working_capital_review_required && answers.wc_basis !== "adviser_estimate") {
+        setError("Provide a documented forecast operating working-capital ratio before preparing the valuation.");
+        return;
+      }
+      if (answers.wc_basis === "adviser_estimate") {
+        const rawRatio = answers.wc_ratio_pct;
+        const ratio = Number(rawRatio);
+        const source = String(answers.wc_source ?? "").trim();
+        const asOf = String(answers.wc_as_of ?? "");
+        if (rawRatio == null || String(rawRatio).trim() === "" || !Number.isFinite(ratio) || ratio < -100 || ratio > 100) {
+          setError("Enter forecast operating working capital between -100% and 100% of revenue.");
+          return;
+        }
+        if (Math.round(ratio * 100) / 100 !== ratio) {
+          setError("Enter the working-capital percentage to no more than two decimal places.");
+          return;
+        }
+        if (source.length < 12 || !asOf || answers.wc_confirmed !== true) {
+          setError("Add the working-capital source and date, and confirm that cash and interest-bearing debt are excluded.");
+          return;
+        }
+        if (answers.valuation_date && asOf > String(answers.valuation_date)) {
+          setError("The working-capital source date cannot be after the valuation date.");
+          return;
+        }
+        answers.valuation_working_capital = { ratio_pct: ratio, source, as_of: asOf, confirmed: true };
+      } else {
+        delete answers.valuation_working_capital;
+      }
+      for (const key of Object.keys(answers)) if (key.startsWith("wc_")) delete answers[key];
+      const basis = String(answers.finance_basis ?? "all_equity");
+      if (basis === "market_value_financed") {
+        const target = Number(answers.finance_target_de_pct);
+        const debtCost = Number(answers.finance_cost_of_debt_pct);
+        const tax = Number(answers.finance_tax_pct);
+        const source = String(answers.finance_source ?? "").trim();
+        const sourceDate = String(answers.finance_as_of ?? "");
+        if (!Number.isFinite(target) || target <= 0 || target > 1000 ||
+          !Number.isFinite(debtCost) || debtCost <= 0 || debtCost > 100 ||
+          answers.finance_tax_pct === "" || answers.finance_tax_pct == null ||
+          !Number.isFinite(tax) || tax < 0 || tax > 99) {
+          setError("Enter a positive target debt/equity percentage up to 1,000%, a debt cost up to 100%, and a tax rate from 0% to 99%.");
+          return;
+        }
+        if (source.length < 12 || !sourceDate || answers.finance_confirmed !== true) {
+          setError("Add the financing source and date, and confirm the market-value and debt-cost basis.");
+          return;
+        }
+        if (answers.valuation_date && sourceDate > String(answers.valuation_date)) {
+          setError("The financing source date cannot be after the valuation date.");
+          return;
+        }
+        answers.valuation_financing = {
+          basis, target_de_pct: target, cost_of_debt_pct: debtCost, tax_pct: tax,
+          source, as_of: sourceDate, confirmed: true,
+        };
+      } else {
+        answers.valuation_financing = { basis: "all_equity" };
+      }
+      for (const key of Object.keys(answers)) if (key.startsWith("finance_")) delete answers[key];
       const completedNormalisations = normalisations.filter(
         (row) => row.label.trim() || row.amount.trim() || row.rationale.trim(),
       );
@@ -846,8 +1105,8 @@ export function IntakeForm({
           String(answers.company_website ?? "").trim()
           || (Array.isArray(answers.public_source_urls) && answers.public_source_urls.length),
         );
-        if (sourceHintsRequired && !hasApprovedSource) {
-          setError("Add the business website or at least one public source URL so AccountIQ can collect source-backed business context without an AI provider.");
+        if (publicSourceChoiceRequired && !hasApprovedSource && answers.public_source_unavailable !== true) {
+          setError("Add a public business link, or confirm that none is available. The report will state when company background could not be independently verified.");
           return;
         }
         setCreditAnswers(answers);
@@ -856,7 +1115,7 @@ export function IntakeForm({
           creditAnswers: answers,
         });
         setCreditStage("facility-questions");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
 
@@ -878,8 +1137,8 @@ export function IntakeForm({
           setError(`${label} must be greater than zero.`);
           return;
         }
-        if (field === "proposed_term_years" && numberValue > 30) {
-          setError("Term of debt must be 30 years or less.");
+        if (field === "proposed_term_years" && (numberValue < 0.25 || numberValue > 30)) {
+          setError("Term of debt must be between 0.25 and 30 years.");
           return;
         }
         if (field === "conservative_funding_cost_pct" && numberValue > 30) {
@@ -895,6 +1154,7 @@ export function IntakeForm({
 
       const optionalNumericFields = [
         ["transaction_value", "Purchase price / asset value"],
+        ["purchase_consideration", "Purchase consideration payable"],
         ["equity_contribution", "Equity contribution"],
         ["refinance_amount", "Refinance amount"],
         ["transaction_costs", "Transaction costs"],
@@ -906,8 +1166,10 @@ export function IntakeForm({
         const value = answers[field];
         if (value === undefined || value === "") continue;
         const numberValue = Number(value);
-        if (!Number.isFinite(numberValue) || numberValue <= 0) {
-          setError(`${label} must be greater than zero, or left blank.`);
+        const allowsZero = ["purchase_consideration", "equity_contribution", "refinance_amount",
+          "transaction_costs", "working_capital_buffer", "sponsor_bridge_amount"].includes(field);
+        if (!Number.isFinite(numberValue) || numberValue < 0 || (!allowsZero && numberValue === 0)) {
+          setError(`${label} must be ${allowsZero ? "zero or greater" : "greater than zero"}, or left blank.`);
           return;
         }
         if (field === "sponsor_bridge_term_months" && numberValue > 60) {
@@ -934,6 +1196,25 @@ export function IntakeForm({
       if (!creditRepaymentProfileLabels[String(answers.repayment_profile)]) {
         setError("Please choose the repayment profile.");
         return;
+      }
+      if (answers.repayment_profile === "interest_only_then_amortising") {
+        const termYears = Number(answers.proposed_term_years);
+        const interestOnlyYears = Number(answers.interest_only_period_years);
+        if (!Number.isInteger(termYears) || termYears < 2) {
+          setError("A staged repayment term must be a whole number of at least 2 years.");
+          return;
+        }
+        if (!Number.isInteger(interestOnlyYears) || interestOnlyYears < 1) {
+          setError("Enter the interest-only period as a whole number of years.");
+          return;
+        }
+        if (interestOnlyYears >= termYears) {
+          setError("The interest-only period must be shorter than the facility term.");
+          return;
+        }
+        answers.interest_only_period_years = interestOnlyYears;
+      } else {
+        delete answers.interest_only_period_years;
       }
       if (!selectedCreditCovenants.length) {
         setError("Please choose at least one covenant or lender control.");
@@ -1001,7 +1282,7 @@ export function IntakeForm({
         normalisations,
       });
       setValuationStage("questions");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     if (reportType === "valuation_advisory") {
@@ -1020,7 +1301,7 @@ export function IntakeForm({
         creditAnswers: nextCreditAnswers,
       });
       setCreditStage("research-hints");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     if (reportType === "bank_credit_paper") {
@@ -1034,7 +1315,7 @@ export function IntakeForm({
 
   if (reportType === "bank_credit_paper") {
     return (
-      <form ref={formRef} className="wizard-form" onSubmit={submit} noValidate>
+      <form ref={formRef} className="wizard-form" onSubmit={submit} onChange={saveVisibleDraft} noValidate>
         {error ? (
           <div role="alert" className="alert alert-error">
             {error}
@@ -1043,8 +1324,8 @@ export function IntakeForm({
         {profileStatus && profileStatus.sections_complete < profileStatus.total ? (
           <div className="alert alert-info">
             {demoMode
-              ? "Demo mode will supply sample public client context. You only need to complete the lender questions below."
-              : "You can continue. AccountIQ will research public client context and use your uploaded accounts; only lender-specific facts are requested below."}
+              ? "Demo mode will add sample business and sector context. You only need to complete the lender questions below."
+              : "You can continue. AccountIQ will research the business and sector using public sources. Your uploaded accounts supply the financial analysis; the remaining questions cover lender-specific facts."}
           </div>
         ) : null}
         <IntakeEvidencePanel
@@ -1074,30 +1355,43 @@ export function IntakeForm({
               </div>
               <p>
                 The uploaded accounts provide the numbers. AccountIQ can collect public company context from
-                the website and links you approve. Add at least one website or public URL for source-backed
-                research without a commercial AI provider.
+                the website and links you approve. Add a public link, or confirm that none is available; without
+                a link, the report will say that company background was not independently verified. After the facility details, a tailored follow-up
+                checks current trading, key risks, existing debts and repayment evidence. You can mark anything
+                unknown; the report will list the information still needed.
               </p>
               <ul>
                 <li>Uploaded financials drive the credit metrics and balance-sheet strength view</li>
                 <li>Public sources support the borrower and industry sections</li>
-                <li>The next screen only asks for facility, LVR, funding cost and security details</li>
+                <li>The next screen asks for facility, LVR, funding cost and security details; tailored report questions follow</li>
               </ul>
             </section>
 
             <fieldset>
-              <legend>{sourceHintsRequired ? "Public-source scope" : "Optional public-source hints"}</legend>
+              <legend>{publicSourceChoiceRequired ? "Public-source scope" : "Optional public-source hints"}</legend>
               <label htmlFor="credit-company-website">
-                Business website or public link {sourceHintsRequired ? <span className="required" aria-hidden="true">*</span> : null}
+                Business website or public link <span className="optional-label">Optional</span>
                 <input
                   id="credit-company-website"
                   name="company_website"
                   type="url"
-                  required={sourceHintsRequired}
                   placeholder="https://example.co.nz"
                   defaultValue={String(creditAnswers.company_website ?? "")}
                 />
                 <span className="field-help">Recommended for evidence-mode research. AccountIQ can read this site and a small number of relevant pages on the same domain.</span>
               </label>
+              {publicSourceChoiceRequired ? (
+                <label className="public-source-unavailable-choice">
+                  <input
+                    type="checkbox"
+                    name="public_source_unavailable"
+                    value="true"
+                    defaultChecked={creditAnswers.public_source_unavailable === true || creditAnswers.public_source_unavailable === "true"}
+                  />
+                  I don&apos;t have a public website or other business link to share.
+                  <span className="field-help">Continue with the uploaded accounts and my answers. The report will state that company background could not be independently verified.</span>
+                </label>
+              ) : null}
               <details className="optional-research-details">
                 <summary>Optional: add location, ownership or other public links</summary>
                 <p>Leave these blank if you do not have them handy. The uploaded financials remain the source for the credit calculations.</p>
@@ -1137,6 +1431,8 @@ export function IntakeForm({
                     />
                     <span className="field-help">Add one or more public URLs if there is no official site. AccountIQ records what it retrieved and does not use unreadable pages for factual claims.</span>
                   </label>
+                  <ProfileContextPicker companyId={companyId} value={String(creditAnswers.reviewed_business_profile ?? "")}
+                    onChange={(value) => setCreditAnswers((current) => ({ ...current, reviewed_business_profile: value }))} />
                 </div>
               </details>
             </fieldset>
@@ -1176,12 +1472,12 @@ export function IntakeForm({
             <section className="valuation-question-contract" aria-labelledby="credit-facility-contract-title">
               <div>
                 <span className="eyebrow">Lender questions</span>
-                <h2 id="credit-facility-contract-title">Only the credit-structuring facts are required</h2>
+                <h2 id="credit-facility-contract-title">Tell us about the borrowing you have in mind</h2>
               </div>
               <p>
-                AccountIQ will use the uploaded P&amp;L and balance sheet for the credit metrics.
-                These answers set the proposed debt structure so the app can calculate DSCR, ICR,
-                LVR, NTOA and debt capacity.
+                We use your accounts to assess whether earnings could cover the repayments.
+                Tell us how much you need, why you need it, and any terms discussed with a lender.
+                If you are testing a scenario, say so in the notes; the report will not treat it as a loan approval.
               </p>
               <ul>
                 {creditRequiredAnswers.map(({ name, label }) => (
@@ -1225,6 +1521,7 @@ export function IntakeForm({
                     step="0.25"
                     defaultValue={String(creditAnswers.proposed_term_years ?? "")}
                   />
+                  <span className="field-hint">Use quarters of a year for shorter facilities, such as 0.25 for three months. The paper shows annualised coverage and prorates interest for partial years.</span>
                 </label>
                 <label htmlFor="credit-funding-cost">
                   Conservative funding cost (%) <span className="required" aria-hidden="true">*</span>
@@ -1238,6 +1535,7 @@ export function IntakeForm({
                     placeholder="e.g. 8.50"
                     defaultValue={String(creditAnswers.conservative_funding_cost_pct ?? "")}
                   />
+                  <span className="field-help">The annual interest rate plus ongoing finance costs. Use terms supplied by your lender, or clearly describe an illustrative rate in the notes. This is an input to the repayment calculation, not a rate offered by AccountIQ.</span>
                 </label>
                 <label htmlFor="credit-repayment-profile">
                   Repayment profile <span className="required" aria-hidden="true">*</span>
@@ -1245,6 +1543,7 @@ export function IntakeForm({
                     id="credit-repayment-profile"
                     name="repayment_profile"
                     defaultValue={String(creditAnswers.repayment_profile ?? "")}
+                    onChange={(event) => setCreditRepaymentProfile(event.target.value)}
                   >
                     <option value="">Select...</option>
                     {Object.entries(creditRepaymentProfileLabels).map(([value, label]) => (
@@ -1254,6 +1553,22 @@ export function IntakeForm({
                     ))}
                   </select>
                 </label>
+                {creditRepaymentProfile === "interest_only_then_amortising" && (
+                  <label htmlFor="credit-interest-only-period">
+                    Interest-only period (whole years) <span className="required" aria-hidden="true">*</span>
+                    <input
+                      id="credit-interest-only-period"
+                      name="interest_only_period_years"
+                      type="number"
+                      min="1"
+                      max="29"
+                      step="1"
+                      value={creditInterestOnlyPeriodYears}
+                      onChange={(event) => setCreditInterestOnlyPeriodYears(event.target.value)}
+                    />
+                    <span className="field-help">No principal is scheduled during these years. The remaining balance is repaid evenly over the rest of the facility term.</span>
+                  </label>
+                )}
               </div>
             </fieldset>
 
@@ -1287,7 +1602,7 @@ export function IntakeForm({
                     placeholder="e.g. 60"
                     defaultValue={String(creditAnswers.lvr_percent ?? "")}
                   />
-                  <span className="field-help">Use the conservative advance rate the lender is likely to test.</span>
+                  <span className="field-help">The maximum loan as a share of the security value. For example, a $150,000 loan against $200,000 of security is 75%. Use the lender’s limit, or identify this as a planning assumption in the notes.</span>
                 </label>
                 <label htmlFor="credit-security-value">
                   Estimated security value ($)
@@ -1330,7 +1645,7 @@ export function IntakeForm({
                         type="radio"
                         value={value}
                         checked={creditCovenantPackageLevel === value}
-                        onChange={(event) => updateCreditCovenantPackage(event.currentTarget.value)}
+                        onChange={(event) => { event.stopPropagation(); updateCreditCovenantPackage(event.currentTarget.value); }}
                       />
                       {label}
                       <span className="field-help">{creditCovenantPackageDescriptions[value]}</span>
@@ -1445,6 +1760,14 @@ export function IntakeForm({
                     defaultValue={String(creditAnswers.transaction_value ?? "")}
                   />
                 </label>
+                <label htmlFor="credit-purchase-consideration">
+                  Purchase consideration payable ($)
+                  <input id="credit-purchase-consideration" name="purchase_consideration" type="number"
+                    min="0" step="any" placeholder="Optional"
+                    defaultValue={String(creditAnswers.purchase_consideration ?? "")} />
+                  <span className="field-hint">Enter the cash purchase price due at settlement, excluding separately entered costs and refinancing. Asset values used only for LVR are excluded.</span>
+                </label>
+                <p className="field-hint valuation-wide-field">To reconcile sources and uses, enter purchase consideration, refinancing, costs, working capital, equity and separate bridge funding. Enter 0 only for items confirmed not applicable. Blank amounts remain unknown.</p>
                 <label htmlFor="credit-equity-contribution">
                   Equity contribution ($)
                   <input
@@ -1452,7 +1775,7 @@ export function IntakeForm({
                     name="equity_contribution"
                     type="number"
                     min="0"
-                    step="1000"
+                    step="any"
                     placeholder="Optional"
                     defaultValue={String(creditAnswers.equity_contribution ?? "")}
                   />
@@ -1464,7 +1787,7 @@ export function IntakeForm({
                     name="refinance_amount"
                     type="number"
                     min="0"
-                    step="1000"
+                    step="any"
                     placeholder="Optional"
                     defaultValue={String(creditAnswers.refinance_amount ?? "")}
                   />
@@ -1476,7 +1799,7 @@ export function IntakeForm({
                     name="transaction_costs"
                     type="number"
                     min="0"
-                    step="1000"
+                    step="any"
                     placeholder="Optional"
                     defaultValue={String(creditAnswers.transaction_costs ?? "")}
                   />
@@ -1488,7 +1811,7 @@ export function IntakeForm({
                     name="working_capital_buffer"
                     type="number"
                     min="0"
-                    step="1000"
+                    step="any"
                     placeholder="Optional"
                     defaultValue={String(creditAnswers.working_capital_buffer ?? "")}
                   />
@@ -1520,7 +1843,7 @@ export function IntakeForm({
                     name="sponsor_bridge_amount"
                     type="number"
                     min="0"
-                    step="1000"
+                    step="any"
                     placeholder="Optional"
                     defaultValue={String(creditAnswers.sponsor_bridge_amount ?? "")}
                   />
@@ -1582,7 +1905,7 @@ export function IntakeForm({
                   />
                 </label>
                 <label htmlFor="credit-minimum-interest-cover">
-                  Minimum interest cover
+                  Minimum EBITDA interest cover
                   <input
                     id="credit-minimum-interest-cover"
                     name="minimum_interest_cover"
@@ -1621,7 +1944,7 @@ export function IntakeForm({
               ? "Preparing..."
               : creditStage === "research-hints"
                 ? "Continue to lending questions"
-                : "Research & prepare credit paper"}
+                : "Continue to credit questions"}
           </button>
         </div>
       </form>
@@ -1657,7 +1980,7 @@ export function IntakeForm({
   }
 
   return (
-    <form ref={formRef} className="wizard-form" onSubmit={submit} noValidate={reportType === "valuation_advisory"}>
+    <form ref={formRef} className="wizard-form" onSubmit={submit} onChange={() => { invalidateIndustryCheck(); saveVisibleDraft(); }} noValidate={reportType === "valuation_advisory"}>
       {error ? (
         <div role="alert" className="alert alert-error">
           {error}
@@ -1699,10 +2022,11 @@ export function IntakeForm({
           <section className="valuation-question-contract" aria-labelledby="valuation-question-contract-title">
             <div>
               <span className="eyebrow">Short by design</span>
-              <h2 id="valuation-question-contract-title">Only five answers are required</h2>
+              <h2 id="valuation-question-contract-title">Start with five private answers</h2>
               <p>
-                Optional links and private context can be skipped. AccountIQ will use the upload,
-                public research and its valuation model for the technical assumptions.
+                {publicSourceChoiceRequired
+                  ? "A public business link can support company background. If none is available, confirm that below and continue; the report will disclose that company background could not be independently verified. After these five answers and a quick earnings check, AccountIQ asks tailored follow-ups about details the accounts cannot establish."
+                  : "Optional links and private context can be skipped. After these five answers and a quick earnings check, AccountIQ asks tailored follow-ups about details the accounts cannot establish."}
               </p>
             </div>
             <ul aria-label="Valuation intake promise">
@@ -1711,12 +2035,12 @@ export function IntakeForm({
                 <span>Private facts only you know</span>
               </li>
               <li>
-                <strong>Optional clues</strong>
-                <span>Links or context if handy</span>
+                <strong>{publicSourceChoiceRequired ? "Optional link" : "Optional clues"}</strong>
+                <span>{publicSourceChoiceRequired ? "If none, confirm no public link" : "Links or context if handy"}</span>
               </li>
               <li>
-                <strong>Automatic</strong>
-                <span>WACC, terminal growth and forecast period</span>
+                <strong>Modelled for review</strong>
+                <span>Discount rate, growth and forecasts</span>
               </li>
             </ul>
           </section>
@@ -1803,14 +2127,13 @@ export function IntakeForm({
           </details>
 
           <details className="optional-research-details valuation-guidance-details">
-            <summary>Why these five answers matter</summary>
+            <summary>Why these starting answers matter</summary>
             <section className="valuation-answer-map" aria-labelledby="valuation-answer-map-title">
               <div>
                 <span className="eyebrow">Why we ask</span>
-                <h3 id="valuation-answer-map-title">Five required answers, each used in the report</h3>
+                <h3 id="valuation-answer-map-title">Five starting answers, each used in the report</h3>
                 <p>
-                  We keep this to five required answers by using your financial upload and public research for everything else.
-                  These answers cover private facts that usually are not visible in accounts or online searches.
+                  These five answers set the starting context. Next, AccountIQ asks a short, tailored follow-up interview to fill report-specific gaps. The accounts and approved public research already supply evidence for facts they contain; private facts still need your confirmation.
                 </p>
               </div>
               <dl>
@@ -1864,13 +2187,12 @@ export function IntakeForm({
                 </span>
               </label>
             </div>
-            <details className="optional-research-details">
-              <summary>Optional: help us find the right business online</summary>
+            <details className="optional-research-details" open={publicSourceChoiceRequired || undefined}>
+              <summary>{publicSourceChoiceRequired ? "Optional: add a public link or confirm none is available" : "Optional: help us find the right business online"}</summary>
               <p>
-                Skip this if you do not have links handy. AccountIQ will still research the business;
-                these fields are just shortcuts for matching the correct website and public records.
-                We use them as clues, corroborate material public facts, and keep retained source URLs
-                in the finished report.
+                {publicSourceChoiceRequired
+                  ? "Supplied links can support business context. Without a link, AccountIQ will not independently verify company background and will disclose this limitation in the report."
+                  : "Skip this if you do not have links handy. AccountIQ will still research the business; these fields are just shortcuts for matching the correct website and public records. We use them as clues, corroborate material public facts, and keep retained source URLs in the finished report."}
               </p>
               <div className="valuation-question-grid">
                 <label htmlFor="company-website">
@@ -1884,6 +2206,18 @@ export function IntakeForm({
                   />
                   <span className="field-hint">Helps us identify the right business online.</span>
                 </label>
+                {publicSourceChoiceRequired ? (
+                  <label className="public-source-unavailable-choice valuation-wide-field">
+                    <input
+                      type="checkbox"
+                      name="public_source_unavailable"
+                      value="true"
+                      defaultChecked={valuationAnswers.public_source_unavailable === true || valuationAnswers.public_source_unavailable === "true"}
+                    />
+                    I don&apos;t have a public website or other business link to share.
+                    <span className="field-hint">Continue with the uploaded accounts and my answers. The report will state that company background could not be independently verified.</span>
+                  </label>
+                ) : null}
                 <label htmlFor="company-location">
                   Main location <span className="optional-label">Optional</span>
                   <input
@@ -1911,7 +2245,7 @@ export function IntakeForm({
                     }
                   />
                   <span className="field-hint">
-                    This is only a shortcut for research - leave it blank if you do not have links handy.
+                    Leave this blank if you do not have links handy.
                     Supplied links are treated as clues, not standalone proof.
                   </span>
                 </label>
@@ -2041,6 +2375,8 @@ export function IntakeForm({
                 Leave anything unavailable blank; the report will label the limitation rather than fill it in.
               </p>
               <div className="valuation-question-grid">
+                <ProfileContextPicker companyId={companyId} value={String(valuationAnswers.reviewed_business_profile ?? "")}
+                  onChange={(value) => setValuationAnswers((current) => ({ ...current, reviewed_business_profile: value }))} />
                 <label htmlFor="business-address">
                   Business / premises address
                   <input
@@ -2066,7 +2402,9 @@ export function IntakeForm({
                     name="valuation_date"
                     type="date"
                     defaultValue={String(valuationAnswers.valuation_date ?? "")}
+                    aria-describedby="valuation-date-help"
                   />
+                  <small id="valuation-date-help">For a historical valuation, use statements dated on or before this date.</small>
                 </label>
                 <label htmlFor="source-information" className="valuation-wide-field">
                   Source inventory
@@ -2088,6 +2426,68 @@ export function IntakeForm({
                     defaultValue={String(valuationAnswers.operations_and_services ?? "")}
                   />
                 </label>
+                <label htmlFor="damodaran-industry" className="valuation-wide-field">
+                  Valuation industry for review <span className="optional-label">Optional</span>
+                  <select
+                    id="damodaran-industry"
+                    name="damodaran_industry"
+                    value={reviewedIndustry}
+                    onChange={(event) => {
+                      const selected = event.target.value;
+                      setReviewedIndustry(selected);
+                      invalidateIndustryCheck();
+                      setIndustryRationale("");
+                      event.stopPropagation();
+                      persistDraft({ ...initialDraft, valuationStage,
+                        valuationAnswers: { ...valuationAnswers, ...visibleFormAnswers({ includeEmpty: true }),
+                          damodaran_industry: selected, damodaran_industry_rationale: "" },
+                      });
+                    }}
+                    disabled={!valuationIndustries}
+                    aria-describedby="damodaran-industry-help"
+                  >
+                    <option value="">Select from business evidence</option>
+                    {valuationIndustries?.industries.map((industry) => (
+                      <option key={industry} value={industry}>{industry}</option>
+                    ))}
+                  </select>
+                  <span className="field-hint" id="damodaran-industry-help">
+                    Leave this blank to use business evidence. If you select an industry, an adviser should check that it fits the business. The report records the selection as a broad risk proxy.
+                    {valuationIndustries ? ` Source: ${valuationIndustries.geography}, dated ${valuationIndustries.as_of_date}.` : ""}
+                  </span>
+                </label>
+                <div className="valuation-wide-field">
+                  <button type="button" className="button button-secondary" disabled={industryChecking} onClick={() => void checkValuationIndustry()}>
+                    {industryChecking ? "Checking industry…" : "Check valuation industry fit"}
+                  </button>
+                  {industryCheck && <p role="status" className="field-hint">
+                    {industryCheck.industry ? `${industryCheck.industry} · source date ${industryCheck.source_date}. ` : ""}
+                    {industryCheck.status === "needs_review" ? `Review needed. ${industryCheck.message}` : industryCheck.message}
+                    {industryCheck.total_unlevered_beta !== undefined && <>
+                      {" "}Total unlevered beta {industryCheck.total_unlevered_beta.toFixed(4)} from {industryCheck.geography},
+                      {" "}{industryCheck.source_firm_count} firms in the beta workbook, cell {industryCheck.source_cell}.
+                      {" "}This broad industry estimate assumes an undiversified investor and requires review.
+                    </>}
+                  </p>}
+                </div>
+                {reviewedIndustry ? (
+                  <label htmlFor="damodaran-industry-rationale" className="valuation-wide-field">
+                    Why does this industry fit? <span className="optional-label">Optional</span>
+                    <textarea id="damodaran-industry-rationale" name="damodaran_industry_rationale"
+                      value={industryRationale} onChange={(event) => setIndustryRationale(event.target.value)}
+                      maxLength={600} rows={3} placeholder="Describe the main activity and why this broad industry is a useful match."
+                    />
+                    <span className="field-hint">Your reason will be recorded for the adviser to review. Changing the industry clears this reason.</span>
+                  </label>
+                ) : null}
+                {valuationIndustriesError ? (
+                  <div className="valuation-wide-field" role="status">
+                    <p>{valuationIndustriesError}</p>
+                    <button type="button" className="btn-secondary" onClick={() => setIndustryRequest((request) => request + 1)}>
+                      Retry industry list
+                    </button>
+                  </div>
+                ) : null}
                 <label htmlFor="forecast-pipeline-evidence" className="valuation-wide-field">
                   Forecast / pipeline support
                   <textarea
@@ -2125,11 +2525,11 @@ export function IntakeForm({
               <section className="valuation-next-step-note" aria-labelledby="valuation-next-step-title">
                 <div>
                   <span className="eyebrow">What happens next</span>
-                  <h3 id="valuation-next-step-title">One quick earnings check, then AccountIQ prepares the report</h3>
+                  <h3 id="valuation-next-step-title">Review earnings, then fill any information gaps</h3>
                   <p>
-                    After these five answers, the only remaining customer step is to confirm any
-                    obvious one-off earnings adjustments. AccountIQ derives WACC, terminal growth,
-                    forecast mechanics and the research/source trail for you.
+                    Next, review any one-off earnings adjustments. We will then ask relevant follow-ups
+                    about recent trading, commitments and valuation support. AccountIQ calculates
+                    the model and records its sources and assumptions for review.
                   </p>
                 </div>
                 <ol aria-label="Valuation preparation steps">
@@ -2143,6 +2543,10 @@ export function IntakeForm({
                   </li>
                   <li>
                     <strong>Then</strong>
+                    <span>Tailored questions for details the accounts do not show</span>
+                  </li>
+                  <li>
+                    <strong>Finally</strong>
                     <span>Research, model and report pack</span>
                   </li>
                 </ol>
@@ -2152,7 +2556,7 @@ export function IntakeForm({
             <>
               <section className="valuation-review-intro" aria-labelledby="earnings-review-title">
                 <span className="eyebrow">Private facts complete</span>
-                <h2 id="earnings-review-title">One final check before we prepare the report</h2>
+                <h2 id="earnings-review-title">Review the earnings adjustments</h2>
                 <p>
                   Review any candidate earnings adjustments already listed for this business, or
                   add one only if the uploaded accounts include a clear one-off, owner-specific or
@@ -2180,7 +2584,7 @@ export function IntakeForm({
                     </span>
                   </div>
                   <div>
-                    <strong>No extra required answers</strong>
+                    <strong>Your private answers are saved</strong>
                     <span>
                       The five private answers are already captured. This step only confirms whether
                       the uploaded earnings need obvious one-off adjustments.
@@ -2242,7 +2646,7 @@ export function IntakeForm({
                 <section className="valuation-delivery-preview" aria-labelledby="valuation-delivery-preview-title">
                   <div>
                     <span className="eyebrow">When you click prepare</span>
-                    <h3 id="valuation-delivery-preview-title">No more required answers after this check</h3>
+                    <h3 id="valuation-delivery-preview-title">A draft with assumptions to review</h3>
                     <p>
                       AccountIQ will turn your upload, five private answers and public-source research
                       into a professional valuation pack that explains the calculation trail.
@@ -2264,6 +2668,59 @@ export function IntakeForm({
                   </ul>
                 </section>
               </details>
+
+              {reportReadiness?.requires_debt_confirmation ? (
+                <fieldset className="valuation-debt-confirmation" aria-describedby="debt-confirmation-help">
+                  <legend>Confirm debt so we can calculate equity value</legend>
+                  <p className="fieldset-intro">
+                    {reportReadiness.debt_periods?.length
+                      ? "AccountIQ found one or more borrowing lines, but cannot establish whether they include all interest-bearing debt at the valuation date. Check the latest accounts and debt schedule, including current and non-current loans, finance leases and shareholder loans."
+                      : "AccountIQ did not identify an interest-bearing debt line in the latest balance sheet. Check the latest accounts and debt schedule before entering a total."} Enter $0 only if you have verified that the business has no interest-bearing borrowings.
+                  </p>
+                  <label htmlFor="debt-override-required">
+                    Interest-bearing debt at valuation date ($)
+                    <input
+                      id="debt-override-required"
+                      name="debt_override"
+                      type="number"
+                      min="0"
+                      step="any"
+                      required
+                      aria-describedby="debt-confirmation-help"
+                      defaultValue={String(valuationReviewAnswers.debt_override ?? "")}
+                    />
+                  </label>
+                  <span id="debt-confirmation-help" className="field-hint">
+                    Include bank loans, finance leases and shareholder loans that are interest-bearing.
+                  </span>
+                </fieldset>
+              ) : null}
+
+              {reportReadiness?.requires_cash_confirmation ? (
+                <fieldset className="valuation-debt-confirmation" aria-describedby="cash-confirmation-help">
+                  <legend>Confirm cash so we can calculate equity value</legend>
+                  <p className="fieldset-intro">
+                    The latest cash balance is missing, conflicting or negative.
+                    Check the accounts and bank reconciliation. Enter available cash, or $0 if none remains after confirming any overdraft in debt.
+                  </p>
+                  <label htmlFor="cash-override-required">
+                    Cash at valuation date ($)
+                    <input
+                      id="cash-override-required"
+                      name="cash_override"
+                      type="number"
+                      min="0"
+                      step="any"
+                      required
+                      aria-describedby="cash-confirmation-help"
+                      defaultValue={String(valuationReviewAnswers.cash_override ?? "")}
+                    />
+                  </label>
+                  <span id="cash-confirmation-help" className="field-hint">
+                    Use cash and cash equivalents available to the business at the valuation date.
+                  </span>
+                </fieldset>
+              ) : null}
 
               <fieldset>
                 <legend>Check the earnings adjustments</legend>
@@ -2327,6 +2784,7 @@ export function IntakeForm({
                 <button type="button" className="button button-secondary" onClick={addNormalisation}>
                   Add an adjustment
                 </button>
+                <ProfileAdjustmentNotes companyId={companyId} rows={normalisations} onAdd={addProfileNormalisation} />
               </fieldset>
 
               <details className="advanced-valuation-details">
@@ -2334,7 +2792,7 @@ export function IntakeForm({
                 <p>
                   Most people can leave these blank. Use them only when you know the uploaded
                   accounts need an override; otherwise AccountIQ uses the financial statements,
-                  your five answers and researched market evidence.
+                  your answers, tailored follow-ups and researched market evidence.
                 </p>
                 <div className="valuation-question-grid">
                   <label htmlFor="replacement-manager-cost">
@@ -2344,27 +2802,60 @@ export function IntakeForm({
                       name="replacement_manager_cost"
                       type="number"
                       min="0"
-                      step="1000"
+                      step="any"
                       defaultValue={String(valuationReviewAnswers.replacement_manager_cost ?? "")}
                     />
                     <span className="field-hint">
-                      Only needed if owner pay should be normalised to an external manager cost.
+                      Enter the full annual cost of the replacement role. AccountIQ deducts it from earnings.
                     </span>
                   </label>
-                  <label htmlFor="debt-override">
-                    Interest-bearing debt at valuation date ($)
+                  <label htmlFor="owner-remuneration-replaced">
+                    Annual owner remuneration being replaced ($)
                     <input
-                      id="debt-override"
-                      name="debt_override"
+                      id="owner-remuneration-replaced"
+                      name="owner_remuneration_replaced"
                       type="number"
                       min="0"
-                      step="1000"
-                      defaultValue={String(valuationReviewAnswers.debt_override ?? "")}
+                      step="any"
+                      defaultValue={String(valuationReviewAnswers.owner_remuneration_replaced ?? "")}
                     />
                     <span className="field-hint">
-                      Only needed if the uploaded statements do not show the debt balance to use.
+                      Enter only the owner pay already deducted in the base earnings that the replacement cost covers.
+                      AccountIQ adds it back. Leave blank if none was expensed. Do not also add it in earnings adjustments.
                     </span>
                   </label>
+                  {!reportReadiness?.requires_debt_confirmation ? (
+                    <label htmlFor="debt-override">
+                      Interest-bearing debt at valuation date ($)
+                      <input
+                        id="debt-override"
+                        name="debt_override"
+                        type="number"
+                        min="0"
+                        step="any"
+                        defaultValue={String(valuationReviewAnswers.debt_override ?? "")}
+                      />
+                      <span className="field-hint">
+                        Only needed if the uploaded statements do not show the debt balance to use.
+                      </span>
+                    </label>
+                  ) : null}
+                  {!reportReadiness?.requires_cash_confirmation ? (
+                    <label htmlFor="cash-override">
+                      Cash at valuation date ($)
+                      <input
+                        id="cash-override"
+                        name="cash_override"
+                        type="number"
+                        min="0"
+                        step="any"
+                        defaultValue={String(valuationReviewAnswers.cash_override ?? "")}
+                      />
+                      <span className="field-hint">
+                        Only needed if the uploaded statements do not show the cash balance to use.
+                      </span>
+                    </label>
+                  ) : null}
                   <label htmlFor="surplus-assets">
                     Surplus or non-operating assets ($)
                     <input
@@ -2372,11 +2863,11 @@ export function IntakeForm({
                       name="surplus_assets"
                       type="number"
                       min="0"
-                      step="1000"
+                      step="any"
                       defaultValue={String(valuationReviewAnswers.surplus_assets ?? "")}
                     />
                     <span className="field-hint">
-                      Only include assets not required to operate the business.
+                      Include assets not required to operate the business. Exclude cash already included in the cash balance.
                     </span>
                   </label>
                   <label htmlFor="custom-growth-rate">
@@ -2397,6 +2888,94 @@ export function IntakeForm({
                   </label>
                 </div>
               </details>
+              <details className="advanced-valuation-details" open={workingCapitalDetailsOpen}
+                onToggle={(event) => setWorkingCapitalDetailsOpen(event.currentTarget.open)}>
+                <summary>{reportReadiness?.working_capital_review_required ? "Review the working-capital assumption" : "Optional: documented working-capital assumption"}</summary>
+                {reportReadiness?.working_capital_review_required ? <p className="alert alert-warning">
+                  The statements do not establish a complete operating working-capital ratio. Provide a supported forecast estimate to prepare the valuation. Enter 0% only if the evidence supports it.
+                </p> : null}
+                <p>Use the statement-based ratio when available. If the statements do not separate operating balances, enter a forecast ratio supported by a budget or other evidence. A negative ratio is possible.</p>
+                <div className="valuation-question-grid">
+                  <label>Working-capital basis
+                    <select name="wc_basis" value={useReviewedWorkingCapital ? "adviser_estimate" : "statements"} onChange={(event) => {
+                      const visible = visibleFormAnswers({ includeEmpty: true });
+                      setValuationReviewAnswers((current) => ({ ...current, ...visible }));
+                      setUseReviewedWorkingCapital(event.target.value === "adviser_estimate");
+                    }}>
+                      <option value="statements" disabled={Boolean(reportReadiness?.working_capital_review_required)}>Statement-based ratio</option>
+                      <option value="adviser_estimate">Documented forecast estimate</option>
+                    </select>
+                  </label>
+                  {useReviewedWorkingCapital ? <>
+                    <label>Operating working capital / revenue (%)
+                      <input name="wc_ratio_pct" type="number" min="-100" max="100" step="0.01"
+                        defaultValue={String(valuationReviewAnswers.wc_ratio_pct ?? "")} />
+                    </label>
+                    <label>Working-capital source date
+                      <input name="wc_as_of" type="date" defaultValue={String(valuationReviewAnswers.wc_as_of ?? "")} />
+                    </label>
+                    <label className="valuation-wide-field">Working-capital source and basis
+                      <textarea name="wc_source" rows={3} maxLength={600}
+                        placeholder="Identify the budget, operating balances or other evidence supporting the ratio."
+                        defaultValue={String(valuationReviewAnswers.wc_source ?? "")} />
+                    </label>
+                    <label className="valuation-wide-field">
+                      <input name="wc_confirmed" type="checkbox" value="true"
+                        defaultChecked={valuationReviewAnswers.wc_confirmed === true || valuationReviewAnswers.wc_confirmed === "true"} />
+                      I checked that the forecast ratio excludes cash and interest-bearing debt.
+                    </label>
+                    <p className="field-hint valuation-wide-field">The ratio applies to forecast revenue. The report records the supplied evidence for independent review.</p>
+                  </> : null}
+                </div>
+              </details>
+              <details className="advanced-valuation-details" open={financingDetailsOpen}
+                onToggle={(event) => setFinancingDetailsOpen(event.currentTarget.open)}>
+                <summary>Optional: adviser financing assumptions</summary>
+                <p>The default uses an all-equity operating return. A financed valuation needs a supported target market-value debt/equity ratio and current borrowing cost. Book balances do not establish target market values.</p>
+                <div className="valuation-question-grid">
+                  <label>
+                    Financing basis
+                    <select name="finance_basis" value={financingBasis} onChange={(event) => {
+                      // Keep the entered assumptions if the adviser switches basis and returns.
+                      const visible = visibleFormAnswers({ includeEmpty: true });
+                      setValuationReviewAnswers((current) => ({ ...current, ...visible }));
+                      setFinancingBasis(event.target.value);
+                    }}>
+                      <option value="all_equity">All-equity operating basis</option>
+                      <option value="market_value_financed">Market-value financed WACC</option>
+                    </select>
+                  </label>
+                  {financingBasis === "market_value_financed" ? <>
+                    <label>Target market-value debt / equity (%)
+                      <input name="finance_target_de_pct" type="number" min="0" max="1000" step="any"
+                        defaultValue={String(valuationReviewAnswers.finance_target_de_pct ?? "")} />
+                      <span className="field-hint">Debt divided by equity, not debt as a share of total capital.</span>
+                    </label>
+                    <label>Pre-tax cost of debt (%)
+                      <input name="finance_cost_of_debt_pct" type="number" min="0" max="100" step="any"
+                        defaultValue={String(valuationReviewAnswers.finance_cost_of_debt_pct ?? "")} />
+                    </label>
+                    <label>Forecast and financing tax rate (%)
+                      <input name="finance_tax_pct" type="number" min="0" max="99" step="any"
+                        defaultValue={String(valuationReviewAnswers.finance_tax_pct ?? "28")} />
+                    </label>
+                    <label>Financing source date
+                      <input name="finance_as_of" type="date" defaultValue={String(valuationReviewAnswers.finance_as_of ?? "")} />
+                    </label>
+                    <label className="valuation-wide-field">Source and basis
+                      <textarea name="finance_source" rows={3} maxLength={600}
+                        placeholder="Identify the evidence for target market values, borrowing cost and tax rate."
+                        defaultValue={String(valuationReviewAnswers.finance_source ?? "")} />
+                    </label>
+                    <label className="valuation-wide-field">
+                      <input name="finance_confirmed" type="checkbox" value="true"
+                        defaultChecked={valuationReviewAnswers.finance_confirmed === true || valuationReviewAnswers.finance_confirmed === "true"} />
+                      I checked the target market values, current debt cost and tax assumption.
+                    </label>
+                    <p className="field-hint valuation-wide-field">These assumptions will be disclosed as supplied by the account user and require independent review. Actual debt still enters the equity bridge separately.</p>
+                  </> : null}
+                </div>
+              </details>
             </>
           )}
         </>
@@ -2411,7 +2990,7 @@ export function IntakeForm({
             ? "Preparing..."
             : valuationStage === "questions"
               ? "Review earnings adjustments"
-              : "Research & prepare valuation"}
+              : "Continue to valuation questions"}
         </button>
       </div>
     </form>

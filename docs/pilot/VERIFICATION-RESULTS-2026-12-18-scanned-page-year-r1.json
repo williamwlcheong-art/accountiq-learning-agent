@@ -1,0 +1,52 @@
+{
+  "verification_id": "2026-12-18-scanned-page-year-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "finding": "A new single-year statement page could inherit the prior page's comparative year.",
+  "changes": [
+    "Respect an explicit new reporting year on a repeated statement heading.",
+    "Update the synthetic release verifier to save and bind the required client summary."
+  ],
+  "verification": {
+    "focused_backend": "148 passed",
+    "full_backend": "1681 passed, 3 skipped, 1 Starlette/httpx warning",
+    "synthetic_replays": {
+      "scanned": {
+        "scanned_fx_effect_source_line_recognized": true,
+        "reviewed_client_summary_release_verified": true,
+        "financed_valuation_verified": null,
+        "valuation_working_capital_verified": null,
+        "pdf_pages": 44,
+        "bank_credit_pdf_pages": 31,
+        "base_and_downside_balance_sheets_reconciled": true,
+        "external_message_sent": false
+      },
+      "financed": {
+        "scanned_fx_effect_source_line_recognized": null,
+        "reviewed_client_summary_release_verified": true,
+        "financed_valuation_verified": {
+          "target_de_pct": 40,
+          "cost_of_debt_pct": 8,
+          "tax_pct": 25,
+          "source_disclosed": true,
+          "forecast_tax_and_wacc_tied": true
+        },
+        "valuation_working_capital_verified": {
+          "ratio_pct": 15.25,
+          "source_and_date_disclosed": true,
+          "forecast_and_terminal_changes_tied": true,
+          "base_sensitivity_tied": true
+        },
+        "pdf_pages": 44,
+        "bank_credit_pdf_pages": 31,
+        "base_and_downside_balance_sheets_reconciled": true,
+        "external_message_sent": false
+      }
+    }
+  },
+  "limitations": [
+    "Both replays used fictional statements. One used OCR and a NZD 3,000 opening balance residual within review tolerance.",
+    "Initial replays exposed the page-year misassignment and a stale release payload. Both were corrected before the successful replays.",
+    "Independent owner/adviser acceptance and unseen-SME accuracy remain unverified."
+  ]
+}

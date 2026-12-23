@@ -1,0 +1,19 @@
+{
+  "scope": "Private pilot operator review and unsaved edit recovery",
+  "changes": [
+    "Confirm before switching, filtering, refreshing or leaving with unsaved review, payment, hold, delivery or summary edits.",
+    "Refresh restores the saved summary and clears discarded operator edits after a successful response.",
+    "A changed report version clears prior review inputs and checks."
+  ],
+  "verification": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "full_production_browser": "202 passed, 17 configuration-gated skips",
+    "focused_operator_browser": "1 passed using simulated operator responses, including discard and release recovery"
+  },
+  "limitations": [
+    "No real client report was released or delivered.",
+    "Independent user acceptance and secure intake approval remain open."
+  ]
+}

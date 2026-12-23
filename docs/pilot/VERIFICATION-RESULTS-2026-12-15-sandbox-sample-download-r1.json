@@ -1,0 +1,108 @@
+{
+  "verification_id": "2026-12-15-sandbox-sample-download-r1",
+  "date": "2026-12-15",
+  "scope": "Local usability sandbox fictional statement sample download",
+  "fixture": {
+    "path": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+    "format": "PDF",
+    "size_bytes": 855024,
+    "sha256": "9d67e33c79f94fcfdc5a156068554e9974f192509d8032272673256e42a6f930"
+  },
+  "implementation": {
+    "sandbox_homepage_link": "/api/test-fixtures/statement-pack",
+    "sandbox_only_flags": [
+      "ACCOUNTIQ_USABILITY_SANDBOX=true",
+      "ACCOUNTIQ_E2E_MODE=true",
+      "ACCOUNTIQ_E2E_REAL_INGESTION=true",
+      "ACCOUNTIQ_DEPLOYMENT_ENV=test",
+      "ACCOUNTIQ_SELF_REGISTRATION_ENABLED=true"
+    ],
+    "host_restriction": "127.0.0.1 or localhost",
+    "response": "PDF attachment with no-store cache policy"
+  },
+  "results": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "optimized_production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact address was embedded",
+    "ordinary_configuration_browser_test": {
+      "passed": 1,
+      "failed": 0,
+      "checked": [
+        "Homepage download link absent",
+        "Fixture route returns 404"
+      ]
+    },
+    "dedicated_sandbox_browser_tests": {
+      "passed": 2,
+      "failed": 0,
+      "checked": [
+        "Sandbox banner and download link visible at 320px and 390px",
+        "Local enquiry mailto draft uses the test recipient without opening a mail app",
+        "Downloaded filename and bytes match the checked-in PDF fixture"
+      ]
+    },
+    "first_steps_sequence_browser_test": {
+      "passed": 1,
+      "failed": 0,
+      "viewports": [
+        "320px",
+        "390px"
+      ],
+      "checked": [
+        "Banner explains download fictional PDF, create disposable account, then upload",
+        "Safety instructions and sandbox limits remain visible",
+        "Download and account links point to the expected local routes"
+      ]
+    },
+    "download_to_financial_model_browser_test": {
+      "passed": 1,
+      "failed": 0,
+      "checked": [
+        "Downloaded the sample from the sandbox homepage",
+        "Uploaded the saved PDF bytes into a disposable account",
+        "Confirmed reporting scale before financial analysis appeared",
+        "Matched source-linked revenue, profit, current ratio, working capital and operating cash flow",
+        "Observed no browser page errors"
+      ]
+    },
+    "dedicated_sandbox_accessibility_browser_test": {
+      "passed": 1,
+      "failed": 0,
+      "axe_page_viewport_audits": 14,
+      "viewports": [
+        "1365x900",
+        "390x844"
+      ],
+      "pages": [
+        "Homepage with local sandbox banner and sample link",
+        "Pilot proposal",
+        "Sample guide",
+        "Login",
+        "Account",
+        "Workspace",
+        "Wizard"
+      ]
+    },
+    "optimized_build_browser_test": {
+      "passed": 1,
+      "failed": 0,
+      "checked": [
+        "Built homepage omits the sandbox notice and fictional PDF link",
+        "Built fixture route returns 404 in ordinary runtime configuration"
+      ]
+    },
+    "test_harness_adjustment": "The first attempt passed the browser's temporary download path directly to the upload control; the file input remained empty. The test now saves the download, uploads its bytes, and asserts the selected filename before continuing. The full journey then passed.",
+    "email": {
+      "recipient_value_recorded": false,
+      "draft_link_activated": false,
+      "mail_app_opened": false,
+      "message_sent": false
+    }
+  },
+  "limitations": [
+    "The optimized production browser check covered the local-fixture route only; the full production browser suite was not rerun for this slice.",
+    "The fictional fixture checks do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "Public registration, customer uploads, checkout and production deployment remain closed or unverified."
+  ]
+}

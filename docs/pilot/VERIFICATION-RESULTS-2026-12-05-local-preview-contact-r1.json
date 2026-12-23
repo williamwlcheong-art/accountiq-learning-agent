@@ -1,0 +1,22 @@
+{
+  "verification_id": "accountiq-local-preview-contact-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "base_url": "http://127.0.0.1:3000",
+  "method": "Read-only HTTP requests to the currently running local Next.js development server",
+  "routes": [
+    {"path": "/", "status_code": 200, "owner_test_mailto_link_present": true},
+    {"path": "/pilot", "status_code": 200, "owner_test_mailto_link_present": true}
+  ],
+  "contact_boundary": {
+    "local_test_contact_only": true,
+    "public_contact_approval": false,
+    "email_app_opened": false,
+    "email_sent": false
+  },
+  "external_side_effects": {"customer_data_used": false, "payment_processed": false, "deployed": false},
+  "limitations": [
+    "This proves the local marketing routes respond; it does not make the service internet-accessible.",
+    "Owner/adviser data-entry, extraction and report flows remain behind local authentication and closed public registration."
+  ]
+}

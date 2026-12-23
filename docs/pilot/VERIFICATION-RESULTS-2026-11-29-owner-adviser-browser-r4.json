@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29",
+  "status": "passed",
+  "test_data": "synthetic only",
+  "default_development_suite": {
+    "collected": 94,
+    "passed": 90,
+    "skipped_for_configuration": 4,
+    "failed": 0,
+    "frontend": "isolated disposable copy, Next.js Webpack dev server",
+    "backend": "isolated E2E database and file store",
+    "ports": "temporary loopback ports"
+  },
+  "separately_passed_gated_cases": [
+    {
+      "case": "password recovery",
+      "configuration": "fake loopback SMTP; browser-stubbed request and confirm APIs"
+    },
+    {
+      "case": "private-pilot sign-in to enquiry proposal",
+      "configuration": "private-pilot mode; local mailto test destination"
+    },
+    {
+      "case": "closed checkout routes owner to proposal",
+      "configuration": "registration enabled only in isolated E2E database"
+    },
+    {
+      "case": "unapproved contact omitted from production pages",
+      "configuration": "isolated production build; public contact approval disabled"
+    }
+  ],
+  "production_build": {
+    "status": "passed",
+    "pilot_contact_artifact_audit": "passed",
+    "unapproved_contact_pages_test": "passed",
+    "local_test_address_in_production_artifacts": false
+  },
+  "backend_test_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1139,
+    "skipped": 1,
+    "failed": 0,
+    "warnings": [
+      "Starlette/httpx TestClient deprecation warning"
+    ]
+  },
+  "frontend_checks": {
+    "eslint": "passed",
+    "typescript": "passed"
+  },
+  "coverage": [
+    "marketing pages and enquiry link",
+    "owner and adviser workspaces",
+    "financial statement extraction and source review",
+    "historical balance-sheet and cash-flow analysis",
+    "three-year cash-flow and balance-sheet scenarios",
+    "valuation and credit intake",
+    "operator review and report access controls",
+    "accessibility and responsive layouts"
+  ],
+  "email_sent": false,
+  "payment_processed": false,
+  "customer_records_used": false,
+  "deployment_performed": false
+}

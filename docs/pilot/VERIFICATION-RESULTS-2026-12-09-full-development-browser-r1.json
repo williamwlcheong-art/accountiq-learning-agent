@@ -1,0 +1,29 @@
+{
+  "verification_id": "full-development-browser-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Current-worktree development browser suite for the AccountIQ owner/adviser application and private reviewed pilot journey.",
+  "synthetic_data_only": true,
+  "command": "npm run test:e2e",
+  "result": "100 passed, 5 configuration-gated skips; 105 tests discovered.",
+  "coverage": [
+    "Desktop and mobile accessibility and responsive marketing pages.",
+    "Owner and adviser workspaces, account navigation, saved statements and report links.",
+    "Financial statement extraction review, source-period/currency conflicts and report-readiness gates.",
+    "Editable balance-sheet and cash-flow scenarios, adaptive valuation and credit intake, and report viewer.",
+    "Private pilot offer, scope-only enquiry and operator review/release controls."
+  ],
+  "gated_skips": [
+    "Production-only unapproved-contact omission check.",
+    "Production-only operator sign-in-to-proposal check.",
+    "Password recovery flow requiring its isolated fake-SMTP setup.",
+    "Closed-checkout route requiring an isolated configuration.",
+    "Real PDF ingestion conflict-review path requiring its isolated extractor configuration."
+  ],
+  "boundaries": [
+    "All businesses and financial records in browser tests are synthetic.",
+    "The configured enquiry link was inspected as a local draft; no message was sent.",
+    "Automated checks do not replace independent owner/adviser sessions or validate accuracy on unseen statements.",
+    "No customer intake, payment, deployment, commit or push occurred."
+  ]
+}

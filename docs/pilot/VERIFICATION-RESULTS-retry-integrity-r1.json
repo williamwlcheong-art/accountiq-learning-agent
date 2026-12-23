@@ -1,0 +1,16 @@
+{
+  "revision": "retry-integrity-r1",
+  "scope": "Administrator statement retry and upload processing claims",
+  "focused_upload_isolation_review": {"passed": 50, "skipped": 1},
+  "full_backend": {"passed": 1933, "skipped": 3},
+  "coverage": [
+    "Completed and processing statements retain source rows on rejected retry",
+    "Reviewed rows prevent retry",
+    "Concurrent retries produce a single processing claim",
+    "New administrator uploads are marked processing before background work",
+    "No-key PDF name detection avoids provider imports"
+  ],
+  "preview": "http://127.0.0.1:3589/",
+  "production_browser_rerun": false,
+  "limitations": ["Local synthetic tests only. No hosted intake or independent acceptance was verified."]
+}

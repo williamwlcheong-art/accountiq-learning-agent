@@ -1,0 +1,45 @@
+{
+  "verification_id": "2026-12-15-scenario-workbook-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Editable, formula-linked Excel export of the three-year financial scenario",
+  "workbook": {
+    "sheets": ["Inputs", "Forecast"],
+    "base_and_downside": true,
+    "operating_funding_repayment_and_working_capital_schedules": true,
+    "balance_sheet_checks_and_repayment_cap_warnings": true,
+    "missing_input_shortfall_and_mismatch_checks": true,
+    "literal_text_protected_from_formula_injection": true,
+    "authenticated_download_no_store": true,
+    "changes_sync_back_to_application": false,
+    "recalculation": "Automatic calculation on open. LibreOffice recalculation verified; desktop Excel was not independently tested."
+  },
+  "verification": {
+    "focused_workbook_tests": { "passed": 5 },
+    "backend": { "passed": 1388, "skipped": 1, "deprecation_warnings": 1 },
+    "libreoffice_parity": "Four base/downside workbooks compared against application projections across all three years; additional invalid and boundary cases checked.",
+    "visual_review": "Inputs and Forecast rendered and inspected.",
+    "production_browser": { "passed": 113, "configuration_gated_skips": 7 },
+    "separately_configured_gates": { "passed": 7 },
+    "final_workbook_download_browser": { "passed": 1 },
+    "typecheck_lint_build_contact_audit": "passed",
+    "fictional_statement_to_reports_replay": {
+      "valuation_and_credit_artifact_audits": "passed",
+      "base_and_downside_balance_sheet_checks": "passed",
+      "scanned_fx_and_year_specific_schedules": "passed",
+      "opening_balance_residual_nzd": 3000
+    },
+    "local_preview_health": "passed",
+    "local_test_enquiry_destination_verified_on_home_and_pilot": true
+  },
+  "limitations": [
+    "The workbook is an independent copy and does not update the application or reports.",
+    "The replay uses fictional statements and does not establish unseen-SME accuracy.",
+    "Independent owner/adviser acceptance and commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ],
+  "external_actions": {
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  }
+}

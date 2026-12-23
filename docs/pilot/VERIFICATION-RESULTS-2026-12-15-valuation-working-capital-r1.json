@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "scope": "Documented forecast working capital in the private valuation pilot",
+  "status": "passed",
+  "changes": [
+    "Added an optional adviser-supplied signed forecast ratio with source, date and confirmation.",
+    "Kept the forecast assumption separate from historical balance-sheet amounts.",
+    "Disclosed capped statement-based ratios and preserved two decimal places for adviser inputs."
+  ],
+  "verification": {
+    "backend": "1425 passed, 1 skipped, 1 Starlette deprecation warning",
+    "production_browser": "119 passed, 8 configuration-gated skips; all 8 gates passed separately",
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "source_to_report": "Fictional 15.25% ratio and financed valuation passed forecast, terminal, sensitivity, source disclosure, HTML and PDF checks.",
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3550/",
+    "scope": "Loopback-only disposable test environment",
+    "test_enquiry_contact_verified": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The adviser estimate requires independent review and does not establish historical working capital.",
+    "Synthetic tests do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "Commercial terms, privacy, reviewer authority and hosted operations remain unapproved. No public deployment or payment was enabled."
+  ]
+}

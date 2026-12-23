@@ -1,0 +1,17 @@
+{
+  "scope": "Source amount transcription confirmation",
+  "status": "passed",
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_production_build_and_contact_audit": "passed",
+    "development_real_pdf_browser_tests": 1,
+    "production_real_pdf_browser_tests": 1
+  },
+  "coverage": [
+    "Changing the amount or reason clears confirmation",
+    "Out-of-range amounts cannot be saved",
+    "A confirmed fictional correction can be saved and restored"
+  ],
+  "limitations": "The browser test uses a fictional PDF. The confirmation records the user's review and does not independently verify the original amount."
+}

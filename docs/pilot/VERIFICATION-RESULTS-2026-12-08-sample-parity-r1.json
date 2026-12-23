@@ -1,0 +1,210 @@
+{
+  "verification_id": "accountiq-versioned-sample-parity-2026-12-08-r1",
+  "run_date": "2026-12-08",
+  "status": "passed",
+  "scope": "Fresh fictional source-to-report replay using the current 8 December market snapshot; new immutable valuation and bank-credit sample PDFs and updated public sample routes.",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+  "valuation_date": "2026-12-08",
+  "source_to_report": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output <private-disposable-directory> --valuation-date 2026-12-08",
+    "synthetic_only": true,
+    "engine": "evidence",
+    "expected_source_period_rows": 84,
+    "all_extracted_rows_match_expected_source_keys": true,
+    "conflicts_resolved": 6,
+    "cash_flow_and_balance_sheet_checks_verified": true,
+    "valuation_market_snapshot_verified": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "as_of_date": "2026-12-08",
+      "next_review_date": "2026-12-09",
+      "usage_boundary": "This is a generic New Zealand market baseline. It is not evidence of the subject company's performance, market share, equity value, enterprise value or addressable market. Sector monetary measures are broad nominal turnover proxies and must be read with their stated industry boundary."
+    },
+    "credit_market_snapshot_verified": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "as_of_date": "2026-12-08",
+      "next_review_date": "2026-12-09",
+      "usage_boundary": "This is a generic New Zealand market baseline. It is not evidence of the subject company's performance, market share, equity value, enterprise value or addressable market. Sector monetary measures are broad nominal turnover proxies and must be read with their stated industry boundary."
+    },
+    "base_and_downside_scenario_balance_checks": true,
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true,
+    "valuation_artifact_audits": {
+      "content": {
+        "artifact": "valuation_report_content",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 21,
+          "expected_section_count": 21,
+          "optional_section_count": 1,
+          "table_section_count": 14,
+          "source_url_count": 11,
+          "source_rows_missing_url_count": 0,
+          "source_rows_thin_support_count": 0,
+          "comparable_url_count": 1,
+          "comparable_rows_missing_url_count": 0,
+          "comparable_caveat_missing": [],
+          "non_public_source_url_count": 0
+        }
+      },
+      "html": {
+        "artifact": "valuation_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "url_count": 12,
+          "non_public_source_url_count": 0,
+          "demo_mode": false,
+          "text_length": 82822
+        }
+      },
+      "pdf": {
+        "artifact": "valuation_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 41,
+          "url_count": 11,
+          "non_public_source_url_count": 0,
+          "demo_mode": false
+        }
+      }
+    },
+    "bank_credit_artifact_audits": {
+      "html": {
+        "artifact": "bank_credit_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 15,
+          "url_count": 10,
+          "demo_mode": false
+        }
+      },
+      "pdf": {
+        "artifact": "bank_credit_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 26,
+          "url_count": 3,
+          "demo_mode": false
+        }
+      }
+    },
+    "live_payment": false,
+    "external_message_sent": false
+  },
+  "scenario": {
+    "base_and_downside_balance_checks_nzd": 0,
+    "scenario_appendix_server_recomputed": true,
+    "status_difference_and_tolerance_rendered": true
+  },
+  "versioned_artifacts": [
+    {
+      "report_type": "valuation",
+      "public_path": "web/public/pilot-synthetic-sample-2026-12-08-r1.pdf",
+      "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-08-r1.pdf",
+      "sha256": "8556466d070633b80aef482db1e833c14837fe2c87fdf3a667fce8fadf879f06",
+      "pages": 41,
+      "valuation_basis_date": "2026-12-08",
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "synthetic_watermark_every_page": true,
+      "updated_bfd_context_present": true,
+      "no_email_or_unreleased_preview_marker": true
+    },
+    {
+      "report_type": "bank_credit",
+      "public_path": "web/public/bank-credit-synthetic-sample-2026-12-08-r1.pdf",
+      "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-08-r1.pdf",
+      "sha256": "d0acc4b2956a3243bc430b8d3e5912e57746e7a350b6c8f78b53e385d65099c4",
+      "pages": 26,
+      "prepared_date": "2026-12-08",
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "synthetic_watermark_every_page": true,
+      "updated_bfd_context_present": true,
+      "no_email_or_unreleased_preview_marker": true
+    }
+  ],
+  "previous_current_samples": {
+    "version": "2026-12-07 revision 2",
+    "status": "retained unchanged as archived samples",
+    "valuation_sha256": "862b7ef11beaf070526d76be0b9c74e9c3cc32d77cbbe91349d84e17886bcc08",
+    "credit_sha256": "581718fa0aed8c7fef88d38460b718858c7bf7ab6e4a9d467abfd4669e4ab916"
+  },
+  "customer_routes": [
+    "/",
+    "/pilot",
+    "/sample-guide"
+  ],
+  "visual_review": {
+    "valuation_pages": [
+      10,
+      13
+    ],
+    "credit_pages": [
+      15,
+      18
+    ],
+    "result": "The shortened economy narrative is readable; indicator tables and charts are legible with no clipping or overlap. The valuation remains 41 pages and the credit paper 26 pages."
+  },
+  "limitations": "These reports use fictional accounts and assumptions. They do not establish accuracy on unseen SME statements, independent owner/adviser usability, professional or lender acceptance, or hosted-production readiness.",
+  "checks": {
+    "focused_backend_and_sample_artifact_tests": {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py tests/test_public_sample_artifacts.py tests/test_pilot.py -q",
+      "passed": 48,
+      "failed": 0
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1247,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": [
+        "Starlette/httpx TestClient deprecation warning"
+      ]
+    },
+    "frontend": {
+      "typecheck": "passed",
+      "lint": "passed",
+      "isolated_production_build": "passed",
+      "pilot_contact_artifact_audit": "passed with public contact blank"
+    },
+    "production_browser": {
+      "passed": 2,
+      "failed": 0,
+      "routes": [
+        "/",
+        "/pilot",
+        "/sample-guide"
+      ],
+      "coverage": "The homepage and sample guide serve both new PDFs; the pilot page serves the current valuation sample and keeps customer uploads and checkout closed."
+    },
+    "snapshot_json_and_generated_sector_review": "passed",
+    "git_diff_check": "passed",
+    "updated_build_full_production_browser": {
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_PILOT_MODE=false ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-prod-20261208 PLAYWRIGHT_FRONTEND_PORT=3306 ACCOUNTIQ_E2E_BACKEND_PORT=8881 npm run test:e2e:prod",
+      "total": 105,
+      "passed": 100,
+      "failed": 0,
+      "skipped": 5,
+      "status": "passed",
+      "public_contact": "blank; approval off",
+      "skip_categories": [
+        "fake-SMTP password recovery",
+        "configured-contact desktop/mobile layout",
+        "private-pilot sign-in",
+        "closed-checkout configuration",
+        "conflicting-caption real-ingestion fixture"
+      ],
+      "evidence_file": "docs/pilot/VERIFICATION-RESULTS-2026-12-08-browser-and-contact-r1.json"
+    }
+  },
+  "external_actions": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "verification_id": "accountiq-latest-production-build-gated-paths-2026-12-07-r2",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "build": ".next-e2e-market-current",
+  "scope": "Rerun every default-suite configuration-gated browser path after the staged credit repayment report change.",
+  "runs": [
+    {
+      "paths": [
+        "password recovery uses a generic request"
+      ],
+      "result": "1 passed",
+      "configuration": "Fake unreachable loopback SMTP; reset request and confirmation endpoints were browser-stubbed."
+    },
+    {
+      "paths": [
+        "private pilot enquiry instructions stay below the call to action on desktop and mobile",
+        "private-pilot sign-in routes prospective owners to the enquiry proposal"
+      ],
+      "result": "2 passed",
+      "configuration": "Private pilot mode and reserved .invalid test contact; no email client opened."
+    },
+    {
+      "paths": [
+        "uploaded conflicting P&L captions are withheld and can be reviewed"
+      ],
+      "result": "1 passed",
+      "configuration": "Isolated E2E mode with real local PDF extraction; synthetic conflicting-caption PDF reviewed in the owner workspace."
+    },
+    {
+      "paths": [
+        "closed checkout guides signed-in owners to the private pilot proposal"
+      ],
+      "result": "1 passed",
+      "configuration": "Checkout-disabled E2E mode with registration enabled only in generated temporary test database."
+    }
+  ],
+  "aggregate": {
+    "default_production_suite": "98 passed, 5 gated skips, 0 failed",
+    "gated_cases_rerun": "5 passed, 0 failed",
+    "unique_browser_cases_with_current_build_passing_evidence": 103,
+    "single_configuration_run": false,
+    "reason_for_separate_configurations": "Password recovery, pilot routing, real ingestion, and closed-checkout behavior require different test settings."
+  },
+  "local_owner_contact_smoke": {
+    "result": "1 passed in local development mode",
+    "destination": "Owner-supplied address in ignored local settings; exact value intentionally omitted from this evidence file.",
+    "assertions": [
+      "mailto destination matched configured address",
+      "scope-only draft and attachment warning present",
+      "homepage and pilot page shared the same draft"
+    ],
+    "email_client_opened": false,
+    "email_sent": false,
+    "public_contact_approval_enabled": false,
+    "address_embedded_in_production_build": false
+  },
+  "safety": {
+    "financial_statements": "Synthetic fixtures only",
+    "test_email_addresses": "Reserved .invalid address or fake local SMTP except the separately inspected owner-local mailto draft",
+    "outbound_email_sent": false,
+    "payment_processed": false,
+    "client_records_used": false,
+    "deployment": false
+  },
+  "limitations": "This confirms browser regressions on a local isolated production build and the configured local enquiry draft. It does not establish OCR accuracy on unseen business statements, independent owner/adviser usability, professional or lender acceptance, or hosted production readiness."
+}

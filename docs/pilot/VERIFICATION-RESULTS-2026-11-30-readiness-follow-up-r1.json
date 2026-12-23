@@ -1,0 +1,83 @@
+{
+  "verification_id": "accountiq-readiness-follow-up-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "status": "passed_with_market_release_gates_open",
+  "code_changes": [
+    {
+      "file": "backend/report_readiness.py",
+      "description": "Credit readiness recognizes current_borrowings and non_current_borrowings as debt evidence, matching the balance-sheet and report aliases.",
+      "regression_test": "tests/test_report_readiness.py::test_credit_readiness_recognises_current_and_non_current_borrowings_aliases"
+    },
+    {
+      "files": [
+        "backend/ingestion.py",
+        "backend/extraction_review.py",
+        "web/components/wizard/extraction-review.tsx"
+      ],
+      "description": "Malformed or non-finite extracted amounts are replaced with missing values before database persistence, retained as owner-facing source-review warnings, and linked to the original statement.",
+      "regressions": [
+        "tests/test_extraction.py::test_extraction_withholds_non_finite_and_malformed_financial_amounts",
+        "tests/test_extraction_review.py::test_line_item_review_returns_unusable_extraction_amount_warnings",
+        "web/e2e/wizard.spec.ts::unusable extracted amounts are withheld and explained beside the source review"
+      ]
+    }
+  ],
+  "automated_checks": {
+    "focused_backend": {
+      "command": "venv/bin/python -m pytest tests/test_extraction.py tests/test_extraction_review.py tests/test_ingestion_no_key.py tests/test_report_readiness.py -q",
+      "result": "72 passed",
+      "exit_code": 0
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1156 passed, 1 skipped",
+      "exit_code": 0,
+      "warning": "Starlette deprecates httpx use in starlette.testclient; install httpx2 instead."
+    },
+    "frontend_production_build": {
+      "command": "npm run build",
+      "result": "passed",
+      "next_version": "16.2.9",
+      "routes_built": 18,
+      "typescript_check": "passed",
+      "private_contact_artifact_audit": "passed; unapproved local test contact absent from build artifacts"
+    },
+    "standalone_production_browser_suite": {
+      "command": "npm run test:e2e:prod",
+      "result": "91 passed, 5 configuration-gated skipped",
+      "collected": 96,
+      "exit_code": 0
+    },
+    "unusable_extraction_warning_browser_regression": {
+      "result": "1 passed",
+      "scenario": "Owner sees that malformed amounts were withheld, the original-source review is open, and a source link is available."
+    },
+    "private_pilot_contact_browser_checks": {
+      "result": "3 passed across exact mailto destination, desktop/mobile enquiry layout, and pilot sign-in to the enquiry proposal",
+      "contact": "supplied test address, process-scoped/local only; not recorded in this evidence file",
+      "email_opened_or_sent": false,
+      "deployment": false
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "result": "passed",
+      "exit_code": 0
+    }
+  },
+  "financial_input_audit": {
+    "scope": "provider extraction JSON through persistence, owner review, reconciliation, valuation and scenario calculations",
+    "result": "Found and fixed a persistence gap: Python's JSON decoder can accept NaN/Infinity tokens, and extracted values were inserted without a finite-number check. Invalid values are now withheld as null before storage; the owner receives a plain-language warning and original-source link."
+  },
+  "limitations": [
+    "Five default production browser cases are configuration-gated; the enquiry layout and pilot sign-in were run separately in this revision, alongside the exact destination check.",
+    "Synthetic tests do not replace independent first-time owner/adviser sessions or establish accuracy across unseen statements.",
+    "Frontend ESLint remains unverified because prior full runs stalled during config/plugin loading.",
+    "Hosting, privacy/retention, professional reviewer authority and final service terms remain owner decisions; no production service or customer intake was opened."
+  ],
+  "external_side_effects": {
+    "live_provider": false,
+    "payment": false,
+    "email_or_other_message": false,
+    "deployment": false
+  }
+}

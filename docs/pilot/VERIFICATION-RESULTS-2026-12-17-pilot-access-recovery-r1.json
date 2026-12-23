@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-17",
+  "scope": "Pilot access configuration failure and recovery",
+  "changes": [
+    "Workspace and wizard withhold access when pilot settings are unavailable or malformed",
+    "Login defaults to closed registration when settings cannot be verified"
+  ],
+  "verification": {
+    "development_chromium": "passed",
+    "standalone_production_chromium": "passed",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "optimized_build": "passed",
+    "contact_artifact_audit": "passed"
+  },
+  "cases": [
+    "HTTP 503 on wizard access",
+    "Incomplete response on workspace access",
+    "Retry after configuration recovery"
+  ],
+  "notes": [
+    "Production browser test required explicit test-only registration enablement; first attempt stopped at closed registration. Rerun passed.",
+    "Loopback proxy and disposable synthetic accounts only. No external contact or deployment."
+  ]
+}

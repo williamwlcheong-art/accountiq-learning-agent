@@ -1,0 +1,18 @@
+{
+  "verification_id": "accountiq-sample-production-browser-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Local optimized production build for the 7 December fictional report samples and closed-pilot page.",
+  "focused_playwright": "2 passed: valuation and credit sample links return the versioned PDFs; the pilot offer keeps customer intake and checkout closed.",
+  "build_contact_audit": "Passed; public contact approval was off and no local test address was embedded.",
+  "sample_hashes": {
+    "web/public/pilot-synthetic-sample-2026-12-07-r1.pdf": "e448acac599c3e5d09b6a50593cd6d5c3ac79573f0bd8ad4ad3871ca97485140",
+    "web/public/bank-credit-synthetic-sample-2026-12-07-r1.pdf": "d9039c2084a7097104e9b22d6ce325d423537b866d2ec0b4055afd155d979b30"
+  },
+  "external_actions": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment": false,
+    "deployed": false
+  }
+}

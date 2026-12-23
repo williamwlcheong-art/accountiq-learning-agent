@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "scope": "Fictional public scenario workbook includes the selected monthly cash timing preset",
+  "verification": {
+    "focused_backend": "22 passed",
+    "workbook_recalculation": "LibreOffice recalculated both timing presets and both cases, matching all monthly cash rows to the server model",
+    "browser": "1 focused development and 1 focused standalone production check passed",
+    "cash_timing_parity": "324 cases and 3888 monthly rows matched",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "full_backend": "1728 passed, 3 skipped, 1 deprecation warning"
+  },
+  "limitations": "Fictional allocations illustrate month-end cash timing and do not model within-month liquidity or automatic funding. Independent owner/adviser acceptance remains unverified."
+}

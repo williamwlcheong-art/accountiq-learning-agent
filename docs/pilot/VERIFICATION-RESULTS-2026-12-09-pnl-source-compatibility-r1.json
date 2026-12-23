@@ -1,0 +1,74 @@
+{
+  "run_id": "pnl-source-compatibility-r1",
+  "run_date": "2026-12-09",
+  "objective": "Prevent valuation performance tables and derived P&L bridges from selecting conflicting captions or combining incompatible reporting periods and currencies.",
+  "reproduced_issues": [
+    {
+      "metric": "Revenue",
+      "input": "FY2025 revenue NZ$1,000,000 and sales NZ$800,000 for the same source period.",
+      "previous_output": "The table selected Revenue of NZ$1,000,000 without surfacing the disagreeing sales caption.",
+      "problem": "A conflicting alias was silently selected for report compilation."
+    },
+    {
+      "metric": "EBITDA margin",
+      "input": "Revenue for the year ended 31 March 2025 and EBITDA for the year ended 30 June 2025, both normalised under FY2025.",
+      "previous_output": "20.0% EBITDA margin.",
+      "problem": "The table compared different reporting cutoffs and displayed a mixed-period header without withholding the ratio."
+    },
+    {
+      "metric": "EBITDA margin",
+      "input": "Revenue in NZD and EBITDA in AUD for the same normalized annual period.",
+      "previous_output": "20.0% EBITDA margin.",
+      "problem": "Amounts with different currencies were combined."
+    }
+  ],
+  "changes": [
+    "The valuation performance table now resolves P&L caption aliases using the same source-value, currency and period checks used by the ratio table.",
+    "Conflicted source lines display Review source lines; margins across incompatible reporting dates display Not comparable; currency conflicts display Currency mismatch.",
+    "A Source-period detail row retains the distinct source labels and identified currencies when otherwise usable P&L lines do not share the same cutoff or currency.",
+    "Derived direct costs, gross profit, operating expenses, EBITDA reconciliation and EBIT are withheld where their inputs cannot be combined safely; a conflicting source alias cannot be bypassed with a derived fallback.",
+    "Conflicting tax aliases are retained as Review source lines instead of disappearing from the performance table.",
+    "The valuation report prompt preserves source-review statuses and period details and prohibits narrative EBITDA margins for incompatible inputs.",
+    "The frontend TypeScript input list no longer includes stale generated Next.js declaration trees from prior E2E builds, which caused duplicate cache-life declarations during a production build."
+  ],
+  "verification": {
+    "focused_valuation_and_report_suite": {
+      "command": "venv/bin/python -m pytest tests/test_valuation.py tests/test_report_prompts.py tests/test_report_generation_validation.py tests/test_report_quality.py tests/test_report_rendering.py -q",
+      "result": "455 passed in 7.73s",
+      "status": "passed"
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1270 passed, 1 skipped, 1 warning in 77.18s",
+      "status": "passed",
+      "warning": "Existing Starlette deprecation warning for httpx with starlette.testclient."
+    },
+    "frontend_typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed",
+      "status": "passed"
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "result": "passed",
+      "status": "passed"
+    },
+    "isolated_production_build_and_contact_audit": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-accountiq-fs-review-20261209-r2 npm run build",
+      "result": "Optimized production build passed; TypeScript passed; pilot-contact artifact audit passed with no unapproved contact address embedded.",
+      "status": "passed",
+      "reason_for_isolation": "The shared .next build did not report progress, so the verification build used a fresh isolated output directory."
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "result": "passed",
+      "status": "passed"
+    }
+  },
+  "limitations": [
+    "New compatibility cases use synthetic inputs; they do not establish accuracy on unseen business statements.",
+    "The full browser suite was not rerun for this backend-focused change; latest current-build browser evidence is the 8 December run documented in READINESS.md.",
+    "Independent business-owner and adviser acceptance, public service terms, reviewer authority, privacy and retention decisions, and hosted operations remain open.",
+    "No customer records, email delivery, payment, deployment, commit or push occurred."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-18",
+  "scope": "Owner guidance for required valuation replacement-spending evidence",
+  "change": "A blocking review identifies the missing amount or reference and returns focus to that field. Unknown answers explain how to enter a supported answer.",
+  "focused_backend": "29 passed",
+  "browser": "Focused development and standalone production checks passed using a simulated missing-capex review response",
+  "frontend": "Typecheck, lint, standalone build and contact audit passed",
+  "full_backend": "1741 passed, 3 skipped, 1 deprecation warning",
+  "limitations": "Browser automation does not establish independent owner comprehension. The backend separately checks the blocking condition."
+}

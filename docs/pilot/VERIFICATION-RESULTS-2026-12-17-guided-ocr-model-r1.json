@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "scope": "Guided local preview and fictional scanned statement to editable financial model",
+  "changes": [
+    "The sandbox homepage starts with the test account action even when an enquiry draft is configured.",
+    "The browser regression continues from real local OCR through base and downside projections and workbook download."
+  ],
+  "verification": {
+    "guided_navigation_and_contact_browser_tests": 3,
+    "real_ocr_model_browser_tests": 1,
+    "source_scale_confirmation": "passed",
+    "base_year_one_closing_cash_nzd": 171204,
+    "downside_year_one_closing_cash_nzd": 148636,
+    "selected_balance_sheet_check": "zero",
+    "editable_workbook_download": "passed",
+    "mobile_overflow_check": "passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitations": "Fictional statements and assumptions only. Independent owner and adviser acceptance, unseen-SME accuracy and commercial release gates remain unverified. No email was sent."
+}

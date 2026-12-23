@@ -1,0 +1,34 @@
+{
+  "verification_id": "accountiq-concurrent-admin-upload-source-versions-2026-11-29-r1",
+  "date": "2026-11-29",
+  "scope": "Check that simultaneous uploads of changed statements with the same filename preserve both source files and create distinct document records.",
+  "fixture": {
+    "company": "Concurrent Admin Upload Ltd",
+    "files": "Two distinct generated PDF byte streams with the same FY2025.pdf filename.",
+    "storage": "Temporary local data directory and isolated test database."
+  },
+  "regression": {
+    "concurrent_requests": 2,
+    "responses": "Both uploads returned HTTP 200.",
+    "document_ids": "Distinct for each source.",
+    "stored_filenames": ["FY2025.pdf", "FY2025-2.pdf"],
+    "both_original_byte_sequences_preserved": true,
+    "staging_directory_cleaned": true
+  },
+  "tests": {
+    "focused_upload_isolation_and_versioning_suite": "18 passed",
+    "full_backend_suite": "1,125 passed, 1 skipped, 1 existing Starlette/httpx TestClient deprecation warning",
+    "git_diff_check": "passed"
+  },
+  "coverage_limits": [
+    "The statement files and company were fictional.",
+    "This two-request regression is not multi-user load testing or proof of hosted-storage durability."
+  ],
+  "external_side_effects": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

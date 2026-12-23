@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-18",
+  "change": "Account-scoped searchable, paginated report history with release status and recovery from loading errors.",
+  "verification": {
+    "focused_backend_before_unicode_refinement": 50,
+    "unicode_and_isolation_test": "passed",
+    "full_backend_passed": 1661,
+    "full_backend_skipped": 2,
+    "full_backend_warnings": 1,
+    "development_browser_passed": 2,
+    "production_browser_passed": 2,
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "contact_audit": "passed"
+  },
+  "limitations": [
+    "Browser pagination uses mocked additional pages; backend pagination and account isolation were tested against SQLite.",
+    "No external deployment or independent acceptance testing was performed."
+  ]
+}

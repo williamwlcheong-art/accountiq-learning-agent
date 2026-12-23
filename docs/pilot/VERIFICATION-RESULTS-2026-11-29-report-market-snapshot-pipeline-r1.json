@@ -1,0 +1,52 @@
+{
+  "verification": "synthetic-financial-statement-upload-to-report-and-market-snapshot-propagation",
+  "date": "2026-11-29",
+  "method": "Fictional PDFs were uploaded and processed through the actual FastAPI routes in an isolated TestClient database; no report API was mocked.",
+  "snapshot": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29",
+    "as_of_date": "2026-11-29",
+    "next_review_date": "2026-12-08",
+    "both_valuation_and_credit_reports_match": true
+  },
+  "statement_reader": {
+    "expected_source_rows": 81,
+    "all_source_rows_and_periods_matched": true,
+    "balance_sheet_and_cash_flow_checks_reconciled": true,
+    "intermediate_cash_generated_subtotal_left_unmapped": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "overlapping_source_choices_resolved": 6
+  },
+  "market_table": {
+    "valuation_and_credit_macro_rows_matched_source_values_and_periods": true,
+    "ocr_displayed_as": "2.75%",
+    "sector_boundary_and_turnover_caveats_retained": true
+  },
+  "valuation_report": {
+    "historical_pnl_and_balance_sheet_values_matched": true,
+    "content_html_pdf_audits_passed": true,
+    "pdf_pages": 37
+  },
+  "credit_report": {
+    "historical_pnl_balance_sheet_cash_flow_and_working_capital_matched": true,
+    "html_pdf_audits_passed": true,
+    "pdf_pages": 23
+  },
+  "scenario_model": {
+    "base_and_downside_balance_sheets_reconciled": true,
+    "year_one_base_cash_nzd": 171204.0,
+    "year_one_downside_cash_nzd": 148636.0,
+    "year_one_base_balance_check_nzd": 0.0,
+    "year_one_downside_balance_check_nzd": 0.0
+  },
+  "external_actions": {
+    "email_sent": false,
+    "payment_taken": false,
+    "client_delivery_occurred": false,
+    "deployment_performed": false
+  },
+  "limitations": [
+    "Only generated fictional statements were exercised; this does not establish accuracy on unseen statement layouts or client accounts.",
+    "The scenario is illustrative and does not feed valuation or lender conclusions automatically.",
+    "The TestClient run verifies application routes and report compilation, not hosted production operation or independent professional review."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-17",
+  "scope": "Client-specific statement uploads",
+  "changes": [
+    "Workspace uploads carry the selected business ID",
+    "Backend verifies ownership and name and rejects ambiguous name-only matches",
+    "Duplicate business names show references and exchange"
+  ],
+  "verification": {
+    "backend_full": {
+      "passed": 1493,
+      "skipped": 1,
+      "warnings": 1
+    },
+    "development_browser": {
+      "passed": 2
+    },
+    "standalone_production_browser": {
+      "passed": 2
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build": "passed",
+    "contact_audit": "passed"
+  },
+  "notes": [
+    "Initial browser assertion could not read multipart data through Playwright; the passing rerun inspected the browser FormData directly.",
+    "Browser tests use fictional data. No external deployment or customer intake was enabled."
+  ]
+}

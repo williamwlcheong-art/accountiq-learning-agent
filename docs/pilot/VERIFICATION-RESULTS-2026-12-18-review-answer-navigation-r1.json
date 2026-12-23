@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-18",
+  "scope": "Owner and adviser navigation from the information-gap review",
+  "change": "Review gaps link to their associated answers. Editing returns to a refreshed review with the existing responses preserved.",
+  "focused_development_browser": "2 passed",
+  "production_build_and_contact_audit": "passed",
+  "production_browser": "159 passed, 11 configuration-gated skips",
+  "test_recovery": "The first production run exposed an outdated workbook request assertion. The corrected assertion passed separately and in the full rerun.",
+  "typecheck_and_lint": "passed",
+  "limitations": "The browser checks use fictional data. Independent owner and adviser acceptance remains unverified."
+}

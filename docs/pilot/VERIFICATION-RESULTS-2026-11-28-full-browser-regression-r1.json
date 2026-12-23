@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-28",
+  "revision": "full-browser-regression-r1",
+  "status": "passed_with_conditional_skips_and_open_launch_gates",
+  "commercial_launch_approved": false,
+  "result": {
+    "tests_collected": 86,
+    "passed": 83,
+    "conditionally_skipped": 3,
+    "duration": "6.0 minutes",
+    "projects": ["desktop Chromium", "mobile Pixel 5"]
+  },
+  "coverage": [
+    "public marketing pages, proposed pricing disclosures, sample report links and pilot enquiry link",
+    "owner registration, login, workspace and saved applications",
+    "financial statement review, source conflicts, source-line classification and page traceability",
+    "historical ratio and cash-flow modeling, projected balance-sheet scenarios and currency safeguards",
+    "valuation and bank-credit intake, report viewer, status recovery and release controls",
+    "accessibility, keyboard navigation and responsive layouts"
+  ],
+  "configured_pilot_enquiry_link": "passed",
+  "conditional_skips": [
+    "password recovery requires opt-in E2E email configuration",
+    "private-pilot sign-in routing requires ACCOUNTIQ_PILOT_MODE=true",
+    "the closed-checkout route requires ACCOUNTIQ_E2E_MODE=false"
+  ],
+  "execution_boundary": "Playwright ran against an isolated temporary application copy with a separate synthetic database, data directory and localhost ports; the copy and test data were removed after the run.",
+  "boundary": "The pilot enquiry check verified a prepared link using the configured test address. No email was sent. No real client statements, external AI provider, payment, deployment or public release was used. Passing browser tests do not establish independent owner/adviser acceptance, live-provider extraction quality, production security, backup readiness or hosted-pilot approval."
+}

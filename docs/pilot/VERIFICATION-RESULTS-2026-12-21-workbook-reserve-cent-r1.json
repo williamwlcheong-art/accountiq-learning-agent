@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-21",
+  "scope": "Year-end cash reserve consistency between the application and exported workbook",
+  "change": "Round forecast closing cash to cents before calculating workbook reserve headroom and gaps.",
+  "verification": {
+    "focused_reserve_monthly_workbook_tests": "50 passed",
+    "full_backend": {
+      "passed": 1881,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "recalculation": "LibreOffice tested four sub-cent offsets around the reserve target.",
+    "exploratory_monthly_parity": "24 fictional workbooks, no monthly cash differences above 0.01 currency units."
+  },
+  "limitations": "Local fictional calculations and LibreOffice do not establish independent adviser acceptance or Excel behaviour on every platform. The warning is the existing Starlette test-client deprecation."
+}

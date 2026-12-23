@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Scenario appendix selection after editing or recalculation",
+  "change": "Warn when an attached scenario is removed and explain how to reattach the recalculated result.",
+  "verification": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "isolated_production_build_and_contact_audit": "passed",
+    "focused_development_browser": "1 passed",
+    "focused_production_browser": "1 passed"
+  },
+  "limitations": "Automated fictional workflow. Independent owner and adviser acceptance remains unverified."
+}

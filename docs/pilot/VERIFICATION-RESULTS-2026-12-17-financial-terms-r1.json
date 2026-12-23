@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-17",
+  "scope": "In-app financial terminology help",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "guide_and_scenario_browser": "passed",
+    "real_ocr_financial_review_link": "passed"
+  },
+  "limitations": "Definitions support interpretation. Independent owner and adviser comprehension has not yet been tested."
+}

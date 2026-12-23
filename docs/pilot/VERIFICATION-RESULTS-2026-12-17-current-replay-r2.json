@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "scope": "Current-code isolated fictional statement-to-report replay",
+  "status": "passed",
+  "source_period_rows": 84,
+  "market_snapshot": "nz-market-intelligence-2026-q4-2026-12-17-r3",
+  "valuation_pdf_pages": 44,
+  "credit_pdf_pages": 31,
+  "checks": {
+    "scanned_fx_and_source_transcription": "passed",
+    "financed_valuation_and_working_capital": "passed",
+    "year_specific_scenario_assumptions": "passed",
+    "server_recomputed_appendix_and_balance_checks": "passed",
+    "html_and_pdf_artifact_audits": "passed",
+    "unpaid_release_and_download_controls": "passed"
+  },
+  "limitations": "All source statements and engagement details were fictional. Temporary artifacts and generated credentials were removed after verification. No payment or message was sent."
+}

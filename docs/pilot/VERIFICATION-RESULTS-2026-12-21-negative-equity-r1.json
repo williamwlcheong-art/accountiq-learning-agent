@@ -1,0 +1,20 @@
+{
+  "scope": "Negative indicative equity in financial scenarios",
+  "change": "Flag negative projected equity from opening equity, profit, owner contributions and distributions. Show the warning in the workspace and report appendices. Require recalculation of older saved results without the equity review.",
+  "verification": {
+    "focused_model_and_rendering": "173 passed",
+    "full_backend": "1868 passed, 3 skipped, 1 existing deprecation warning",
+    "development_browser": "1 passed",
+    "production_browser": "1 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "browser_retry_note": "An earlier run encountered a navigation interruption and another a draft revision conflict under concurrent test load. The isolated development and production reruns passed."
+  },
+  "limitations": [
+    "Negative equity is an indicative accounting measure and does not determine legal solvency.",
+    "No equity warning is calculated when opening equity is missing.",
+    "Previously saved scenarios retain inputs and require recalculation to show the new warning.",
+    "Browser and model examples used fictional inputs."
+  ]
+}

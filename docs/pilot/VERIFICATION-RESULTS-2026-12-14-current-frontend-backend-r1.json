@@ -1,0 +1,62 @@
+{
+  "run_date": "2026-12-14",
+  "timezone": "Pacific/Auckland",
+  "purpose": "Synthetic technical and usability verification for the closed AccountIQ private-pilot preparation.",
+  "frontend": {
+    "typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "result": "passed"
+    },
+    "development_browser": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3417 ACCOUNTIQ_E2E_BACKEND_PORT=8817 npm run test:e2e",
+      "discovered": 108,
+      "passed": 103,
+      "skipped": 5,
+      "failed": 0,
+      "notes": "The skipped cases are configuration-gated and were not treated as passes."
+    },
+    "standalone_production": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3420 ACCOUNTIQ_E2E_BACKEND_PORT=8820 npm run test:e2e:prod",
+      "discovered": 108,
+      "passed": 103,
+      "skipped": 5,
+      "failed": 0,
+      "build": "passed",
+      "typescript_build_check": "passed",
+      "contact_artifact_audit": "passed; unapproved local test contact absent from build artifacts",
+      "unapproved_contact_page_check": "passed"
+    },
+    "local_enquiry_contact": {
+      "configured_from_ignored_web_env_local": true,
+      "matches_supplied_test_address": true,
+      "public_contact_approval": false,
+      "separate_public_address_configured": false,
+      "targeted_browser_checks": {
+        "passed": 2,
+        "failed": 0,
+        "checked": [
+          "homepage and pilot enquiry links use the configured local test recipient and contain scope-only instructions",
+          "enquiry instructions are visible below the call to action on desktop and mobile"
+        ]
+      },
+      "email_client_opened": false,
+      "message_sent": false
+    }
+  },
+  "backend": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1297,
+    "skipped": 1,
+    "failed": 0,
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "limitations": [
+    "Tests use synthetic accounts and statements and do not establish accuracy on unseen business records.",
+    "Four independent first-time owner/adviser sessions remain unrun.",
+    "The app remains a closed, manually reviewed pilot preparation; this verification does not approve public release, customer record intake, hosted operations or live payments."
+  ]
+}

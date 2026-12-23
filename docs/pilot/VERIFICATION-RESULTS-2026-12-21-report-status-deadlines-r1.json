@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-21",
+  "scope": "Report status recovery when requests stall",
+  "changes": [
+    "Abort client status checks after 20 seconds and retry automatically.",
+    "Cancel pending checks when the status card is removed or restarted.",
+    "Bound server-side API reads to 10 seconds so report pages can show recovery guidance."
+  ],
+  "verification": {
+    "development_stalled_status_browser": "passed",
+    "production_stalled_and_failed_status_browser": "2 passed",
+    "production_fault_proxy_browser": "3 passed",
+    "production_full_browser": {
+      "passed": 205,
+      "configuration_gated_skips": 18,
+      "flaky": 0,
+      "retries_enabled": 1
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitations": "Faults were simulated with local disposable services. Hosted network recovery remains unverified."
+}

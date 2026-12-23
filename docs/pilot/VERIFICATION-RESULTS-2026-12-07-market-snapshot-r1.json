@@ -1,0 +1,79 @@
+{
+  "id": "market-snapshot-r1",
+  "date": "2026-12-07",
+  "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-07",
+  "previous_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-05",
+  "numeric_changes_from_previous_snapshot": false,
+  "source_periods_retained": {
+    "cpi": "September 2026 quarter",
+    "gdp": "June 2026 quarter",
+    "unemployment_and_wages": "September 2026 quarter",
+    "population": "30 September 2026 (provisional)",
+    "migration": "Year ended September 2026 (provisional)",
+    "ocr": "28 October 2026 Monetary Policy Review",
+    "goods_trade": "October 2026 actual monthly goods trade",
+    "business_financial_data": "June 2026 quarter",
+    "ece_structure": "2025 census week, 23–29 June 2025"
+  },
+  "release_schedule_checked": {
+    "stats_nz_bfd_september_quarter": "2026-12-08",
+    "rbnz_mps_and_ocr": "2026-12-09",
+    "stats_nz_migration_october": "2026-12-10",
+    "stats_nz_gdp_september_quarter": "2026-12-17",
+    "stats_nz_goods_trade_november": "2026-12-18"
+  },
+  "sector_scale": {
+    "entry_count": 8,
+    "bfd_series_count": 8,
+    "bfd_observations_matched": 64,
+    "bfd_values_verified_date": "2026-12-05",
+    "ece_measure_kind": "structural_scale",
+    "ece_broad_education_training_comparator_fit": "low"
+  },
+  "immutability": {
+    "previous_snapshot_file": "sector_reports/quarterly/2026-q4-2026-12-05.json",
+    "previous_snapshot_sha256": "2b850e42785f9cbe138f36d4266bbe3ddbb32c0c7c60f1156b0aaddb49876bf6",
+    "previous_file_unchanged": true
+  },
+  "artifacts": {
+    "index_points_to_new_snapshot": true,
+    "review_html_regenerated": "output/html/sector-research-library-review.html"
+  },
+  "tests": {
+    "focused_command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+    "focused_result": "24 passed",
+    "full_command": "venv/bin/python -m pytest tests -q",
+    "full_result": "1182 passed, 1 skipped",
+    "warning": "Existing Starlette warning that httpx with starlette.testclient is deprecated."
+  },
+  "data_availability": [
+    {
+      "source": "Business Financial Data",
+      "status": "September 2026 quarter was still upcoming at the 7 December cutoff; June values are retained with a stale-period warning.",
+      "note": "The 8 December scheduled release is after the snapshot cutoff, not classified as delayed."
+    },
+    {
+      "source": "ECE structural census",
+      "status": "2025 census factsheets remain the latest published provider-structure measures.",
+      "note": "The 2026 return week is recorded; a final structural factsheet and publication date are not listed. September 2026 prior-participation data is attendance-only."
+    }
+  ],
+  "official_sources_rechecked": [
+    "https://www.stats.govt.nz/release-calendar/?stage=Live",
+    "https://www.stats.govt.nz/information-releases/business-financial-data-June-2026-quarter/",
+    "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/",
+    "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/",
+    "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+    "https://www.stats.govt.nz/information-releases/national-population-estimates-at-30-september-2026/",
+    "https://www.stats.govt.nz/information-releases/international-migration-september-2026/",
+    "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+    "https://www.rbnz.govt.nz/news-and-events/news/2026/10/ocr-held-at-2-75-percent",
+    "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+    "https://www.educationcounts.govt.nz/publications/ECE/annual-early-childhood-education-census/annual-ece-census-2025-fact-sheets",
+    "https://www.educationcounts.govt.nz/statistics/participation"
+  ],
+  "notes": [
+    "Macro and sector numeric values were carried forward unchanged because no newer numeric source releases were published by 7 December.",
+    "The prompt builder now excludes audit-only CSV verification notes from its bounded context while retaining them in the snapshot and generated sector-library review."
+  ]
+}

@@ -8,6 +8,14 @@
 
 **Tech Stack:** FastAPI, SQLite/aiosqlite, Next.js App Router, React, TypeScript, Stripe Checkout/webhooks, WeasyPrint, Playwright, pytest.
 
+**Pricing note (15 October 2026):** The former NZ$495 hypothesis is superseded.
+The proposed entry fee is NZ$1,995 excluding GST where applicable, with higher
+turnover bands in `web/lib/report-pricing.ts`. It is about 11% below Bizval NZ's
+published under-NZ$2m fee band; see
+`docs/market-pricing-benchmark-2026-10-15.md`. This is still a draft price, not
+an approved checkout offer. Any single-price checkout should use the proposed
+entry tier until tier-aware scope and pricing are implemented.
+
 ---
 
 ## File Structure
@@ -227,7 +235,7 @@ class CheckoutConfig:
 
 def checkout_config() -> CheckoutConfig:
     return CheckoutConfig(
-        price_cents=int(os.getenv("ACCOUNTIQ_VALUATION_PRICE_CENTS", "49500")),
+        price_cents=int(os.getenv("ACCOUNTIQ_VALUATION_PRICE_CENTS", "199500")),
         currency=os.getenv("ACCOUNTIQ_CURRENCY", "nzd").lower(),
         success_url=os.getenv("ACCOUNTIQ_PAYMENT_SUCCESS_URL", "http://localhost:3000/wizard?payment=success"),
         cancel_url=os.getenv("ACCOUNTIQ_PAYMENT_CANCEL_URL", "http://localhost:3000/wizard?payment=cancelled"),
@@ -245,7 +253,7 @@ Add to `.env.example`:
 ```dotenv
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
-ACCOUNTIQ_VALUATION_PRICE_CENTS=49500
+ACCOUNTIQ_VALUATION_PRICE_CENTS=199500
 ACCOUNTIQ_CURRENCY=nzd
 ACCOUNTIQ_PAYMENT_SUCCESS_URL=http://localhost:3000/wizard?payment=success
 ACCOUNTIQ_PAYMENT_CANCEL_URL=http://localhost:3000/wizard?payment=cancelled
@@ -574,7 +582,7 @@ In `web/app/account/page.tsx`, fetch `/account/purchases` server-side and render
 
 - [ ] **Step 3: Add public valuation page**
 
-Create `web/app/valuation/page.tsx` with headline `Indicative SME Valuation Report`, price `$495 launch price`, three use cases, and a `Start valuation` link to `/login`.
+Create `web/app/valuation/page.tsx` with headline `Indicative SME Valuation Report`, proposed entry price `NZ$1,995 excluding GST where applicable` (subject to approved scope and reviewer terms), three use cases, and a `Start valuation` link to `/login`.
 
 - [ ] **Step 4: Verify**
 

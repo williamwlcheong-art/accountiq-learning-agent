@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "scope": "Source review for withheld historical financial measures",
+  "change": "Expose original source links and unrounded extracted amounts with currency codes for conflicting measures when analysis links are current.",
+  "verification": {
+    "focused_browser_tests_passed": 1,
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "fractional_amounts_and_source_links": "verified"
+  },
+  "limitation": "The browser regression uses a simulated financial review response. Source links remain hidden while analysis is stale."
+}

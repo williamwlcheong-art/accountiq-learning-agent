@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-28",
+  "revision": "fresh-synthetic-accounts-to-report-r2",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "data": "entirely fictional",
+  "engine": "evidence",
+  "demo_mode": false,
+  "e2e_mode": false,
+  "live_payment": false,
+  "external_message_sent": false,
+  "source_to_report": {
+    "reporting_periods": ["FY2024", "FY2025", "FY2026"],
+    "expected_statement_period_rows": 81,
+    "all_extracted_rows_match_expected_source_keys": true,
+    "source_conflicts_resolved": 6,
+    "balance_sheet_and_cash_flow_checks_reconciled": true,
+    "cash_generated_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "liability_maturity": {
+      "other_current_liabilities_nzd": 40000,
+      "other_noncurrent_liabilities_nzd": 20000
+    }
+  },
+  "valuation": {
+    "generated": true,
+    "pdf_pages": 37,
+    "content_audit_passed": true,
+    "html_audit_passed": true,
+    "pdf_audit_passed": true,
+    "section_count": 21,
+    "table_section_count": 14,
+    "source_rows_missing_url": 0,
+    "source_rows_thin_support": 0
+  },
+  "bank_credit": {
+    "generated": true,
+    "pdf_pages": 22,
+    "html_audit_passed": true,
+    "pdf_audit_passed": true,
+    "historical_pnl_balance_sheet_and_cash_flow_verified": true,
+    "operating_working_capital_verified": true,
+    "cash_flow_subtotal_excluded": true
+  },
+  "scenario_model": {
+    "cash_flow_projection_verified": true,
+    "selected_balance_sheet_projection_verified": true,
+    "year_1_closing_cash_nzd": 171204,
+    "year_1_total_assets_nzd": 807564,
+    "year_1_total_liabilities_and_equity_nzd": 807564,
+    "year_1_balance_check_nzd": 0,
+    "year_1_cash_available_for_debt_service_coverage": 3.9373
+  },
+  "release_controls": {
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "evidence_directory": "/private/tmp/accountiq-market-readiness-continuation-20261128-r1",
+  "warnings": [
+    "Existing Starlette/httpx TestClient deprecation warning.",
+    "Evidence-mode run used deterministic extraction and report generation, not a live AI provider.",
+    "Synthetic replay does not establish unseen-layout extraction accuracy, provider-backed quality, professional approval, lender acceptance, independent owner/adviser usability, or hosted production readiness."
+  ],
+  "boundary": "No real client records, payment, email or external message was used. The bank credit route was tested separately from the valuation-only private-pilot offer. No deployment was made. Independent owner/adviser sessions and hosted-pilot approvals remain open."
+}

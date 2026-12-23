@@ -1,0 +1,14 @@
+{
+  "scope": "Current code synthetic statement to report replay",
+  "fixture": "tests/fixtures/synthetic-report-replay.json",
+  "verification": {
+    "status": "passed",
+    "expected_source_period_rows": 54,
+    "source": "Fictional scanned NZ financial statements",
+    "valuation": { "status": "done", "pdf_pages": 38 },
+    "credit": { "status": "done", "pdf_pages": 25 },
+    "html_and_pdf_checks": "passed",
+    "valuation_discount_rate_and_equity_bridge_checks": "passed"
+  },
+  "limitations": "The replay uses fictional statements and reviewed fictional inputs. It does not establish accuracy on unseen SME accounts or independent user acceptance."
+}

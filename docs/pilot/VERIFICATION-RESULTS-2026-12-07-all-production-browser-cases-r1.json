@@ -1,0 +1,63 @@
+{
+  "verification_id": "accountiq-all-production-browser-cases-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "unique_browser_cases": 101,
+  "default_production_run": {
+    "passed": 96,
+    "skipped": 5,
+    "failed": 0,
+    "evidence": "VERIFICATION-RESULTS-2026-12-07-full-production-browser-r3.json"
+  },
+  "separate_gated_runs": {
+    "passed": 5,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "Password recovery uses a generic request and accepts the emailed token",
+        "result": "passed",
+        "tests_passed": 1,
+        "method": "Password reset request and confirmation APIs were stubbed; SMTP used an unreachable loopback sink."
+      },
+      {
+        "name": "Private pilot enquiry instructions stay below the call to action on desktop and mobile",
+        "result": "passed",
+        "tests_passed": 1,
+        "method": "Production page was built with reserved accountiq-pilot-test@example.invalid contact; desktop and phone widths were asserted."
+      },
+      {
+        "name": "Private-pilot sign-in routes prospective owners to the enquiry proposal",
+        "result": "passed",
+        "tests_passed": 1,
+        "method": "Operator-only sign-in and proposal link were tested with the reserved .invalid contact."
+      },
+      {
+        "name": "Closed checkout guides signed-in owners to the private pilot proposal",
+        "result": "passed",
+        "tests_passed": 1,
+        "method": "Registration was enabled only in the generated temporary database; the isolated production UI kept upload and payment unavailable."
+      },
+      {
+        "name": "Uploaded conflicting P&L captions are withheld and can be reviewed",
+        "result": "passed",
+        "tests_passed": 1,
+        "method": "Synthetic conflicting-caption PDF went through actual local ingestion and owner source review.",
+        "evidence": "VERIFICATION-RESULTS-2026-12-07-production-real-ingestion-conflict-r1.json"
+      }
+    ]
+  },
+  "combined_coverage": {
+    "unique_cases_with_passing_evidence": 101,
+    "unique_cases_without_passing_evidence": 0,
+    "total_failures": 0
+  },
+  "safety": {
+    "records": "Synthetic fixtures and generated temporary databases only",
+    "real_user_email_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "registration_enabled_in_production": false,
+    "deployment_performed": false
+  },
+  "limitations": "Passing scripted cases do not establish independent owner/adviser acceptance, accuracy on unseen business statements, lender acceptance, or hosted production readiness."
+}

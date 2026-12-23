@@ -1,0 +1,62 @@
+{
+  "verification_id": "accountiq-fx-upload-to-report-2026-11-29-r2",
+  "date": "2026-11-29",
+  "scope": "Synthetic statement PDF upload through extraction, financial review, scenario modeling, valuation report and bank credit paper.",
+  "fixture": {
+    "business": "Fictional Workshop Ltd",
+    "source_periods": ["FY2024", "FY2025", "FY2026"],
+    "source_documents": 2,
+    "source_data": "Invented NZD amounts; no customer records or provider-generated extraction.",
+    "cash_flow_fx_source_line": "Effect of exchange rate changes on cash and cash equivalents"
+  },
+  "upload_to_report_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-fx-upload-to-report-20261129-r2",
+    "result": "passed",
+    "extraction_path": "Generated text-layer PDFs -> application upload route -> PDF text extraction -> deterministic rule extraction -> source-line review -> financial review and reconciliation.",
+    "expected_statement_period_rows": 84,
+    "matched_statement_period_rows": 84,
+    "source_conflicts_resolved": 6,
+    "fx_values_and_cash_movement_checks": {
+      "FY2024": {"effect_of_exchange_rate_changes": 1250, "cash_flow_check": "reconciled"},
+      "FY2025": {"effect_of_exchange_rate_changes": 1000, "cash_flow_check": "reconciled"},
+      "FY2026": {"effect_of_exchange_rate_changes": 4000, "cash_flow_check": "reconciled"}
+    },
+    "valuation_report": {
+      "pages": 37,
+      "content_audit": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed"
+    },
+    "bank_credit_report": {
+      "pages": 23,
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "historical_cash_flow_pdf_page": 9,
+      "visual_review": "Movement amounts and FX effects are readable in the cash movement table; cash conversion and reconciliation checks are separated into a second table."
+    },
+    "balance_sheet_scenario": {
+      "base_year_1_balance_check_nzd": 0,
+      "downside_year_1_balance_check_nzd": 0
+    },
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29"
+  },
+  "automated_tests": {
+    "focused_extraction_reconciliation_review_and_report_tests": "199 passed",
+    "full_backend_suite": "1120 passed, 1 skipped, 1 existing Starlette/httpx TestClient deprecation warning",
+    "generated_statement_pdf_fx_text_extraction_regression": "1 passed",
+    "frontend_production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; unapproved local contact address not embedded",
+    "git_diff_check": "passed"
+  },
+  "coverage_limits": [
+    "The PDFs are fictional and have native text layers; this replay does not validate OCR on scanned originals or unseen statement layouts.",
+    "It does not replace independent owner/adviser acceptance or professional review."
+  ],
+  "external_side_effects": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

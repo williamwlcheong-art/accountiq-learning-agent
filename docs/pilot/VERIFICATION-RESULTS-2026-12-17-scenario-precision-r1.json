@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "scope": "Scenario input precision and browser validation",
+  "change": "Allow full decimal precision in source-derived percentage inputs while retaining numeric bounds.",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "focused_chromium_scenario_journey": "passed",
+    "source_depreciation_percentage": "5.0001",
+    "native_input_validity": "passed"
+  },
+  "limitations": "Local fictional browser journey. Independent owner and adviser acceptance remains unverified."
+}

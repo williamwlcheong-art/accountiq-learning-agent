@@ -1,0 +1,25 @@
+{
+  "scope": "Local owner and adviser walkthrough",
+  "change": "Development enquiry contacts are limited to loopback previews. Production requires explicit public contact approval.",
+  "verification": {
+    "focused_development": "5 passed",
+    "focused_production": "4 passed",
+    "contact_audit_tests": "2 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "local_http": {
+      "homepage": 200,
+      "pilot": 200,
+      "usability_review": 200,
+      "fictional_statement_pdf": 200,
+      "backend_health": 200,
+      "local_contact_on_home_and_pilot": true
+    }
+  },
+  "limitations": [
+    "The running walkthrough uses a disposable local synthetic-data store.",
+    "No email was sent and no public deployment was made.",
+    "Independent owner and adviser acceptance remains unverified."
+  ]
+}

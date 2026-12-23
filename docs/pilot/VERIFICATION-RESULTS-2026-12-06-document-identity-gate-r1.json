@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-06",
+  "scope": "Statement-to-business identity review and report disclosure",
+  "synthetic_case": {
+    "selected_business": "Harbour Panel Repairs Limited",
+    "statement_entity": "Fictional Workshop Limited",
+    "expected_behavior": "Block intake and report generation until the mismatch is resolved"
+  },
+  "changes": [
+    "Mismatched legal names are shown with a page 1 source link and block report readiness.",
+    "Owner confirmation is limited to a same-business legal or trading name difference.",
+    "Parent, subsidiary, group, consolidated, predecessor and successor statements cannot be cleared by this owner confirmation.",
+    "An unreadable entity name is shown for manual checking and disclosed as a source limitation in generated reports.",
+    "Owner-confirmed name differences are disclosed in valuation and credit report financial limitations; the report says AccountIQ has not independently verified the relationship.",
+    "Failed-report retries remove the previously stored server-only warning before owner-answer validation, recheck the current source identity, and rebuild the disclosure from the selected documents.",
+    "Selected source documents that cannot be checked against the owner and business fail closed with a review response."
+  ],
+  "verification": {
+    "focused_backend": "35 identity/extraction/degraded-scan checks passed; report-intake and retry handoff regressions passed",
+    "full_backend": "1178 passed, 1 skipped",
+    "backend_warning": "One existing Starlette/httpx deprecation warning",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "browser_e2e": "1 passed: owner confirms a statement entity mismatch before report readiness is shown. Used loopback ports 3173/8793 and isolated Next.js output .next-e2e-identity-r2; no full browser suite ran."
+  },
+  "release_status": "Private, manually reviewed pilot only. This change does not resolve independent owner/adviser acceptance, reviewer authority, legal/service terms, privacy, secure hosting, intake, retention or operational recovery gates."
+}

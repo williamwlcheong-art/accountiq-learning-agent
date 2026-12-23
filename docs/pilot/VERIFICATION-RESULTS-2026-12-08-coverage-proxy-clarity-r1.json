@@ -1,0 +1,30 @@
+{
+  "verification_id": "coverage-proxy-clarity-r1",
+  "verified_at": "2026-12-08",
+  "status": "passed",
+  "change": "Added visible explanations that the scenario coverage proxy uses entered interest and principal assumptions and can omit other facilities, fees, lease payments or lender-specific EBITDA adjustments. No calculation changed.",
+  "browser_tests": {
+    "command": "npm run test:e2e -- e2e/wizard.spec.ts e2e/sample-scenario.spec.ts -g 'financial review runs an editable cash-flow and selected balance-sheet scenario|sample guide compares fictional cash-flow and balance-sheet scenarios'",
+    "result": "2 Chromium tests passed",
+    "coverage": [
+      "Owner editable income, cash-flow and selected balance-sheet scenario, including the displayed coverage ratio and explanation",
+      "Public fictional base/downside model, mobile table scrolling, and axe accessibility scan"
+    ]
+  },
+  "frontend": {
+    "typecheck": "passed: npm run typecheck",
+    "lint": "passed: npm run lint",
+    "production_build": "passed: npm run build",
+    "pilot_contact_artifact_audit": "passed; no unapproved enquiry address was embedded"
+  },
+  "not_performed": [
+    "No real business statements or customer records were used.",
+    "No email app was opened and no email was sent.",
+    "No independent owner/adviser session was performed.",
+    "No deployment was performed."
+  ],
+  "limitations": [
+    "The wording clarifies the modelled ratio but does not determine any lender's DSCR definition or required debt schedule.",
+    "Synthetic browser checks do not establish accuracy on unseen accounts or hosted production readiness."
+  ]
+}

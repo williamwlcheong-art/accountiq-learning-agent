@@ -1,0 +1,38 @@
+{
+  "verification_id": "accountiq-model-and-report-regression-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "commands": [
+    "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_financial_reconciliation.py -q",
+    "venv/bin/python -m pytest tests/test_valuation.py tests/test_report_generation_validation.py tests/test_report_quality.py tests/test_report_readiness.py tests/test_report_rendering.py tests/test_report_prompts.py -q"
+  ],
+  "results": [
+    {
+      "area": "Financial scenario and statement reconciliation",
+      "passed": 99,
+      "failed": 0,
+      "coverage": [
+        "Three-year cash, debt, operating working-capital and balance-sheet roll-forwards",
+        "Opening-balance, reporting-period and component consistency checks",
+        "Withholding unsupported balance sheets and warning on negative cash or debt-service shortfalls",
+        "500 randomized boundary combinations plus 40 additional assumption combinations"
+      ]
+    },
+    {
+      "area": "Valuation and credit report compilation",
+      "passed": 437,
+      "failed": 0,
+      "coverage": [
+        "Valuation calculation and forecast cash-flow schedules",
+        "Report-generation input and output validation",
+        "Report quality and readiness checks",
+        "HTML/PDF rendering and report prompt construction"
+      ]
+    }
+  ],
+  "data_scope": "Synthetic deterministic test inputs; no customer records or external services used.",
+  "limitations": [
+    "Automated synthetic regressions do not establish accuracy on unseen client financial statements.",
+    "Independent owner/adviser acceptance remains open."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-16",
+  "scope": "Verify the current owner, adviser, marketing and report flows in development and standalone production builds",
+  "status": "passed",
+  "default_suites": {
+    "development": {
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<owner-supplied local test address> ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-accountiq-continuation-20261216-r1 PLAYWRIGHT_FRONTEND_PORT=3568 ACCOUNTIQ_E2E_BACKEND_PORT=8893 npm run test:e2e",
+      "passed": 119,
+      "configuration_gated_skips": 9,
+      "failed": 0,
+      "total_discovered": 128
+    },
+    "standalone_production": {
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-prod-20261216-r1 PLAYWRIGHT_FRONTEND_PORT=3575 ACCOUNTIQ_E2E_BACKEND_PORT=8903 npm run test:e2e:prod",
+      "passed": 119,
+      "configuration_gated_skips": 9,
+      "failed": 0,
+      "total_discovered": 128,
+      "contact_artifact_audit": "passed; no unapproved owner contact embedded"
+    }
+  },
+  "isolated_gates": [
+    {
+      "cases": [
+        "uploaded conflicting P&L captions are withheld and can be reviewed",
+        "source amount transcription can be saved and restored",
+        "degraded scanned OCR shows its mismatched figures and blocks both reports",
+        "scanned statements unlock source-linked financial analysis only after scale confirmation",
+        "valuation review explains combined working-capital captions from a real PDF"
+      ],
+      "result": "5 passed",
+      "configuration": "Real local PDF/OCR ingestion enabled with disposable E2E storage."
+    },
+    {
+      "case": "password recovery uses a generic request and accepts the emailed token",
+      "result": "1 passed",
+      "configuration": "Fake unreachable loopback SMTP; reset APIs stubbed in the browser."
+    },
+    {
+      "case": "closed checkout guides signed-in owners to the private pilot proposal",
+      "result": "1 passed",
+      "configuration": "E2E checkout bypass disabled; registration enabled only in the generated temporary test database.",
+      "setup_note": "The first isolated attempt kept test registration disabled and stopped at sign-in. The corrected run used the documented E2E-only registration setting and passed."
+    },
+    {
+      "case": "unapproved pilot contact is omitted from production pages",
+      "result": "1 passed",
+      "configuration": "Isolated no-contact production build; public-contact approval disabled."
+    },
+    {
+      "case": "private-pilot sign-in routes prospective owners to the enquiry proposal",
+      "result": "1 passed",
+      "configuration": "Isolated private-pilot production build with reserved accountiq-pilot-test@example.invalid contact; no email client opened."
+    }
+  ],
+  "aggregate": {
+    "unique_browser_cases_with_passing_evidence": 128,
+    "unique_browser_cases_discovered": 128,
+    "unique_cases_without_passing_evidence": 0,
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "development_and_production_contact_audits": "passed"
+  },
+  "safety": {
+    "financial_records": "Fictional fixtures only",
+    "owner_supplied_contact": "Used only for a local unsent mailto draft; exact value omitted here",
+    "public_contact_approval": false,
+    "external_email_sent": false,
+    "payment_processed": false,
+    "deployment": false
+  },
+  "limitations": [
+    "Automated browser coverage does not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "Commercial and privacy terms, reviewer authority, secure intake and delivery, retention, hosted operations and recovery remain open."
+  ]
+}

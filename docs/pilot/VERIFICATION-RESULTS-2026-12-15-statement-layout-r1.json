@@ -1,0 +1,64 @@
+{
+  "run_date": "2026-12-15",
+  "scope": "Private local replay of two user-supplied financial-statement PDFs through the current AccountIQ upload, extraction, reconciliation, credit-readiness, report, HTML and PDF routes.",
+  "privacy": {
+    "source_identifiers_and_amounts_in_this_evidence": false,
+    "account_outputs_retained_in_private_temporary_directory": true,
+    "external_ai_used": false,
+    "email_sent": false,
+    "public_business_url_facts_retained": 0
+  },
+  "source_review": {
+    "source_files": 2,
+    "periods_in_review": ["FY2024", "FY2025", "FY2026"],
+    "currency_and_unit": "NZD and whole currency units identified in both selected sources",
+    "expected_financial_rows": 6,
+    "matched_financial_rows": 6,
+    "pnl_continuation_page": 7,
+    "recovered_captions": [
+      "Net Profit (Loss) Before Depreciation",
+      "Depreciation",
+      "Surplus before Tax",
+      "Tax Expense",
+      "Net Profit (Loss) for the Year"
+    ],
+    "confirmed_classifications_reused": 4
+  },
+  "parser_change": {
+    "file": "backend/rule_extractor.py",
+    "issue": "OCR joined a low-confidence, distant all-caps logo fragment to the P&L continuation heading. The page was omitted from earnings extraction.",
+    "fix": "Statement-heading recognition now tolerates a short all-caps OCR suffix while preserving the original text and source row.",
+    "regression": "tests/test_rule_extractor.py covers the joined-logo heading and source page attribution."
+  },
+  "report_outcomes": {
+    "bank_credit_paper": {
+      "readiness": "ready",
+      "generation": "passed",
+      "pdf_pages": 23,
+      "html_audit": "passed",
+      "pdf_text_delivery": "passed",
+      "unavailable_metrics_remained_unavailable": [
+        "EBITDA-based coverage and leverage ratios",
+        "historical cash-flow analysis"
+      ]
+    },
+    "valuation_advisory": {
+      "readiness": "blocked",
+      "issues": [
+        "A supported EBITDA basis is unavailable: profit before depreciation is not treated as EBITDA and a complete finance-cost bridge is absent.",
+        "The latest interest-bearing debt amount still needs confirmation."
+      ],
+      "valuation_report_generated": false
+    }
+  },
+  "limitations": [
+    "The older statement PDF was excluded because its unit scale was unidentified. The app withheld calculations when it was included; no scale was inferred.",
+    "This is one user-supplied business case and does not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "No production service, secure customer intake, or market release was tested."
+  ],
+  "tests": {
+    "private_beta": "venv/bin/python -m pytest tests/test_private_company_beta.py tests/test_private_beta_reporting.py -q — 50 passed",
+    "financial_extraction_and_readiness": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_financial_metrics.py tests/test_report_readiness.py tests/test_extraction_review.py -q — 137 passed",
+    "full_backend": "venv/bin/python -m pytest tests -q — 1298 passed, 1 skipped"
+  }
+}

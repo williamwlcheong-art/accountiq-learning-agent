@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-18",
+  "scope": "Local sandbox registration shortcut and closed-pilot access guard",
+  "checks": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "development_sandbox_browser": {
+      "passed": 2
+    },
+    "closed_pilot_browser": {
+      "passed": 2
+    },
+    "optimized_build_and_contact_audit": "passed",
+    "optimized_sandbox_browser": {
+      "passed": 2
+    }
+  },
+  "limitations": [
+    "Focused browser tests only for this change",
+    "No email sent",
+    "Independent acceptance and hosted release approvals remain open"
+  ]
+}

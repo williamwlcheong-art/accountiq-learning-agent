@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30",
+  "verification_id": "pnl-alias-bridge-r1",
+  "status": "passed",
+  "finding": "Conflicting P&L captions used as alternatives could be silently resolved by key priority, allowing an unsupported EBITDA bridge or valuation input.",
+  "change": "Reconciliation now compares revenue, EBIT, PBT and net-profit aliases for value, currency and source-period agreement. Conflicts are shown with their source rows, block valuation and credit report preparation, and prevent EBITDA derivation from the affected alias group.",
+  "focused_backend_suite": "208 passed across tests/test_financial_reconciliation.py, tests/test_financial_metrics.py and tests/test_wizard_endpoints.py",
+  "full_backend_suite": "1,149 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+  "frontend_typecheck": "passed",
+  "frontend_lint": "passed",
+  "production_build": "passed; Next.js Webpack production build and pilot-contact artifact audit passed with the local test contact configured.",
+  "production_contact_privacy_audit": "The supplied local test address was absent from the production build artifacts.",
+  "production_browser_suite": "91 passed, 4 configuration-gated skips, 95 collected.",
+  "production_configuration_gated_regressions": "4 passed: fake-loopback password recovery; enquiry instructions and private-pilot sign-in with a reserved .invalid contact; and closed-checkout access in a synthetic database.",
+  "production_browser_case_coverage": "All 95 unique browser cases have a passing run when the default production suite and four isolated gated routes are combined.",
+  "focused_browser_regressions": "2 passed against an isolated Next.js Webpack development server: the P&L conflict screen blocks report continuation, and the homepage and pilot page use the supplied local enquiry address in a draft link.",
+  "test_workspace": "Disposable copy under /private/tmp; active development server and project build directory were not used.",
+  "local_pilot_enquiry_setting": "Ignored web/.env.local setting matches the address supplied for local testing; no email app was opened and no message was sent.",
+  "customer_data_used": false,
+  "external_contact_or_payment": false,
+  "deployment_performed": false
+}

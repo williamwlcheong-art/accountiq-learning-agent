@@ -112,7 +112,8 @@ async def test_admin_settings_explains_demo_mode_without_treating_placeholder_as
     assert response.json()["demo_mode"] is True
     assert response.json()["demo_mode_forced"] is True
     assert response.json()["api_key_set"] is False
-    assert response.json()["api_key_preview"] == ""
+    assert "api_key_preview" not in response.json()
+    assert "sk-e2e-placeholder" not in response.text
 
 
 def test_admin_live_research_setup_error_names_evidence_and_live_key_paths():
@@ -144,6 +145,40 @@ async def test_admin_settings_reports_explicit_demo_mode_without_live_key(
     assert response.json()["demo_mode_configured"] is True
     assert response.json()["demo_mode_forced"] is False
     assert response.json()["api_key_set"] is False
+    assert "env_file" not in response.json()
+
+
+async def test_settings_discloses_statement_text_provider_use_and_pilot_gate(
+    client, fresh_all_db, monkeypatch
+):
+    import main as main_module
+
+    await _register_admin(client, "admin@example.com")
+    monkeypatch.setattr(main_module, "E2E_MODE", False)
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-synthetic-settings-test")
+    monkeypatch.setenv("ACCOUNTIQ_PILOT_MODE", "true")
+    monkeypatch.delenv("ACCOUNTIQ_PILOT_OPENAI_EXTRACTION_ENABLED", raising=False)
+
+    local_response = await client.get("/settings")
+    assert local_response.status_code == 200, local_response.text
+    assert local_response.json()["pilot_mode"] is True
+    assert local_response.json()["api_key_set"] is True
+    assert "api_key_preview" not in local_response.json()
+    assert "sk-synthetic-settings-test" not in local_response.text
+    assert local_response.json()["statement_extraction_mode"] == "local"
+    assert local_response.json()["statement_extraction_sends_financial_data"] is False
+
+    monkeypatch.setenv("ACCOUNTIQ_PILOT_OPENAI_EXTRACTION_ENABLED", "true")
+    opted_in_response = await client.get("/settings")
+    assert opted_in_response.status_code == 200, opted_in_response.text
+    assert opted_in_response.json()["statement_extraction_mode"] == "openai"
+    assert opted_in_response.json()["statement_extraction_sends_financial_data"] is True
+
+    monkeypatch.setenv("ACCOUNTIQ_PILOT_MODE", "false")
+    normal_response = await client.get("/settings")
+    assert normal_response.status_code == 200, normal_response.text
+    assert normal_response.json()["pilot_mode"] is False
+    assert normal_response.json()["statement_extraction_mode"] == "openai"
 
 
 async def test_admin_can_save_openai_key_and_model(client, fresh_all_db, monkeypatch, tmp_path):
@@ -170,6 +205,88 @@ async def test_admin_can_save_openai_key_and_model(client, fresh_all_db, monkeyp
     saved = (tmp_path / ".env").read_text(encoding="utf-8")
     assert "OPENAI_API_KEY='sk-proj-settings-test'" in saved
     assert "OPENAI_MODEL='gpt-5.4'" in saved
+
+
+async def test_private_pilot_settings_cannot_write_to_project_env(
+    client, fresh_all_db, monkeypatch, tmp_path
+):
+    import main as main_module
+
+    await _register_admin(client, "admin@example.com")
+    env_path = tmp_path / ".env"
+    monkeypatch.setattr(main_module, "ENV_PATH", env_path)
+    monkeypatch.setenv("ACCOUNTIQ_PILOT_MODE", "true")
+    monkeypatch.setenv("ACCOUNTIQ_DEMO_MODE", "false")
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+    monkeypatch.setenv("OPENAI_MODEL", "gpt-5.4-mini")
+
+    response = await client.post(
+        "/settings",
+        data={
+            "api_key": "sk-proj-settings-test",
+            "openai_model": "gpt-5.4",
+            "demo_mode": "true",
+        },
+    )
+
+    assert response.status_code == 409
+    assert "operator launch environment" in response.json()["detail"]
+    assert not env_path.exists()
+    assert os.environ["OPENAI_API_KEY"] == ""
+    assert os.environ["OPENAI_MODEL"] == "gpt-5.4-mini"
+    assert os.environ["ACCOUNTIQ_DEMO_MODE"] == "false"
+
+
+async def test_admin_cannot_persist_unsupported_openai_model(
+    client, fresh_all_db, monkeypatch, tmp_path
+):
+    import main as main_module
+
+    await _register_admin(client, "admin@example.com")
+    env_path = tmp_path / ".env"
+    monkeypatch.setattr(main_module, "ENV_PATH", env_path)
+    monkeypatch.setenv("ACCOUNTIQ_DEMO_MODE", "false")
+
+    response = await client.post(
+        "/settings",
+        data={
+            "demo_mode": "true",
+            "openai_model": "gpt-5.4\nSECRET_KEY=injected",
+        },
+    )
+
+    assert response.status_code == 400
+    assert "supported OpenAI model" in response.json()["detail"]
+    assert not env_path.exists()
+    assert os.environ["ACCOUNTIQ_DEMO_MODE"] == "false"
+
+
+async def test_company_database_errors_are_not_returned_to_client(
+    client, fresh_all_db
+):
+    import main as main_module
+
+    class BrokenDatabase:
+        def execute(self, *_args, **_kwargs):
+            raise RuntimeError("internal_schema_column_details")
+
+    async def db_override():
+        yield BrokenDatabase()
+
+    async def admin_override():
+        return {"id": 1, "email": "admin@example.com", "is_admin": 1}
+
+    main_module.app.dependency_overrides[main_module.get_db] = db_override
+    main_module.app.dependency_overrides[main_module.require_admin] = admin_override
+    try:
+        response = await client.post("/companies", data={"name": "Broken Co"})
+    finally:
+        main_module.app.dependency_overrides.pop(main_module.get_db, None)
+        main_module.app.dependency_overrides.pop(main_module.require_admin, None)
+
+    assert response.status_code == 500
+    assert response.json()["detail"] == "An internal error occurred. Please try again."
+    assert "internal_schema_column_details" not in response.text
 
 
 async def test_regular_user_ai_connection_check_403(client, fresh_all_db):

@@ -1,0 +1,72 @@
+{
+  "verification_id": "current-browser-readiness-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Current AccountIQ development and standalone production browser journeys for the private reviewed pilot.",
+  "synthetic_data_only": true,
+  "development_suite": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<user-supplied-test-address> PLAYWRIGHT_FRONTEND_PORT=3300 ACCOUNTIQ_E2E_BACKEND_PORT=8875 npm run test:e2e",
+    "result": "100 passed, 5 configuration-gated skips; 105 tests discovered.",
+    "coverage": [
+      "Desktop and mobile marketing pages, responsiveness and accessibility.",
+      "Business owner/adviser workspaces, auth and report viewer.",
+      "Statement source review, currency and period conflicts, editable balance-sheet/cash-flow scenarios, valuation and credit intake.",
+      "Pilot operator review/release controls and user-safe recovery states.",
+      "The user-supplied enquiry address is used only to inspect the local mailto draft."
+    ]
+  },
+  "production_build_and_suite": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<user-supplied-test-address> ACCOUNTIQ_E2E_DIST_DIR=.next-accountiq-market-readiness-20261209-r1 PLAYWRIGHT_FRONTEND_PORT=3302 ACCOUNTIQ_E2E_BACKEND_PORT=8877 npm run test:e2e:prod",
+    "result": "Isolated optimized build and contact-artifact audit passed; production browser suite 100 passed, 5 configuration-gated skips.",
+    "contact_audit": "No unapproved address was embedded in server, static or standalone artifacts.",
+    "production_contact_approval": "off"
+  },
+  "isolated_current_build_gates": [
+    {
+      "case": "Upload synthetic conflicting P&L captions and require source review before continuing.",
+      "environment": "Development; ACCOUNTIQ_E2E_REAL_INGESTION=true; local extraction; disposable E2E database.",
+      "result": "1 passed."
+    },
+    {
+      "case": "Operator-only private-pilot sign-in routes to enquiry proposal.",
+      "environment": "Current standalone production build; approved reserved example.invalid contact; no real mailbox.",
+      "result": "1 passed."
+    },
+    {
+      "case": "Password recovery generic request and token confirmation.",
+      "environment": "Current standalone production build; fake unreachable SMTP; request and confirm API calls stubbed in browser.",
+      "result": "1 passed; no email delivered."
+    },
+    {
+      "case": "Closed checkout routes signed-in owner to private-pilot proposal.",
+      "environment": "Current standalone production build; checkout disabled; synthetic registration enabled only in disposable E2E database.",
+      "result": "1 passed."
+    },
+    {
+      "case": "Pilot enquiry instruction layout with contact available.",
+      "environment": "Current development suite; desktop and mobile viewports.",
+      "result": "Passed in the full development suite."
+    },
+    {
+      "case": "Unapproved pilot contact omitted from production pages.",
+      "environment": "Current standalone production build; public contact approval off.",
+      "result": "Passed in the full production suite."
+    }
+  ],
+  "frontend_checks": [
+    {
+      "command": "npm run typecheck",
+      "result": "passed after removing generated Next.js output paths from web/tsconfig.json."
+    },
+    {
+      "command": "npm run lint",
+      "result": "passed."
+    }
+  ],
+  "boundaries": [
+    "The real supplied address was only a local test target; no email app was opened and no email was sent.",
+    "All financial statements and businesses in automated browser tests were synthetic.",
+    "Automated coverage does not replace first-time owner/adviser sessions, unseen-statement validation, professional review or hosted-operation acceptance.",
+    "No registration, customer upload, checkout, deployment, commit or push was enabled."
+  ]
+}

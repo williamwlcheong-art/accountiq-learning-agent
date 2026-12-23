@@ -1,0 +1,72 @@
+{
+  "verification_id": "sample-disclosure-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Fictional valuation sample disclosure, statement-to-report replay, current web build and private-pilot user journeys.",
+  "source_to_report_replay": {
+    "status": "passed",
+    "data": "entirely fictional",
+    "expected_statement_period_rows": 84,
+    "source_conflicts_resolved": 6,
+    "scanned_fx_effects_reconciled": 3,
+    "valuation_report_pages": 41,
+    "credit_report_pages": 26,
+    "editable_base_and_downside_scenarios": "both balance sheets reconciled; NZ$3,000 opening difference remains explicitly within review tolerance",
+    "report_content_html_and_pdf_audits": "passed for valuation and credit reports",
+    "release_controls": "unpaid release and regular download remained blocked"
+  },
+  "public_valuation_sample": {
+    "path": "web/public/pilot-synthetic-sample-2026-12-09-r1.pdf",
+    "archive_path": "docs/pilot/pilot-synthetic-sample-2026-12-09-r1.pdf",
+    "sha256": "5028a422c28e3b8a42c7fcd111d6832e4e0506eb12462ebd8e68e240e62bbe58",
+    "pages": 41,
+    "generator": "scripts/generate_verified_public_valuation_sample.py",
+    "extracted_report_text_sha256": "b300057583429b6a50ad35331cc51227a281fb504d7f458fbc50e7dbfdf3dbd4",
+    "audit": "passed; fictional-data/no-engagement disclosure visible; no confidential client label, implied AccountIQ valuation team, or unsupported secure-workspace claim",
+    "visual_review": "pages 1, 4, 23, 38, 40 and 41 checked; scenario difference, tolerance and fictional-data limitations legible without clipping",
+    "website_links": "homepage, /pilot and /sample-guide point to this version"
+  },
+  "regeneration_check": {
+    "status": "passed; regenerated report text hash matches the published sample exactly",
+    "extracted_report_text_sha256": "b300057583429b6a50ad35331cc51227a281fb504d7f458fbc50e7dbfdf3dbd4",
+    "binary_hash_note": "PDF bytes differ across generations because CreationDate, ModDate and document identifiers are created on each PDF write; the extracted report text is unchanged."
+  },
+  "development_browser_suite": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<user-supplied-test-address> ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false PLAYWRIGHT_FRONTEND_PORT=3307 ACCOUNTIQ_E2E_BACKEND_PORT=8884 npm run test:e2e",
+    "result": "100 passed, 5 configuration-gated skips, 0 failures; 105 cases discovered",
+    "coverage": [
+      "Desktop and mobile marketing pages, responsiveness and accessibility.",
+      "Business owner and adviser workspaces, account separation, report access and deletion safeguards.",
+      "Statement source review, period/currency conflicts, financial ratios, balance-sheet and cash-flow scenarios, valuation and credit intake.",
+      "Operator review/release controls, payment-closed paths, recovery states and report generation failures.",
+      "Local private-pilot mailto draft uses the supplied address only as a test destination."
+    ]
+  },
+  "focused_private_pilot_browser_run": {
+    "result": "11 passed, 2 configuration-gated skips, 0 failures",
+    "coverage": "Enquiry draft content, desktop/mobile call-to-action placement, operator-only sign-in to proposal, current PDF sample downloads, and closed intake/checkout."
+  },
+  "standalone_production_browser_checks": {
+    "unapproved_contact_configuration": "10 passed, 3 configuration-gated skips, 0 failures; sample downloads and production contact omission passed.",
+    "approved_test_contact_configuration": "Private-pilot sign-in to the enquiry proposal passed separately with the reserved accountiq-pilot-test@example.invalid address.",
+    "test_harness_adjustment": "The sign-in-to-enquiry case now skips when the standalone build intentionally has no approved public contact."
+  },
+  "frontend_checks": {
+    "optimized_build": "passed in isolated .next-market-readiness-20261209 output",
+    "production_contact_artifact_audit": "passed; no unapproved address embedded",
+    "typecheck": "passed",
+    "lint": "passed",
+    "git_diff_check": "passed"
+  },
+  "backend_checks": {
+    "full_suite": "1,286 passed, 1 skipped",
+    "market_and_sector_suite": "25 passed",
+    "public_sample_artifact_suite_after_guide_alignment": "9 passed"
+  },
+  "contact_and_release_boundaries": [
+    "Public-contact approval remained off. The user-supplied email was used only in a local draft link; no mail app was opened and no message was sent.",
+    "No customer records, live payment, public registration, deployment, commit or push were used.",
+    "The pilot remains unable to accept client financial records until approved secure intake, privacy and retention terms, backups/recovery and hosted operations are in place.",
+    "Automated synthetic checks do not replace independent first-time owner/adviser sessions, unseen-statement validation or professional approval."
+  ]
+}

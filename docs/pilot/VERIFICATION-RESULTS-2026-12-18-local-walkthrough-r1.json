@@ -1,0 +1,19 @@
+{
+  "verification_id": "2026-12-18-local-walkthrough-r1",
+  "status": "passed",
+  "preview": "http://127.0.0.1:3560/",
+  "checks": {
+    "homepage": 200,
+    "guide": 200,
+    "usability_review": 200,
+    "backend_health": 200,
+    "browser_homepage": "verified",
+    "local_enquiry_draft": "verified without sending",
+    "launcher_shell_syntax": "passed",
+    "launcher_invalid_port": "rejected"
+  },
+  "limitations": [
+    "Preview runs on loopback using a temporary synthetic-data store. It is not a hosted customer service.",
+    "Independent owner and adviser sessions have not been performed."
+  ]
+}

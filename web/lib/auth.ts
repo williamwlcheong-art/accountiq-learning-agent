@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { serverApiFetch } from "@/lib/server-api";
+import { serverApiFetch, ServerApiError } from "@/lib/server-api";
 import type { CurrentUser } from "@/types/domain";
 
 export async function getCurrentUser(): Promise<CurrentUser | null> {
@@ -12,9 +12,14 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 }
 
 export async function requireUser(): Promise<CurrentUser> {
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
-  return user;
+  try {
+    return await serverApiFetch<CurrentUser>("/auth/me");
+  } catch (error) {
+    if (error instanceof ServerApiError && (error.status === 401 || error.status === 403)) {
+      redirect("/login");
+    }
+    throw error;
+  }
 }
 
 export async function requireAdmin(): Promise<CurrentUser> {

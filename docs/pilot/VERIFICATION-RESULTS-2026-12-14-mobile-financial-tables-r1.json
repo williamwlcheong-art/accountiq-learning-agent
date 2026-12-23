@@ -1,0 +1,49 @@
+{
+  "verification_id": "accountiq-mobile-financial-tables-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "change": "Financial snapshot and source-review tables now show phone swipe guidance, retain readable minimum table width inside bounded horizontal scroll regions, and expose named keyboard-focusable regions.",
+  "checks": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "focused_financial_model_mobile_browser_test": "1 passed",
+    "focused_real_extraction_conflict_review_mobile_browser_test": "1 passed",
+    "development_browser_suite": {
+      "passed": 103,
+      "skipped": 5,
+      "discovered": 108,
+      "status": "passed"
+    },
+    "standalone_production_browser_suite": {
+      "build": "passed",
+      "pilot_contact_artifact_audit": "passed; unapproved local contact absent",
+      "passed": 103,
+      "skipped": 5,
+      "discovered": 108,
+      "status": "passed"
+    },
+    "mobile_assertions": [
+      "Swipe guidance is visible at a 390px viewport for historical financial and extracted source tables.",
+      "The financial table is wider than its scroll region, so its columns remain readable.",
+      "The source table region has an accessible name and keyboard focus.",
+      "The page itself has no horizontal overflow."
+    ]
+  },
+  "synthetic_statement_replay": {
+    "fixture": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+    "canonical_source_rows_matched": 9,
+    "periods": ["2026", "2025"],
+    "scale_confirmation_gate_visible": true,
+    "calculation_after_confirmation": "2026 current ratio displayed as 2.12x",
+    "page_overflow_at_390px": false,
+    "page_errors": 0
+  },
+  "limitations": "All statement replay data was fictional and local. These checks verify this fixture and current interface behavior; they do not establish accuracy on unseen SME statements or replace owner/adviser acceptance sessions.",
+  "external_actions": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

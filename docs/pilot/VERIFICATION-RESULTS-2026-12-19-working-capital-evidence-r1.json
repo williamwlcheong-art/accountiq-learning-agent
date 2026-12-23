@@ -1,0 +1,28 @@
+{
+  "scope": "Require documented forecast working capital when statement balances cannot establish it",
+  "backend": {
+    "focused": "332 passed",
+    "full": "1767 passed, 3 skipped, 1 deprecation warning",
+    "real_partial_workbook_upload": "passed in 40-test working-capital suite after full run",
+    "checks": ["Missing premise rejected at submission", "Documented zero accepted", "Source and date retained in valuation"]
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "production_browser_working_capital_flow": "passed",
+    "production_browser_suite": "163 passed, 11 configuration-gated skips, 3 timed out",
+    "isolated_retries": "All 3 timed-out cases passed"
+  },
+  "synthetic_upload_replay": {
+    "status": "passed",
+    "valuation_pdf_pages": 38,
+    "credit_pdf_pages": 25,
+    "html_and_pdf_checks": "passed"
+  },
+  "limitations": [
+    "A documented estimate still requires independent review.",
+    "Synthetic testing does not establish unseen SME accuracy or owner/adviser acceptance.",
+    "The preview is loopback-only with fictional data. Secure hosted intake and public release remain unverified."
+  ]
+}

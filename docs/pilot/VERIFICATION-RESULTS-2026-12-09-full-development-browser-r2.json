@@ -1,0 +1,29 @@
+{
+  "verification_id": "full-development-browser-r2",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Current-worktree full development browser suite for the AccountIQ owner/adviser application and private reviewed pilot journey.",
+  "synthetic_data_only": true,
+  "command": "PLAYWRIGHT_FRONTEND_PORT=3314 ACCOUNTIQ_E2E_BACKEND_PORT=8889 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-dev-20261209-r2 ACCOUNTIQ_E2E_MODE=true PLAYWRIGHT_REUSE_EXISTING_SERVERS=false npm run test:e2e",
+  "result": "101 passed, 5 configuration-gated skips; 106 tests discovered.",
+  "coverage": [
+    "Desktop and mobile accessibility and responsive marketing pages.",
+    "Owner and adviser workspaces, account navigation, saved statements and report links.",
+    "Statement extraction review, source-period/currency conflicts and report-readiness gates.",
+    "Balance-sheet and cash-flow scenarios, valuation and credit intake, and report status recovery.",
+    "Private pilot disclosures, operator review/release controls, and source links for derived EBITDA inputs."
+  ],
+  "gated_skips": [
+    "Password recovery flow requiring its isolated fake-SMTP setup.",
+    "Production-only unapproved-contact omission check.",
+    "Production-only operator sign-in-to-proposal check.",
+    "Closed-checkout route requiring an isolated configuration.",
+    "Real PDF ingestion conflict-review path requiring its isolated extractor configuration."
+  ],
+  "boundaries": [
+    "Businesses and financial records in browser tests are synthetic.",
+    "The supplied email was used only to inspect a local pre-addressed enquiry draft; no message was sent.",
+    "Automated checks do not replace independent owner/adviser sessions or validate accuracy on unseen statements.",
+    "No customer intake, payment, deployment, commit or push occurred."
+  ]
+}

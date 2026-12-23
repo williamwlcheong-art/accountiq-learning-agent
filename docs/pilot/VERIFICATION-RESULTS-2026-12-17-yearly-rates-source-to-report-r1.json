@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-17",
+  "scope": "Isolated fictional statement-to-report replay with yearly tax and interest",
+  "verification": {
+    "status": "passed",
+    "data": "entirely fictional",
+    "engine": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "live_payment": false,
+    "external_message_sent": false,
+    "expected_market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+    "expected_source_period_row_count": 84,
+    "all_extracted_rows_match_expected_source_keys": true,
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "fx_effect_values_and_reconciliations_verified": {
+      "FY2024": {
+        "effect_of_exchange_rate_changes": 1250.0,
+        "cash_flow_check": "reconciled"
+      },
+      "FY2025": {
+        "effect_of_exchange_rate_changes": 1000.0,
+        "cash_flow_check": "reconciled"
+      },
+      "FY2026": {
+        "effect_of_exchange_rate_changes": 4000.0,
+        "cash_flow_check": "reconciled"
+      }
+    },
+    "conflicts_resolved": 6,
+    "scenario_year_specific_funding": true,
+    "scenario_year_specific_operations": true,
+    "scenario_year_specific_repayments": true,
+    "scenario_year_specific_working_capital": true,
+    "scenario_year_specific_tax_interest": true,
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "watermark_verified": true,
+    "pdf_pages": 44,
+    "bank_credit_pdf_pages": 31,
+    "report_scenario_appendix_verified": {
+      "server_recomputed": true,
+      "base_projections_match": true,
+      "downside_rows": 18,
+      "balance_sheet_checks_match": true,
+      "balance_sheet_status_and_tolerances_match": true,
+      "rendered_in_html_and_pdf": true,
+      "private_inputs_removed_from_report_context": true
+    },
+    "bank_credit_scenario_appendix_verified": {
+      "server_recomputed": true,
+      "base_projections_match": true,
+      "downside_rows": 18,
+      "balance_sheet_status_difference_and_tolerance_match": true,
+      "private_inputs_removed_from_report_context": true
+    },
+    "valuation_artifact_audits": {
+      "content": {
+        "artifact": "valuation_report_content",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 21,
+          "expected_section_count": 21,
+          "optional_section_count": 1,
+          "table_section_count": 14,
+          "source_url_count": 12,
+          "source_rows_missing_url_count": 0,
+          "source_rows_thin_support_count": 0,
+          "comparable_url_count": 1,
+          "comparable_rows_missing_url_count": 0,
+          "comparable_caveat_missing": [],
+          "non_public_source_url_count": 0
+        }
+      },
+      "html": {
+        "artifact": "valuation_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "url_count": 13,
+          "non_public_source_url_count": 0,
+          "demo_mode": false,
+          "text_length": 91974
+        }
+      },
+      "pdf": {
+        "artifact": "valuation_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 44,
+          "url_count": 11,
+          "non_public_source_url_count": 0,
+          "demo_mode": false
+        }
+      }
+    },
+    "bank_credit_artifact_audits": {
+      "html": {
+        "artifact": "bank_credit_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 15,
+          "url_count": 11,
+          "demo_mode": false
+        }
+      },
+      "pdf": {
+        "artifact": "bank_credit_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 31,
+          "url_count": 3,
+          "demo_mode": false
+        }
+      }
+    },
+    "valuation_market_snapshot_verified": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "usage_boundary": "This is a generic New Zealand market baseline. It is not evidence of the subject company's performance, market share, equity value, enterprise value or addressable market. Sector monetary measures are broad nominal turnover proxies and must be read with their stated industry boundary."
+    },
+    "credit_market_snapshot_verified": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "usage_boundary": "This is a generic New Zealand market baseline. It is not evidence of the subject company's performance, market share, equity value, enterprise value or addressable market. Sector monetary measures are broad nominal turnover proxies and must be read with their stated industry boundary."
+    },
+    "base_and_downside_balance_sheets_reconciled": true
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-29",
+  "revision": "scenario-appendix-source-to-report-r4",
+  "status": "passed_with_open_pilot_gates",
+  "commercial_launch_approved": false,
+  "change": {
+    "name": "Opt-in financial scenario appendix for valuation and credit reports",
+    "behavior": "The client submits allowlisted model inputs only. The report worker recalculates the scenario and adds an illustrative appendix with the starting figures, assumptions, income forecast, cash flow, debt service, selected balance-sheet status, downside sensitivity and limitations.",
+    "boundary": "The appendix does not replace historical accounts or change the valuation or credit conclusion. It remains separate from report-generation prompts and private intake context."
+  },
+  "synthetic_source_to_report_replay": {
+    "source_statements": "Two fictional annual statement PDFs uploaded through the application routes.",
+    "income_statement_periods": [
+      "Year ended 31 March 2024",
+      "Year ended 31 March 2025",
+      "Year ended 31 March 2026"
+    ],
+    "latest_balance_sheet_period": "As at 31 March 2026",
+    "expected_source_period_rows": 84,
+    "all_expected_rows_matched": true,
+    "balance_sheet_and_cash_flow_reconciliations": "passed",
+    "overlapping_source_conflicts_resolved": 6
+  },
+  "scenario": {
+    "forecast_periods": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "server_recalculation_verified": true,
+    "base_projection_values_match_calculation": true,
+    "downside_rows": 18,
+    "selected_balance_sheet_checks_match_calculation": true,
+    "base_and_downside_balance_sheets_reconciled": true,
+    "year_one_base": {
+      "closing_cash_nzd": 171204,
+      "cash_available_to_debt_service_coverage": 3.9373,
+      "assets_nzd": 807564,
+      "balance_check_nzd": 0
+    },
+    "year_one_downside": {
+      "closing_cash_nzd": 148636,
+      "cash_available_to_debt_service_coverage": 3.0397,
+      "assets_nzd": 771836,
+      "balance_check_nzd": 0
+    }
+  },
+  "reports_and_controls": {
+    "valuation": {
+      "scenario_appendix_rendered_in_html_and_pdf": true,
+      "private_scenario_payload_excluded_from_report_context": true,
+      "pages": 41,
+      "content_html_pdf_audits_passed": true
+    },
+    "bank_credit": {
+      "pages": 26,
+      "html_pdf_audits_passed": true,
+      "historical_pnl_balance_sheet_cash_flow_and_working_capital_verified": true,
+      "scenario_appendix": {
+        "server_recalculated": true,
+        "base_projections_match_calculation": true,
+        "downside_rows": 18,
+        "private_inputs_removed_from_report_context": true,
+        "rendered_in_html_and_pdf": true
+      }
+    },
+    "regular_download_before_review_blocked": true,
+    "unpaid_release_blocked": true,
+    "preview_watermark_verified": true,
+    "current_market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29"
+  },
+  "quality_audit": {
+    "known_optional_appendix_accepted_when_structurally_valid": true,
+    "required_valuation_section_count_remains": 21,
+    "malformed_appendix_rejected": true,
+    "unrecognized_top_level_sections_remain_rejected": true
+  },
+  "contact_and_delivery": {
+    "local_test_contact_setting_is_ignored": true,
+    "production_contact_build_audit": "passed; no unapproved contact address found in build artifacts",
+    "email_opened_or_sent": false,
+    "payment_taken": false,
+    "external_delivery_or_message": false
+  },
+  "tests": {
+    "focused_quality_scenario_and_report_tests": "307 passed",
+    "full_backend": "1139 passed, 1 skipped",
+    "full_backend_warning": "Existing Starlette/httpx TestClient deprecation warning",
+    "scenario_browser_journey": {
+      "status": "passed",
+      "result": "1 passed in 15.2 seconds",
+      "test": "e2e/wizard.spec.ts — financial review runs an editable cash-flow and selected balance-sheet scenario",
+      "checks": [
+        "three-year income, cash-flow and balance-sheet outputs",
+        "base and downside calculations",
+        "appendix opt-in",
+        "input-change reset of the result and opt-in",
+        "saved scenario restoration after reload"
+      ],
+      "environment": "Disposable frontend copy using Webpack, an isolated synthetic backend store and temporary loopback ports; existing development server left untouched.",
+      "email_or_client_data_used": false
+    }
+  },
+  "limits": [
+    "All statement data and assumptions in this replay were fictional; it does not establish accuracy on unseen statement formats or source documents.",
+    "The appendix is illustrative and management-entered; it is not audited or independently verified and is not a complete set of prospective financial statements.",
+    "The targeted scenario browser journey passed, but the complete browser suite has not been rerun after the scenario appendix UI change.",
+    "Independent owner/adviser acceptance, approved privacy and service terms, reviewer authority, hosted security, retention/deletion and off-device backup decisions remain open.",
+    "No production deployment, commit, push, live payment or external message occurred."
+  ],
+  "supersedes": {
+    "revision": "scenario-appendix-source-to-report-r3",
+    "correction": "The isolated scenario-model browser journey subsequently passed from a disposable frontend copy with Webpack, temporary loopback ports and fresh synthetic storage. The earlier sandbox-blocked attempt remains recorded in revision 3."
+  }
+}

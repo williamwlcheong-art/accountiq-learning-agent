@@ -1,0 +1,53 @@
+{
+  "verification_id": "accountiq-public-marketing-responsive-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "status": "passed",
+  "command": "npm run test:e2e:prod -- e2e/marketing.spec.ts e2e/marketing-responsive.spec.ts",
+  "scope": "Standalone production homepage, private-pilot offer, sample-guide navigation, desktop and mobile marketing journeys",
+  "build": {
+    "result": "passed",
+    "typescript": "passed",
+    "pilot_contact_artifact_audit": "passed with no configured public contact"
+  },
+  "browser_results": {
+    "collected": 21,
+    "passed": 19,
+    "skipped": 2,
+    "failed": 0,
+    "responsive_tests": {
+      "desktop_project": 5,
+      "mobile_project": 5,
+      "passed": 10
+    },
+    "marketing_journeys": [
+      "pricing and scope disclosures",
+      "sample-report labelling and PDF/guide links",
+      "no-contact enquiry explanation",
+      "keyboard and pointer operation of report previews",
+      "navigation, FAQs and operator sign-in route",
+      "operator-run statement handling"
+    ]
+  },
+  "configuration_skips": [
+    "Enquiry instructions layout requires a configured contact; the configured layout was tested separately in the preceding contact-copy verification.",
+    "Private-pilot sign-in journey requires pilot backend mode and an approved runtime contact; it was not part of this no-contact marketing run."
+  ],
+  "regression_found_and_resolved": "The first run found one stale E2E assertion requiring the old enquiry sentence when no contact existed. The assertion now checks the unavailable-contact copy in that state; the final run passed.",
+  "related_verification": {
+    "configured_contact_browser_case": "passed with reserved example.invalid contact",
+    "frontend_lint": "npm run lint passed",
+    "git_diff_check": "passed",
+    "local_runtime_preview": "Homepage and /pilot return the supplied test contact only from a loopback runtime; both show the warning not to email financial statements or credentials."
+  },
+  "side_effects": {
+    "real_email_sent": false,
+    "payment_taken": false,
+    "customer_data_used": false,
+    "deployment": false
+  },
+  "remaining_gates": [
+    "Independent business-owner and adviser sessions",
+    "Approved service prices, legal terms and reviewer authority",
+    "Privacy, retention, secure hosted intake, backup and production operations"
+  ]
+}

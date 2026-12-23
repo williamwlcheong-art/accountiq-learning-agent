@@ -1,0 +1,6 @@
+{
+  "scope": "Downloadable financial source register",
+  "frontend": {"typecheck": "passed", "lint": "passed", "focused_browser": "1 passed"},
+  "checks": ["CSV includes selected source values, periods, currency, filenames and pages", "Formula-like source labels and filenames are escaped for spreadsheet use", "Download is disabled while source selections await application"],
+  "limitations": ["Browser test used fictional data", "CSV is a review aid and requires checking against original statements"]
+}

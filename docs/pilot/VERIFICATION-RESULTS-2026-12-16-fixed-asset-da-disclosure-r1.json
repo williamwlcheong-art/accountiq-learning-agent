@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-16",
+  "scope": "Disclose the aggregate depreciation assumption in the selected balance-sheet scenario",
+  "status": "passed",
+  "changes": [
+    "The opening net fixed-asset input explains that projected capital expenditure is added and all modelled depreciation and amortisation is deducted from that balance.",
+    "When all three selected balance-sheet projection years are available, the model warning and report limitations explain that D&A is not split between PP&E, right-of-use assets and intangibles.",
+    "No scenario calculations changed."
+  ],
+  "verification": {
+    "focused_scenario_tests": "91 passed",
+    "full_backend": "1466 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "frontend": "typecheck and lint passed",
+    "fictional_sample_browser": "5 passed in e2e/sample-scenario.spec.ts",
+    "repository_hygiene": "git diff --check passed"
+  },
+  "limitations": [
+    "The selected roll-forward applies aggregate D&A to net fixed assets and does not separately project asset disposals or impairments. Review the asset classification before relying on this balance-sheet scenario.",
+    "Fictional model tests do not establish unseen-SME accuracy or independent owner/adviser acceptance."
+  ]
+}

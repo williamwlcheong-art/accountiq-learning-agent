@@ -1,0 +1,52 @@
+{
+  "verification_id": "accountiq-authenticated-usability-sandbox-2026-12-09-r1",
+  "run_date": "2026-12-09",
+  "status": "passed",
+  "scope": "Disposable local usability sandbox, synthetic extraction review, OCR, and enquiry-draft UX",
+  "sandbox": {
+    "bind_host": "127.0.0.1",
+    "frontend_port": 3311,
+    "backend_port": 8886,
+    "e2e_mode": true,
+    "real_local_extraction_and_ocr": true,
+    "registration_and_uploads": "enabled only in the loopback sandbox",
+    "smtp": "disabled",
+    "live_ai_credentials": "not configured",
+    "health_and_login": "HTTP 200",
+    "browser_check": {
+      "result": "passed",
+      "tests_passed": 1,
+      "test": "uploaded conflicting P&L captions are withheld and can be reviewed",
+      "fixture": "web/e2e/fixtures/conflicting-pnl-captions.pdf",
+      "flow": "temporary synthetic account, upload, local extraction, financial review and conflict resolution"
+    },
+    "cleanup": {
+      "temporary_database_and_files_removed": true,
+      "frontend_and_backend_ports_closed": true
+    }
+  },
+  "ocr_regression": {
+    "command": "venv/bin/python -m pytest tests/test_ocr_scanned_statements.py -q",
+    "passed": 3,
+    "failed": 0,
+    "result": "passed"
+  },
+  "local_contact_journey": {
+    "result": "passed",
+    "tests_passed": 2,
+    "routes": ["/", "/pilot"],
+    "viewports": ["desktop", "mobile"],
+    "destination": "owner-supplied address used only in the local pre-filled mailto draft",
+    "public_contact_approval": false,
+    "email_address_recorded_in_repository": false,
+    "mail_app_opened": false,
+    "email_sent": false
+  },
+  "external_side_effects": {
+    "real_customer_data_used": false,
+    "payment_processed": false,
+    "deployed": false,
+    "messages_sent": false
+  },
+  "limitations": "These scripted checks are not independent owner/adviser sessions, do not establish accuracy on unseen SME statements, and do not approve public contact, client-record intake, commercial/privacy terms or hosted production."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17-r2",
+  "prior_snapshot_preserved": "nz-market-intelligence-2026-q4-2026-12-17",
+  "numeric_changes": false,
+  "official_bfd_workbook_sha256": "dff8b796529f39361dcb11b1d5ba463312059dad8ea942e89c02386913b34901",
+  "sector_chart_observations_matched": 72,
+  "manufacturing_published_latest_nzd_m": 37421,
+  "manufacturing_component_sum_nzd_m": 37419,
+  "verification": {
+    "market_and_sector_tests_passed": 26,
+    "market_and_sector_and_audit_tests_passed": 27,
+    "backend_full": {"passed": 1517, "skipped": 1, "warnings": 1},
+    "review_html_regenerated": true
+  },
+  "availability": "November goods trade is scheduled for 18 December. The 2025 ECE census remains the retained structural period.",
+  "limitations": "The BFD audit checks turnover observations and the workbook vintage. The separately published manufacturing total was read from the release table. Sector turnover includes inter-industry sales and does not establish company value or addressable market."
+}

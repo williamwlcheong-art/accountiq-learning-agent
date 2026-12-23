@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "verification_id": "pilot-runtime-r1",
+  "status": "passed_with_environment_limit",
+  "scope": "Private pilot backend startup, health endpoint and isolated store permissions",
+  "method": "FastAPI ASGI TestClient in-process; no network listener",
+  "pilot_mode": true,
+  "authentication_enabled": true,
+  "database_initialised": true,
+  "health_endpoint": {
+    "status_code": 200,
+    "status": "ok"
+  },
+  "isolated_store_permissions": {
+    "data_directory": "0700",
+    "database_parent": "0700",
+    "sqlite_database": "0600"
+  },
+  "network_listener": "not verified; environment denied binding to 127.0.0.1",
+  "secret_key": "ephemeral test-only value; no production secret used",
+  "device_encryption": "not verified; fdesetup returned Unknown volume or device specifier: /",
+  "customer_data_used": false,
+  "email_sent": false,
+  "payment_processed": false,
+  "deployment_performed": false
+}

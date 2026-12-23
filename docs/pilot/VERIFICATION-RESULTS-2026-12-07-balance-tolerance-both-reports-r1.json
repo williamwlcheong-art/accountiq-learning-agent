@@ -1,0 +1,52 @@
+{
+  "verification_id": "accountiq-balance-tolerance-both-reports-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261207-credit-tolerance-r1 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000",
+  "method": "Fictional annual statement PDFs and an image-only cash-flow FX schedule went through the real upload, extraction/OCR, reconciliation, modeling, valuation and credit report generation, HTML/PDF rendering, and artifact audits. The editable scenario opening equity was reduced by NZD 3,000 for the tolerance case.",
+  "source_checks": {
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "expected_source_period_rows": 84,
+    "all_expected_rows_matched": true,
+    "source_conflicts_resolved": 6,
+    "image_only_fx_effect_recognized_and_reconciled": true,
+    "annual_cash_flow_checks_reconciled": true,
+    "source_balance_sheet_checks_reconciled": true
+  },
+  "scenario_tolerance": {
+    "opening_balance_difference_nzd": 3000,
+    "opening_balance_tolerance_nzd": 3500,
+    "base_year_one_status": "within_review_tolerance",
+    "base_year_one_difference_nzd": 3000,
+    "base_year_one_tolerance_nzd": 4037.82,
+    "downside_year_one_status": "within_review_tolerance",
+    "downside_year_one_difference_nzd": 3000,
+    "downside_year_one_tolerance_nzd": 3859.18,
+    "valuation_appendix_rows_match_model": true,
+    "credit_appendix_rows_match_model": true,
+    "both_report_html_and_pdf_show_status_difference_and_tolerance": true
+  },
+  "reports": {
+    "valuation_pdf_pages": 41,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_pdf_pages": 26,
+    "credit_html_pdf_audits_passed": true,
+    "synthetic_watermark_verified": true,
+    "regular_download_blocked_before_review_release": true,
+    "unpaid_release_blocked": true
+  },
+  "visual_review": {
+    "valuation_pdf_page": 40,
+    "credit_pdf_pages": [24, 25],
+    "result": "Balance-check labels, values and tolerance rows were readable and aligned; no clipping or overlap observed."
+  },
+  "verification_harness": "The synthetic verifier now asserts status/difference/tolerance rows in both report types by label, and confirms their HTML/PDF output. The option is bounded to NZD 0–3,000 and is only for fabricated scenario inputs.",
+  "external_actions": {
+    "real_client_data_used": false,
+    "email_sent": false,
+    "external_message_sent": false,
+    "live_payment": false,
+    "deployment": false
+  },
+  "limitation": "The source statements are fictional and exactly reconciled; the difference is introduced only in editable scenario inputs. This proves one controlled tolerance presentation case, not unseen-statement accuracy, professional acceptance, or lender acceptance."
+}

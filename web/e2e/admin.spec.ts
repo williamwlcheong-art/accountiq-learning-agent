@@ -4,7 +4,7 @@ import path from "node:path";
 import { adminEmail, register } from "./helpers";
 
 test("owner email registers as admin and can use admin workflows", async ({ page }) => {
-  await register(page, adminEmail());
+  await register(page, adminEmail(), { landing: "admin" });
   await expect(page).toHaveURL(/\/admin$/);
 
   await page.getByRole("link", { name: /companies/i }).click();
@@ -46,6 +46,18 @@ test("owner email registers as admin and can use admin workflows", async ({ page
   await expect(page.getByText(/revenue/i)).toBeVisible({ timeout: 15_000 });
 
   await page.getByRole("link", { name: /settings/i }).click();
-  await expect(page.getByLabel(/openai api key/i)).toBeVisible();
-  await expect(page.getByLabel(/openai model/i)).toHaveValue("gpt-5.4-mini");
+  const pilotMode = /^(true|1|yes|on)$/i.test(process.env.ACCOUNTIQ_PILOT_MODE ?? "");
+  if (pilotMode) {
+    await expect(page.getByRole("heading", { name: "Private pilot configuration" })).toBeVisible();
+    await expect(page.getByLabel(/openai api key/i)).toHaveCount(0);
+    await expect(page.getByLabel(/openai model/i)).toHaveCount(0);
+  } else {
+    await expect(page.getByLabel(/openai api key/i)).toBeVisible();
+    await expect(page.getByLabel(/openai model/i)).toHaveValue("gpt-5.4-mini");
+    await expect(page.getByText("Live API key: not configured", { exact: true })).toBeVisible();
+  }
+  await expect(page.locator("body")).not.toContainText("sk-e2e-placeholder");
+  // Playwright starts the backend with ACCOUNTIQ_E2E_MODE=true and a
+  // placeholder key. Fixture statements must stay local even outside pilot mode.
+  await expect(page.getByRole("status")).toContainText("Statement extraction runs locally.");
 });

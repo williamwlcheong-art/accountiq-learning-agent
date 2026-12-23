@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "scope": "Valuation working-capital completeness and adviser review guidance",
+  "changes": [
+    "Missing operating asset and liability lines are no longer treated as reported zeros.",
+    "Partial detail is checked against available current totals and withheld when unresolved.",
+    "Valuation intake opens the working-capital review when the statement cannot establish a ratio, with an explicit 0% fallback warning and adviser input option."
+  ],
+  "verification": {
+    "valuation_and_working_capital_tests": "166 passed before the final additional regressions",
+    "report_integration": "Partial balances and unmatched cutoffs checked through generated valuation reports",
+    "full_backend": "1587 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "focused_production_browser": "Adviser working-capital review and submission passed using an explicit incomplete-review fixture",
+    "full_production_browser": "146 passed, 11 configuration-gated skips, no retries needed",
+    "typecheck_lint_build_contact_audit": "passed",
+    "local_preview": "Homepage and pilot page returned the supplied local test enquiry link."
+  },
+  "limitations": [
+    "Incomplete working capital still uses a disclosed 0% forecast ratio unless a supported adviser estimate is supplied.",
+    "Statement-based ratios depend on correct source classification and matching periods.",
+    "Independent owner and adviser acceptance and unseen-SME validation remain open."
+  ],
+  "release": "Loopback-only fictional-data preview. No public deployment or email sent."
+}

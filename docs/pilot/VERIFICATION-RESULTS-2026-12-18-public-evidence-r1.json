@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-18",
+  "scope": "Public-source timeout retention and AFT valuation replay",
+  "changes": [
+    "Retain completed source evidence on overall research timeout",
+    "Disclose incomplete public-source review"
+  ],
+  "source_audit": {
+    "status": "passed",
+    "source_date": "2026-01-05",
+    "region": "Australia, NZ and Canada",
+    "industry_rows_compared": 96,
+    "regional_members_compared": 4278,
+    "maximum_numeric_difference": 4.263256414560601e-14,
+    "numeric_tolerance": "1e-12 relative and absolute",
+    "source_hashes": {
+      "beta": {
+        "download_sha256": "91670aedf4fd7a396672186853bb4418044c0f1ff767ca2cec2e34d47067fef7",
+        "pinned_sha256": "8de3265a64941b40cd6bdc498764a844e4736ac07f0e6fa971fb19613ef6b766",
+        "bytes_match_pin": false
+      },
+      "constituents": {
+        "download_sha256": "a1f4d70aa2cff728d846ca0b2fbdf7ea94030d2df6e140418920d3addb22c363",
+        "pinned_sha256": "d6fa94e5745f6afeaad25ab7281d5b3b5a797b31d628c7846b4be34e35ce1c81",
+        "bytes_match_pin": false
+      }
+    },
+    "limitation": "Content comparison uses converted workbooks. A different download hash does not establish identity with the original pinned bytes. The membership workbook has no embedded date."
+  },
+  "public_replay": {
+    "status": "passed",
+    "source_sha256": "b51558064bf22afe2c6847341b1080fd7036179cdbebe70574b1a6b8e3bcd7c4",
+    "source_period": "Year ended 31 March 2025",
+    "unit": "NZD thousands",
+    "industry": "Drugs (Pharmaceutical)",
+    "beta_cell": "Industry Averages!F33",
+    "valuation_bridge_audit": {
+      "dcf_implied_ev_ebitda": [
+        3.306719742087907,
+        3.1535064231924004,
+        3.013332677068465
+      ],
+      "discount_rates_pct": {
+        "low": 23.789676013721746,
+        "mid": 24.864676013721745,
+        "high": 25.939676013721744
+      }
+    },
+    "pdf_pages": 40,
+    "visually_reviewed_pages": [
+      25,
+      33
+    ],
+    "artifact_directory": "output/verification/2026-12-18-aft-public-valuation-r4"
+  },
+  "tests": {
+    "focused_research_beta_before_final_test_addition": 69,
+    "full_backend": {
+      "passed": 1710,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "timeout_regressions": 2
+  },
+  "limitations": [
+    "Downloaded workbooks differ in byte hash from the pinned versions; converted content matched",
+    "Membership workbook has no embedded date",
+    "Valuation assumptions are illustrative",
+    "Independent owner/adviser acceptance and hosted release remain unverified"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "verification_id": "2026-12-18-fiscal-month-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "changes": [
+    "Label cash timing buckets using the confirmed annual source month end, including the calendar year.",
+    "Carry labels through the scenario screen, report appendix and editable Excel workbook.",
+    "Keep numbered months when the source cutoff is missing or is not a calendar month end."
+  ],
+  "verification": {
+    "focused_backend": "132 passed",
+    "full_backend": "1671 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "development_browser": "1 passed",
+    "production_browser": "1 passed",
+    "typecheck_lint_optimized_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "Monthly allocations remain illustrative net activity buckets. Calendar labels do not establish actual payment dates.",
+    "Independent owner/adviser acceptance and hosted pilot readiness remain unverified."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-20",
+  "scope": "Owner and adviser browser journey and extraction status polling",
+  "changes": [
+    "Extraction status requests run sequentially, preventing older responses from overwriting newer status.",
+    "Added a slow-response regression and corrected assertions for the forecast period and working-capital guidance."
+  ],
+  "verification": {
+    "standalone_full_browser": {"passed": 169, "skipped_configuration_gates": 12, "retries_needed": 0},
+    "real_pdf_and_ocr_browser": {"passed": 5},
+    "focused_polling_browser": {"passed": 2},
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitations": [
+    "Browser checks used isolated fictional data. Configuration-gated paths outside the five real-ingestion tests were not rerun in this checkpoint.",
+    "Independent owner and adviser acceptance and public launch controls remain unverified."
+  ]
+}

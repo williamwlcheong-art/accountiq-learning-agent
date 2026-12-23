@@ -1,0 +1,17 @@
+{
+  "scope": "Annual scenario checkpoint assumptions and CSV comparison",
+  "changes": [
+    "Show recurring and year-by-year inputs alongside checkpoint results.",
+    "Export server-recalculated base-case results and assumptions as a spreadsheet-compatible CSV.",
+    "Escape CSV text that could be interpreted as a spreadsheet formula."
+  ],
+  "verification": {
+    "focused_development_browser": { "passed": 3 },
+    "standalone_production_browser": { "passed": 191, "configuration_gated_skips": 11 },
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": "CSV contains base cases and financial inputs. Downloads are initiated locally by the user. Browser tests used fictional data. Backend code was unchanged."
+}

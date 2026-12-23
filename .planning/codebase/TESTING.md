@@ -1,5 +1,5 @@
 ---
-last_mapped: 2026-07-05
+last_mapped: 2026-12-05
 ---
 
 # Testing
@@ -60,15 +60,37 @@ Playwright starts two web servers:
 1. `../scripts/start-e2e-backend.sh`
 2. `npm run dev`
 
-The backend launcher:
+The Playwright config creates an OS temporary data root and passes its database
+and PDF directory to the backend launcher. At global teardown, the runner
+removes that generated temporary root. The launcher:
 
-- Deletes `data/accountiq_e2e.db`, `-wal`, and `-shm`
-- Sets `ACCOUNTIQ_DB_PATH=data/accountiq_e2e.db`
+- Deletes the database, WAL and SHM files at the configured E2E database path
+- Sets `ACCOUNTIQ_DB_PATH` and `ACCOUNTIQ_DATA_DIR` to the configured E2E paths
 - Sets `ACCOUNTIQ_E2E_MODE=true`
 - Sets `OWNER_EMAIL=owner-e2e@example.com`
 - Starts FastAPI on `127.0.0.1:8765`
 
-This keeps E2E deterministic and independent from local development data, Anthropic, OCR, SMTP, and long-running background work.
+The normal runner does not target `data/accountiq_e2e.db`. If explicit
+`ACCOUNTIQ_E2E_DB_PATH` or `ACCOUNTIQ_E2E_DATA_DIR` overrides are set, the
+launcher resets those exact paths. Do not point them at user, demo or pilot
+data. The isolated configuration keeps E2E separate from local application
+data and external email/payment providers. When another development preview is
+using `.next-e2e`, set `ACCOUNTIQ_E2E_DIST_DIR` to a unique ignored directory
+such as `.next-e2e-review` and choose separate frontend/backend ports with
+`PLAYWRIGHT_FRONTEND_PORT` and `ACCOUNTIQ_E2E_BACKEND_PORT`.
+
+## Latest browser verification — 6 December 2026
+
+The standalone production build and contact-artifact audit passed. The default
+browser run passed 91 of 96 tests, with five configuration-gated skips and no
+failures. The separately recorded isolated runs cover those five gated cases.
+The development-mode browser attempt did not get Next.js ready within the
+configured 60-second web-server timeout; no development browser tests ran.
+An isolated mismatch-confirmation wizard test passed on 6 December using a
+separate output directory and loopback ports. The full development browser
+suite was not rerun. See
+`docs/pilot/VERIFICATION-RESULTS-2026-12-06-document-identity-gate-r1.json`
+and `docs/pilot/VERIFICATION-RESULTS-2026-12-05-production-browser-r2.json`.
 
 ## Valuation Artifact QA
 

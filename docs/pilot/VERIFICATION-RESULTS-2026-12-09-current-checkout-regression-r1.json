@@ -1,0 +1,37 @@
+{
+  "verification_id": "accountiq-current-checkout-regression-2026-12-09-r1",
+  "run_date": "2026-12-09",
+  "status": "passed_with_warning",
+  "checks": [
+    {
+      "name": "Financial extraction, reconciliation, scenario and report regressions",
+      "command": "venv/bin/python -m pytest tests/test_financial_metrics.py tests/test_financial_scenario.py tests/test_financial_reconciliation.py tests/test_valuation.py tests/test_report_generation_validation.py tests/test_report_quality.py tests/test_rule_extractor.py tests/test_ocr_scanned_statements.py -q",
+      "passed": 549,
+      "failed": 0,
+      "result": "passed"
+    },
+    {
+      "name": "Full backend suite",
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1286,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 85.15,
+      "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
+      "result": "passed"
+    },
+    {
+      "name": "Frontend TypeScript typecheck",
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "name": "Frontend ESLint",
+      "command": "npm run lint",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "scope_note": "No financial calculation or frontend source code changed during this verification-only run. The checks confirm the current checkout's existing regression coverage; they do not establish accuracy on unseen statements or independent owner/adviser acceptance."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "scope": "Forecast profit-to-operating-cash period selection",
+  "changes": [
+    "Owners and advisers can inspect the profit-to-operating-cash bridge for each forecast year in base and downside cases."
+  ],
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "focused_production_browser_test": "1 passed",
+    "local_enquiry_draft_presence": "verified on home and pilot pages"
+  },
+  "limitations": [
+    "The browser test uses fictional data. Independent owner and adviser acceptance remains unverified.",
+    "The enquiry address is configured only in the local development sandbox. No email was sent."
+  ]
+}

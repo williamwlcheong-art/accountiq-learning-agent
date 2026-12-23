@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-21",
+  "scope": "Authentication navigation and stalled-request recovery",
+  "changes": [
+    "Start a fresh workspace document after successful authentication.",
+    "Return the form to an actionable state after a 15-second authentication wait, including guidance to check sign-in before repeating uncertain registration."
+  ],
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "production_browser": {
+      "passed": 204,
+      "configuration_gated_skips": 17,
+      "flaky": 0,
+      "retries_enabled": 1
+    }
+  },
+  "limitations": "Two earlier complete runs each had one intermittent registration stall. Traces showed a stalled navigation in one and a pending registration response in the other. The underlying intermittent cause remains unconfirmed. Tests used a disposable local backend."
+}

@@ -1,0 +1,28 @@
+{
+  "revision": "report-glance-r1",
+  "scope": "Published valuation and credit headline figures on report status",
+  "focused_backend": {"passed": 5},
+  "full_backend": {"passed": 1963, "skipped": 3, "warnings": 1, "final_hold_regression_ran_separately": true},
+  "frontend_typecheck_and_lint": "passed",
+  "focused_browser": {
+    "development": "passed",
+    "standalone_production": "passed",
+    "desktop_and_phone_width": "passed"
+  },
+  "full_production_browser": {"passed": 222, "skipped": 18},
+  "standalone_build_and_contact_audit": "passed",
+  "synthetic_statement_to_report_replay": "passed",
+  "coverage": [
+    "Figures and labels match the compiled executive summary for both report types",
+    "Held reports omit figures and released reports show them",
+    "A subsequent hold removes figures",
+    "Other accounts cannot access the status endpoint",
+    "Credit interpretations and comments are preserved"
+  ],
+  "preview": "http://127.0.0.1:3698/",
+  "limitations": [
+    "The local preview uses fictional data and disposable storage.",
+    "Headline figures require reading the full report for context and limitations.",
+    "Independent owner and adviser acceptance and hosted release remain unverified."
+  ]
+}

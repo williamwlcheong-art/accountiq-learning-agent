@@ -1,0 +1,27 @@
+{
+  "scope": "Offline public annual-report valuation replay",
+  "source": {
+    "title": "AFT Pharmaceuticals FY2025 Annual Report",
+    "url": "https://investors.aftpharm.com/FormBuilder/_Resource/_module/p2XGBX4eEUuPk0R-Ti1BoQ/docs/annual-reports/2025/Annual_ReportFY2025.pdf",
+    "sha256": "b51558064bf22afe2c6847341b1080fd7036179cdbebe70574b1a6b8e3bcd7c4",
+    "period": "Year ended 31 March 2025",
+    "unit": "NZD thousands"
+  },
+  "checks": {
+    "upload_and_report": "Passed through local application in evidence mode with network disabled",
+    "source_revenue_and_pbt": "Matched published statement",
+    "industry": "Drugs (Pharmaceutical)",
+    "financing_basis": "Unlevered all-equity modelling convention",
+    "rate_and_equity_bridges": "Reconciled to saved report and research evidence",
+    "dcf_implied_ev_ebitda": [3.31, 3.15, 3.01],
+    "report": "40-page PDF and HTML passed application audits; PDF pages 25 and 34 visually reviewed",
+    "focused_tests": "66 passed, including all-equity and financed bridge mutation tests",
+    "full_backend": "1490 passed, 1 skipped, 1 Starlette/httpx deprecation warning"
+  },
+  "limitations": [
+    "Listed-company statements do not establish unseen-SME accuracy",
+    "Rates, growth and marketability are illustrative evidence-mode assumptions",
+    "A separate local private-statement replay withheld readiness where a complete EBITDA bridge was unavailable",
+    "No engagement, professional valuation or market launch approval is established"
+  ]
+}

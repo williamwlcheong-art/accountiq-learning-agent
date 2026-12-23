@@ -1,0 +1,12 @@
+{
+  "scope": "Repeat valuation intake and comparison of two generated reports",
+  "change": "Preparing another report from existing accounts resets intake stages to the initial questions while retaining prior answers.",
+  "checks": {
+    "development_browser": "passed",
+    "production_browser": "passed",
+    "production_build_and_contact_audit": "passed",
+    "typecheck_and_lint": "passed",
+    "ocr_based_standalone_walkthrough": "Two fictional valuation reports generated from the same accounts and compared through the actual API and UI"
+  },
+  "limitations": "Fictional inputs and local test configuration. Temporary test sandbox was stopped after verification. Independent owner/adviser acceptance remains unverified."
+}

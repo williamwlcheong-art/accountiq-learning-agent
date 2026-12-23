@@ -1,0 +1,18 @@
+{
+  "verification_id": "2026-12-18-fiscal-leap-year-r1",
+  "status": "passed",
+  "finding": "A February month-end source could retain 28 February in a leap-year forecast.",
+  "change": "Preserve calendar month-end for month-end sources while retaining the day for other cutoffs.",
+  "verification": {
+    "focused_scenario_timing_workbook": 134,
+    "report_workbook_integration": 1,
+    "full_backend": {
+      "passed": 1684,
+      "skipped": 3,
+      "warnings": 1
+    }
+  },
+  "limitations": [
+    "Forecast dates are labels based on the stated annual source cutoff. Non-month-end sources retain numbered monthly buckets."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "current_snapshot": "2026-q3-2026-07-27.json",
+  "current_snapshot": "2026-q4-2026-12-21-r2.json",
   "snapshots": [
     {
       "snapshot_id": "nz-market-intelligence-2026-q3",
@@ -13,6 +13,223 @@
       "file": "2026-q3-2026-07-27.json",
       "as_of_date": "2026-07-27",
       "next_review_date": "2026-10-26"
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-10-26",
+      "file": "2026-q4-2026-10-26.json",
+      "as_of_date": "2026-10-26",
+      "next_review_date": "2027-01-26"
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-07",
+      "file": "2026-q4-2026-11-07.json",
+      "as_of_date": "2026-11-07",
+      "next_review_date": "2027-02-03"
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-08",
+      "file": "2026-q4-2026-11-08.json",
+      "as_of_date": "2026-11-08",
+      "next_review_date": "2027-02-03"
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-08-r2",
+      "file": "2026-q4-2026-11-08-r2.json",
+      "as_of_date": "2026-11-08",
+      "next_review_date": "2027-02-03",
+      "revision": 2,
+      "revision_note": "Corrected historical OCR chart provenance to cite the RBNZ decision-history page."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-08-r3",
+      "file": "2026-q4-2026-11-08-r3.json",
+      "as_of_date": "2026-11-08",
+      "next_review_date": "2027-02-03",
+      "revision": 3,
+      "revision_note": "Corrected the rolling-year migration series from the current Stats NZ workbook, added June/July observations and exact monthly goods-trade series; verified all eight BFD proxies against the June 2026 CSV."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-15",
+      "file": "2026-q4-2026-11-15.json",
+      "as_of_date": "2026-11-15",
+      "next_review_date": "2026-12-11"
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-26",
+      "file": "2026-q4-2026-11-26.json",
+      "as_of_date": "2026-11-26",
+      "next_review_date": "2026-12-19"
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-27",
+      "file": "2026-q4-2026-11-27.json",
+      "as_of_date": "2026-11-27",
+      "next_review_date": "2026-12-08",
+      "refresh_note": "Primary-source check; no new numeric observations since 2026-11-26."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-27-r2",
+      "file": "2026-q4-2026-11-27-r2.json",
+      "as_of_date": "2026-11-27",
+      "next_review_date": "2026-12-08",
+      "revision": 2,
+      "revision_note": "Primary-source audit revalidated the latest CPI, GDP, labour market, population, migration, OCR, merchandise-trade, Business Financial Data, and ECE inputs. Added Stats NZ labour-cost-index wage growth and its historical series to make payroll-cost context explicit; prior snapshot remains unchanged."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29",
+      "file": "2026-q4-2026-11-29.json",
+      "as_of_date": "2026-11-29",
+      "next_review_date": "2026-12-08",
+      "refresh_note": "Primary sources rechecked; macro and eight sector-scale numeric values retained; ECE prior-participation publication status clarified."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3",
+      "file": "2026-q4-2026-11-29-r3.json",
+      "as_of_date": "2026-11-29",
+      "next_review_date": "2026-12-08",
+      "revision": 3,
+      "revision_note": "Direct-source audit of all 64 BFD chart observations and four-quarter calculations; no numeric changes.",
+      "refresh_note": "Official source releases and upcoming publication dates rechecked 29 November 2026."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-05",
+      "file": "2026-q4-2026-12-05.json",
+      "as_of_date": "2026-12-05",
+      "next_review_date": "2026-12-08",
+      "refresh_note": "Official sources and upcoming publication dates rechecked 5 December 2026; no new numeric observations. Scheduled December releases are explicitly retained as pending."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-07",
+      "file": "2026-q4-2026-12-07.json",
+      "as_of_date": "2026-12-07",
+      "next_review_date": "2026-12-08",
+      "refresh_note": "Official release pages and calendars rechecked 7 December 2026; no numeric observations or revisions since 5 December."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08",
+      "file": "2026-q4-2026-12-08.json",
+      "as_of_date": "2026-12-08",
+      "next_review_date": "2026-12-09",
+      "refresh_note": "Stats NZ published September 2026 BFD on 8 December; sector-sales series and the low-fit education comparator refreshed to the revised workbook vintage. Macro and ECE structural source status rechecked."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+      "file": "2026-q4-2026-12-08-r2.json",
+      "as_of_date": "2026-12-08",
+      "next_review_date": "2026-12-09",
+      "revision": 2,
+      "revision_note": "Condensed the economy summary and valuation/credit implications to avoid repeating figures already shown in the source-backed indicator tables. No source values or series changed.",
+      "refresh_note": "Revision 2 streamlines report narrative for readability; source observations remain those verified against the September 2026 BFD workbook and other latest official releases."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r3",
+      "file": "2026-q4-2026-12-08-r3.json",
+      "as_of_date": "2026-12-08",
+      "next_review_date": "2026-12-09",
+      "revision": 3,
+      "revision_note": "Official macro and structural source periods plus release timing were rechecked on 8 December. No numeric releases or revisions followed the September 2026 BFD refresh; all verified values and chart series remain unchanged. The next review remains 9 December for the scheduled OCR decision.",
+      "refresh_note": "Official Stats NZ, RBNZ, and Education Counts source pages and release schedules rechecked 8 December 2026. No additional numeric release since revision 2; retained the audited September 2026 BFD vintage and 2025 ECE structural census with explicit lag warnings."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09",
+      "file": "2026-q4-2026-12-09.json",
+      "as_of_date": "2026-12-09",
+      "next_review_date": "2026-12-10",
+      "refresh_note": "Official Stats NZ, RBNZ, and Education Counts source pages and release schedules rechecked at 08:02 NZDT on 9 December 2026. No new numeric observations were published before today’s scheduled releases; the audited September 2026 BFD vintage, macro values, chart histories, and 2025 ECE structural measures are retained unchanged. The 9 December OCR decision is pending at the cut-off; next review is 10 December."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09-r2",
+      "file": "2026-q4-2026-12-09-r2.json",
+      "as_of_date": "2026-12-09",
+      "next_review_date": "2026-12-10",
+      "revision": 2,
+      "revision_note": "Post-release refresh: RBNZ increased the OCR by 25 basis points to 3.0% on 9 December; Stats NZ published Population measures 2025 at noon, explicitly as a non-official technical release. The official September 2026 ERP and all eight September 2026 BFD sector proxies are retained.",
+      "refresh_note": "Official release pages rechecked at 2026-12-09 17:36:00 NZDT. RBNZ published its 9 December Monetary Policy Statement and raised the OCR by 25 basis points to 3.0%; further increases are likely. Stats NZ published Population measures 2025 at 12pm, but explicitly describes it as an initial technical release, not official statistics; it is retained as qualified context and does not replace the official estimated resident population at 30 September 2026. October migration remains scheduled for 10 December. September BFD and all eight sector-scale proxies are unchanged from the verified 8 December workbook. Next review: 10 December."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09-r3",
+      "file": "2026-q4-2026-12-09-r3.json",
+      "as_of_date": "2026-12-09",
+      "next_review_date": "2026-12-10",
+      "revision": 3,
+      "revision_note": "Clarified the 9 December OCR period label for report tables and explicitly identifies BFD sales as broad turnover context in valuation guidance. No numeric observations or chart values changed; prior revisions remain unchanged.",
+      "refresh_note": "Revision 3 corrects two report-readability details after the 9 December post-release refresh: the OCR table period is shown as the exact decision date, and valuation guidance explicitly labels BFD sales as turnover context. No source values, historical series, or sector-scale entries changed."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09-r4",
+      "file": "2026-q4-2026-12-09-r4.json",
+      "as_of_date": "2026-12-09",
+      "next_review_date": "2026-12-10",
+      "revision": 4,
+      "revision_note": "Retained the original post-release OCR update in the revision refresh note while keeping the compact report period label. No numeric observations or chart values changed; prior revisions remain unchanged.",
+      "refresh_note": "Post-release refresh: RBNZ raised the OCR by 25 basis points to 3.0% on 9 December; further increases are likely. Stats NZ published Population measures 2025 at noon, explicitly as a non-official technical release. Revision 4 preserves those source updates and clarifies report wording. No numeric source values or historical series changed."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09-r5",
+      "file": "2026-q4-2026-12-09-r5.json",
+      "as_of_date": "2026-12-09",
+      "next_review_date": "2026-12-10",
+      "revision": 5,
+      "revision_note": "Uses Stats NZ’s explicit “not official statistics” wording for the 2025 admin-data population context in the refresh note. No numeric observations or chart values changed; prior revisions remain unchanged.",
+      "refresh_note": "Post-release refresh: RBNZ raised the OCR by 25 basis points to 3.0% on 9 December; further increases are likely. Stats NZ published Population measures 2025 at noon as an initial technical release, explicitly not official statistics. It is context only and does not replace the official September 2026 ERP. No numeric source values or historical series changed."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-14",
+      "file": "2026-q4-2026-12-14.json",
+      "as_of_date": "2026-12-14",
+      "next_review_date": "2026-12-17",
+      "refresh_note": "Official Stats NZ, RBNZ, and Education Counts sources rechecked on 14 December 2026. Stats NZ published October 2026 international migration on 10 December: the provisional rolling-year mean estimate is a net gain of 22,501 (release headline rounded to 22,500). The migration indicator and chart history are updated to the October 2026 release vintage. The 9 December 2025 admin-data population release remains context only and is explicitly not official statistics. The September 2026 BFD workbook remains the latest sector-sales release and all eight sector-scale entries are retained after source recheck; the 2025 ECE census remains the latest listed structural release with an explicit stale-period warning. September GDP is scheduled for 17 December and November goods trade for 18 December; next review is 17 December."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-15",
+      "file": "2026-q4-2026-12-15.json",
+      "as_of_date": "2026-12-15",
+      "next_review_date": "2026-12-17",
+      "refresh_note": "Official Stats NZ, RBNZ, and Education Counts sources plus the Stats NZ release calendar were rechecked on 15 December 2026. No numeric observations changed from 14 December: October 2026 international migration, September 2026 BFD and the existing latest macro periods remain current; the 2025 admin-data population release remains context only and not official statistics. September GDP is scheduled for 17 December and November goods trade for 18 December. All eight sector-scale entries are retained from the audited September 2026 BFD workbook and 2025 ECE structural census. The next review is 17 December."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-16",
+      "file": "2026-q4-2026-12-16.json",
+      "as_of_date": "2026-12-16",
+      "next_review_date": "2026-12-17",
+      "refresh_note": "Official releases and schedules rechecked on 16 December 2026. The latest periods remain October migration and goods trade, September BFD and CPI, June GDP, and the 9 December OCR decision. Direct workbook comparison corrected October imports by NZ$3 and the monthly and annual trade balances by NZ$4. All eight sector entries and the 2025 ECE structural measures are retained. September GDP is scheduled for 17 December and November trade for 18 December."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+      "file": "2026-q4-2026-12-17.json",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "refresh_note": "Stats NZ published September GDP on 17 December. September growth was 0.3% and June growth was revised to 0.0%. November goods trade is scheduled for 18 December. October migration and 2025 ECE structural measures remain the latest retained periods."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17-r2",
+      "file": "2026-q4-2026-12-17-r2.json",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "refresh_note": "Independent workbook verification recorded for all eight sector chart series. No numeric observations changed from the preceding snapshot."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17-r3",
+      "file": "2026-q4-2026-12-17-r3.json",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "revision": 3,
+      "refresh_note": "Corrected March 2025 quarterly GDP growth from 0.8% to 0.9% against the September 2026 release table. All eight chart observations match the published vintage."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-21",
+      "file": "2026-q4-2026-12-21.json",
+      "as_of_date": "2026-12-21",
+      "next_review_date": "2027-01-22",
+      "refresh_note": "Stats NZ published November goods trade on 18 December. The monthly deficit was NZ$1,341.327m and the year-ended deficit NZ$8.561bn. The chart uses the November workbook vintage, including revisions. Other source periods are retained; 2025 ECE structural measures remain stale.",
+      "superseded_note": "Annual trade context column mapping corrected in the 21 December r2 snapshot. Do not use this revision for annual trade values."
+    },
+    {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-21-r2",
+      "file": "2026-q4-2026-12-21-r2.json",
+      "as_of_date": "2026-12-21",
+      "next_review_date": "2027-01-22",
+      "refresh_note": "Corrects the annual trade context in the 21 December snapshot using Table 1.02 columns for 12-month exports, imports and balance. November monthly trade remains provisional."
     }
   ]
 }

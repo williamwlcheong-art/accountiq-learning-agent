@@ -9,45 +9,90 @@ import type { ReportStatus } from "@/types/domain";
 type ReportStatusCardProps = {
   reportId: number;
   userEmail: string;
+  operatorMode?: boolean;
   onAddDocuments?: () => void;
+  onReuseAccounts?: () => void;
+  onReviewDetails?: () => void;
+  reusingAccounts?: boolean;
 };
 
-export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: ReportStatusCardProps) {
+export function ReportStatusCard({ reportId, userEmail, operatorMode = false, onAddDocuments, onReuseAccounts, onReviewDetails, reusingAccounts }: ReportStatusCardProps) {
   const router = useRouter();
   const [status, setStatus] = useState<ReportStatus | null>(null);
+  const [statusCheckError, setStatusCheckError] = useState("");
+  const [unavailable, setUnavailable] = useState(false);
   const [error, setError] = useState("");
   const [retrying, setRetrying] = useState(false);
   const [pollRestart, setPollRestart] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
+    let inFlight = false;
+    let terminal = false;
+    let timer: number | undefined;
+    let controller: AbortController | undefined;
+    let deadline: number | undefined;
 
     async function loadStatus() {
+      if (cancelled || inFlight || terminal) return;
+      window.clearTimeout(timer);
+      inFlight = true;
+      let keepPolling = true;
+      controller = new AbortController();
+      const requestController = controller;
+      deadline = window.setTimeout(() => requestController.abort(), 20_000);
       try {
-        const nextStatus = await apiFetch<ReportStatus>(`/wizard/report/${reportId}/status`);
+        const nextStatus = await apiFetch<ReportStatus>(`/wizard/report/${reportId}/status`, {
+          signal: requestController.signal,
+        });
         if (cancelled) return;
         setStatus(nextStatus);
+        setUnavailable(false);
+        setStatusCheckError("");
         setError("");
-        if (nextStatus.status === "done" || nextStatus.status === "failed") {
-          window.clearInterval(interval);
+        if (nextStatus.status === "failed" || nextStatus.status === "payment_failed" ||
+            (nextStatus.status === "done" && nextStatus.delivery_status !== "awaiting_review")) {
+          keepPolling = false;
         }
       } catch (err) {
+        if (cancelled) return;
         if (err instanceof ApiError && err.status === 401) {
+          keepPolling = false;
+          terminal = true;
           router.replace("/login");
           return;
         }
+        if (err instanceof ApiError && (err.status === 403 || err.status === 404)) {
+          keepPolling = false;
+          terminal = true;
+          setStatus(null);
+          setStatusCheckError("");
+          setUnavailable(true);
+          return;
+        }
+        setStatusCheckError("We couldn't update the report status. Your application is saved, and we'll keep trying automatically.");
+      } finally {
+        window.clearTimeout(deadline);
+        controller = undefined;
+        inFlight = false;
+        if (!cancelled && keepPolling) timer = window.setTimeout(loadStatus, 3000);
       }
     }
 
-    const interval = window.setInterval(() => {
-      if (cancelled) return;
-      loadStatus();
-    }, 3000);
-    loadStatus();
+    function resumeStatus() {
+      if (document.visibilityState === "visible") void loadStatus();
+    }
+    window.addEventListener("focus", resumeStatus);
+    document.addEventListener("visibilitychange", resumeStatus);
+    void loadStatus();
 
     return () => {
       cancelled = true;
-      window.clearInterval(interval);
+      window.clearTimeout(timer);
+      window.clearTimeout(deadline);
+      controller?.abort();
+      window.removeEventListener("focus", resumeStatus);
+      document.removeEventListener("visibilitychange", resumeStatus);
     };
   }, [reportId, router, pollRestart]);
 
@@ -69,14 +114,59 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
     }
   }
 
+  async function openCheckout() {
+    setRetrying(true);
+    setError("");
+    try {
+      const result = await apiFetch<{ checkout_url: string | null }>(`/wizard/report/${reportId}/checkout`, { method: "POST" });
+      if (result.checkout_url) window.location.assign(result.checkout_url);
+      else setError("Checkout is still being confirmed. The saved request is safe to retry in a moment.");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        router.replace("/login");
+        return;
+      }
+      setError(err instanceof Error ? err.message : "Secure checkout could not be opened.");
+    } finally {
+      setRetrying(false);
+    }
+  }
+
+  function retryStatusCheck() {
+    setStatusCheckError("");
+    setUnavailable(false);
+    setPollRestart((value) => value + 1);
+  }
+
+  function statusCheckNotice() {
+    return statusCheckError ? (
+      <div role="alert" className="alert alert-warning">
+        <strong>We couldn&apos;t update the report status</strong>
+        <p>Your application is saved. We&apos;ll keep trying automatically.</p>
+        <button type="button" className="button button-secondary" onClick={retryStatusCheck}>
+          Check status again
+        </button>
+      </div>
+    ) : null;
+  }
+
   const currentStatus = status?.status ?? "queued";
   const isDone = currentStatus === "done";
   const isFailed = currentStatus === "failed";
+  const isPaymentFailed = currentStatus === "payment_failed";
+  const isPendingPayment = currentStatus === "pending_payment";
   const isValuationReport = status?.report_type === "valuation_advisory";
   const isCreditReport = status?.report_type === "bank_credit_paper";
   const isDemoReport = Boolean(status?.demo_mode);
   const isEvidenceReport = status?.generation_mode === "evidence";
-  const heading = isDone
+  const informationReview = status?.information_review;
+  const heading = !status
+    ? statusCheckError ? "Report status temporarily unavailable" : "Checking your report status"
+    : isPendingPayment
+    ? "Complete payment to start your valuation"
+    : isPaymentFailed
+      ? "Payment was not completed"
+      : isDone
     ? isValuationReport
       ? "Your valuation report is ready"
       : isCreditReport
@@ -93,8 +183,12 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
         : isCreditReport
           ? "Preparing your bank credit paper"
           : "Your report is being prepared";
-  const readableStatus = {
+  const readableStatus = !status
+    ? statusCheckError ? "Unavailable" : "Checking"
+    : {
     queued: "Queued",
+    pending_payment: "Awaiting payment",
+    payment_failed: "Payment not completed",
     generating: "Building report",
     researching: isDemoReport
       ? "Preparing simulated evidence"
@@ -106,29 +200,41 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
     done: "Ready",
     failed: "Needs attention",
   }[currentStatus] ?? currentStatus;
-  const valuationStatusMessage = isDone
+  const valuationStatusMessage = !status
+    ? "AccountIQ is checking the latest status of your saved application. "
+    : isPendingPayment
+    ? "Your valuation application is saved. Complete secure checkout to start report generation. "
+    : isPaymentFailed
+      ? "Payment was not completed, and report generation has not started. Your application is saved so you can reopen checkout. "
+      : isDone
     ? isDemoReport
-      ? "AccountIQ has prepared your labelled demo valuation pack from the uploaded financials, five private answers, earnings review, simulated public research, valuation model and report-letter front matter. "
+      ? "AccountIQ has prepared your labelled demo valuation pack from the uploaded financials, your answers and tailored follow-ups, earnings review, simulated public research, valuation model and report-letter front matter. "
       : isEvidenceReport
         ? "AccountIQ has prepared your evidence-mode valuation pack from the uploaded financials, private answers, earnings review, approved public sources and valuation model. "
-      : "AccountIQ has prepared your source-backed valuation pack from the uploaded financials, five private answers, earnings review, market research, valuation model and report-letter front matter. "
+      : "AccountIQ has prepared your source-backed valuation pack from the uploaded financials, your answers and tailored follow-ups, earnings review, market research, valuation model and report-letter front matter. "
     : isDemoReport
       ? "AccountIQ is combining your financial upload, private answers, simulated public research, valuation modelling, report-letter front matter and PDF formatting to prepare a labelled demo valuation pack. "
       : isEvidenceReport
         ? "AccountIQ is combining your financial upload, private answers, approved public-source evidence and valuation modelling to prepare an evidence-mode valuation pack. "
       : "AccountIQ is combining your financial upload, private answers, market research, valuation modelling, report-letter front matter and PDF formatting to prepare a source-backed valuation pack. ";
-  const genericStatusMessage = isDone
+  const genericStatusMessage = !status
+    ? "AccountIQ is checking the latest status of your saved application. "
+    : isDone
     ? isCreditReport
       ? "Your bank credit paper is ready to review. "
       : "Your report is ready to review. "
     : isCreditReport
-      ? "AccountIQ is combining your uploaded financials, public client research, facility terms, LVR, security and debt-capacity calculations to prepare the credit paper. "
+      ? "AccountIQ is combining your uploaded financials, business and sector research, facility terms, LVR, security and debt-capacity calculations to prepare the credit paper. "
       : "We are preparing your report. ";
-  const reportStatusDetail = isDone
+  const reportStatusDetail = isPendingPayment || isPaymentFailed
+    ? "AccountIQ starts report generation only after Stripe verifies the payment. Returning from checkout does not itself confirm payment."
+    : status?.manual_delivery
+    ? "This pilot uses operator review and manual delivery. No customer email is sent automatically."
+    : isDone
     ? "You can review it online, download the PDF and use the basis/source sections to see what the conclusion relies on."
     : (
       <>
-        We will email <strong>{userEmail}</strong> when it is ready.
+        Your report is saved to <a href="/account">My reports</a> for <strong>{userEmail}</strong>. You can return there to check progress.
       </>
     );
   const valuationEvidenceTrail = isDone
@@ -138,10 +244,12 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
     : isDemoReport
       ? "The report will show the calculation trail, assumptions and labelled demo source URLs."
       : "The report will show the calculation trail, assumptions and retained source URLs.";
-  const packEyebrow = isDone ? "Report pack ready" : "Report pack being prepared";
+  const packEyebrow = isDone ? "Report pack ready" : isPendingPayment || isPaymentFailed ? "Application saved" : "Report pack being prepared";
   const packSummary = isDone
-    ? "AccountIQ has turned the upload, five private answers and earnings review into the core pages a professional valuation reader expects."
-    : "AccountIQ is turning the upload, five private answers and earnings review into the core pages a professional valuation reader expects.";
+    ? "AccountIQ has turned the upload, your answers, tailored follow-ups and earnings review into the core pages a professional valuation reader expects."
+    : isPendingPayment || isPaymentFailed
+      ? "Your submitted financials and answers are saved. Research and modelling begin after payment is verified."
+      : "AccountIQ is turning the upload, your answers, tailored follow-ups and earnings review into the core pages a professional valuation reader expects.";
 
   const valuationStepState = (step: "answers" | "research" | "model" | "delivery") => {
     if (isFailed) return "pending";
@@ -164,15 +272,135 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
     return "pending";
   };
 
+  if (unavailable) {
+    return <section className="wizard-card">
+      <h2>Report unavailable</h2>
+      <p role="alert">This report could not be found or is no longer available to this account.</p>
+      <a className="button button-primary" href="/account">Back to my reports</a>
+      <button type="button" className="button button-secondary" onClick={retryStatusCheck}>Check access again</button>
+    </section>;
+  }
+
+  if (isDone && status?.delivery_status === "awaiting_review") {
+    if (status.purchase_status === "paid") {
+      return <section className="wizard-card">
+        <h2>Payment received — report under professional review</h2>
+        {statusCheckNotice()}
+        <p>Your report draft has been generated and is being checked before release. It is not available to download yet.</p>
+        <p>Your uploaded files and answers are saved. This page will show when the reviewed report is released.</p>
+        <button className="button button-secondary" onClick={retryStatusCheck}>Refresh review status</button>
+      </section>;
+    }
+    return <section className="wizard-card">
+      <h2>Report generated — awaiting operator review</h2>
+      {statusCheckNotice()}
+      <p>The draft has not been released. An operator must check the evidence and final PDF, record payment or an authorised waiver, and approve this version before delivery.</p>
+      <p>No ready email has been sent. Your uploaded files and answers are saved.</p>
+      {operatorMode ? <a className="button button-secondary" href="/admin/pilot">Open operator review</a> : null}
+      <button className="button button-secondary" onClick={retryStatusCheck}>Refresh release status</button>
+    </section>;
+  }
+
   return (
     <section className="wizard-card">
       <h2>{heading}</h2>
+      {isDone && informationReview ? <aside className="alert alert-info" aria-label="Report information review">
+        <strong>{informationReview.status === "needs_information" ? "Preliminary draft — information outstanding" : "Management answers captured — adviser review required"}</strong>
+        <p>{informationReview.review_note}</p>
+        {informationReview.gaps.length ? <>
+          <p>{informationReview.gaps.length} information {informationReview.gaps.length === 1 ? "gap is" : "gaps are"} listed in the report.</p>
+          <ul>{informationReview.gaps.slice(0, 3).map((gap) => <li key={gap.key}>{gap.label}</li>)}</ul>
+          <details className="report-review-checklist">
+            <summary>Review actions and why they matter</summary>
+            <ol>{informationReview.gaps.map((gap) => <li key={gap.key}>
+              <strong>{gap.label}</strong>
+              {informationReview.blocking_gaps?.some((item) => item.key === gap.key) ? <span> · Required before finalising</span> : null}
+              <p><strong>Next action</strong> {gap.action}</p>
+              <p><strong>Why it matters</strong> {gap.impact}</p>
+            </li>)}</ol>
+          </details>
+          {!onReviewDetails ? <p>To prepare a revised report, open <a href="/workspace">your workspace</a> and use the business’s saved statements. The existing report stays unchanged.</p> : null}
+        </> : null}
+        {onReviewDetails ? <button type="button" className="button button-secondary" onClick={onReviewDetails} disabled={reusingAccounts}>Update answers using these accounts</button> : null}
+      </aside> : null}
+
+      {isDone ? (
+        <div className="wizard-done">
+          <p>
+            {isValuationReport
+              ? "Your valuation report is ready to review online or download as a PDF."
+              : isCreditReport
+                ? "Your bank credit paper is ready to review online or download as a PDF."
+              : "Your report is ready."}
+          </p>
+          <div className="wizard-delivery-actions">
+            <a className="button button-primary" href={`/api/backend/wizard/report/${reportId}/view`} target="_blank" rel="noreferrer">
+              Open report
+            </a>
+            <a className="button button-secondary" href={`/api/backend/wizard/report/${reportId}/pdf`} download>
+              Download PDF
+            </a>
+            {onAddDocuments ? (
+              <button type="button" className="button button-secondary" onClick={onAddDocuments}>
+                Add supporting files
+              </button>
+            ) : null}
+            {onReuseAccounts ? (
+              <button type="button" className="button button-secondary" onClick={onReuseAccounts} disabled={reusingAccounts}>
+                {reusingAccounts ? "Opening your accounts..." : "Prepare another report from these accounts"}
+              </button>
+            ) : null}
+          </div>
+          {status?.delivery_status !== "awaiting_review" && status?.report_glance ? (
+            <section className="report-glance" aria-label="Published headline figures">
+              <h3>Published headline figures</h3>
+              <p>These figures are copied from the report’s executive summary. Open the report for the full basis, assumptions and limitations.</p>
+              <p className="field-hint">{status.report_glance.currency === "NZD"
+                ? "Monetary amounts are in New Zealand dollars (NZD)."
+                : "Check the full report for the currency of monetary amounts."}</p>
+              <div className="report-glance-rows">{status.report_glance.rows.map((row) => <div key={row[0]}>
+                <h4>{row[0]}</h4>
+                <dl>{row.slice(1).map((cell, index) => <div key={index}>
+                  <dt>{status.report_glance?.headers[index + 1]}</dt><dd>{cell}</dd>
+                </div>)}</dl>
+              </div>)}</div>
+              {isCreditReport && <p className="field-hint">A gross screening ceiling is before existing obligations. It does not establish additional borrowing capacity or lender approval.</p>}
+            </section>
+          ) : null}
+          {isValuationReport ? (
+            <div className="wizard-delivery-guide" aria-label="How to use the valuation report pack">
+              <div>
+                <strong>Review online first</strong>
+                <span>Use the browser report to check the valuation snapshot, report letter, basis of preparation and source trail.</span>
+              </div>
+              <div>
+                <strong>Review assumptions before sharing</strong>
+                <span>Confirm the industry selection, earnings adjustments and forecast assumptions before relying on or sharing the valuation conclusion.</span>
+              </div>
+            </div>
+          ) : null}
+          {isCreditReport ? (
+            <div className="wizard-delivery-guide" aria-label="How to use the credit paper">
+              <div>
+                <strong>Use this as a screening paper</strong>
+                <span>Before lender review, obtain current management accounts, the debt schedule and payout letters, and current security evidence or appraisals.</span>
+              </div>
+              <div>
+                <strong>Clear the conditions before committee</strong>
+                <span>Confirm borrower and guarantor details, AR/AP or stock ageing where relevant, tax status, insurance and signed lender terms.</span>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
 
       {error ? (
         <div role="alert" className="alert alert-error">
           {error}
         </div>
       ) : null}
+      {statusCheckNotice()}
 
       {isDemoReport ? (
         <div className="alert alert-info">
@@ -187,10 +415,9 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
 
       {isEvidenceReport ? (
         <div className="alert alert-info">
-          <strong>Evidence-mode report</strong>
+          <strong>Sources and assumptions</strong>
           <p>
-            This report is generated without a commercial AI provider. AccountIQ uses the uploaded
-            financials, lender or valuation inputs, and only the public URLs approved in the
+            AccountIQ uses your uploaded financials, business and borrowing answers, and the public URLs approved in the
             intake. The report records what was retrieved and does not present model conventions
             as independently researched market facts.
           </p>
@@ -205,10 +432,25 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
           {reportStatusDetail}
         </p>
       ) : null}
+      {status && !isDone && !isFailed && !isPaymentFailed && !isPendingPayment ? (
+        <button type="button" className="button button-secondary" onClick={retryStatusCheck}>
+          Check status now
+        </button>
+      ) : null}
 
       <p className={`status-pill status-${currentStatus}`}>Status: {readableStatus}</p>
 
-      {isValuationReport && !isFailed ? (
+      {isValuationReport && (isPendingPayment || isPaymentFailed) ? (
+        <div className="alert alert-info" aria-label="Payment status">
+          <strong>{isPaymentFailed ? "Payment needs another attempt" : "Report generation is waiting for payment"}</strong>
+          <p>Your statements and answers are saved. Report calculations and research have not started.</p>
+          <button type="button" className="button button-primary" onClick={() => void openCheckout()} disabled={retrying}>
+            {retrying ? "Opening secure checkout…" : isPaymentFailed ? "Try checkout again" : "Open secure checkout"}
+          </button>
+        </div>
+      ) : null}
+
+      {isValuationReport && !isFailed && !isPendingPayment && !isPaymentFailed ? (
         <>
           <ol className="valuation-prep-steps" aria-label="Valuation report preparation steps">
             <li className={`valuation-prep-step valuation-prep-step-${valuationStepState("answers")}`}>
@@ -236,10 +478,10 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
           </ol>
 
           <aside className="valuation-wait-reassurance" aria-label="Valuation preparation reassurance">
-            <strong>No more valuation answers are needed</strong>
+            <strong>Your answers are saved for review</strong>
             <ul>
-              <li>The five private answers and earnings review are saved.</li>
-              <li>AccountIQ derives WACC, terminal growth and forecast mechanics for you.</li>
+              <li>Your answers, tailored follow-ups and earnings review are saved.</li>
+              <li>AccountIQ calculates the model and identifies assumptions that need confirmation.</li>
               <li>{valuationEvidenceTrail}</li>
             </ul>
           </aside>
@@ -247,7 +489,7 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
           <section className="valuation-pack-preview" aria-labelledby="valuation-pack-preview-title">
             <div>
               <span className="eyebrow">{packEyebrow}</span>
-              <h3 id="valuation-pack-preview-title">The output is a full valuation pack, not more questions</h3>
+              <h3 id="valuation-pack-preview-title">A valuation draft with calculations and sources</h3>
               <p>{packSummary}</p>
             </div>
             <ul>
@@ -274,7 +516,7 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
         </>
       ) : null}
 
-      {isCreditReport && !isFailed ? (
+      {isCreditReport && !isFailed && !isPendingPayment && !isPaymentFailed ? (
         <>
           <ol className="valuation-prep-steps credit-prep-steps" aria-label="Credit paper preparation steps">
             <li className={`valuation-prep-step credit-prep-step-${creditStepState("inputs")}`}>
@@ -293,7 +535,7 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
             </li>
             <li className={`valuation-prep-step credit-prep-step-${creditStepState("analysis")}`}>
               <strong>Coverage, security and debt capacity</strong>
-              <span>AccountIQ calculates DSCR, ICR, LVR, leverage, NTOA, downside sensitivity and proposed controls.</span>
+              <span>AccountIQ calculates a proposed-facility EBITDA debt-service proxy, EBITDA interest cover, LVR, leverage, NTOA, downside sensitivity and proposed controls.</span>
             </li>
             <li className={`valuation-prep-step credit-prep-step-${creditStepState("delivery")}`}>
               <strong>Credit paper and PDF delivery</strong>
@@ -338,54 +580,6 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
         </p>
       ) : null}
 
-      {isDone ? (
-        <div className="wizard-done">
-          <p>
-            {isValuationReport
-              ? "Your valuation report is ready to review online or download as a PDF."
-              : isCreditReport
-                ? "Your bank credit paper is ready to review online or download as a PDF."
-              : "Your report is ready."}
-          </p>
-          <div className="wizard-delivery-actions">
-            <a className="button button-primary" href={`/api/backend/wizard/report/${reportId}/view`} target="_blank" rel="noreferrer">
-              Open report
-            </a>
-            <a className="button button-secondary" href={`/api/backend/wizard/report/${reportId}/pdf`} download>
-              Download PDF
-            </a>
-            {onAddDocuments ? (
-              <button type="button" className="button button-secondary" onClick={onAddDocuments}>
-                Add supporting files
-              </button>
-            ) : null}
-          </div>
-          {isValuationReport ? (
-            <div className="wizard-delivery-guide" aria-label="How to use the valuation report pack">
-              <div>
-                <strong>Review online first</strong>
-                <span>Use the browser report to check the valuation snapshot, report letter, basis of preparation and source trail.</span>
-              </div>
-              <div>
-                <strong>Download the PDF for sharing</strong>
-                <span>The PDF is the print-ready professional pack for adviser, lender, board or owner discussions.</span>
-              </div>
-            </div>
-          ) : null}
-          {isCreditReport ? (
-            <div className="wizard-delivery-guide" aria-label="How to use the credit paper">
-              <div>
-                <strong>Use this as a screening paper</strong>
-                <span>Before lender review, obtain current management accounts, the debt schedule and payout letters, and current security evidence or appraisals.</span>
-              </div>
-              <div>
-                <strong>Clear the conditions before committee</strong>
-                <span>Confirm borrower and guarantor details, AR/AP or stock ageing where relevant, tax status, insurance and signed lender terms.</span>
-              </div>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
 
       {isFailed ? (
         <div className="wizard-failed">
@@ -393,19 +587,25 @@ export function ReportStatusCard({ reportId, userEmail, onAddDocuments }: Report
             <>
               <strong>We kept this unfinished report out of delivery.</strong>
               <p>
-                AccountIQ could not finish a customer-ready valuation report from this run,
-                so it was not sent to you as if it were complete.
+                AccountIQ could not complete this valuation draft. Review the reason below
+                before retrying.
               </p>
               <p>
-                Your financial upload, five private answers and earnings review are saved.
-                Retry will reuse the same inputs; you do not need to enter the valuation
-                answers again.
+                Your financial upload, answers, tailored follow-ups and earnings review are saved.
+                You can review and correct your details using the same accounts, or retry
+                unchanged inputs if the problem was temporary.
               </p>
+              <p role="alert">{status?.error_message || "Report generation failed."}</p>
             </>
           ) : (
             <p>{status?.error_message || "Report generation failed."}</p>
           )}
-          <button className="button button-primary" onClick={retry} disabled={retrying}>
+          {onReviewDetails ? (
+            <button type="button" className="button button-primary" onClick={onReviewDetails} disabled={reusingAccounts || retrying}>
+              {reusingAccounts ? "Opening your details..." : "Review details using these accounts"}
+            </button>
+          ) : null}
+          <button className="button button-secondary" onClick={retry} disabled={retrying || reusingAccounts}>
             {isValuationReport
               ? retrying
                 ? "Retrying preparation..."

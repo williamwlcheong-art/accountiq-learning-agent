@@ -1,0 +1,50 @@
+{
+  "verification_id": "accountiq-private-pilot-contact-copy-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "result": "passed",
+  "scope": "Public homepage and pilot proposal enquiry copy in standalone production mode",
+  "change": "When no approved public enquiry contact is configured, the closing copy now says the private-pilot enquiry details are unavailable on the site. When contact is configured, the invitation and email-safety guidance remain visible.",
+  "production_browser_checks": {
+    "contact_unconfigured": {
+      "test": "private pilot enquiry link uses only a configured public email address",
+      "result": "passed",
+      "assertions": [
+        "No mailto link is rendered on the homepage or pilot proposal.",
+        "The closing copy explains that enquiry details are not currently available on the site.",
+        "The copy no longer invites visitors to ask about the pilot without a working contact path."
+      ]
+    },
+    "contact_configured": {
+      "test": "private pilot enquiry link uses only a configured public email address",
+      "result": "passed",
+      "recipient": "reserved example.invalid address only",
+      "assertions": [
+        "The homepage hero and closing section use the configured mailto destination.",
+        "The pilot proposal provides the same enquiry action.",
+        "The configured-state invitation copy and email-safety guidance are visible."
+      ]
+    }
+  },
+  "build_and_static_checks": {
+    "standalone_production_builds": "passed for both configurations",
+    "typescript_build_check": "passed for both configurations",
+    "pilot_contact_artifact_audit": "passed for both configurations",
+    "frontend_lint": "npm run lint passed",
+    "git_diff_check": "passed"
+  },
+  "local_preview": {
+    "route_checks": ["/", "/pilot"],
+    "result": "Both routes visually expose the configured test enquiry action and state that financial statements or credentials must not be sent by email.",
+    "contact_source": "ignored local configuration passed to a loopback-only runtime process; address omitted from this record and from tracked files"
+  },
+  "side_effects": {
+    "email_sent": false,
+    "payment_taken": false,
+    "customer_intake": false,
+    "deployment": false
+  },
+  "limits": [
+    "The enquiry action opens an email draft; it does not provide a secure intake channel or send a message.",
+    "Pricing, service terms, reviewer authority, privacy and retention, hosting, backups and production operations remain open release gates."
+  ]
+}

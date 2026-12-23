@@ -1,0 +1,24 @@
+{
+  "verification_id": "2026-12-18-overdraft-review-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "finding": "Negative reported cash could be converted to positive cash in valuation and credit calculations, potentially overstating equity or understating net debt.",
+  "changes": [
+    "Preserve the signed source cash amount and withhold net-debt and cash-ratio calculations pending review.",
+    "Require explicit available-cash and total-debt confirmation for negative or conflicting cash lines in the valuation bridge.",
+    "Withhold source working-capital estimates and scenario cash/debt prefills for review. Accept exact currency amounts in bridge inputs."
+  ],
+  "verification": {
+    "full_backend": "1667 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "additional_source_parser_cases": "5 focused overdraft tests passed, including parenthesised and minus-signed amounts; two parser cases added after full-suite collection",
+    "focused_credit_valuation_metrics": "245 passed before final conflict refinements; 42 working-capital and bridge tests passed after refinements",
+    "focused_development_browser": "2 passed before final exact-amount input refinement",
+    "focused_final_production_browser": "2 passed, including fractional cash and debt input",
+    "full_production_browser": "151 passed, 11 skipped after updating the conflict-review test to enter debt explicitly; the first run had one failure from the old prefill expectation",
+    "typecheck_lint_build_contact_audit": "passed on final build"
+  },
+  "limitations": [
+    "An overdraft may already be included in borrowings. A reviewer must reconcile the bank and debt schedules before confirming the bridge.",
+    "Synthetic tests do not establish unseen-SME accuracy or independent owner/adviser acceptance."
+  ]
+}

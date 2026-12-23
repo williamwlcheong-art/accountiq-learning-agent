@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-21",
+  "scope": "Cash reserve report layout and full fictional statement-to-report replay",
+  "changes": [
+    "Report the cash target separately from the headroom table to keep amounts legible in PDFs.",
+    "The pilot verifier now submits version-bound manual delivery records and checks reserve results in both report routes.",
+    "Report validation rejects changed reserve figures."
+  ],
+  "verification": {
+    "fictional_source_period_rows": 84,
+    "valuation_pdf_pages": 45,
+    "credit_pdf_pages": 33,
+    "valuation_and_credit_html_pdf_audits": "passed",
+    "reserve_pdf_visual_review": "passed",
+    "focused_report_and_reserve_tests": {"passed": 10},
+    "reserve_tampering_test": "passed",
+    "full_backend": {"passed": 1815, "skipped": 3, "warnings": 1}
+  },
+  "limitations": "The replay used fictional accounts and assumptions. No external message or payment was sent. Independent owner and adviser acceptance and secure delivery approval remain open."
+}

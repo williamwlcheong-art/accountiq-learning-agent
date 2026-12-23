@@ -1,0 +1,16 @@
+{
+  "scope": "Current standalone owner and adviser walkthrough on loopback",
+  "preview": "http://127.0.0.1:3562/",
+  "build": ".next-release-current-walkthrough-r1",
+  "checks": {
+    "standalone_build_and_contact_audit": "passed",
+    "homepage_and_backend_health": "HTTP 200",
+    "fictional_statement_ocr_forecast_excel_and_valuation": "passed",
+    "valuation_browser_and_pdf_access": "passed",
+    "fictional_credit_appendix": "passed",
+    "two_valuation_report_comparison": "passed",
+    "sampled_accessibility_and_mobile_overflow": "passed",
+    "local_enquiry_drafts": "verified without sending email"
+  },
+  "limitations": "Loopback-only disposable test environment. Report generation uses deterministic demo mode. The preview exists while the launcher runs. No independent participant acceptance, hosted service or public launch is established."
+}

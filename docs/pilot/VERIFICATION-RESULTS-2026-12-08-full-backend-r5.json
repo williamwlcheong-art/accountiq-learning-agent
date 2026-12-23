@@ -1,0 +1,17 @@
+{
+  "verification_id": "full-backend-r5",
+  "verified_at": "2026-12-08",
+  "command": "venv/bin/python -m pytest tests -q",
+  "result": {
+    "passed": 1243,
+    "skipped": 1,
+    "failed": 0,
+    "duration_seconds": 176.01
+  },
+  "warning": "FastAPI TestClient emits a Starlette deprecation warning recommending httpx2; it did not fail the suite.",
+  "scope": "Full backend suite after Ryman audited-statement P&L alias, expense-aggregate, report-wide currency declaration, wrapped imputed-interest/fair-value captions, note-reference, and EBITDA bridge withholding fixes.",
+  "limitations": [
+    "Passing backend tests do not establish extraction accuracy on unseen statements.",
+    "Independent owner and adviser acceptance remains outstanding."
+  ]
+}

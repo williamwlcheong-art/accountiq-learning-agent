@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "revision": "provider-cash-flow-safeguard-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "When correcting a provider-extracted cash-flow category, the source-text reader could fail to reproduce another provider-classified line in that category. Replacing the category with only the reproduced line could silently discard the original reported amount.",
+  "changes": {
+    "provider_source_lines_matched_by_statement_section_and_normalised_label": true,
+    "unreproducible_provider_category_contributors_block_partial_remap": true,
+    "owner_prompt_requires_classifying_all_contributors_together": true,
+    "rejected_partial_remap_leaves_financial_row_unchanged": true,
+    "rejected_partial_remap_does_not_save_confirmation": true,
+    "classifying_intermediate_subtotal_as_ignore_and_final_total_as_operating_cashflow_succeeds": true
+  },
+  "synthetic_regression_evidence": {
+    "provider_cash_generated_subtotal_nzd": 200000,
+    "final_net_operating_cash_flow_nzd": 130000,
+    "partial_reclassification_rejected_with_http_409": true,
+    "previous_provider_value_retained_after_rejection": true,
+    "confirmed_mapping_count_after_rejection": 0,
+    "resolved_reclassification_uses_final_total": true
+  },
+  "checks": {
+    "extraction_review_api_tests": "21 passed",
+    "focused_rejected_partial_remap_regression_after_transaction_assertion": "1 passed",
+    "full_backend_suite": "1084 passed, 1 skipped",
+    "git_diff_check": "passed"
+  },
+  "warning": "Existing Starlette/httpx TestClient deprecation warning.",
+  "boundary": "Fictional synthetic statement data only. No real client files, live AI, payment, email or external message was used. No commit, push or deployment was made. Independent owner/adviser sessions and hosted-pilot approvals remain open."
+}

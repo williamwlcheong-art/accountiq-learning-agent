@@ -1,0 +1,75 @@
+{
+  "verification_id": "accountiq-fx-scanned-upload-to-report-2026-11-29-r1",
+  "date": "2026-11-29",
+  "scope": "Image-only scanned cash-flow FX line through application upload, OCR, financial review and reconciliation, forecast modeling, valuation report and bank credit paper.",
+  "fixture": {
+    "business": "Fictional Workshop Ltd",
+    "source_periods": ["FY2024", "FY2025", "FY2026"],
+    "source_documents": "Two generated text-layer annual accounts PDFs and one generated two-page image-only cash-flow FX schedule.",
+    "source_data": "Invented NZD amounts; no customer data or provider-generated extraction.",
+    "cash_flow_fx_source_line": "Effect of exchange rate changes on cash and cash equivalents"
+  },
+  "upload_to_report_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --include-scanned-fx-effect --output /private/tmp/accountiq-fx-scanned-upload-to-report-20261129-r9",
+    "result": "passed",
+    "extraction_path": "Image-only PDF -> Tesseract OCR -> deterministic rule extraction -> source-line review -> explicit source-based currency confirmation -> reconciliation and report generation.",
+    "expected_statement_period_rows": 84,
+    "matched_statement_period_rows": 84,
+    "scanned_fx_line_recognized": true,
+    "scanned_source_ocr_used": true,
+    "currency_confirmed_from_source": true,
+    "fx_values_and_cash_movement_checks": {
+      "FY2024": {"effect_of_exchange_rate_changes": 1250, "cash_flow_check": "reconciled"},
+      "FY2025": {"effect_of_exchange_rate_changes": 1000, "cash_flow_check": "reconciled"},
+      "FY2026": {"effect_of_exchange_rate_changes": 4000, "cash_flow_check": "reconciled"}
+    },
+    "cash_conversion_values_and_annual_period_alignment_verified": {
+      "FY2024": {"ratio": 1.7094, "status": "available"},
+      "FY2025": {"ratio": 1.3228, "status": "available"},
+      "FY2026": {"ratio": 1.3625, "status": "available"}
+    },
+    "operating_cash_conversion": {
+      "FY2024": {"ratio": 1.7094, "status": "available"},
+      "FY2025": {"ratio": 1.3228, "status": "available", "period_match": "Bare comparative fiscal year matched to Year ended 31 March 2025 under annual-continuation rules."},
+      "FY2026": {"ratio": 1.3625, "status": "available"}
+    },
+    "valuation_report": {
+      "pages": 37,
+      "content_audit": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed"
+    },
+    "bank_credit_report": {
+      "pages": 23,
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "historical_cash_flow_pdf_page": 9,
+      "visual_review": "Cash-flow movements, FX effects, ratios and reconciliation results were readable; all three annual cash-conversion values were displayed as comparable. Currency-confirmation caveat remained in the financial section without an invalid credit-paper section."
+    },
+    "balance_sheet_scenario": {
+      "base_year_1_balance_check_nzd": 0,
+      "downside_year_1_balance_check_nzd": 0
+    },
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29"
+  },
+  "automated_tests": {
+    "focused_financial_reconciliation_and_wizard_tests": "171 passed",
+    "full_backend_suite": "1123 passed, 1 skipped, 1 existing Starlette/httpx TestClient deprecation warning",
+    "annual_continuation_cash_conversion_regression": "passed",
+    "scanned_upload_to_compiled_report_cash_conversion_assertions": "passed",
+    "credit_currency_caveat_schema_regression": "passed",
+    "git_diff_check": "passed"
+  },
+  "coverage_limits": [
+    "The scanned page is generated and fictional; OCR line confidence was 0.70 and source-line mapping was explicitly reviewed. This does not establish OCR accuracy on real, noisy or unseen statement layouts.",
+    "NZD was read on the source page but required explicit user confirmation because OCR metadata did not identify currency automatically.",
+    "This replay does not replace independent owner/adviser acceptance, accounting review or professional approval of reports."
+  ],
+  "external_side_effects": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

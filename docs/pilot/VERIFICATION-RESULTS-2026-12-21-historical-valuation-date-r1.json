@@ -1,0 +1,11 @@
+{
+  "scope": "Historical valuation source-date validation",
+  "change": "Reject selected P&L and latest balance-sheet source periods after the requested valuation date at submission and generation. Year-only labels are compared by year.",
+  "verification": {
+    "full_backend": "1862 passed, 3 skipped, 1 deprecation warning",
+    "typescript": "passed",
+    "eslint": "passed",
+    "focused_development_browser": "1 passed"
+  },
+  "limitations": "Year-only labels cannot establish ordering within the same year. Source publication dates and intervening transactions are not verified."
+}

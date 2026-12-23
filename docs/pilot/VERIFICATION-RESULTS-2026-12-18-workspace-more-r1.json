@@ -1,0 +1,20 @@
+{
+  "verification_id": "2026-12-18-workspace-more-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "changes": [
+    "Display businesses in groups of 12 with a show-more control and keyboard focus on the first newly displayed business.",
+    "Search, activity filters and sorting continue to cover all loaded businesses and reset the displayed count."
+  ],
+  "verification": {
+    "development_browser": "3 passed, including 26-business portfolio, filtering and duplicate names",
+    "production_browser": "3 passed on optimized build",
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "Pagination is display-side. The workspace still fetches the full account business list.",
+    "Independent owner/adviser acceptance and hosted pilot readiness remain unverified."
+  ]
+}

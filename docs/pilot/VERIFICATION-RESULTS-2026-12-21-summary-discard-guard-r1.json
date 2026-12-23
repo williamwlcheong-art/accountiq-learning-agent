@@ -1,0 +1,13 @@
+{
+  "scope": "Protect unfinished operator client summaries",
+  "change": "Confirm discard before switching reports, clearing or applying queue filters, refreshing the selected report, following navigation links or signing out. Warn on page unload.",
+  "verification": {
+    "development_browser": "1 passed",
+    "standalone_production_browser": "1 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed"
+  },
+  "coverage": "Synthetic operator review checks dismissal, accepted discard, retained text, unload warning and the subsequent release and delivery workflow.",
+  "limitations": "In-memory draft protection does not persist an unsaved summary across a browser crash. Browser unload warnings depend on browser support."
+}

@@ -1,0 +1,39 @@
+{
+  "verification_id": "accountiq-contact-audit-production-mode-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "captured_at_utc": "2026-12-07 04:05:34 UTC",
+  "status": "passed",
+  "finding": "Next.js honors ACCOUNTIQ_E2E_DIST_DIR even when E2E mode is false, but the pilot-contact build audit selected .next unless E2E mode was true. An isolated production-mode build could therefore audit a different directory from the one it built.",
+  "change": "The audit now follows the explicit build directory whenever it is configured, matching next.config.ts, prepare-standalone.mjs and start-standalone.mjs. It retains .next-e2e when E2E mode is on without an explicit directory, and .next for the normal build.",
+  "checks": {
+    "audit_directory_regression": {
+      "command": "npm run test:contact-audit",
+      "passed": 1,
+      "failed": 0,
+      "case": "With E2E mode false and a custom output directory, a synthetic unapproved contact in that directory is detected by the audit."
+    },
+    "lint": {"command": "npm run lint", "status": "passed"},
+    "typecheck": {"command": "npm run typecheck", "status": "passed"},
+    "isolated_production_build": {
+      "command": "ACCOUNTIQ_E2E_MODE=false ACCOUNTIQ_E2E_DIST_DIR=.next-prod-contact-fix-r1 npm run build",
+      "status": "passed",
+      "contact_artifact_audit": "passed; no unapproved contact was embedded",
+      "build_directory": ".next-prod-contact-fix-r1"
+    },
+    "production_no_contact_pages": {
+      "command": "ACCOUNTIQ_E2E_MODE=false ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_DIST_DIR=.next-prod-contact-fix-r1 PLAYWRIGHT_FRONTEND_PORT=13001 PLAYWRIGHT_BASE_URL=http://127.0.0.1:13001 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:13001 ACCOUNTIQ_E2E_BACKEND_PORT=18766 PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" npm run test:e2e -- e2e/marketing.spec.ts -g \"unapproved pilot contact is omitted from production pages\"",
+      "passed": 1,
+      "failed": 0,
+      "routes": ["/", "/pilot"]
+    }
+  },
+  "test_data_and_runtime": {
+    "audit_fixture": "synthetic .invalid contact only",
+    "browser_records": "synthetic E2E records only",
+    "external_services_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": "This closes a build-audit directory mismatch. It does not establish hosted readiness or independent owner/adviser acceptance."
+}

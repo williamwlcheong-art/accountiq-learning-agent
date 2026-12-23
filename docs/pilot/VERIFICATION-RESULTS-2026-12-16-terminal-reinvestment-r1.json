@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "scope": "Fund terminal growth consistently across valuation scenarios",
+  "status": "passed",
+  "changes": [
+    "Stable-growth terminal cash flows now deduct the net reinvestment needed for terminal NOPAT growth at each scenario discount-rate hurdle.",
+    "Scaled maintenance capex remains a replacement-spending floor, and any additional growth capex appears in the terminal-year schedule.",
+    "If the return-hurdle method cannot be applied, the model retains a clearly disclosed capex proxy and requires review.",
+    "The valuation assumption trail, narrative, terminal cash-flow table, base DCF and sensitivity matrix use the same calculation."
+  ],
+  "verification": {
+    "focused_valuation_and_report_tests": "418 passed",
+    "full_backend": "1465 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "frontend": "typecheck and lint passed",
+    "synthetic_upload_to_report": "84 FY2024–FY2026 rows matched fictional statements. The review reconciled six conflicts and tested scanned cash-flow FX, dated working capital, financed beta/WACC with 25% tax, and base/downside financial scenarios.",
+    "terminal_method": "Report schedule reconciled terminal FCFF to NOPAT less net reinvestment, verified the scaled maintenance-capex floor, and tied the DCF and sensitivity outputs.",
+    "artifacts": "42-page valuation and 29-page credit PDFs passed content/HTML/PDF audits. The release gate and watermark remained active.",
+    "visual_review": "Valuation PDF page 30 showed the terminal-year schedule without clipping."
+  },
+  "market_snapshot": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-16",
+    "changed_this_turn": false
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3556/",
+    "scope": "Loopback-only sandbox using disposable fictional data and evidence mode",
+    "test_enquiry_address": "[redacted local test address]",
+    "email_draft_only": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The scenario discount rate is a model return hurdle, not a measured subject-business ROIC; its use and the maintenance capex floor require reviewer judgement.",
+    "If terminal NOPAT is nonpositive or the return hurdle is unavailable, sustained positive growth lacks a funded return-on-capital calculation and is explicitly flagged for review.",
+    "Synthetic replays and listed-company comparators do not establish unseen-SME accuracy or independent business-owner/adviser acceptance.",
+    "Commercial terms, privacy, reviewer authority, secure financial-record intake/delivery, retention, hosted operations and recovery remain open. The test address is not approved for public use."
+  ]
+}

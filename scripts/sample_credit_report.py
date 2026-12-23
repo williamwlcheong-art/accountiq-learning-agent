@@ -255,7 +255,7 @@ def render_sample_html(*, report_id: int = DEFAULT_REPORT_ID) -> str:
     sections, _intake_answers = sample_report_content()
     section_order = SECTION_SCHEMAS["bank_credit_paper"]
     label = DEFAULT_REPORT_LABEL
-    cover_basis = _render_cover_report_basis_html("bank_credit_paper")
+    cover_basis = _render_cover_report_basis_html("bank_credit_paper", demo_mode=True)
     cover_brief = _render_cover_report_brief_html(
         company_name=DEFAULT_COMPANY_NAME,
         report_label=label,

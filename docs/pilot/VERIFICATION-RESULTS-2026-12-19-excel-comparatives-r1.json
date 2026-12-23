@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-19",
+  "scope": "Excel statement extraction with missing comparative cells",
+  "finding": "Blank year cells caused the rule extractor to omit valid rows. Year-column blanks are now preserved as missing values in the extracted text.",
+  "checks": {
+    "synthetic_excel_statement_columns_and_upload": "2 passed",
+    "focused_extraction_and_review": "61 passed before the upload integration test was added",
+    "full_backend": "1764 passed, 3 skipped, 1 deprecation warning",
+    "fictional_statement_to_two_valuations_replay": "passed, including saved recovery, Excel export, funding overview, mobile layout and equity-change arithmetic"
+  },
+  "limitations": "This verifies synthetic workbooks and a fictional PDF replay. Formula recalculation and accuracy on unseen SME workbooks remain unverified."
+}

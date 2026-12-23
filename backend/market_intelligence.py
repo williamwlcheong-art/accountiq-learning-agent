@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -89,9 +90,11 @@ def _validate_snapshot(snapshot: dict, path: Path) -> None:
 
 
 @lru_cache(maxsize=4)
-def _load_current_cached(directory_value: str) -> tuple[dict, dict]:
+def _load_current_cached(directory_value: str, index_text: str) -> tuple[dict, dict]:
     directory = Path(directory_value)
-    index = _read_json(directory / "index.json")
+    index = json.loads(index_text)
+    if not isinstance(index, dict):
+        raise ValueError("Market intelligence index must be a JSON object")
     if index.get("schema_version") != SCHEMA_VERSION:
         raise ValueError(
             f"Unsupported market intelligence index schema {index.get('schema_version')}; "
@@ -117,8 +120,10 @@ def _load_current_cached(directory_value: str) -> tuple[dict, dict]:
 
 
 def load_current_market_intelligence() -> tuple[dict, dict]:
-    """Load and validate the registered current quarterly snapshot."""
-    return _load_current_cached(str(market_intelligence_dir().resolve()))
+    """Load the current immutable snapshot, refreshing when the index changes."""
+    directory = market_intelligence_dir().resolve()
+    index_text = (directory / "index.json").read_text(encoding="utf-8")
+    return _load_current_cached(str(directory), index_text)
 
 
 def clear_market_intelligence_cache() -> None:
@@ -142,10 +147,17 @@ def _format_value(value: object, unit: str) -> str:
         number = float(value)
     except (TypeError, ValueError):
         return str(value or "")
+    decimal_value = Decimal(str(value))
+    percentage = format(decimal_value, "f")
+    if "." in percentage:
+        percentage = percentage.rstrip("0").rstrip(".")
+    if "." not in percentage:
+        percentage += ".0"
     if unit == "%":
-        return f"{number:.1f}%"
+        return f"{percentage}%"
     if unit == "% q/q":
-        return f"{number:+.1f}% q/q"
+        sign = "+" if number >= 0 else ""
+        return f"{sign}{percentage}% q/q"
     if unit in {"people", "services", "children"}:
         return f"{number:,.0f}"
     return f"{number:,.1f} {unit}".strip()
@@ -158,15 +170,76 @@ def market_intelligence_prompt_payload(
     """Return bounded current-market context for report narrative generation."""
     _index, snapshot = load_current_market_intelligence()
     sector = copy.deepcopy((snapshot.get("sector_scale") or {}).get(_sector_id(match)))
+    if sector:
+        # The official source list below carries each URL and publication date.
+        # Keep the dated period, unit and series identifier beside the measure,
+        # while leaving audit-only fields in the snapshot and review library.
+        # The calculation-verification note and check date do not add report
+        # context; stale periods and next release dates are carried separately
+        # in data_availability below.
+        for key in (
+            "source_url",
+            "published_date",
+            "source_verification_note",
+            "data_checked_date",
+        ):
+            sector.pop(key, None)
+        for nested_key in ("broad_comparator", "secondary_context"):
+            nested = sector.get(nested_key)
+            if isinstance(nested, dict):
+                for key in (
+                    "source_url",
+                    "published_date",
+                    "source_verification_note",
+                    "data_checked_date",
+                ):
+                    nested.pop(key, None)
+    macro_indicators = copy.deepcopy(snapshot.get("macro_indicators"))
+    for indicator in macro_indicators or []:
+        if isinstance(indicator, dict):
+            # The source_id resolves to its URL and publication date in sources.
+            indicator.pop("source_url", None)
+    relevant_source_ids: set[str] = set()
+    for item in macro_indicators or []:
+        if not isinstance(item, dict):
+            continue
+        source_id = str(item.get("source_id") or "").strip()
+        if source_id:
+            relevant_source_ids.add(source_id)
+        context_source_ids = item.get("context_source_ids")
+        if isinstance(context_source_ids, list):
+            relevant_source_ids.update(
+                str(source_id).strip()
+                for source_id in context_source_ids
+                if str(source_id).strip()
+            )
+    if sector:
+        for nested_key in ("broad_comparator", "secondary_context"):
+            nested = sector.get(nested_key)
+            if isinstance(nested, dict) and nested.get("source_id"):
+                relevant_source_ids.add(str(nested["source_id"]))
+        if sector.get("source_id"):
+            relevant_source_ids.add(str(sector["source_id"]))
     sources = [
         {
             "id": source.get("id"),
-            "publisher": source.get("publisher"),
             "title": source.get("title"),
             "url": source.get("url"),
             "published_date": source.get("published_date"),
         }
         for source in snapshot.get("sources") or []
+        if str(source.get("id") or "") in relevant_source_ids
+    ]
+    data_availability = [
+        copy.deepcopy(item)
+        for item in snapshot.get("data_availability") or []
+        if isinstance(item, dict)
+        and str(item.get("source_id") or "") in relevant_source_ids
+        and (
+            str(item.get("warning") or "").strip().upper().startswith("STALE-PERIOD NOTE:")
+            or str(item.get("status") or "").strip().lower()
+            in {"stale", "stale_period", "delayed", "unavailable", "prior_period_retained"}
+        )
     ]
     implication_key = (
         "valuation_implications"
@@ -187,14 +260,15 @@ def market_intelligence_prompt_payload(
             "narrative": economy.get("narrative"),
             "report_implications": economy.get(implication_key),
         },
-        "macro_indicators": snapshot.get("macro_indicators"),
+        "macro_indicators": macro_indicators,
         "matched_sector_scale": sector,
+        "data_availability": data_availability,
         "sources": sources,
         "writing_instruction": (
-            "Use the period and unit exactly as supplied. Describe monetary private-sector "
-            "measures as turnover or scale proxies, never market capitalisation. Keep the "
-            "industry boundary and limitations visible and do not infer subject-company "
-            "market share or performance."
+            "Use exact periods and units. Label monetary private-sector data as turnover/scale "
+            "proxies, never market capitalisation. Keep sector boundaries visible; do not infer "
+            "company share or performance. Preserve stale warnings and release dates; never call "
+            "retained data current or impute unpublished values."
         ),
     }
 
@@ -223,8 +297,10 @@ def enrich_research_brief_with_market_intelligence(
 
     urls = [str(value) for value in (result.get("sources") or []) if str(value).strip()]
     evidence_sources = list(result.get("evidence_sources") or [])
-    retrieved_at = f"{snapshot.get('as_of_date')}T00:00:00+12:00"
+    # The snapshot records a review date, not a retrieval time. Keep this as a
+    # date so reports do not imply midnight or a fixed NZST offset during DST.
     for source in snapshot.get("sources") or []:
+        retrieved_at = str(source.get("checked_date") or snapshot.get("as_of_date") or "")
         url = str(source.get("url") or "").strip()
         if url and url not in urls:
             urls.append(url)
@@ -347,12 +423,86 @@ def _sector_chart(sector: dict | None) -> dict | None:
     }
 
 
+def _market_data_availability_table(snapshot: dict, sector: dict | None) -> dict | None:
+    """Expose explicitly stale or unavailable market periods beside report context."""
+    relevant_source_ids = {
+        str(item.get("source_id") or "")
+        for item in snapshot.get("macro_indicators") or []
+        if isinstance(item, dict)
+    }
+    if sector:
+        if sector.get("source_id"):
+            relevant_source_ids.add(str(sector["source_id"]))
+        if sector.get("measure_kind") == "structural_scale":
+            relevant_source_ids.update({"education_counts_ece", "stats_nz_bfd"})
+        for nested_key in ("broad_comparator", "secondary_context"):
+            nested = sector.get(nested_key)
+            if isinstance(nested, dict) and nested.get("source_id"):
+                relevant_source_ids.add(str(nested["source_id"]))
+
+    source_map = _source_map(snapshot)
+    rows = []
+    stale_statuses = {"stale", "stale_period", "delayed", "unavailable", "prior_period_retained"}
+    for item in snapshot.get("data_availability") or []:
+        if not isinstance(item, dict):
+            continue
+        source_id = str(item.get("source_id") or "")
+        if source_id not in relevant_source_ids:
+            continue
+        warning = str(item.get("warning") or "").strip()
+        status = str(item.get("status") or "").strip().lower()
+        if not warning.upper().startswith("STALE-PERIOD NOTE:") and status not in stale_statuses:
+            continue
+        source = source_map.get(source_id) or {}
+        label = " — ".join(
+            value for value in (
+                str(source.get("publisher") or "").strip(),
+                str(source.get("title") or source_id).strip(),
+            ) if value
+        )
+        retained_period = str(item.get("retained_period") or "Period not stated")
+        expected = item.get("next_expected_release")
+        if expected:
+            timing = f"Next expected release: {expected}"
+        else:
+            timing = "Next release date: not published"
+        note = f"Retained period: {retained_period}. {timing}. {warning}".strip()
+        rows.append([label, note])
+    if not rows:
+        return None
+    return {
+        "headers": ["Source", "Retained period and availability note"],
+        "rows": rows,
+    }
+
+
 def _market_sources_table(snapshot: dict, sector: dict | None) -> dict:
     relevant_ids = {
         str(item.get("source_id") or "")
         for item in snapshot.get("macro_indicators") or []
         if isinstance(item, dict)
     }
+    for indicator in snapshot.get("macro_indicators") or []:
+        if not isinstance(indicator, dict):
+            continue
+        context_source_ids = indicator.get("context_source_ids")
+        if isinstance(context_source_ids, list):
+            relevant_ids.update(
+                str(source_id).strip()
+                for source_id in context_source_ids
+                if str(source_id).strip()
+            )
+    for chart in snapshot.get("charts") or []:
+        if not isinstance(chart, dict):
+            continue
+        relevant_ids.update(
+            str(source_id)
+            for source_id in chart.get("source_ids") or []
+            if source_id
+        )
+        for series in chart.get("series") or []:
+            if isinstance(series, dict) and series.get("source_id"):
+                relevant_ids.add(str(series["source_id"]))
     if sector:
         if sector.get("measure_kind") == "structural_scale":
             relevant_ids.update({"education_counts_ece", "stats_nz_bfd"})
@@ -414,7 +564,9 @@ def apply_market_intelligence_to_report_content(
         provider_narrative,
         (
             f"## New Zealand economic setting — {snapshot.get('quarter')}\n"
-            f"{economy.get('narrative')} {implication}"
+            f"{economy.get('narrative')} {implication}\n\n"
+            f"Market snapshot {snapshot.get('snapshot_id')} · "
+            f"As of {snapshot.get('as_of_date')} · Next review {snapshot.get('next_review_date')}."
         ),
     ]
     if sector_commentary:
@@ -429,6 +581,7 @@ def apply_market_intelligence_to_report_content(
         "narrative": "\n\n".join(part for part in narrative_parts if part),
         "table": _macro_table(snapshot),
         "sector_scale_table": _sector_scale_table(sector),
+        "market_data_availability_table": _market_data_availability_table(snapshot, sector),
         "market_sources_table": _market_sources_table(snapshot, sector),
         "market_charts": charts,
         "market_snapshot": {

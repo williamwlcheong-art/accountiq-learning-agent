@@ -144,18 +144,20 @@ basis.
 ## Valuation method
 
 - Discounted cash flow is the primary valuation method.
-- High, mid and low WACC scenarios create the valuation range.
-- The Damodaran-derived private-company illiquidity discount is shown explicitly.
-- The WACC section should include a compact "WACC build visual" sourced from the computed WACC
-  table. It should show the mid-case risk-free rate, beta-adjusted risk premium, resulting WACC
-  and separate illiquidity discount, making the discount-rate build transparent without asking
-  the customer to choose technical capital-market inputs.
+- High, midpoint and low required-return scenarios create the valuation range. Use WACC only
+  when financing weights and a current cost of debt are supported.
+- Show the marketability discount separately from total-risk compensation and apply it after the
+  enterprise-to-equity bridge to positive equity.
+- The discount-rate section should include a compact "discount-rate build visual" sourced from
+  the computed rate table. It should show the mid-case risk-free rate, total-beta-adjusted premium,
+  resulting unlevered required return or financed WACC, and separate marketability discount,
+  making the calculation transparent without asking the customer to choose technical inputs.
 - Researched EV/EBITDA evidence is a cross-check range, not a single value selected by a customer
   scoring questionnaire.
 - The market cross-check section should include a compact "implied multiple reconciliation"
   sourced from the computed DCF, valuation summary and multiples tables. It should show
-  normalised EBITDA, the researched EV/EBITDA range, DCF-implied pre- and post-illiquidity
-  multiple ranges, and any midpoint tension versus the market range, without adding another
+  normalised EBITDA, the researched EV/EBITDA range, DCF-implied raw enterprise-value multiple
+  range, and any midpoint tension versus the market range, without adding another
   customer scoring question.
 - Enterprise value is bridged to equity value using debt, cash and surplus assets.
   The bridge should distinguish uploaded balance-sheet debt/cash from management-supplied debt or
@@ -168,13 +170,13 @@ basis.
   firm and discounted free cash flow. These numbers come from Python, not from customer estimates
   or language-model recalculation.
 - The DCF section also includes a compact "DCF forecast bridge at a glance" panel sourced from
-  the DCF table and mid-case cash-flow schedule. It shows the adjusted enterprise-value range,
-  midpoint adjusted enterprise value, revenue progression and free-cash-flow progression so the
+  the DCF table and mid-case cash-flow schedule. It shows the raw enterprise-value range before
+  the equity bridge, revenue progression and free-cash-flow progression so the
   reader can understand the forecast mechanics before reading every row of the schedules.
 - The same section should include a compact "DCF value build visual" sourced from the same
   computed DCF table and mid-case cash-flow schedule. It should show present value of explicit
-  forecast free cash flows, implied terminal value, enterprise value before illiquidity, the
-  illiquidity discount and adjusted enterprise value, so the reader can see how forecast cash
+  forecast free cash flows, implied terminal value, enterprise value, the debt/cash/surplus bridge,
+  equity before marketability, the discount amount and final indicated equity, so the reader can see how forecast cash
   flow converts to the valuation conclusion without another management input.
 - Maintenance capex defaults to extracted depreciation. Operating working capital is derived from
   receivables, inventory and other operating current assets less trade creditors and other
@@ -182,15 +184,16 @@ basis.
 - Python computes every valuation number; the language model writes narrative around those
   computed outputs.
 - The sensitivity section includes a Python-computed 3x3 matrix: management-supplied or historically
-  derived growth, plus or minus two percentage points, crossed with the high/mid/low WACC cases.
+  derived growth, plus or minus two percentage points, crossed with the high/mid/low return cases.
   This adds auditability without another customer question.
 - The sensitivity section should include a compact "sensitivity takeaway at a glance" panel
   sourced from the Python-computed matrix and specific-risk-factor table. It should show the base
-  sensitivity case, full quantified enterprise-value span, growth cases tested and number of
+  sensitivity case, full quantified indicated-equity span after the marketability discount, growth cases tested and number of
   specific risks covered, so management can understand what moved the range without extra
   valuation questions.
 - The same section should include a compact "sensitivity spread visual" sourced from the same
-  Python-computed matrix. It should show downside, base and upside adjusted enterprise value
+  Python-computed matrix. It should show downside, base and upside indicated equity after the
+  enterprise-to-equity bridge and marketability discount
   before the detailed grid, giving a quick risk-range picture without asking for extra management
   inputs.
 - The same section includes a specific-risk-factor table derived from the short management intake:
@@ -227,7 +230,7 @@ computed evidence. They do not require additional customer questions.
 
 The executive summary should include a compact "valuation conclusion at a glance" panel sourced
 from the AccountIQ-computed executive valuation table. It should show the enterprise value range,
-midpoint enterprise value, midpoint equity value and net-debt adjustment before the detailed
+midpoint enterprise value, midpoint equity value after marketability discount and net-debt adjustment before the detailed
 table, so the first substantive report page is immediately decision-useful.
 The same executive summary should include a compact "valuation range visual" sourced from the
 same computed high/mid/low rows. It should show the enterprise-value and indicative-equity-value
@@ -235,8 +238,8 @@ ranges with midpoint markers before the detailed table, so the reader can see th
 visually without requiring any extra management inputs.
 
 The indicative valuation summary section should include a compact "valuation range at a glance"
-panel sourced from the DCF-versus-multiples summary table. It should show the primary DCF range,
-midpoint equity value, market cross-check range and DCF-versus-multiple midpoint gap, so the
+panel sourced from the DCF-versus-multiples summary table. It should show the primary DCF enterprise-value range,
+midpoint indicated equity value after marketability discount, market cross-check equity range and DCF-versus-multiple midpoint gap, so the
 reader can understand the conclusion before studying every scenario row.
 
 The valuation methodology section should include a compact "methodology at a glance" panel
@@ -255,12 +258,12 @@ compact interpretation panels sourced from those same tables. The WACC panel sho
 the high/mid/low discount-rate cases drive the valuation range, the multiples panel should
 explain how the EV/EBITDA range is used as a reasonableness cross-check rather than the primary
 conclusion, the implied-multiple reconciliation should show how the DCF output translates back
-to EV/EBITDA before and after the illiquidity adjustment, and the balance-sheet panel should
-explain the midpoint enterprise-value-to-equity-value bridge. These panels must not introduce additional customer questions or language-model
+to the raw EV/EBITDA multiple, and the balance-sheet panel should explain the enterprise-value-to-equity
+bridge and the marketability discount applied after that bridge. These panels must not introduce additional customer questions or language-model
 recalculations.
 The balance-sheet summary should also include a compact "enterprise-to-equity visual" sourced
 from the same computed bridge table. It should show midpoint enterprise value, net debt, surplus
-assets and midpoint equity value before the detailed rows, making the shareholder-value bridge
+assets, equity before marketability discount, discount amount and final indicated equity before the detailed rows, making the shareholder-value bridge
 immediately visible without asking the customer for more valuation inputs.
 
 The financial performance section should include a compact "financial trend visual" sourced from

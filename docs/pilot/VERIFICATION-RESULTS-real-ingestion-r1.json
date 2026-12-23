@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone production browser checks with local statement extraction",
+  "passed": 8,
+  "failed": 0,
+  "coverage": [
+    "Conflicting income statement captions",
+    "Saved source correction recovery across four failures",
+    "Degraded scanned statement blocks both report routes",
+    "Scanned statement scale confirmation and source linked analysis",
+    "Combined working capital captions on a phone"
+  ],
+  "limitations": [
+    "All statements are fictional fixtures.",
+    "Unseen client statement accuracy and independent user acceptance remain unverified."
+  ]
+}

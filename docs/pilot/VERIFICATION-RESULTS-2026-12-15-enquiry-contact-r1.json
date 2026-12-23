@@ -1,0 +1,34 @@
+{
+  "verification_id": "2026-12-15-enquiry-contact-r1",
+  "verified_at": "2026-12-15T05:40:58+13:00",
+  "scope": "Local private-pilot enquiry draft and production contact-artifact check",
+  "local_configuration": {
+    "recipient_configured": true,
+    "recipient_value_recorded": false,
+    "configuration_source": "web/.env.local (gitignored)",
+    "public_contact_approval_enabled": false
+  },
+  "browser_checks": {
+    "runner": "Playwright with a fresh isolated development build and temporary loopback services",
+    "passed": 2,
+    "failed": 0,
+    "verified": [
+      "Homepage enquiry draft has the configured local recipient, prepared subject and scope-only body.",
+      "The private-pilot proposal links to the same draft.",
+      "The proposal explains that records and credentials must not be attached or sent.",
+      "The proposal call-to-action and instructions render at 390px and 1280px widths."
+    ],
+    "draft_link_activated": false,
+    "mail_app_opened": false,
+    "message_sent": false
+  },
+  "production_build": {
+    "result": "passed",
+    "contact_artifact_audit": "passed; local test recipient absent from the production artifacts while public-contact approval was off"
+  },
+  "limitations": [
+    "This tests a local mailto draft only; no email delivery, inbox receipt or external service was tested.",
+    "A user who activates the link will open their configured email application.",
+    "The enquiry is scope-only; financial statements, client information and credentials must not be emailed."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "verification_id": "accountiq-scenario-numeric-range-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "issue_found": {
+    "description": "Finite but extreme inputs could overflow opening or projected balance-sheet arithmetic. NaN comparisons could then bypass the balance tolerance and an invalid selected balance sheet could be returned as available, or Infinity could make the API response fail JSON serialization.",
+    "reproduction": "Projected operating current assets and liabilities each exceeded the floating-point range while their net working-capital change remained finite. The prior function returned available=true, status=within_review_tolerance, and non-finite values.",
+    "scope": "The income and cash-flow scenario remains independently usable when only balance-sheet arithmetic is outside the supported numeric range."
+  },
+  "fix": {
+    "opening_balance_status": "opening_balance_sheet_outside_numeric_range",
+    "projected_balance_status": "projected_balance_sheet_outside_numeric_range",
+    "balance_sheet_projection": "Withheld, with no partial rows or non-finite values.",
+    "cash_flow_and_income_projections": "Preserved when their own calculations remain finite.",
+    "report_appendix": "Shows the unavailable status and a plain-language explanation."
+  },
+  "tests": {
+    "focused_scenario_and_report_suite": {
+      "command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_report_generation_validation.py tests/test_report_prompts.py tests/test_report_rendering.py tests/test_report_quality.py -q",
+      "passed": 376,
+      "failed": 0
+    },
+    "overflow_api_regression": {
+      "command": "venv/bin/python -m pytest tests/test_wizard_endpoints.py -q -k projected_balance_sheet_overflows",
+      "passed": 1,
+      "failed": 0
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1289,
+      "skipped": 1,
+      "failed": 0,
+      "warning": "Existing Starlette/httpx TestClient deprecation warning.",
+      "duration_seconds": 89.49
+    },
+    "randomized_rollforward_audit": {
+      "cases": 1500,
+      "selected_balance_sheets_available": 174,
+      "withheld_status_counts": {
+        "projected_negative_closing_cash": 1318,
+        "projected_fixed_assets_below_zero": 8
+      },
+      "checks": "Finite JSON serialization; cash, principal, debt, cash-flow, CFADS, and selected balance-sheet roll-forward identities.",
+      "status": "passed"
+    }
+  },
+  "current_report_path_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output <private-disposable-directory> --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-14",
+    "synthetic_only": true,
+    "financial_rows_matched": 84,
+    "source_conflicts_resolved": 6,
+    "valuation_pages": 41,
+    "credit_pages": 26,
+    "market_snapshot": "nz-market-intelligence-2026-q4-2026-12-14",
+    "valuation_content_html_pdf_audits": "passed",
+    "credit_html_pdf_audits": "passed",
+    "scenario_appendices_recomputed": true,
+    "opening_balance_residual_and_tolerance_rendered": true,
+    "unpaid_release_and_download_blocked": true,
+    "external_message_sent": false
+  },
+  "current_production_browser_smoke": {
+    "build": ".next-e2e-full-market-20261214-r1",
+    "cases": [
+      "Editable cash-flow and selected balance-sheet scenario",
+      "Same-file PBT-to-EBITDA bridge",
+      "Duplicate and alias-conflicting balance-sheet values are withheld"
+    ],
+    "passed": 3,
+    "failed": 0
+  },
+  "external_actions": {
+    "client_records_used": false,
+    "live_ai_used": false,
+    "payment_processed": false,
+    "email_sent": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limitations": "The scenario and report checks use fictional statements and synthetic inputs. They do not establish unseen-SME extraction accuracy, independent owner/adviser acceptance, lender acceptance, or hosted production readiness."
+}

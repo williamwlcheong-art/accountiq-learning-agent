@@ -1,0 +1,14 @@
+{
+  "scope": "Explicit review of saved business-profile adjustment notes in valuation intake",
+  "preview": "http://127.0.0.1:3575/",
+  "checks": {
+    "focused_production_browser": "1 passed, including confirmation, removal and valuation submission",
+    "full_production_browser": "214 passed, 18 configuration-gated skips",
+    "production_build_and_contact_audit": "passed",
+    "fictional_statement_to_report_replay": "passed for valuation and bank credit, including HTML/PDF audits",
+    "expected_source_period_rows": 84,
+    "separately_sourced_fx": "Reconciliation withheld as expected",
+    "full_backend": "1917 passed, 3 skipped on preceding checkpoint; no backend changes in this checkpoint"
+  },
+  "limitations": "The browser test supplies synthetic profile notes. Confirmation is a user review step and does not independently verify evidence. The replay uses fictional statements and evidence-mode reports. Independent acceptance and release approvals remain open. No email, payment or deployment was performed."
+}

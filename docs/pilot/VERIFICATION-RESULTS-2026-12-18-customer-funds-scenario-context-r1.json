@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-18",
+  "change": "Carry identified customer-funds review context through financial scenarios, report appendices and Excel exports.",
+  "verification": {
+    "focused_backend_passed": 116,
+    "full_backend_passed": 1660,
+    "full_backend_skipped": 2,
+    "full_backend_warnings": 1,
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_production_build": "passed",
+    "contact_audit": "passed",
+    "focused_development_browser": "passed",
+    "focused_production_browser": "passed"
+  },
+  "limitations": [
+    "The scenario does not forecast customer-funds movements. The flag is supplied by the statement review workflow and is not independent verification.",
+    "Independent owner/adviser acceptance and hosted release approvals remain open."
+  ]
+}

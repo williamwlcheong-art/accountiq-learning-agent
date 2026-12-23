@@ -1,0 +1,81 @@
+{
+  "verification_id": "2026-12-15-current-source-to-report-r2",
+  "verified_at": "2026-12-15T08:11:42+13:00",
+  "scope": "Fresh fictional source-to-report replay with row-by-row forecast debt schedule checks and current development/production browser suites",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261215-goal-continuation-r3 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-15",
+  "test_environment": {
+    "financial_data": "Fictional FY2024-FY2026 accounts and a fictional image-only cash-flow FX schedule.",
+    "execution": "Real upload, extraction, source review, reconciliation, server-side modeling, valuation and bank-credit report routes; private disposable local storage.",
+    "output_directory_permissions": "0700",
+    "external_messages_sent": false,
+    "payment_processed": false,
+    "real_customer_records_used": false
+  },
+  "results": {
+    "status": "passed",
+    "selected_market_snapshot": "nz-market-intelligence-2026-q4-2026-12-15",
+    "source_period_rows_tied": 84,
+    "source_conflicts_resolved": 6,
+    "scanned_cash_flow_fx_effects_NZD": {
+      "FY2024": 1250,
+      "FY2025": 1000,
+      "FY2026": 4000
+    },
+    "historical_checks": "Balance-sheet identities, cash-flow movement checks and selected reporting periods reconciled across FY2024-FY2026.",
+    "scenario_model": {
+      "base_and_downside_recomputed_by_server": true,
+      "three_forecast_periods_checked": true,
+      "intentional_opening_balance_difference_NZD": 3000,
+      "balance_status": "within_review_tolerance",
+      "difference_and_tolerance_visible_in_both_reports": true,
+      "debt_schedule_rows_compared_to_server_projection": "Every forecast-year debt schedule row checked in both valuation and credit appendices."
+    },
+    "valuation_report": {
+      "pages": 41,
+      "content_html_pdf_audits": "passed"
+    },
+    "bank_credit_report": {
+      "pages": 28,
+      "content_html_pdf_audits": "passed"
+    },
+    "release_controls": {
+      "regular_download_blocked_before_release": true,
+      "unpaid_release_blocked": true,
+      "synthetic_watermark_present": true
+    },
+    "verification_harness": "The first replay attempt exposed stale verifier expectations for current/non-current borrowing captions and credit-coverage EBITDA formatting. Only scripts/verify_pilot.py assertions were updated; fresh replay then passed and the application output values tied to the source and server scenario. This was verifier drift, not a statement-calculation defect.",
+    "frontend": {
+      "production_build": "passed",
+      "production_contact_artifact_audit": "passed; no unapproved contact address was embedded",
+      "typecheck": "passed",
+      "lint": "passed",
+      "git_diff_check": "passed",
+      "development_browser_suite": {
+        "discovered": 112,
+        "passed": 105,
+        "skipped": 7,
+        "failed": 0
+      },
+      "standalone_production_browser_suite": {
+        "discovered": 112,
+        "passed": 105,
+        "skipped": 7,
+        "failed": 0
+      }
+    }
+  },
+  "backend_tests": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "result": "passed",
+    "passed": 1311,
+    "skipped": 1,
+    "duration_seconds": 146.56,
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "limitations": [
+    "Synthetic accounts do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "The seven skipped browser tests are configuration-gated and were not represented as passing in these full-suite runs.",
+    "Reviewer authority, approved service terms and fees, privacy and retention, secure intake and delivery, and hosted operations and recovery remain open.",
+    "Public registration, customer uploads, checkout and production deployment remain closed or unverified."
+  ]
+}

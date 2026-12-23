@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-28",
+  "revision": "synthetic-backup-restore-r1",
+  "status": "passed_with_open_pilot_gates",
+  "verification": "The complete fictional upload-to-report pilot store was encrypted, restored into a separate machine path, and checked for database integrity, row counts, document path relocation, and PDF/export integrity.",
+  "backup": {
+    "encrypted_authenticated_archive": true,
+    "hash_entries": 6,
+    "archive_file_mode": "0600",
+    "temporary_restore_data_removed": true
+  },
+  "restore": {
+    "sqlite_integrity_check": "ok",
+    "sqlite_tables_compared": 19,
+    "sqlite_table_row_counts_matched": true,
+    "source_document_paths_rebased": 2,
+    "pdf_and_export_files_hash_matched": 5
+  },
+  "boundary": "The source store contained only generated fictional account data and reports. This local restore check does not validate external backup storage, passphrase custody, owner approval, or a live disaster-recovery operation. No customer data, email, payment, or deployment was used."
+}

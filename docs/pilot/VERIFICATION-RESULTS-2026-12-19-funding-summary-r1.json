@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-19",
+  "scope": "Three-year monthly cash funding summary and local enquiry link",
+  "focused_monthly_cash_tests": {"passed": 22},
+  "full_backend_tests": {"passed": 1790, "skipped": 3, "warnings": 1},
+  "verification": [
+    "Base and downside report summaries checked in HTML and PDF for net and component financing timing.",
+    "Excel recalculation checked against modelled monthly cash and peak funding needs.",
+    "Local loopback homepage and pilot page returned the supplied test enquiry link. No email was sent."
+  ],
+  "limitations": [
+    "Funding estimates use month-end cash and exclude financing costs and within-month shortfalls.",
+    "Local test only. Independent owner/adviser acceptance, secure intake and hosted release remain unverified."
+  ]
+}

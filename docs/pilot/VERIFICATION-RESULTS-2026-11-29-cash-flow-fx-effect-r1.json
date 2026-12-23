@@ -1,0 +1,72 @@
+{
+  "verification_id": "accountiq-cash-flow-fx-effect-2026-11-29-r1",
+  "date": "2026-11-29",
+  "change": {
+    "canonical_key": "effect_of_exchange_rate_changes",
+    "description": "Extract and retain the separately reported effect of exchange-rate changes on cash and cash equivalents. Include it only when it is present, period-aligned, and currency-aligned in the historical cash-movement check; show it as a separate optional credit-paper table column.",
+    "paths": [
+      "structured extraction prompt and row definitions",
+      "rule-based extraction synonyms",
+      "source-line review category",
+      "fallback narrative row classification",
+      "period and currency-aware cash-flow reconciliation",
+      "credit-paper historical cash-flow table",
+      "PDF table rendering"
+    ]
+  },
+  "accounting_source": {
+    "authority": "External Reporting Board (XRB), New Zealand",
+    "standard": "NZ IAS 7, paragraph 28",
+    "url": "https://standards.xrb.govt.nz/standards-navigator/nz-ias-7/",
+    "application": "The exchange-rate effect on foreign-currency cash and cash equivalents is presented separately from operating, investing and financing activities and is included in reconciling beginning and ending cash. General unrealised foreign-exchange gains or losses are not classified as this cash-flow line."
+  },
+  "verification": {
+    "focused_tests": {
+      "command": "venv/bin/python -m pytest tests/test_extraction.py tests/test_rule_extractor.py tests/test_financial_reconciliation.py tests/test_extraction_review.py tests/test_report_prompts.py -q",
+      "result": "198 passed"
+    },
+    "period_currency_guard_tests": {
+      "command": "venv/bin/python -m pytest tests/test_financial_reconciliation.py tests/test_report_prompts.py -q",
+      "result": "107 passed"
+    },
+    "pdf_rendering_test": {
+      "command": "venv/bin/python -m pytest tests/test_report_rendering.py::test_bank_credit_pdf_renders_historical_cash_flow_analysis -q",
+      "result": "1 passed",
+      "visual_review": "Rendered page 9 of the 22-page evidence-mode credit paper. The historical cash movements and cash-conversion/reconciliation checks appear as separate, readable tables with no fragmented headers or status text."
+    },
+    "source_review_to_credit_report_replay": {
+      "command": "venv/bin/python -m pytest tests/test_extraction_review.py::test_fx_cash_effect_survives_source_review_and_credit_report_generation -q",
+      "result": "1 passed",
+      "coverage": "Synthetic statement source pages -> source-line mapping review -> owner financial review and period/currency-aware reconciliation -> evidence-mode bank credit report generation -> HTML and PDF schedules. The stored schedule retains the complete source headers and values; only the display layout is split."
+    },
+    "financial_review_api_suite": {
+      "command": "venv/bin/python -m pytest tests/test_wizard_endpoints.py -q",
+      "result": "111 passed",
+      "coverage": "The owner financial-review endpoint returns the exchange-rate effect and reconciles it into net cash movement while preserving the period guard against an annual balance-sheet comparison."
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1119 passed, 1 skipped, 1 warning",
+      "warning": "Existing Starlette/httpx TestClient deprecation warning."
+    },
+    "frontend": {
+      "lint": "passed",
+      "typecheck": "passed",
+      "production_build": "passed",
+      "pilot_contact_build_audit": "passed; no unapproved contact address embedded"
+    },
+    "diff_check": "passed"
+  },
+  "coverage_limits": [
+    "All figures in the added regressions are synthetic.",
+    "The source-review-to-report replay seeds synthetic statement source pages and does not exercise OCR against original uploaded statement PDFs or unseen statement layouts.",
+    "Automated checks do not establish accuracy on unseen financial-statement layouts or replace owner/adviser acceptance and professional review."
+  ],
+  "external_side_effects": {
+    "email_sent": false,
+    "payment_taken": false,
+    "customer_data_used": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

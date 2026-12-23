@@ -1,0 +1,65 @@
+{
+  "verification_id": "accountiq-current-build-browser-and-local-contact-2026-12-08-r1",
+  "run_date": "2026-12-08",
+  "status": "passed",
+  "production_browser": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_PILOT_MODE=false ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-prod-20261208 PLAYWRIGHT_FRONTEND_PORT=3306 ACCOUNTIQ_E2E_BACKEND_PORT=8881 npm run test:e2e:prod",
+    "total": 105,
+    "passed": 100,
+    "failed": 0,
+    "skipped": 5,
+    "public_contact": "blank; approval off",
+    "covers": [
+      "accessibility",
+      "owner/adviser workflows",
+      "statement review",
+      "cash-flow and balance-sheet modeling",
+      "valuation and credit routes",
+      "admin review",
+      "marketing",
+      "responsive layouts"
+    ],
+    "gated_skips": [
+      "fake-SMTP password recovery",
+      "configured-contact layout",
+      "private-pilot sign-in",
+      "closed checkout",
+      "conflicting-caption real-ingestion fixture"
+    ]
+  },
+  "local_enquiry_contact": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<user-supplied local test address> ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-local-contact-20261208 PLAYWRIGHT_FRONTEND_PORT=3307 ACCOUNTIQ_E2E_BACKEND_PORT=8882 npm run test:e2e -- e2e/marketing.spec.ts -g '<configured enquiry link or responsive instructions>' --project=chromium",
+    "environment": "loopback-only development E2E; public production-contact approval remained off",
+    "passed": 2,
+    "failed": 0,
+    "checks": [
+      "home and pilot proposal mailto draft used the configured local test address",
+      "subject and scope prompts were present",
+      "warnings against emailing statements, client information or credentials were visible",
+      "layout instructions remained below the enquiry link at 320, 390 and 1280 pixel widths"
+    ],
+    "email_app_opened": false,
+    "email_sent": false,
+    "local_test_configuration": "Ignored web/.env.local; public production-contact approval remained false.",
+    "settings_load_regression": {
+      "passed": 1,
+      "failed": 0,
+      "shell_contact_variable_unset": true,
+      "result": "The local Next.js development server read the ignored local setting and rendered the enquiry draft."
+    }
+  },
+  "cleanup": {
+    "isolated_next_output_removed": true,
+    "temporary_typescript_include_entries_removed": true,
+    "frontend_typecheck_after_cleanup": "passed",
+    "git_diff_check_after_cleanup": "passed"
+  },
+  "limitations": "Browser tests use synthetic data and verify link construction, display and application flows. They do not test mail delivery, unseen-statement accuracy, independent owner/adviser acceptance or hosted production operations.",
+  "external_actions": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

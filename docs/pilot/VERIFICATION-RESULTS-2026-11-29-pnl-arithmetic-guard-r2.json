@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "2026-11-29-pnl-arithmetic-guard-r2",
+  "verified_at": "2026-11-29",
+  "area": "Degraded-scan upload guard, financial model replay and private-pilot enquiry configuration",
+  "finding": {
+    "fixture": "tests/fixtures/synthetic-nz-financial-statements-degraded-scan.pdf",
+    "fixture_scope": "Synthetic three-page scan with localized blur over the FY2026 revenue cell",
+    "ocr_result": {
+      "period": "Year ended 31 March 2026",
+      "revenue": 440,
+      "cost_of_sales": -720000,
+      "reported_gross_profit": 720000,
+      "currency": "NZD",
+      "unit": "whole"
+    },
+    "expected_revenue_from_source": 1440000,
+    "prior_risk": "Mismatched extracted figures could reach valuation or credit report preparation without source review."
+  },
+  "change": {
+    "check": "Revenue less absolute cost of sales equals reported gross profit",
+    "scope": "Only when reconciled rows share the same reporting period and currency",
+    "rounding_tolerance": "0.5% of revenue, with a minimum tolerance of one currency unit",
+    "behavior": "Material mismatches require source review and block valuation and credit report submissions before queueing; no amount is corrected or inferred.",
+    "partial_inputs": "A warning explains when a partial line set prevents the arithmetic check."
+  },
+  "verification": {
+    "actual_owner_upload_review_and_submission_flow": "passed",
+    "actual_flow_result": "The uploaded scan completed local OCR and extraction, the user review API returned the mismatched values and source period, both report types were marked not ready, submissions returned 422 with source-review guidance, and no report records were created.",
+    "focused_integration_test": "1 passed",
+    "clean_synthetic_upload_to_scenario_and_report_replay": "passed; 81/81 expected statement rows matched, six overlaps resolved, balance-sheet and cash-flow reconciliations passed, base and downside scenarios reconciled, and valuation/credit artifacts passed their audits.",
+    "full_backend": "1109 passed, 1 skipped",
+    "full_backend_warning": "Existing Starlette/httpx TestClient deprecation warning",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "production_build": "passed",
+    "production_contact_artifact_audit": "passed; the local test address was not embedded in production artifacts",
+    "configured_local_pilot_enquiry": "The homepage and pilot offer use a mailto draft addressed to the supplied local test destination; the email app was not opened and no message was sent."
+  },
+  "pilot_contact": {
+    "local_test_setting_is_ignored": true,
+    "email_opened_or_sent": false,
+    "production_contact_approval": false,
+    "production_contact_embedded": false
+  },
+  "limits": [
+    "This arithmetic check does not prove every extracted statement amount is correct; internally consistent but wrong figures may pass.",
+    "Missing or incomparable lines prevent the arithmetic check and still need source review.",
+    "Synthetic OCR tests do not establish accuracy on unseen layouts or replace independent owner/adviser acceptance.",
+    "The historical and scenario model replay uses fictional accounts and does not replace professional review of assumptions.",
+    "Private-pilot hosting, privacy/legal, professional, backup-custody and independent usability gates remain open; commercial launch is not approved.",
+    "No commit, push, deployment, payment or outbound email occurred."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Monthly liquidity in modelled credit coverage",
+  "changes": [
+    "Show lowest month-end cash, shortfall and first shortfall month for base and downside.",
+    "Show lowest reserve headroom and first month below reserve when a reserve is supplied.",
+    "Mark monthly measures unavailable when timing has not been supplied."
+  ],
+  "verification": {
+    "focused_backend": "84 passed",
+    "full_backend": "1875 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "synthetic_upload_to_report_replay": "passed",
+    "credit_pdf_pages": 33,
+    "credit_html_and_pdf_monthly_labels": "verified",
+    "base_and_downside_monthly_cash_values": "verified against server scenario",
+    "monthly_reserve_headroom_visible_in_pdf": true
+  },
+  "limitations": "Fictional statements and timing assumptions. Independent owner and adviser acceptance and hosted market readiness remain unverified."
+}

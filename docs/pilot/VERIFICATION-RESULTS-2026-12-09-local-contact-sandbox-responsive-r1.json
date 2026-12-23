@@ -1,0 +1,40 @@
+{
+  "verification_id": "local-contact-sandbox-responsive-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Focused user-facing checks for the loopback-only supervised usability sandbox and local pilot enquiry draft.",
+  "contact_configuration": {
+    "source": "Ignored web/.env.local matched the owner-supplied test address.",
+    "scope": "Local development view at 127.0.0.1:3332 only; public-contact approval remained off.",
+    "behavior": "Browser verified a pre-addressed mailto draft without clicking it or opening an email application.",
+    "message_sent": false,
+    "email_address_recorded": false
+  },
+  "browser_checks": {
+    "configured_contact": {
+      "status": "passed",
+      "result": "3 Playwright checks passed: sandbox disclosure and CTA, enquiry draft fields/address, and instruction placement at 390 px and 1280 px.",
+      "responsive_widths_px": [320, 390],
+      "horizontal_overflow": false
+    },
+    "contact_disabled": {
+      "status": "passed",
+      "result": "1 Playwright check passed against the existing sandbox at 127.0.0.1:3330; public-style copy remained contact-free and the test-account CTA was visible.",
+      "responsive_widths_px": [320, 390],
+      "horizontal_overflow": false
+    }
+  },
+  "static_checks": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "git_diff_check": "passed",
+    "ignored_local_contact_file": "web/.env.local is ignored by web/.gitignore"
+  },
+  "boundaries": [
+    "No message was sent and no email application was opened.",
+    "The local test address was not copied into this evidence file or tracked public configuration.",
+    "Public-contact approval remained off and production artifact audit evidence is unchanged.",
+    "Full development, production, isolated production-gate, and backend suites were rerun after this focused marketing-copy change; see VERIFICATION-RESULTS-2026-12-09-current-full-suite-r1.json.",
+    "All business data remains synthetic. No customer intake, payment, commit, push or deployment occurred."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "verification_id": "accountiq-derived-ebitda-source-links-2026-12-09-r1",
+  "run_date": "2026-12-09",
+  "status": "passed",
+  "scope": "Owner-facing source links for a derived historical EBITDA ratio",
+  "issue_found": "The backend could derive EBITDA from supporting cash-flow D&A and subtract interest income, but the financial-analysis screen did not link the supporting D&A row and omitted interest income from the net-profit bridge source list.",
+  "change": "FinancialSnapshot source links now prefer P&L D&A and fall back to the explicit depreciation_addback row from a supporting cash-flow reconciliation. The net-profit bridge source list includes reported interest income when present.",
+  "browser_test": {
+    "command": "PLAYWRIGHT_FRONTEND_PORT=3313 ACCOUNTIQ_E2E_BACKEND_PORT=8888 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-derived-ebitda-sources-20261209 ACCOUNTIQ_E2E_MODE=true PLAYWRIGHT_REUSE_EXISTING_SERVERS=false npm run test:e2e -- e2e/wizard.spec.ts -g 'derived EBITDA source links include supporting cash-flow depreciation and interest income' --project=chromium",
+    "passed": 1,
+    "failed": 0,
+    "duration_seconds": 17.0,
+    "verified_source_inputs": [
+      "Net cash from operating activities",
+      "Profit before tax",
+      "Interest expense",
+      "Depreciation and amortisation from the supporting cash-flow reconciliation, linked to PDF page 3",
+      "Interest income"
+    ],
+    "result": "passed"
+  },
+  "other_checks": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "git_diff_check": "passed"
+  },
+  "scope_note": "This is a source-traceability correction; the financial calculation did not change. The regression uses mocked financial-review rows and a fictional sample account. It does not establish accuracy on unseen statements or independent owner/adviser acceptance."
+}

@@ -1,0 +1,46 @@
+{
+  "verification_id": "secure-intake-copy-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "issue": "Public marketing and pilot copy implied that the operator could arrange or coordinate secure client-record intake, while approved secure intake, access, privacy, retention and backup arrangements remain unresolved.",
+  "changes": [
+    "The homepage now states that no secure record-intake channel is approved and the pilot cannot accept financial statements yet.",
+    "The initial email is described as a scope enquiry only; the copy explicitly says not to email or attach statements, client information or credentials.",
+    "The homepage process starts with a scope discussion and describes later record review conditionally on an approved channel and engagement.",
+    "The pilot proposal and sample guide state that no financial-record intake is currently available and list the information-handling approvals required before requesting records.",
+    "Browser regressions assert the closed record-intake state and remove the prior claim that the operator arranges a secure file channel."
+  ],
+  "verification": {
+    "marketing_and_pilot_browser_suite": {
+      "command": "npm run test:e2e -- e2e/marketing.spec.ts e2e/pilot.spec.ts",
+      "result": "11 passed, 2 configuration-gated skips, no failures",
+      "status": "passed",
+      "coverage": [
+        "Homepage description, report choices, pricing and sample guide navigation.",
+        "Scope-only enquiry wording and no-record-intake messaging.",
+        "Mobile enquiry layout, fictional report limitations and pilot-proposal safeguards.",
+        "No registration, checkout or customer upload on the pilot offer."
+      ]
+    },
+    "frontend_typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed",
+      "status": "passed"
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "result": "passed",
+      "status": "passed"
+    },
+    "isolated_production_build_and_contact_audit": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-accountiq-secure-intake-20261209-r1 npm run build",
+      "result": "Optimized production build passed; pilot-contact artifact audit confirmed no unapproved address was embedded.",
+      "status": "passed"
+    }
+  },
+  "boundaries": [
+    "This was a local browser test with synthetic data; no financial records were accepted.",
+    "The contact link was checked as a draft only; no email was sent.",
+    "This correction does not approve a secure intake service or authorize a market launch."
+  ]
+}

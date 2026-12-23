@@ -1,0 +1,23 @@
+{
+  "scope": "Wizard draft save acknowledgement recovery",
+  "change": "Retain the exact identified write after a connection or server error and replay it before newer edits. The backend acknowledges an identical committed write without changing its revision.",
+  "verification": {
+    "focused_backend": "15 passed",
+    "full_backend": "1869 passed, 3 skipped, 1 existing deprecation warning",
+    "development_browser": "3 passed",
+    "production_browser": "3 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "optimized_build_and_contact_audit": "passed"
+  },
+  "coverage": [
+    "Simulated response loss after a successful commit followed by a newer edit",
+    "Changed payload or a later writer still causes a conflict",
+    "Unsaved-work warning and retry",
+    "Stale browser tab protection"
+  ],
+  "limitations": [
+    "The browser test simulates a lost response locally.",
+    "Recovery requires the original browser page to retain the pending write in memory."
+  ]
+}

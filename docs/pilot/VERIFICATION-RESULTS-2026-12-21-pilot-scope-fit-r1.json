@@ -1,0 +1,16 @@
+{
+  "scope": "Private pilot scope planning",
+  "changes": [
+    "Collect a general business-scope category without requesting records.",
+    "Flag group, specialist and incomplete-record cases for a separate suitability and fee discussion.",
+    "Include the selected scope in the unsent enquiry draft."
+  ],
+  "verification": {
+    "typescript_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "development_browser": "2 passed",
+    "production_browser": "2 passed",
+    "accessibility": "axe checks at desktop and phone widths passed"
+  },
+  "limitations": "The planner does not approve an engagement or establish actual suitability. No enquiry was sent."
+}

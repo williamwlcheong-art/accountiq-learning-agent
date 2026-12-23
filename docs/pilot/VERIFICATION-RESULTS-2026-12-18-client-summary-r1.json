@@ -1,0 +1,26 @@
+{
+  "verification_id": "2026-12-18-client-summary-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "scope": "Private valuation pilot client-summary review, release binding and local enquiry draft",
+  "changes": [
+    "Operators can save structured client findings and preview a one-page PDF separately from internal review notes.",
+    "Release requires the saved summary and current report fingerprints. Editing either requires renewed review.",
+    "Released report and summary PDFs are available for manual secure delivery. Older pilot releases without a bound summary require renewed review."
+  ],
+  "verification": {
+    "focused_pilot_and_pdf_backend": "37 passed before recovery fixture update; final pilot and recovery recheck 25 passed",
+    "full_backend": "1662 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "market_and_sector": "27 passed",
+    "frontend_typecheck_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed; no unapproved contact embedded",
+    "full_production_browser": "149 passed, 11 configuration-gated skips",
+    "separate_production_pilot_review": "2 passed including the queue seed gate",
+    "local_owner_enquiry_draft": "1 passed; owner-supplied address remained in ignored local settings, no email sent"
+  },
+  "limitations": [
+    "Automated checks do not establish independent owner or adviser acceptance or unseen SME statement accuracy.",
+    "Public registration, customer intake, live payment and hosted deployment remain closed or unverified.",
+    "Manual delivery and approved secure handling remain subject to pilot arrangements."
+  ]
+}

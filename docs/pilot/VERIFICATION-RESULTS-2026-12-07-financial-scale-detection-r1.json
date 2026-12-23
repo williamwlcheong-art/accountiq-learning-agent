@@ -1,0 +1,45 @@
+{
+  "verification_id": "accountiq-financial-scale-detection-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "issue": {
+    "area": "Rule-based financial statement extraction",
+    "finding": "Only the first recognized financial-statement heading on each PDF page contributed local currency and scale evidence. A later conflicting statement header on the same page could be missed.",
+    "before_fix_observation": "The synthetic same-page example retained NZD and thousands from the first statement instead of flagging the later USD and millions declarations."
+  },
+  "change": "Currency and scale detection now scans the local context around every recognized financial-statement header across the full page.",
+  "regressions": [
+    {
+      "test": "test_rule_extractor_detects_conflicting_scale_and_currency_in_same_page_statement_headers",
+      "result": "passed",
+      "assertions": [
+        "currency is withheld and conflict is marked",
+        "unit scale is withheld and conflict is marked"
+      ]
+    },
+    {
+      "test": "test_owner_review_blocks_same_page_conflicting_currency_and_scale",
+      "result": "passed",
+      "assertions": [
+        "owner review shows source conflicts",
+        "currency and scale confirmation are unavailable",
+        "both attempted confirmations return HTTP 409"
+      ]
+    }
+  ],
+  "focused_financial_suite": {
+    "command": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_financial_reconciliation.py tests/test_financial_metrics.py tests/test_financial_scenario.py tests/test_report_readiness.py tests/test_valuation.py -q",
+    "passed": 294,
+    "failed": 0
+  },
+  "full_backend_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1186,
+    "skipped": 1,
+    "failed": 0,
+    "warnings": [
+      "Existing Starlette/httpx TestClient deprecation warning."
+    ]
+  },
+  "limitations": "Synthetic regression coverage does not establish accuracy across every statement layout or unseen business statements."
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Regional total-beta source and financial model review",
+  "checked_on": "2026-12-07",
+  "scope": "Read-only recheck of the official Damodaran Australia, New Zealand and Canada total-beta workbook; focused current-worktree tests for beta selection/reporting, valuation discount rates/terminal cash flow, financial metrics and the three-year cash-flow/selected balance-sheet scenario.",
+  "source": {
+    "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/totalbetaRest.xls",
+    "downloaded_file": "totalbetaRest.xls",
+    "downloaded_file_sha256": "91670aedf4fd7a396672186853bb4418044c0f1ff767ca2cec2e34d47067fef7",
+    "snapshot_file": "backend/reference_data/damodaran-2026-rest.json",
+    "snapshot_imported_source_sha256": "8de3265a64941b40cd6bdc498764a844e4736ac07f0e6fa971fb19613ef6b766",
+    "workbook_date_cell": "Industry Averages!B1",
+    "workbook_date": "2026-01-05",
+    "geography_cell": "Industry Averages!F3",
+    "geography": "Australia, NZ and Canada",
+    "snapshot_industry_rows": 96,
+    "downloaded_workbook_rows": 96,
+    "row_count_differences": 0,
+    "value_differences": 0,
+    "maximum_absolute_floating_point_representation_difference": 4.263256414560601e-14,
+    "conversion_note": "The downloaded XLS was converted to XLSX with LibreOffice for read-only cell extraction. Counts matched exactly; all numeric beta values matched within 1e-14 relative/absolute comparison tolerance. The original imported XLS bytes are not retained in this checkout, so its pinned file hash cannot be independently reproduced.",
+    "snapshot_changed": false
+  },
+  "constituent_source": {
+    "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xls",
+    "downloaded_file": "indname.xls",
+    "downloaded_file_sha256": "a1f4d70aa2cff728d846ca0b2fbdf7ea94030d2df6e140418920d3addb22c363",
+    "snapshot_imported_source_sha256": "d6fa94e5745f6afeaad25ab7281d5b3b5a797b31d628c7846b4be34e35ce1c81",
+    "embedded_as_of_date": false,
+    "snapshot_regional_members": 4278,
+    "downloaded_regional_members": 4278,
+    "missing_members": 0,
+    "extra_members": 0,
+    "field_differences": 0,
+    "fields_checked": ["name", "ticker", "industry", "primary_sector", "sic", "country", "geography", "sub_group"],
+    "matching_basis": "Source row and all eight fields; Excel numeric SIC values were normalized to their integer text representation.",
+    "blank_regional_tickers": 4,
+    "conversion_note": "The downloaded XLS was converted to XLSX with LibreOffice for read-only cell extraction. The workbook has no embedded as-of date. The original imported XLS bytes are not retained in this checkout, so its pinned file hash cannot be independently reproduced."
+  },
+  "focused_tests": [
+    {
+      "command": "venv/bin/python -m pytest tests/test_private_company_beta.py tests/test_private_beta_reporting.py -q",
+      "result": "50 passed"
+    },
+    {
+      "command": "venv/bin/python -m pytest tests/test_valuation.py -k 'private_total_beta or private_discount or private_beta_below_one or terminal_working_capital' -q",
+      "result": "10 passed, 97 deselected"
+    },
+    {
+      "command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_financial_metrics.py -q",
+      "result": "68 passed"
+    }
+  ],
+  "model_review": {
+    "cash_available_for_debt_service": "EBITDA less estimated cash tax, increase in operating working capital and capital expenditure; calculated before interest and principal.",
+    "modelled_debt_service": "Interest plus scheduled principal repayment.",
+    "balance_sheet_roll_forward": "Rolls cash, operating current assets/liabilities, net fixed assets, interest-bearing debt and retained earnings; non-zero in-tolerance residuals remain visible with their tolerance.",
+    "calculation_defect_found": false
+  },
+  "limitations": [
+    "The source comparison checks the current official workbook against the pinned JSON values; it cannot reproduce the hash of the original workbook that was imported.",
+    "Focused deterministic tests and synthetic scenarios do not establish accuracy on unseen business statements, independent professional acceptance, lender acceptance or hosted readiness."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "aft-public-annual-report-reader-credit-replay-r1",
+  "date": "2026-12-09",
+  "purpose": "Source-backed parser and credit-paper regression on an actual published annual report",
+  "source": {
+    "entity": "AFT Pharmaceuticals Limited",
+    "title": "AFT Pharmaceuticals Annual Report 2025",
+    "publication_date": "2025-05-22",
+    "board_approval_date": "2025-05-22",
+    "official_announcement_url": "https://www.nzx.com/announcements/452011",
+    "official_pdf_url": "https://api.nzx.com/public/announcement/452011/attachment/443928/452011-443928.pdf",
+    "sha256": "b51558064bf22afe2c6847341b1080fd7036179cdbebe70574b1a6b8e3bcd7c4",
+    "statement_periods": {
+      "income_and_cash_flow": "Years ended 31 March 2025 and 31 March 2024",
+      "balance_sheet": "As at 31 March 2025 and 31 March 2024"
+    },
+    "printed_pages": {
+      "income_statement": 67,
+      "comprehensive_income": 68,
+      "balance_sheet": 70,
+      "cash_flow_statement": 71,
+      "cash_flow_reconciliation": 72
+    },
+    "currency": "NZD",
+    "unit": "thousands",
+    "source_scale_note": "Financial statements are presented in New Zealand dollars rounded to the nearest thousand unless otherwise stated."
+  },
+  "execution": {
+    "script": "scripts/verify_accounts_to_reports.py",
+    "mode": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "pilot_mode": false,
+    "source_extraction": "rule_based",
+    "openai_provider_used": false,
+    "smtp_configured": false,
+    "test_output_directory": "/private/tmp/accountiq-aft-2025-credit-report-r7"
+  },
+  "results": {
+    "expected_financial_rows": 47,
+    "expected_rows_matched_within_nzd_1": 47,
+    "currency_review": "ready; NZD identified from source",
+    "unit_review": "ready; thousands identified from source",
+    "financial_review_status": "ready",
+    "unresolved_value_conflicts": 0,
+    "unresolved_source_line_conflicts": 0,
+    "credit_readiness": "ready with combined-caption warning",
+    "credit_report_status": "done in isolated evidence-mode verifier",
+    "credit_information_review": {
+      "status": "needs_information",
+      "answered_items": 0,
+      "total_items": 14,
+      "blocking_gaps": 0
+    },
+    "credit_report_pages": 23,
+    "credit_html_audit": {
+      "passed": true,
+      "issues": []
+    },
+    "credit_pdf_text_check": {
+      "passed": true,
+      "right_of_use_asset_label_visible": true,
+      "fy2025_right_of_use_asset_value_nzd": 2771000,
+      "right_of_use_asset_caveat_visible": true,
+      "fy2025_existing_classified_borrowings_nzd": 29997000
+    }
+  },
+  "corrected_reader_cases": [
+    "The 2024-2025 section heading is not treated as a pair of financial columns; the explicit 2025 and 2024 columns remain correctly aligned.",
+    "Total comprehensive income remains distinct from net profit after tax.",
+    "Cash-flow captions for net cash generated from operating activities, FX impact on cash and net increase or decrease in cash map to their dedicated keys.",
+    "Finance income and other finance gains or losses are retained as separate P&L lines; the PBT-based EBITDA bridge is withheld when those separate finance lines are reported.",
+    "Property, plant and equipment and right-of-use assets remain separate source lines; right-of-use book value is disclosed separately and excluded from NTOA and borrowing-base proxies.",
+    "The current Related party loan caption is recognized; FY2025 short-term classified borrowings include NZ$728,000 of current lease liabilities and the NZ$1,083,000 related-party loan, totaling NZ$1,811,000.",
+    "FY2025 non-current classified borrowings include NZ$2,586,000 of lease liabilities and NZ$25,600,000 of interest-bearing liabilities, totaling NZ$28,186,000. The report's NZ$29,997,000 classified borrowing total includes both maturity buckets."
+  ],
+  "source_limitations_preserved": [
+    "Trade and other receivables and trade and other payables remain combined captions. They are visible as source values and are excluded from pure trade AR/AP, working-capital, NTOA and borrowing-base calculations until composition is confirmed.",
+    "The valuation route was not exercised; this replay generated the credit route only. No valuation or enterprise/equity value was inferred from the listed issuer.",
+    "The facility and related credit inputs were fictional internal QA assumptions; the resulting screening draft is not a credit decision, lender recommendation or approval."
+  ],
+  "test_results": {
+    "focused_backend_suites": {
+      "command": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_financial_metrics.py tests/test_financial_reconciliation.py tests/test_ingestion_no_key.py tests/test_valuation.py tests/test_report_prompts.py -q",
+      "passed": 346
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1275,
+      "skipped": 1,
+      "warnings": 1,
+      "warning": "Existing Starlette/httpx TestClient deprecation warning."
+    }
+  },
+  "scope_limitations": [
+    "This is one public NZX-listed issuer and one published PDF layout; it does not establish accuracy on unseen SME statements or other reporting formats.",
+    "The verifier used an isolated temporary database and synthetic facility assumptions. It did not use customer records, call a commercial AI provider, send email, take payment, deploy or publish the generated report."
+  ]
+}

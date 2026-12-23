@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+from financial_reconciliation import (
+    annual_pnl_confirmation_periods,
+    assess_reporting_currency,
+    is_ambiguous_date_only_period,
+    is_confirmed_annual_pnl_period,
+    is_explicit_interim_period,
+)
+
 
 _REVENUE_KEYS = {
     "revenue",
@@ -24,8 +32,12 @@ _CASH_KEYS = {
 _DEBT_KEYS = {
     "borrowings",
     "bank_debt",
+    "total_debt",
+    "debt_maturity_unspecified",
     "short_term_debt",
+    "current_borrowings",
     "long_term_debt",
+    "non_current_borrowings",
     "current_debt",
     "non_current_debt",
 }
@@ -34,6 +46,7 @@ _BALANCE_SHEET_EVIDENCE_KEYS = {
     "cash_and_bank",
     "cash_and_equivalents",
     "trade_debtors",
+    "trade_and_other_receivables",
     "accounts_receivable",
     "debtors",
     "inventory",
@@ -42,6 +55,7 @@ _BALANCE_SHEET_EVIDENCE_KEYS = {
     "fixed_assets",
     "property_plant_equipment",
     "trade_creditors",
+    "trade_and_other_payables",
     "accounts_payable",
     "creditors",
     "short_term_debt",
@@ -50,6 +64,7 @@ _BALANCE_SHEET_EVIDENCE_KEYS = {
     "non_current_borrowings",
     "borrowings",
     "total_debt",
+    "debt_maturity_unspecified",
     "total_current_assets",
     "current_assets",
     "total_current_liab",
@@ -76,10 +91,25 @@ _FIXED_ASSET_KEYS = {
 }
 
 
-def _periods_for_keys(rows: list[dict], statement: str, keys: set[str]) -> set[str]:
+def _periods_for_keys(
+    rows: list[dict],
+    statement: str,
+    keys: set[str],
+    *,
+    exclude_interim: bool = False,
+    confirmed_annual_pnl_periods: object = None,
+) -> set[str]:
     periods: set[str] = set()
     for row in rows:
         if str(row.get("statement") or "").lower() != statement:
+            continue
+        if exclude_interim and is_explicit_interim_period(row):
+            continue
+        if (
+            exclude_interim
+            and is_ambiguous_date_only_period(row)
+            and not is_confirmed_annual_pnl_period(row, confirmed_annual_pnl_periods)
+        ):
             continue
         key = str(row.get("row_key") or row.get("canonical_key") or "").lower()
         if key not in keys:
@@ -92,7 +122,10 @@ def _periods_for_keys(rows: list[dict], statement: str, keys: set[str]) -> set[s
     return periods
 
 
-def assess_credit_financial_readiness(rows: list[dict]) -> dict:
+def assess_credit_financial_readiness(
+    rows: list[dict],
+    confirmed_annual_pnl_periods: object = None,
+) -> dict:
     """Describe whether the extracted statements can support a credit paper.
 
     The paper can include lender assumptions and conditions precedent, but it
@@ -100,8 +133,28 @@ def assess_credit_financial_readiness(rows: list[dict]) -> dict:
     The follow-up list is deliberately practical: these are the documents a
     lender would normally request to move from screening to committee.
     """
-    revenue_periods = _periods_for_keys(rows, "pnl", _REVENUE_KEYS)
-    earnings_periods = _periods_for_keys(rows, "pnl", _EARNINGS_KEYS)
+    revenue_periods = _periods_for_keys(
+        rows, "pnl", _REVENUE_KEYS, exclude_interim=True,
+        confirmed_annual_pnl_periods=confirmed_annual_pnl_periods,
+    )
+    earnings_periods = _periods_for_keys(
+        rows, "pnl", _EARNINGS_KEYS, exclude_interim=True,
+        confirmed_annual_pnl_periods=confirmed_annual_pnl_periods,
+    )
+    interim_pnl_rows = [
+        row for row in rows
+        if str(row.get("statement") or "").lower() == "pnl"
+        and is_explicit_interim_period(row)
+    ]
+    ambiguous_pnl_rows = [
+        row for row in rows
+        if str(row.get("statement") or "").lower() == "pnl"
+        and is_ambiguous_date_only_period(row)
+    ]
+    unconfirmed_ambiguous_pnl_rows = [
+        row for row in ambiguous_pnl_rows
+        if not is_confirmed_annual_pnl_period(row, confirmed_annual_pnl_periods)
+    ]
     balance_sheet_periods = {
         str(row.get("period") or "").strip()
         for row in rows
@@ -120,10 +173,18 @@ def assess_credit_financial_readiness(rows: list[dict]) -> dict:
 
     issues: list[str] = []
     warnings: list[str] = []
+    currency_review = assess_reporting_currency(rows)
+    issues.extend(currency_review["issues"])
     if not revenue_periods:
         issues.append("revenue")
     if not earnings_periods:
         issues.append("EBITDA or profit")
+    if revenue_periods and earnings_periods and not revenue_periods & earnings_periods:
+        issues.append("same-period revenue and earnings")
+    if interim_pnl_rows and (not revenue_periods or not earnings_periods):
+        issues.append("annual P&L basis")
+    if unconfirmed_ambiguous_pnl_rows:
+        issues.append("annual P&L period confirmation")
     if not usable_balance_sheet_periods:
         if balance_sheet_periods:
             issues.append("usable balance-sheet lines")
@@ -133,9 +194,60 @@ def assess_credit_financial_readiness(rows: list[dict]) -> dict:
         warnings.append("No cash balance was extracted; liquidity analysis will be limited.")
     if not debt_periods:
         warnings.append("No borrowings were extracted; existing-debt and leverage analysis will be limited.")
+    else:
+        debt_rows_by_period: dict[str, set[str]] = {}
+        for row in rows:
+            if str(row.get("statement") or "").lower() != "bs":
+                continue
+            period = str(row.get("period") or "").strip()
+            key = str(row.get("row_key") or "").lower()
+            debt_rows_by_period.setdefault(period, set()).add(key)
+        unsplit_debt_periods = [
+            period for period, keys in debt_rows_by_period.items()
+            if "debt_maturity_unspecified" in keys
+        ]
+        if unsplit_debt_periods:
+            warnings.append(
+                "Debt components with unstated maturity were extracted for " + ", ".join(sorted(unsplit_debt_periods))
+                + "; the balance-sheet presentation does not state current and non-current maturities. "
+                "Confirm the borrowings notes, debt schedule and repayment profile before assessing refinance risk or repayment capacity."
+            )
+        current_debt_keys = {"short_term_debt", "current_debt", "current_borrowings"}
+        non_current_debt_keys = {
+            "long_term_debt", "non_current_debt", "noncurrent_debt",
+            "non_current_borrowings",
+        }
+        total_debt_keys = {"total_debt", "borrowings", "bank_debt"}
+        aggregate_debt_without_full_split_periods = [
+            period
+            for period, keys in debt_rows_by_period.items()
+            if keys & total_debt_keys
+            and not (keys & current_debt_keys and keys & non_current_debt_keys)
+        ]
+        if aggregate_debt_without_full_split_periods:
+            warnings.append(
+                "Reported aggregate interest-bearing debt was extracted for "
+                + ", ".join(sorted(aggregate_debt_without_full_split_periods))
+                + "; both current and non-current principal amounts were not established. "
+                "Review the borrowings notes and a current lender debt schedule before assessing refinance risk or repayment capacity."
+            )
     if not working_capital_periods:
         warnings.append(
-            "No receivables, inventory or payables were extracted; working-capital and NTOA analysis will be limited."
+            "No separable trade receivables, inventory or trade payables were extracted; working-capital and NTOA analysis will be limited."
+        )
+    combined_caption_periods = sorted({
+        str(row.get("period") or "").strip()
+        for row in rows
+        if str(row.get("statement") or "").lower() == "bs"
+        and str(row.get("row_key") or row.get("canonical_key") or "").lower()
+        in {"trade_and_other_receivables", "trade_and_other_payables"}
+        and str(row.get("period") or "").strip()
+    })
+    if combined_caption_periods:
+        warnings.append(
+            "Combined trade-and-other receivables/payables were extracted for "
+            + ", ".join(combined_caption_periods)
+            + "; they remain separate from pure trade AR/AP and are excluded from working-capital, NTOA and borrowing-base calculations until a breakdown is confirmed."
         )
     if not fixed_asset_periods:
         warnings.append(
@@ -143,6 +255,38 @@ def assess_credit_financial_readiness(rows: list[dict]) -> dict:
         )
     if len(revenue_periods) == 1 or len(earnings_periods) == 1:
         warnings.append("Only one P&L period was extracted; trend and downside analysis will be limited.")
+    if interim_pnl_rows:
+        interim_labels = sorted({
+            str(row.get("period_label") or row.get("period") or "Unspecified period")
+            for row in interim_pnl_rows
+        })
+        warnings.append(
+            "Explicit interim P&L periods ("
+            + "; ".join(interim_labels)
+            + ") are not annualized and are excluded from annual trend and debt-service analysis. "
+            "Provide annual P&L statements to support a credit assessment."
+        )
+    if ambiguous_pnl_rows:
+        if unconfirmed_ambiguous_pnl_rows:
+            ambiguous_labels = sorted({
+                str(row.get("period_label") or row.get("period") or "Unspecified date")
+                for row in unconfirmed_ambiguous_pnl_rows
+            })
+            warnings.append(
+                "Date-only P&L periods ("
+                + "; ".join(ambiguous_labels)
+                + ") are excluded from annual credit calculations until confirmed as full-year figures."
+            )
+        else:
+            confirmed_labels = sorted({
+                str(row.get("period_label") or row.get("period") or "Unspecified date")
+                for row in ambiguous_pnl_rows
+            })
+            warnings.append(
+                "Owner-confirmed full-year P&L periods ("
+                + "; ".join(confirmed_labels)
+                + ") use date-only source labels; coverage duration is not independently verified by the statement label."
+            )
 
     follow_up_items = [
         {
@@ -180,10 +324,12 @@ def assess_credit_financial_readiness(rows: list[dict]) -> dict:
         "ready": not issues,
         "issues": issues,
         "warnings": warnings,
+        "currency_review": currency_review,
         "revenue_periods": sorted(revenue_periods),
         "earnings_periods": sorted(earnings_periods),
         "balance_sheet_periods": sorted(balance_sheet_periods),
         "follow_up_items": follow_up_items,
+        "annual_pnl_confirmation_periods": annual_pnl_confirmation_periods(rows),
     }
 
 
@@ -205,6 +351,33 @@ def report_follow_up_items(valuation_readiness: dict, credit_readiness: dict) ->
     ]
     if len(valuation_readiness.get("revenue_periods", [])) <= 1 or len(valuation_readiness.get("earnings_periods", [])) <= 1:
         valuation_items[0]["label"] = "Additional historical financial statements"
+    if valuation_readiness.get("requires_debt_confirmation"):
+        valuation_items.insert(
+            0,
+            {
+                "label": "Confirm interest-bearing debt at the valuation date",
+                "impact": "The equity value depends on subtracting debt from enterprise value. Confirm the balance from the latest accounts or enter $0 if there are no borrowings.",
+            },
+        )
+    if valuation_readiness.get("requires_cash_confirmation"):
+        valuation_items.insert(
+            1 if valuation_readiness.get("requires_debt_confirmation") else 0,
+            {
+                "label": "Confirm cash at the valuation date",
+                "impact": "Cash is added when bridging enterprise value to equity value. Confirm the latest balance or enter $0 if there is no cash balance.",
+            },
+        )
+    if valuation_readiness.get("requires_maintenance_capex_confirmation"):
+        valuation_items.insert(
+            0,
+            {
+                "label": "Supported annual maintenance-capex estimate (required before DCF)",
+                "impact": (
+                    "No depreciation or amortisation was reported for the selected DCF base period. "
+                    "Provide typical annual replacement spending and its supporting reference so the model does not assume zero reinvestment."
+                ),
+            },
+        )
     return {
         "valuation_advisory": valuation_items,
         "bank_credit_paper": credit_readiness.get("follow_up_items", []),
@@ -212,6 +385,31 @@ def report_follow_up_items(valuation_readiness: dict, credit_readiness: dict) ->
 
 
 def credit_readiness_message(issues: list[str]) -> str:
+    if "one NZD reporting currency" in issues:
+        return (
+            "AccountIQ prepares credit papers in NZD and does not convert currencies. "
+            "Upload statements already translated into NZD before preparing this report."
+        )
+    if "one consistent reporting currency" in issues:
+        return (
+            "The selected statements contain different or unidentified currencies. AccountIQ does not convert currencies. "
+            "Use a complete statement pack translated into NZD before preparing this report."
+        )
+    if "annual P&L basis" in issues:
+        return (
+            "The uploaded P&L contains interim figures only. AccountIQ does not annualize quarterly, monthly or year-to-date results. "
+            "Provide a complete annual profit and loss statement before preparing a credit paper."
+        )
+    if "annual P&L period confirmation" in issues:
+        return (
+            "The P&L source labels show dates but do not confirm coverage duration. "
+            "Confirm each period covers a full financial year, or upload annual statements, before preparing a credit paper."
+        )
+    if "same-period revenue and earnings" in issues:
+        return (
+            "Credit analysis needs revenue and earnings for at least one matching annual period. "
+            "Select the corresponding figures from the same year's accounts or upload the missing statement."
+        )
     missing = ", ".join(issues)
     return (
         "We could not prepare a useful credit paper from the uploaded statements because they do not show "

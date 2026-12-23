@@ -1,0 +1,31 @@
+{
+  "verification_id": "financial-frontend-checks-r1",
+  "verified_at": "2026-12-08",
+  "status": "passed",
+  "financial_regressions": {
+    "command": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_financial_metrics.py tests/test_financial_scenario.py tests/test_report_generation_validation.py -q",
+    "result": "189 passed"
+  },
+  "frontend": {
+    "typecheck": "passed: npm run typecheck",
+    "lint": "passed: npm run lint",
+    "contact_audit_regression": "passed: npm run test:contact-audit; 1 test",
+    "production_build": "passed: npm run build; optimized Next.js build and pilot-contact artifact audit"
+  },
+  "contact_handling": {
+    "local_test_address_configured": true,
+    "public_contact_approval": false,
+    "address_recorded": false,
+    "artifact_audit": "No unapproved contact address was embedded in the production build artifacts."
+  },
+  "not_performed": [
+    "No email app was opened and no email was sent.",
+    "No customer account, company record or payment was used.",
+    "No fresh browser end-to-end run or independent owner/adviser session was performed.",
+    "No deployment was performed."
+  ],
+  "limitations": [
+    "The regressions use synthetic test data and do not prove accuracy on unseen business statements.",
+    "A local production build does not establish hosted production operations, legal approval or professional acceptance."
+  ]
+}

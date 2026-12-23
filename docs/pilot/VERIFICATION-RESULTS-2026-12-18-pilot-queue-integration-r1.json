@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-18",
+  "scope": "Real browser-to-API pilot queue search, payment filtering and pagination",
+  "checks": {
+    "standalone_browser": "1 passed with 103 fictional reports in a generated disposable database",
+    "typescript_and_eslint": "passed",
+    "fixture_guard": "Seeder requires the generated Playwright temporary root, cleanup flag and explicit opt-in; database path overrides are rejected"
+  },
+  "run": "Set ACCOUNTIQ_E2E_MODE=true and ACCOUNTIQ_E2E_PILOT_QUEUE_SEED=true for the isolated e2e/pilot-review.spec.ts test named 'operator searches and pages real pilot queue records'. Do not set database or data-directory overrides.",
+  "limitations": "The records are fictional and the test verifies queue navigation and filtering. It does not establish independent owner or adviser acceptance."
+}

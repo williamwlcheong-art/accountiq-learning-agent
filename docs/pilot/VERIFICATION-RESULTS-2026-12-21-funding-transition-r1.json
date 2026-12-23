@@ -1,0 +1,18 @@
+{
+  "scope": "Yearly funding schedule transition and legacy draft restoration",
+  "changes": [
+    "Initialize yearly borrowing and owner contributions from recurring amounts on first selection",
+    "Retain edited yearly amounts when switching schedules and restoring older drafts"
+  ],
+  "verification": {
+    "development_browser": "1 passed",
+    "standalone_production_browser": "1 passed, including simulated legacy draft",
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed"
+  },
+  "limitations": [
+    "Synthetic forecast and automated browser verification only",
+    "Independent owner and adviser acceptance remains unverified"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Production verification of public reserve demonstration and report page recovery",
+  "verification": {
+    "optimized_build": "passed",
+    "contact_audit": "passed",
+    "focused_production_browser": { "passed": 12 },
+    "report_outage_fault_proxy": "passed",
+    "full_backend": { "passed": 1849, "skipped": 3, "warnings": 1 },
+    "full_production_browser": { "passed": 192, "configuration_gated_skips": 12 }
+  },
+  "limitations": "The browser run covers the public sample scenarios and report recovery. It does not establish independent owner or adviser acceptance or hosted service readiness."
+}

@@ -1,0 +1,63 @@
+{
+  "verification_id": "accountiq-standalone-production-current-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "build_directory": ".next-e2e-current-prod",
+  "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-prod PLAYWRIGHT_FRONTEND_PORT=3300 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3300 ACCOUNTIQ_E2E_BACKEND_PORT=18765 npm run test:e2e:prod",
+  "browser_suite": {
+    "tests": 104,
+    "passed": 99,
+    "gated_skipped": 5,
+    "failed": 0,
+    "unique_cases_with_current_build_passing_evidence": 104,
+    "production_no_contact_case": "passed"
+  },
+  "build_and_audit": {
+    "optimized_standalone_build": "passed",
+    "pilot_contact_artifact_audit": "passed; owner test address absent"
+  },
+  "isolated_gated_paths_against_same_build": [
+    {
+      "path": "Password recovery generic response",
+      "result": "1 passed",
+      "configuration": "Fake unreachable loopback SMTP and browser-stubbed reset endpoints"
+    },
+    {
+      "paths": [
+        "Private-pilot enquiry instructions at desktop and mobile widths",
+        "Private-pilot sign-in to enquiry proposal"
+      ],
+      "result": "2 passed",
+      "configuration": "Reserved .invalid contact; no email client opened"
+    },
+    {
+      "path": "Conflicting P&L PDF upload and source review",
+      "result": "1 passed",
+      "configuration": "Synthetic PDF fixture and temporary E2E data"
+    },
+    {
+      "path": "Closed checkout to private-pilot proposal",
+      "result": "1 passed",
+      "configuration": "ACCOUNTIQ_E2E_MODE=false with ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-prod"
+    }
+  ],
+  "coverage": [
+    "Accessibility, keyboard navigation and mobile layouts",
+    "Owner and adviser workspaces and saved statements",
+    "Statement source review, conflicting captions and reconciliation",
+    "Balance-sheet and cash-flow analysis and scenario modeling",
+    "Valuation and credit intake and report viewing",
+    "Private-pilot disclosures and operator release controls"
+  ],
+  "limitations": [
+    "Five configuration-gated cases were skipped in the default production run and all five then passed against the same standalone build in separate configurations.",
+    "Synthetic fixtures do not establish accuracy on unseen company statements or independent owner/adviser acceptance.",
+    "No hosted production service was exercised."
+  ],
+  "safety": {
+    "real_client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  }
+}

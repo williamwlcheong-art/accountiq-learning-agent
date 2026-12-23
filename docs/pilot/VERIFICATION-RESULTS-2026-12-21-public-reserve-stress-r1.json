@@ -1,0 +1,12 @@
+{
+  "scope": "Public fictional reserve stress demonstration",
+  "change": "Visitors can test a fixed NZD 100,000 year-end reserve against applied fictional assumptions.",
+  "verification": {
+    "public_sample_tests": { "passed": 13 },
+    "predefined_combinations_checked": 27,
+    "focused_development_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "limitations": "The demonstration uses predefined fictional choices and year-end balances. Full production browser and backend suites were not rerun."
+}

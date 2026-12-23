@@ -1,0 +1,45 @@
+{
+  "snapshot_id": "2026-11-28-visitor-journey-r1",
+  "created_on": "2026-11-28",
+  "status": "manual_navigation_and_sample_artifact_checks_passed_with_pdf_viewer_limit",
+  "commercial_launch_approved": false,
+  "scope": "public visitor navigation, mobile menu, sample-report guide, and linked sample artifact integrity",
+  "visitor_journey_checks": {
+    "homepage_to_sample_guide_from_footer": "passed; guide title, fictional-only notice, and report interpretation sections were visible",
+    "mobile_menu_at_390x844": "passed; Menu opened, exposed five navigation links, and changed to Close",
+    "mobile_menu_pricing_navigation": "passed; Pricing reached #pricing and the menu collapsed",
+    "sample_guide_return_to_home": "passed",
+    "homepage_enquiry_link": "inspected as a mailto draft target but not activated; no message was sent"
+  },
+  "sample_artifacts": [
+    {
+      "path": "web/public/pilot-synthetic-sample.pdf",
+      "pages": 37,
+      "bytes": 128622,
+      "format": "PDF 1.4",
+      "expected_guide_values_found": 17,
+      "examples": ["1,200,000", "210,000", "824,257", "942,417", "739,932", "1,050,000"]
+    },
+    {
+      "path": "web/public/bank-credit-synthetic-sample.pdf",
+      "pages": 22,
+      "bytes": 78524,
+      "format": "PDF 1.4",
+      "expected_guide_values_found": 11,
+      "examples": ["250,000", "8.50%", "2.95x", "355,000", "155,000", "1.36x"]
+    }
+  ],
+  "checks": {
+    "sample_file_header_and_eof": "passed for both PDFs",
+    "pdfinfo_page_counts": "passed",
+    "pdftotext_guide_value_consistency": "passed",
+    "email_sent": false,
+    "financial_records_uploaded": false,
+    "deployment_or_commit": false
+  },
+  "limitations": [
+    "The in-app browser displayed a blank native PDF canvas, so visual rendering of the PDF viewer was not verified there. The underlying files passed PDF parsing and text-content checks; this tool limitation does not establish a production-browser viewer defect.",
+    "The visitor journey was manually checked in the local development page, not through a newly run Playwright suite.",
+    "Synthetic examples do not prove accuracy on unseen business records or replace independent owner/adviser acceptance, professional review, or launch approvals."
+  ]
+}

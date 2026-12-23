@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-21",
+  "scope": "Readable one-page client summary",
+  "changes": [
+    "Render summaries at 9.5, 9 or 8.5 point body text without shrinking below the minimum.",
+    "Reject overlong summaries before save or release and retain operator edits for correction."
+  ],
+  "verification": {
+    "pilot_tests": 27,
+    "full_backend": {
+      "passed": 1825,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "development_and_production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed",
+    "pdf_check": "one page, minimum 8.5 point text"
+  },
+  "limitations": "Synthetic tests do not establish independent owner acceptance or approve secure delivery."
+}

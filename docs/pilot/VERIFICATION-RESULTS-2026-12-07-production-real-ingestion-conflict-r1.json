@@ -1,0 +1,33 @@
+{
+  "id": "production-real-ingestion-conflict-r1",
+  "date": "2026-12-07",
+  "environment": "Standalone Next.js production build with isolated FastAPI E2E backend",
+  "command": "ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_REAL_INGESTION=true ACCOUNTIQ_E2E_BACKEND_PORT=8883 PLAYWRIGHT_FRONTEND_PORT=3203 ACCOUNTIQ_E2E_DIST_DIR=.next PLAYWRIGHT_FRONTEND_COMMAND='npm run start' npx playwright test e2e/wizard.spec.ts -g 'uploaded conflicting P&L captions are withheld and can be reviewed'",
+  "result": {
+    "total": 1,
+    "passed": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "fixture": {
+    "path": "web/e2e/fixtures/conflicting-pnl-captions.pdf",
+    "sha256": "83128241449097479052bfce395237daeaa42d2d8411e1f1f89f7d5b8460563d"
+  },
+  "assertions": [
+    "Real local PDF ingestion leads to source review rather than the demo-ingestion shortcut.",
+    "Conflicting profit-before-tax captions and values of 150,000 and 50,000 are shown with the source filename.",
+    "Report continuation stays disabled until the user reclassifies the conflicting line.",
+    "The user can save that classification, verify it persists, and continue to report selection."
+  ],
+  "safety": {
+    "data": "Synthetic PDF fixture only",
+    "email_sent": false,
+    "payment_processed": false,
+    "customer_uploads_enabled": false,
+    "deployment_performed": false
+  },
+  "notes": [
+    "The browser and backend ran on temporary isolated loopback ports 3203 and 8883.",
+    "This confirms the tested conflicting-caption path only; it is not independent acceptance or proof of accuracy on unseen statements."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Separate monthly borrowing, capital, interest, principal and distribution timing in the scenario model",
+  "backend": {
+    "full": "1771 passed, 3 skipped, 1 Starlette/httpx deprecation warning",
+    "focused": "21 passed",
+    "report_format_checks": "2 passed after parametrization",
+    "workbook": "LibreOffice recalculation matched base and downside monthly cash and financing components; invalid allocations withheld"
+  },
+  "frontend": {
+    "optimized_build_and_contact_audit": "passed",
+    "production_scenario_browser": "passed, including component validation, save and reload",
+    "production_monthly_regressions": "8 passed after retrying a server startup timeout"
+  },
+  "parity": "648 cases and 7776 monthly rows matched between Python and TypeScript",
+  "limitations": [
+    "Timing is illustrative, uses month-end balances and does not recalculate interest or borrowing.",
+    "Local preview uses disposable fictional data and a test-only enquiry address. No email was sent.",
+    "Independent owner and adviser acceptance, unseen SME accuracy and hosted release controls remain unverified."
+  ]
+}

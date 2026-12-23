@@ -1,0 +1,30 @@
+{
+  "verification_id": "accountiq-api-error-handling-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "scope": "Safe user-facing messages for browser API server/network failures without suppressing actionable statement-validation details.",
+  "behavior": {
+    "http_5xx": "Generic retry message; response body detail is not exposed.",
+    "network_failure": "Connection message; browser exception detail is not exposed.",
+    "http_4xx": "Backend validation detail is preserved."
+  },
+  "automated_checks": {
+    "focused_development_browser_suite": "3 passed",
+    "standalone_production_browser_suite": "93 passed, 5 configuration-gated skips, 0 failed (98 collected)",
+    "production_build_and_typescript": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact embedded",
+    "frontend_lint": "passed",
+    "git_diff_check": "passed"
+  },
+  "external_side_effects": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": [
+    "Five configuration-gated browser cases were skipped in the full production suite; prior isolated production-gate evidence covers those separate settings.",
+    "Synthetic browser and API tests do not establish accuracy on unseen business statements or independent owner/adviser acceptance.",
+    "Business, privacy, secure-intake and hosted-operations approvals remain open."
+  ]
+}

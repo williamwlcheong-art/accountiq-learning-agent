@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-21",
+  "scope": "Scenario PBT-based EBITDA prefill",
+  "changes": [
+    "Withhold PBT-derived EBITDA when separate fair-value or financing items require classification, matching backend caution rules.",
+    "Show an actionable review message in the scenario form."
+  ],
+  "verification": {
+    "development_browser_cases": 7,
+    "production_browser_cases": 7,
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitations": "Browser tests use simulated statement rows. Independent owner and adviser acceptance remains unverified."
+}

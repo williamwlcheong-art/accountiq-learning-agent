@@ -1,0 +1,16 @@
+{
+  "scope": "Excel saved formula calculation reliability",
+  "changes": [
+    "Flag cached formulas when workbook calculation is manual or explicitly incomplete.",
+    "Pause report preparation and explain how to recalculate or upload values only."
+  ],
+  "verification": {
+    "focused_backend": "38 passed, 1 skipped",
+    "full_backend": "1879 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "typescript_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "focused_development_browser": "1 passed",
+    "focused_production_browser": "1 passed"
+  },
+  "limitations": "Workbook flags cannot prove cached values are current. The browser test uses simulated review responses."
+}

@@ -1,0 +1,25 @@
+{
+  "verification_id": "accountiq-local-enquiry-contact-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Local owner-supplied pilot enquiry contact",
+  "contact_configuration": {
+    "local_env_file": "web/.env.local",
+    "git_ignored": true,
+    "matches_owner_supplied_address": true,
+    "address_recorded_in_repository": false,
+    "production_contact_approval": false
+  },
+  "browser_test": {
+    "result": "passed",
+    "tests_passed": 1,
+    "test": "private pilot enquiry link uses only a configured public email address",
+    "frontend": "existing local AccountIQ development app",
+    "backend": "existing local AccountIQ backend",
+    "link_destination": "pre-filled mailto scope-enquiry draft",
+    "mail_app_opened": false,
+    "email_sent": false,
+    "financial_documents_submitted": false
+  },
+  "limitations": "This verifies the local enquiry link only. It does not approve publication of the address, verify a public production build, or establish hosted pilot readiness."
+}

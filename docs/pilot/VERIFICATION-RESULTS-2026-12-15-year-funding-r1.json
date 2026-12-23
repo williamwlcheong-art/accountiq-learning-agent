@@ -1,0 +1,54 @@
+{
+  "verification_id": "2026-12-15-year-funding-r1",
+  "scope": "Year-by-year borrowing and owner capital in the financial scenario and both report appendices",
+  "model": {
+    "schedule_years": 3,
+    "annual_and_scheduled_funding_mutually_exclusive": true,
+    "repayments_capped_at_opening_debt": true,
+    "interest_basis": "Average opening and closing debt",
+    "downside_uses_same_funding_schedule": true,
+    "automatic_funding": false
+  },
+  "fictional_replay": {
+    "status": "passed",
+    "year_specific_funding": true,
+    "source_period_rows": 84,
+    "new_borrowing_nzd": [
+      60000,
+      0,
+      10000
+    ],
+    "owner_contributions_nzd": [
+      25000,
+      0,
+      5000
+    ],
+    "valuation_funding_and_debt_rows_verified": true,
+    "credit_funding_and_debt_rows_verified": true,
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "valuation_artifacts_passed": true,
+    "credit_artifacts_passed": true,
+    "external_message_sent": false,
+    "live_payment": false
+  },
+  "tests": {
+    "backend": {
+      "passed": 1346,
+      "skipped": 1,
+      "deprecation_warnings": 1
+    },
+    "production_browser": {
+      "passed": 108,
+      "configuration_gated_skips": 7,
+      "funding_schedule_draft_reload_passed": true
+    },
+    "frontend_typecheck_lint_build_contact_audit": "passed"
+  },
+  "visual_review": "Valuation page 39 and credit page 25 show the year-specific funding assumptions legibly.",
+  "limitations": [
+    "Repayment and distribution assumptions remain annual; funding does not automatically cover shortfalls.",
+    "Fictional tests do not establish unseen-SME accuracy or independent owner/adviser acceptance.",
+    "Secure intake and delivery, reviewer authority, pricing and legal approvals, privacy and retention, and hosted operations and recovery remain open."
+  ]
+}

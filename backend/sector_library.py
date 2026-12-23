@@ -250,7 +250,7 @@ def sector_prompt_context(
         return json.dumps(
             {"quarterly_market_intelligence": current_market},
             ensure_ascii=False,
-            indent=2,
+            separators=(",", ":"),
         )
     report = match.report
     section_name = REPORT_TYPE_SECTION.get(report_type, "credit_paper")
@@ -280,7 +280,7 @@ def sector_prompt_context(
         "limitations": report.get("limitations"),
         "quarterly_market_intelligence": current_market,
     }
-    return json.dumps(payload, ensure_ascii=False, indent=2)
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
 def enrich_research_brief(

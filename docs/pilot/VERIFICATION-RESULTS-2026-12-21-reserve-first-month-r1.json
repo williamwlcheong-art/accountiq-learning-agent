@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-21",
+  "scope": "First month below operating cash reserve",
+  "changes": [
+    "Show the first month-end below the target for each year and case in the scenario, report appendix and editable workbook.",
+    "Preserve the scenario assumptions table alongside the reserve summary."
+  ],
+  "verification": {
+    "backend": {
+      "passed": 1824,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "reserve_and_report_tests": 80,
+    "recalculated_workbook": "passed for base and downside across five targets, including half-cent boundaries",
+    "development_and_production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed",
+    "fictional_source_period_rows": 84,
+    "valuation_pdf_pages": 45,
+    "credit_pdf_pages": 33,
+    "report_replay": "passed"
+  },
+  "limitations": "Monthly timing is illustrative and excludes within-month funding needs. Independent owner and adviser acceptance and secure intake and delivery approval remain open."
+}

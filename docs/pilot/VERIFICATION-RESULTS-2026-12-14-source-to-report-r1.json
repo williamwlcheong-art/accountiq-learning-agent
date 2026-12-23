@@ -1,0 +1,55 @@
+{
+  "verification_id": "accountiq-current-source-to-valuation-and-credit-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "follow_up_of": "VERIFICATION-RESULTS-2026-12-14-market-refresh-source-to-report-r1.json",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261214-current-r4 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-14",
+  "test_environment": {
+    "input_data": "Fictional workshop accounts and an image-only fictional FX schedule.",
+    "execution": "Real upload, extraction, source review, reconciliation, modeling and report routes with disposable local storage.",
+    "output_directory_permissions": "0700",
+    "generated_test_credential_permissions": "0600",
+    "external_messages_sent": false,
+    "payment_processed": false
+  },
+  "statement_reading": {
+    "expected_source_period_rows": 84,
+    "all_rows_matched_expected_keys_and_values": true,
+    "source_conflicts_resolved": 6,
+    "all_uploaded_documents_matched_the_selected_synthetic_business": true,
+    "cash_flow_fx_effects": {
+      "FY2024_NZD": 1250,
+      "FY2025_NZD": 1000,
+      "FY2026_NZD": 4000
+    },
+    "cash_flow_and_balance_sheet_checks_reconciled": true,
+    "intermediate_cash_generated_subtotal_held_for_review": true
+  },
+  "scenario_model": {
+    "base_and_downside_recomputed_by_server": true,
+    "selected_balance_sheet_and_cash_flow_values_verified": true,
+    "opening_balance_difference_nzd": 3000,
+    "difference_and_review_tolerance_rendered_in_both_reports": true,
+    "difference_status": "within_review_tolerance",
+    "private_inputs_removed_from_report_context": true
+  },
+  "valuation_report": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-14",
+    "pages": 41,
+    "content_audit_passed": true,
+    "html_audit_passed": true,
+    "pdf_audit_passed": true
+  },
+  "bank_credit_report": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-14",
+    "pages": 26,
+    "html_audit_passed": true,
+    "pdf_audit_passed": true
+  },
+  "visual_review": {
+    "valuation_pdf_pages": [1, 11, 12, 40, 41],
+    "credit_pdf_pages": [1, 16, 17, 25, 26],
+    "result": "The valuation bridge, market indicator tables, debt-service and cash-flow tables, and scenario limitations were legible. No clipping or overlap was observed."
+  },
+  "limitations": "This repeat replay checks one fully synthetic statement set and one synthetic scanned schedule. It does not establish performance on unseen SME statements, independent owner/adviser comprehension, lender acceptance or hosted-production readiness."
+}

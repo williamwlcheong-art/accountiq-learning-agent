@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "scope": "Owner-facing explanations for valuation period alignment and interim-only P&Ls",
+  "changes": [
+    "A period-mismatch blocker now explains that the valuation model cannot combine revenue and EBITDA from different financial periods, and points owners to select matching full-year accounts or upload the missing year.",
+    "An interim-only P&L blocker now explains that AccountIQ does not annualise partial periods and asks for a complete 12-month P&L with start and end dates.",
+    "The period-mismatch guidance remains visible at 320px without horizontal overflow."
+  ],
+  "verification": {
+    "focused_development_browser": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-period-guidance-20261215 PLAYWRIGHT_FRONTEND_PORT=3443 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3443 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3443 ACCOUNTIQ_E2E_BACKEND_PORT=8882 npm run test:e2e -- e2e/wizard.spec.ts -g \"valuation readiness explains when revenue and EBITDA periods do not match|valuation readiness explains that interim-only accounts need a full-year P&L\" --project=chromium",
+      "result": "2 passed, including the 320px viewport overflow assertion"
+    },
+    "focused_standalone_production_browser": {
+      "result": "3 passed against a fresh optimized production build: EBITDA basis, mismatched periods, and interim-only P&L readiness"
+    },
+    "production_contact_audit": "passed with public contact blank and public-contact approval false",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "backend_suite": {
+      "result": "1,298 passed, 1 skipped, 1 existing Starlette/httpx deprecation warning",
+      "timing": "Run in the same development session before the frontend-only readiness-copy changes; no backend files were changed in this follow-up."
+    },
+    "git_diff_check": "passed"
+  },
+  "limits": [
+    "The browser cases use synthetic fixtures and verify guidance, not extraction accuracy on unseen SME statement layouts.",
+    "Independent owner/adviser acceptance and the remaining private-pilot legal, privacy, secure-intake and hosted-operation decisions remain open."
+  ]
+}

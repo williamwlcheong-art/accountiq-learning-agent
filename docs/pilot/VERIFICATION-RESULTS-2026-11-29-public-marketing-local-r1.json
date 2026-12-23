@@ -1,0 +1,50 @@
+{
+  "checked_on": "2026-11-29",
+  "environment": "Existing local Next.js preview on loopback; enquiry test address configured in ignored web/.env.local; address intentionally omitted from this artifact.",
+  "suite": {
+    "files": [
+      "web/e2e/marketing.spec.ts",
+      "web/e2e/marketing-responsive.spec.ts"
+    ],
+    "passed": 14,
+    "skipped": 2,
+    "failed": 0,
+    "skipped_cases": [
+      "unapproved pilot contact omitted from production pages (production-build-only)",
+      "private-pilot sign-in routes prospective owners to the enquiry proposal (pilot-mode-only)"
+    ]
+  },
+  "backend_verification": {
+    "quarterly_market_intelligence_and_sector_library": {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+      "passed": 23,
+      "failed": 0
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1126,
+      "skipped": 1,
+      "failed": 0,
+      "warnings": [
+        "Existing StarletteDeprecationWarning: httpx with starlette.testclient is deprecated; install httpx2 instead."
+      ]
+    }
+  },
+  "coverage": [
+    "Proposed valuation and credit pricing disclosures",
+    "Fictional sample-report labeling and sample PDF routes",
+    "Private-pilot availability and safe statement-handling instructions",
+    "Configured local enquiry link and scope-discussion guidance",
+    "Keyboard-accessible report preview, navigation and disclosures",
+    "Mobile menu, sample-table access and layout at 320, 390, 768 and desktop widths"
+  ],
+  "safety": [
+    "No email app opened and no email sent.",
+    "No customer statement, credential or live account was used.",
+    "Temporary Playwright configuration was removed after the run."
+  ],
+  "limitations": [
+    "Local UI checks do not establish hosted production behavior, market demand, or independent owner/adviser acceptance.",
+    "Legal/privacy, reviewer-authority, secure hosting, retention, backup and operating decisions remain open pilot gates."
+  ]
+}

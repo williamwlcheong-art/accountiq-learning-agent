@@ -39,7 +39,6 @@ accountiq-learning-agent/
 │
 ├── data/
 │   ├── accountiq_learning.db   # Local SQLite database
-│   ├── accountiq_e2e.db        # Disposable E2E DB when tests run
 │   ├── pdfs/                   # Uploaded files by company_id
 │   └── exports/                # Pattern export JSONs
 │
@@ -48,6 +47,9 @@ accountiq-learning-agent/
 ├── .env.example
 └── setup.sh
 ```
+
+Playwright stores its database and PDF files in a generated temporary
+directory outside this repository and removes that directory after the run.
 
 ## Key Files
 

@@ -1,0 +1,20 @@
+{
+  "scope": "Independent financial arithmetic and fictional source-to-report replay",
+  "independent_checks": {
+    "three_year_scenarios": "100 seeded cases, base and downside, cash/debt/equity/assets/liabilities",
+    "dcf": "150 seeded cases using decimal present-value and terminal reinvestment calculations",
+    "equity_bridge": "Three cases covering positive and negative equity and net cash",
+    "focused_suite_passed": 187
+  },
+  "replay": {
+    "source_transcription": "corrected and disclosed",
+    "statement_and_report_checks": "passed",
+    "financing_and_working_capital": "passed",
+    "base_and_downside_balance_sheets": "reconciled",
+    "release_controls": "passed",
+    "external_message_sent": false,
+    "live_payment": false
+  },
+  "full_backend": {"passed": 1759, "skipped": 3, "warnings": "Existing Starlette/httpx deprecation"},
+  "limitations": "Synthetic inputs and independently implemented arithmetic do not establish suitability of assumptions, unseen-SME accuracy or independent owner/adviser acceptance. Temporary replay credentials were removed."
+}

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-17",
+  "scope": "Local encrypted pilot recovery through application routes",
+  "verification": {
+    "encrypted_backup_readback_and_restore": "passed",
+    "restored_operator_login": "passed",
+    "restored_review_and_released_pdf": "passed",
+    "full_backend": {"passed": 1522, "skipped": 1, "warnings": 1}
+  },
+  "limitations": "Uses fictional data and in-process application requests. Hosted storage, off-device custody, recovery time and operational approval remain unverified."
+}

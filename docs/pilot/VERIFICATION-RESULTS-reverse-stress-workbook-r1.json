@@ -1,0 +1,21 @@
+{
+  "revision": "reverse-stress-workbook-r1",
+  "scope": "Formula-linked reserve reverse stress in the exported scenario workbook",
+  "focused": {
+    "command": "venv/bin/python -m pytest tests/test_reverse_stress_workbook.py tests/test_scenario_cash_reserve.py tests/test_financial_scenario_workbook.py -q",
+    "passed": 32
+  },
+  "full_backend": {"passed": 1948, "skipped": 3},
+  "coverage": [
+    "LibreOffice recalculation against the application for annual, monthly and gross-financing cases",
+    "Twelve seeded variations in operating, tax, investment and interest assumptions",
+    "Baseline breaches, no breach in range, edited targets and invalid or out-of-range timing",
+    "Base-case search remains independent of the selected downside case"
+  ],
+  "preview": "http://127.0.0.1:3593/",
+  "limitations": [
+    "Excel must recalculate formulas after edits. Changes do not update AccountIQ.",
+    "The preview uses disposable fictional data.",
+    "Independent acceptance and hosted readiness remain unverified."
+  ]
+}

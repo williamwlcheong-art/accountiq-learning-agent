@@ -1,0 +1,18 @@
+{
+  "scope": "Cash reserve precision across scenario, reverse stress and Excel",
+  "change": "Round the entered reserve to cents using half-up rounding for all model comparisons and spreadsheet headroom.",
+  "verification": {
+    "focused_backend": "161 passed",
+    "full_backend": "1873 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "production_browser": "1 passed, including fractional target save and restore",
+    "walkthrough": "Local homepage, usability review and backend health returned HTTP 200"
+  },
+  "limitations": [
+    "The local walkthrough uses disposable fictional data.",
+    "Independent owner and adviser acceptance and secure customer intake remain unverified.",
+    "No public deployment or email sending occurred."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Authenticated fictional owner walkthrough against the running local standalone preview",
+  "checks": {
+    "sample_download_registration_ocr": "passed",
+    "scale_confirmation_and_financial_figures": "passed",
+    "base_and_downside_forecasts": "passed",
+    "editable_excel_export": "ZIP signature verified",
+    "saved_scenario_resume": "passed",
+    "valuation_report_html": "Passed with opted-in scenario heading and downside cash figure",
+    "valuation_pdf": "HTTP 200 and PDF signature verified",
+    "mobile_layout": "No horizontal page overflow at 390px"
+  },
+  "limitations": "Automated fictional-data walkthrough on loopback. No independent participant acceptance or professional opinion is established. No public launch or email delivery was performed."
+}

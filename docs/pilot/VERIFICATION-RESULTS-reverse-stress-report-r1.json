@@ -1,0 +1,20 @@
+{
+  "revision": "reverse-stress-report-r1",
+  "scope": "Optional server-recalculated cash reserve reverse stress in valuation and credit report appendices",
+  "full_backend": {"passed": 1957, "skipped": 3},
+  "focused_backend_after_test_refinement": {"passed": 12},
+  "production_browser_focused": {"passed": 1},
+  "frontend": {"typecheck": "passed", "lint": "passed", "standalone_build": "passed", "contact_audit": "passed"},
+  "coverage": [
+    "Opt-in is persisted in the browser draft and cleared when the appendix is deselected",
+    "Report submission and worker retain the opt-in and recalculate the threshold",
+    "Annual and monthly results render in valuation and credit HTML and PDF",
+    "Changed reverse-stress report values fail server comparison"
+  ],
+  "preview": "http://127.0.0.1:3594/",
+  "limitations": [
+    "The preview uses fictional data and disposable storage.",
+    "The threshold uses the saved base-case assumptions and timing.",
+    "Independent acceptance and hosted readiness remain unverified."
+  ]
+}

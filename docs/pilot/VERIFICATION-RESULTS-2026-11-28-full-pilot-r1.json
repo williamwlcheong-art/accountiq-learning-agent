@@ -1,0 +1,99 @@
+{
+  "run_id": "2026-11-28-full-pilot-r1",
+  "created_on": "2026-11-28",
+  "status": "passed_with_open_launch_gates",
+  "area": "Synthetic upload-to-report, financial-model and pilot-control verification",
+  "verification_script": "scripts/verify_pilot.py",
+  "private_artifact_directory": "/private/tmp/accountiq-market-readiness-2026-11-28-r1",
+  "source_documents": {
+    "files": [
+      "synthetic-accounts-2025.pdf",
+      "synthetic-accounts-2026.pdf"
+    ],
+    "business": "Fictional Workshop Ltd",
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "statements": ["profit and loss", "balance sheet", "cash flow"],
+    "extraction_engine": "Evidence mode with local rule-based extraction; no external AI"
+  },
+  "statement_verification": {
+    "expected_row_values_matched": 81,
+    "overlap_conflicts_resolved_by_explicit_source_choice": 6,
+    "balance_sheet_identities": "balanced for all source periods",
+    "cash_flow_reconciliations": "reconciled for all source periods",
+    "cash_generated_from_operations": "retained as an unmapped intermediate subtotal",
+    "net_operating_cash_flow": "used as the reported operating cash-flow measure"
+  },
+  "fy2026_historical_model": {
+    "working_capital_nzd": 180000,
+    "cash_ratio": 0.5,
+    "gross_debt_nzd": 140000,
+    "net_debt_nzd": 60000,
+    "net_operating_cash_flow_nzd": 155000,
+    "operating_plus_investing_cash_flow_nzd": 105000,
+    "investing_cash_flow_assumed_to_be_capex_or_free_cash_flow": false
+  },
+  "three_year_scenario": {
+    "inputs_period": "Year ended 31 March 2026; opening balance sheet as at 31 March 2026",
+    "year1_closing_cash_nzd": 171204,
+    "year1_cash_available_for_debt_service_coverage": 3.9373,
+    "year1_total_assets_nzd": 807564,
+    "year1_total_liabilities_and_equity_nzd": 807564,
+    "year1_balance_check_nzd": 0,
+    "limitations_retained": true
+  },
+  "report_artifacts": {
+    "valuation": {
+      "pages": 37,
+      "content_audit": "passed",
+      "html_audit": "passed",
+      "pdf_audit": "passed"
+    },
+    "credit": {
+      "pages": 22,
+      "html_audit": "passed",
+      "pdf_audit": "passed",
+      "basis_label": "Business and sector context",
+      "public_research_note": "Public-source research where available"
+    }
+  },
+  "pilot_controls": {
+    "closed_registration_checked": true,
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_operator_preview_watermark_verified": true,
+    "release_and_delivery_state_transitions": "synthetic test record only; no recipient contacted"
+  },
+  "execution_boundaries": {
+    "fictional_data_only": true,
+    "external_ai_or_web_research": false,
+    "email_or_external_message_sent": false,
+    "live_payment_used": false,
+    "deployment_or_commit": false,
+    "temporary_artifacts_owner_only": true
+  },
+  "tests": {
+    "verifier": "passed",
+    "report_viewer_pdf_delivery_rendering_sample_generators": "96 passed",
+    "report_quality": "156 passed",
+    "financial_scenario": "28 passed",
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1096,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 176.06,
+      "warning": "Existing Starlette/httpx TestClient deprecation recommending httpx2"
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "frontend_production_build_and_contact_audit": "passed",
+    "focused_playwright": "not run to completion; the sandbox denied binding the isolated backend to 127.0.0.1:8876"
+  },
+  "warnings_and_limitations": [
+    "The accounts are entirely synthetic and exercise only the included statement layouts.",
+    "The run does not establish extraction accuracy on noisy, skewed, low-resolution or unseen statements.",
+    "The model scenario is one editable case, not a complete prospective financial-statement set or lender assessment.",
+    "Independent business-owner and adviser usability sessions remain outstanding.",
+    "Professional, commercial, legal/privacy, hosted-security, secure-intake and backup approvals remain open."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "snapshot_id": "2026-11-28-pilot-mobile-safe-enquiry-r1",
+  "created_on": "2026-11-28",
+  "status": "manual_mobile_measurements_and_isolated_production_build_passed_with_e2e_pending",
+  "commercial_launch_approved": false,
+  "scope": "Private pilot offer mobile visibility of its enquiry action and email-safety guidance",
+  "local_browser_measurements": [
+    {
+      "viewport": { "width": 320, "height": 844 },
+      "document_width_px": 320,
+      "enquiry_action_bottom_px": 581.09,
+      "safety_note_top_px": 589.09,
+      "safety_note_bottom_px": 691.09,
+      "enquiry_and_full_safety_note_visible": true,
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": { "width": 390, "height": 844 },
+      "document_width_px": 390,
+      "enquiry_action_bottom_px": 489.09,
+      "safety_note_top_px": 497.09,
+      "safety_note_bottom_px": 578.69,
+      "enquiry_and_full_safety_note_visible": true,
+      "horizontal_overflow": false
+    }
+  ],
+  "visual_review": {
+    "result": "passed",
+    "observation": "At both phone widths, the price hypothesis summary, enquiry action, and full instruction not to email statements or credentials fit in the first screen. Detailed fee bands and approval conditions follow the first-screen actions.",
+    "original_browser_viewport_restored": true
+  },
+  "checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "isolated_production_build_without_local_environment_files": "passed",
+    "unapproved_contact_build_audit": "passed",
+    "git_diff_check": "passed",
+    "marketing_playwright_regression": "not_run"
+  },
+  "build_location": "/private/tmp/accountiq-pilot-mobile-safe-note-r2-20261128/web",
+  "test_contact_handling": {
+    "local_enquiry_destination_used_for_visual_test": true,
+    "contact_address_recorded_in_snapshot": false,
+    "email_app_opened_or_message_sent": false,
+    "production_build_included_local_environment_files": false
+  },
+  "execution_boundaries": {
+    "financial_records_uploaded": false,
+    "deployment_or_commit": false
+  },
+  "limitations": [
+    "The Playwright marketing regression was not run in this pass. Direct local-browser measurements, lint, typecheck, and the isolated production build do not replace that browser suite.",
+    "This check does not replace independent owner/adviser usability sessions or open commercial, professional, privacy, hosting, and backup approvals."
+  ]
+}

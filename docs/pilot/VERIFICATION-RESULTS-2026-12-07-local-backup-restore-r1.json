@@ -1,0 +1,30 @@
+{
+  "verification_id": "accountiq-local-pilot-backup-restore-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "command": "venv/bin/python -m pytest tests/test_pilot_operator.py -q",
+  "result": {
+    "passed": 12,
+    "failed": 0,
+    "duration_seconds": 3.16
+  },
+  "coverage": [
+    "Encrypted WAL-backed SQLite snapshot and restore after process exit",
+    "Restore to a replacement data root with a nested database path and rebased document paths",
+    "SQLite integrity, archived source-file presence and restrictive owner-only permissions",
+    "Wrong database-path, wrong-passphrase and ciphertext-tampering rejection without partial restore",
+    "Refusal to archive document references outside the pilot PDF store",
+    "Legacy plaintext backup restoration at its permitted original path",
+    "Company erasure preview/confirmation boundaries and preservation of other-company data",
+    "Source mapping provenance and cross-company report/document protection"
+  ],
+  "safety": {
+    "data": "Fictional fixtures in pytest temporary directories",
+    "real_client_records_used": false,
+    "external_backup_provider_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  },
+  "limitations": "This verifies the local backup and restore utility only. No off-device destination, provider/device encryption, backup schedule or expiry, approved retention policy, or recovery on the intended hosted environment was configured or tested."
+}

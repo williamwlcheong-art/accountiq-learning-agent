@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-21",
+  "scope": "Recovery from partially unreadable statement batches",
+  "changes": [
+    "Retain completed statements and business context when replacing failed files.",
+    "Allow explicit continuation with completed statements and identify excluded files."
+  ],
+  "verification": {
+    "development_browser_cases": 3,
+    "production_browser_cases": 3,
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "replacement_upload": "same business and completed source retained; failed source excluded"
+  },
+  "limitations": "Browser tests use simulated extraction failures. Unseen-SME accuracy and independent owner and adviser acceptance remain unverified."
+}

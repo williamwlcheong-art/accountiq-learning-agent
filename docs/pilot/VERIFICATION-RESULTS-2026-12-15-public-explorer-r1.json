@@ -1,0 +1,26 @@
+{
+  "verification_id": "2026-12-15-public-explorer-r1",
+  "scope": "Account-free fictional scenario explorer in the sample report guide",
+  "explorer": {
+    "preset_combinations_verified": 27,
+    "choices": ["revenue growth", "EBITDA margin", "capital expenditure"],
+    "uses_owner_scenario_engine": true,
+    "custom_figures_and_extra_fields_rejected": true,
+    "published_sample_unchanged": true,
+    "shortfall_case": "Faster growth, lower margin and higher investment in the downside case withholds the selected balance sheet and explains the funding shortfall.",
+    "application_persistence": false
+  },
+  "tests": {
+    "focused_scenario_backend": {"passed": 71},
+    "backend": {"passed": 1360, "skipped": 1, "deprecation_warnings": 1},
+    "production_browser": {"passed": 111, "configuration_gated_skips": 7},
+    "isolated_configuration_gates": {"passed": 7},
+    "frontend_typecheck_lint_build_contact_audit": "passed",
+    "local_preview_desktop_and_mobile_update_reset": "passed"
+  },
+  "limitations": [
+    "The public explorer uses fictional opening figures and predefined choices only. It does not edit or generate the published reports.",
+    "Independent owner/adviser acceptance, unseen-SME accuracy and commercial, privacy, reviewer and hosted-operation approvals remain unverified."
+  ],
+  "external_actions": {"email_sent": false, "payment_processed": false, "deployed": false}
+}

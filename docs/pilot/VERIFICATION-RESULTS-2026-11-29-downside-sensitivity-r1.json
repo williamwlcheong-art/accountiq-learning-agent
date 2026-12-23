@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29",
+  "revision": "downside-sensitivity-r1",
+  "status": "passed_with_open_pilot_gates",
+  "verification": "A user-entered downside sensitivity was applied to the same three-year deterministic financial scenario and compared with the current case in the authenticated owner workflow.",
+  "synthetic_case": {
+    "base_assumptions": {
+      "annual_revenue_growth_pct": 10,
+      "ebitda_margin_pct": 20,
+      "annual_interest_rate_pct": 10
+    },
+    "downside_changes_percentage_points": {
+      "annual_revenue_growth": -5,
+      "ebitda_margin": -2,
+      "annual_interest_rate": 2
+    },
+    "year_one": {
+      "base_closing_cash_nzd": 180280,
+      "base_closing_interest_bearing_debt_nzd": 270000,
+      "base_cash_available_to_debt_service_coverage": 2.3723,
+      "downside_closing_cash_nzd": 159656,
+      "downside_closing_interest_bearing_debt_nzd": 270000,
+      "downside_cash_available_for_debt_service_nzd": 123856,
+      "downside_cash_available_to_debt_service_coverage": 1.9292
+    },
+    "other_assumptions_held_constant": true,
+    "comparison_persisted_after_reload": true
+  },
+  "verification": {
+    "focused_backend_tests": "142 passed",
+    "full_backend_tests": "1101 passed, 1 skipped",
+    "owner_browser_scenario_regression": "1 passed",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "isolated_production_build_and_contact_audit": "passed",
+    "git_diff_check": "passed"
+  },
+  "boundary": "All statements and inputs were synthetic. The sensitivity is an owner-entered stress illustration, not a sourced forecast, covenant test, valuation input, credit conclusion or professional advice. Independent owner/adviser acceptance and private-pilot approvals remain open. No client data, payment, email or deployment was used."
+}

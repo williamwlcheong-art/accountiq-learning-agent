@@ -1,0 +1,17 @@
+{
+  "scope": "Historical cash-flow exchange-rate source alignment",
+  "change": "Withhold cash movement reconciliation when the exchange-rate effect comes from a separate file. Explain the source limitation in the workspace and credit report.",
+  "verification": {
+    "focused_backend": "202 passed",
+    "full_backend": "1869 passed, 3 skipped, 1 existing deprecation warning",
+    "development_browser": "1 passed after a navigation interruption on the first attempt",
+    "production_browser": "1 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "optimized_build_and_contact_audit": "passed"
+  },
+  "limitations": [
+    "A separate exchange-rate note may be valid, but its reporting perimeter requires review.",
+    "The browser test uses a simulated source-review response."
+  ]
+}

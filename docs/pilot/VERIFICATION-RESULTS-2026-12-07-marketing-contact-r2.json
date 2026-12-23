@@ -1,0 +1,36 @@
+{
+  "verification_id": "accountiq-marketing-contact-2026-12-07-r2",
+  "date": "2026-12-07",
+  "local_marketing_browser": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<local test contact> npm run test:e2e -- e2e/marketing.spec.ts",
+    "passed": 9,
+    "skipped": 2,
+    "failed": 0,
+    "skips": [
+      "Production-only unapproved-contact gate",
+      "Private-pilot operator sign-in gate"
+    ],
+    "coverage": "Proposed pricing and report descriptions, fictional sample disclosures, enquiry-link destination and instructions, metadata, sample previews, navigation, operator-run statement handling, and valuation/credit sample PDFs"
+  },
+  "production_no_contact": {
+    "build": "web/.next-prod-contact-market-dec07r1",
+    "build_and_contact_artifact_audit": "passed; local test contact absent from production artifacts",
+    "browser_test": "1 passed; no mailto contact link on / or /pilot while public-contact approval is off"
+  },
+  "production_pilot_sign_in": {
+    "browser_test": "1 passed; operator-only sign-in routes to the pilot enquiry proposal",
+    "configured_test_contact": "Reserved .invalid address only",
+    "email_app_opened_or_message_sent": false
+  },
+  "contact_configuration": {
+    "stored_in": "ignored web/.env.local only",
+    "production_contact_approval": false,
+    "email_app_opened_or_message_sent": false
+  },
+  "external_actions": {
+    "real_client_records_used": false,
+    "live_payment": false,
+    "deployment": false
+  },
+  "boundary": "This verifies the local marketing and contact-gating journeys only; it does not establish independent owner/adviser usability, secure hosted intake, or approval to accept client records."
+}

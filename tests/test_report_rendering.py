@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pdfplumber
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.units import mm
 
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
@@ -22,10 +23,13 @@ from report_rendering import (
     executive_valuation_highlights,
     financial_trend_visual,
     implied_multiple_reconciliation,
+    market_chart_legend_label,
     normalised_ebitda_bridge_visual,
     report_display_date,
+    report_generation_date,
     report_reference_code,
     sensitivity_spread_visual,
+    split_historical_cash_flow_display_tables,
     valuation_method_selection,
     valuation_reader_guidance,
     valuation_range_visual,
@@ -33,11 +37,24 @@ from report_rendering import (
     wacc_build_visual,
     write_report_pdf,
 )
+from financial_scenario_report import build_financial_scenario_report_appendix
 
 
 def test_report_reference_code_is_professional_and_stable():
     assert report_reference_code(42, "valuation_advisory") == "AIQ-VAL-000042"
     assert report_reference_code(42, "bank_credit_paper") == "AIQ-REP-000042"
+
+
+def test_reader_guidance_does_not_treat_missing_comparables_as_market_support():
+    sections = {"comparable_evidence": {"narrative": "No independent comparable-transaction evidence was retrieved.",
+        "table": {"headers": ["Evidence", "Use", "Source"], "rows": [["No comparable transaction evidence retrieved",
+        "The EV/EBITDA range is a documented model convention only; it is not independently corroborated market evidence.",
+        "https://example.com"]]}}}
+    for key in ("comparable_evidence", "market_position"):
+        _, rows = valuation_reader_guidance(sections, key)
+        support = next(row[1] for row in rows if row[0] in {"Market multiple support", "Benchmark evidence"})
+        assert support.startswith("No specific")
+        assert next(row[1] for row in rows if row[0] == "Comparability caveat").startswith("Limitations")
     assert report_reference_code("not numeric", "valuation_advisory") == "AIQ-VAL-000000"
 
 
@@ -46,6 +63,38 @@ def test_report_display_date_uses_formal_report_date_format():
     assert report_display_date("2026-07-04T09:15:00Z") == "4 July 2026"
     assert report_display_date("") == "Prepared date"
     assert report_display_date("Valuation date to confirm") == "Valuation date to confirm"
+
+
+def test_market_chart_legend_labels_are_short_and_complete():
+    assert market_chart_legend_label("OCR at quarter end and latest decision") == "OCR"
+    assert market_chart_legend_label("Annual wage inflation (LCI, all sectors)") == "Wage inflation (LCI)"
+    assert market_chart_legend_label("Goods trade balance (exports fob less imports cif)") == "Trade balance"
+
+
+def test_report_generation_date_converts_utc_timestamp_to_new_zealand_date():
+    assert report_generation_date("2026-10-15 15:04:00") == "16 October 2026"
+    assert report_generation_date("2026-10-15T15:04:00+00:00") == "16 October 2026"
+    assert report_generation_date("2026-10-16") == "16 October 2026"
+
+
+def test_financial_performance_hides_repeated_unavailable_range_endpoints():
+    sections = {
+        "financial_performance": {
+            "table": {
+                "headers": ["Metric", "FY25", "FY26"],
+                "rows": [["Other operating expenses", "Not available", "Not available"]],
+            }
+        }
+    }
+
+    _, rows = valuation_reader_guidance(sections, "financial_performance")
+
+    assert (
+        "Other operating expenses",
+        "Not available",
+        "Residual or other material overheads shown so EBITDA is easier to trace.",
+    ) in rows
+    assert all("Not available to Not available" not in value for _, value, _ in rows)
 
 
 def test_pdf_table_alignment_keeps_source_evidence_columns_left_aligned():
@@ -80,6 +129,73 @@ def test_pdf_table_alignment_keeps_rationale_text_left_but_amounts_right():
     assert _right_aligned_pdf_columns(headers, rows, len(headers)) == {1}
 
 
+def test_pdf_renders_the_optional_financial_scenario_appendix(tmp_path):
+    appendix = build_financial_scenario_report_appendix({
+        "base": {
+            "revenue": 1_000_000, "ebitda": 200_000, "cash": 100_000,
+            "debt": 300_000, "operating_working_capital": 100_000, "equity": -200_000,
+            "currency": "NZD", "pnl_period": "Year ended 31 March 2025",
+            "balance_sheet_period": "As at 31 March 2025",
+        },
+        "assumptions": {
+            "revenue_growth_pct": 10, "ebitda_margin_pct": 20,
+            "depreciation_pct": 5, "cash_tax_rate_pct": 28,
+            "capex_pct": 3, "operating_working_capital_pct": 10,
+            "interest_rate_pct": 10, "annual_principal_repayment": 90_000,
+        },
+        "downside_sensitivity": {"revenue_growth_reduction_pp": 5,
+                                 "ebitda_margin_reduction_pp": 5, "interest_rate_increase_pp": 5},
+        "minimum_cash_reserve": 250_000.25,
+    })
+    from main import _render_report_sections_html
+
+    for report_type, label in (("valuation_advisory", "Valuation Advisory"), ("bank_credit_paper", "Bank Credit Paper")):
+        output = tmp_path / f"{report_type}-scenario-appendix.pdf"
+        write_report_pdf(
+            output,
+            company_name="Scenario Example Limited",
+            report_label=label,
+            report_type=report_type,
+            intake_answers={},
+            sections={"financial_scenario_appendix": appendix},
+            section_order=["financial_scenario_appendix"],
+            section_titles={"financial_scenario_appendix": "Management Financial Scenario (Illustrative)"},
+            report_id=1,
+            generated_at="2026-11-29",
+        )
+        with pdfplumber.open(output) as pdf:
+            text = "\n".join(page.extract_text() or "" for page in pdf.pages)
+        assert "Management Financial Scenario (Illustrative)" in text
+        assert "NZD 1,100,000" in text
+        assert "Opening interest-bearing debt" in text
+        assert "Base case" in text and "profit to operating cash" in text
+        assert "Add interest classified in financing" in text
+        assert "Why closing cash differs" in text
+        assert "Opening cash difference" in text and "Closing cash difference" in text
+        assert "not audited or independently verified" in text
+        assert "Downside scenario alert:" in text
+        assert "below modelled interest and principal" in " ".join(text.split())
+        assert "indicative closing equity is negative" in " ".join(text.split())
+        assert "Operating cash reserve headroom" in " ".join(text.split())
+        assert "NZD 250,000.25" in text
+        assert "Year-end gap" in text
+        assert "First year-end below target" in " ".join(text.split())
+        html = _render_report_sections_html(
+            {"financial_scenario_appendix": appendix}, ["financial_scenario_appendix"], report_type
+        )
+        assert "Downside scenario alert:" in html
+        assert "Base case · profit to operating cash" in html
+        assert "Downside · profit to operating cash" in html
+        assert "Why closing cash differs" in html
+        assert "Opening cash difference" in html and "Closing cash difference" in html
+        assert "below modelled interest and principal" in html
+        assert "indicative closing equity is negative" in html
+        assert "Operating cash reserve headroom" in html
+        assert "NZD 250,000.25" in html
+        assert "Base · First year-end below target" in html
+        assert "Downside · First year-end below target" in html
+
+
 def test_report_table_applies_right_aligned_paragraph_styles_to_financial_columns():
     table = _report_table(
         {
@@ -97,10 +213,113 @@ def test_report_table_applies_right_aligned_paragraph_styles_to_financial_column
     assert table._cellvalues[1][2].style.alignment == TA_LEFT
 
 
+def test_report_table_reserves_width_for_full_dollar_values_in_credit_trend_tables():
+    trend = _report_table(
+        {
+            "headers": ["Period", "Revenue", "EBITDA", "Net profit", "EBITDA margin"],
+            "rows": [["FY2026", "$450,171,000", "$94,914,000", "$38,172,000", "21.1%"]],
+        },
+        available_width=500,
+        styles=_styles(),
+    )
+    cash_flow = _report_table(
+        {
+            "headers": ["Source period", "Operating CF", "Investing CF", "Financing CF", "Net change"],
+            "rows": [["FY2026", "($74,981,000)", "($38,521,000)", "$111,706,000", "($1,796,000)"]],
+        },
+        available_width=500,
+        styles=_styles(),
+    )
+
+    assert trend is not None
+    assert cash_flow is not None
+    assert trend._argW == [110, 97.5, 97.5, 97.5, 97.5]
+    assert cash_flow._argW == [110, 97.5, 97.5, 97.5, 97.5]
+
+
+def test_credit_debt_capacity_table_gives_gross_screening_limit_header_room_to_wrap():
+    table = _report_table(
+        {
+            "headers": ["Constraint", "Gross screening limit", "Basis", "Binding", "Caveat"],
+            "rows": [["EBITDA debt-service proxy limit", "$1,495,352", "1.40x illustrative coverage threshold", "Yes", "Uses proposed-facility EBITDA coverage as a screening proxy."]],
+        },
+        available_width=500,
+        styles=_styles(),
+    )
+
+    assert table is not None
+    assert table._argW == [100, 110, 90, 55, 145]
+
+
+def test_downside_sensitivity_table_gives_measure_labels_more_room_than_numeric_columns():
+    table = _report_table(
+        {
+            "headers": ["Forecast period", "Measure", "Base case", "Downside case"],
+            "rows": [["Year ending 31 March 2027", "Closing interest-bearing debt", "NZD 120,000", "NZD 120,000"]],
+        },
+        available_width=500,
+        styles=_styles(),
+    )
+
+    assert table is not None
+    assert table._argW == [125, 160, 107.5, 107.5]
+
+
 def test_running_header_label_includes_report_and_company_context():
     label = _running_header_label("Acme Holdings Limited", "Indicative Valuation Report")
 
     assert label == "Indicative Valuation Report | Acme Holdings Limited"
+
+
+def test_net_cash_bridge_is_retained_in_cover_and_executive_highlights():
+    from main import (
+        _render_cover_valuation_snapshot_html,
+        _render_dcf_value_build_visual_html,
+        _render_equity_bridge_visual_html,
+    )
+    from report_rendering import _cover_valuation_snapshot, executive_valuation_highlights
+    from report_quality import _cover_snapshot_row_value_issues, _html_cover_snapshot_text
+    sections = {"executive_summary": {"table": {"headers": ["Output", "High", "Mid", "Low"], "rows": [
+        ["Enterprise value", "$300,000", "$250,000", "$200,000"],
+        ["Add: net cash", "$40,000", "$40,000", "$40,000"],
+        ["Marketability discount", "$0", "$0", "$0"],
+        ["Indicative equity value after marketability discount", "$340,000", "$290,000", "$240,000"],
+    ]}}}
+    html = _render_cover_valuation_snapshot_html(sections)
+    assert "Add: net cash" in html and html.count("$40,000") == 3
+    assert _cover_snapshot_row_value_issues(_html_cover_snapshot_text(html)) == []
+    assert ("Add: net cash", ["$40,000"] * 3) in _cover_valuation_snapshot(sections)[1]
+    assert any(label == "Net cash adjustment" and value == "$40,000" for label, value, _ in executive_valuation_highlights(sections))
+
+    bridge_sections = {
+        "balance_sheet_summary": {"table": {"headers": ["Balance sheet item", "Value"], "rows": [
+            ["Cash and bank", "$80,000"], ["Interest-bearing debt", "$50,000"],
+            ["Add: net cash", "$30,000"], ["Midpoint enterprise value", "$900,000"],
+            ["Midpoint equity value before marketability discount", "$930,000"],
+            ["Marketability discount", "$93,000"],
+            ["Midpoint equity value after marketability discount", "$837,000"],
+        ]}},
+    }
+    equity_html = _render_equity_bridge_visual_html(bridge_sections)
+    assert "<strong>Add net cash</strong>" in equity_html
+    assert '<span class="equity-bridge-operator">+</span>' in equity_html
+
+    dcf_sections = {"dcf_analysis": {
+        "table": {"headers": ["DCF item", "High", "Mid", "Low"], "rows": [
+            ["Enterprise value", "$1,000,000", "$900,000", "$800,000"],
+            ["Add: net cash", "$30,000", "$30,000", "$30,000"],
+            ["Add: surplus assets", "$0", "$0", "$0"],
+            ["Equity value before marketability discount", "$1,030,000", "$930,000", "$830,000"],
+            ["Marketability discount amount", "$103,000", "$93,000", "$83,000"],
+            ["Indicated equity value after marketability discount", "$927,000", "$837,000", "$747,000"],
+        ]},
+        "cash_flow_schedule": {"headers": ["Mid-case forecast", "Year 1", "Year 2"], "rows": [
+            ["Discounted free cash flow", "$400,000", "$300,000"],
+        ]},
+    }}
+    dcf_html = _render_dcf_value_build_visual_html(dcf_sections)
+    assert "<strong>Add net cash</strong>" in dcf_html
+    assert '<span class="dcf-value-build-operator">+</span>' in dcf_html
 
 
 def test_running_header_label_truncates_long_company_names():
@@ -114,15 +333,83 @@ def test_running_header_label_truncates_long_company_names():
     assert label.endswith("...")
 
 
+def test_running_header_label_uses_page_width_before_truncating_company_name():
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
+    report_label = "Evidence-Mode Indicative Valuation Report | SYNTHETIC SAMPLE"
+    company_name = "Fictional Workshop Ltd"
+    complete_label = f"{report_label} | {company_name}"
+
+    label = _running_header_label(
+        company_name,
+        report_label,
+        max_width=500,
+    )
+
+    assert label == complete_label
+    narrow_label = _running_header_label(
+        "Very Long Trading Company Name With Multiple Business Units And Regional Branches Limited",
+        "Indicative Valuation Report",
+        max_width=220,
+    )
+    assert narrow_label.endswith("...")
+    assert stringWidth(narrow_label, "Helvetica", 6.5) <= 220
+
+
+def test_short_adjacent_sections_share_pages_in_valuation_and_credit_reports(tmp_path):
+    cases = [
+        (
+            "valuation_advisory",
+            "Indicative Valuation Report",
+            ["introduction", "executive_summary"],
+            {"introduction": "Introduction", "executive_summary": "Executive Summary"},
+        ),
+        (
+            "bank_credit_paper",
+            "Bank Credit Paper",
+            ["executive_summary", "transaction_summary"],
+            {"executive_summary": "Executive Summary", "transaction_summary": "Transaction Summary"},
+        ),
+    ]
+
+    for report_id, (report_type, label, order, titles) in enumerate(cases, start=1):
+        sections = {
+            key: {"narrative": "A concise section paragraph with the information needed by the reader."}
+            for key in order
+        }
+        output = tmp_path / f"compact-{report_type}.pdf"
+        write_report_pdf(
+            output,
+            company_name="Compact Report Limited",
+            report_label=label,
+            report_type=report_type,
+            valuation_purpose="Understand what the business may be worth" if report_type == "valuation_advisory" else "",
+            intake_answers={},
+            sections=sections,
+            section_order=order,
+            section_titles=titles,
+            report_id=report_id,
+            generated_at="2026-10-15 09:00:00",
+            demo_mode=True,
+        )
+
+        with pdfplumber.open(output) as pdf:
+            page_text = [page.extract_text() or "" for page in pdf.pages]
+        expected_headings = [f"{i:02d} {titles[key]}" for i, key in enumerate(order, start=1)]
+        assert any(all(heading in text for heading in expected_headings) for text in page_text)
+
+
 def test_executive_valuation_highlights_use_computed_summary_table():
     sections = {
         "executive_summary": {
             "table": {
                 "headers": ["Indicative valuation", "High", "Mid", "Low"],
                 "rows": [
-                    ["Enterprise value", "$2,831,000", "$2,314,000", "$1,898,000"],
+                    ["Enterprise value before marketability discount", "$2,831,000", "$2,314,000", "$1,898,000"],
                     ["Less: net debt", "$65,000", "$65,000", "$65,000"],
-                    ["Indicative equity value", "$2,766,000", "$2,249,000", "$1,833,000"],
+                    ["Equity value before marketability discount", "$2,766,000", "$2,249,000", "$1,833,000"],
+                    ["Marketability discount", "$326,388", "$265,382", "$216,294"],
+                    ["Indicative equity value after marketability discount", "$2,439,612", "$1,983,618", "$1,616,706"],
                 ],
             },
         },
@@ -134,7 +421,7 @@ def test_executive_valuation_highlights_use_computed_summary_table():
     assert (
         "Enterprise value range",
         "$1,898,000 - $2,831,000",
-        "Primary DCF valuation range after the private-company illiquidity adjustment.",
+        "Primary DCF operating-business value before the equity marketability adjustment.",
     ) in highlights
     assert (
         "Midpoint enterprise value",
@@ -143,8 +430,8 @@ def test_executive_valuation_highlights_use_computed_summary_table():
     ) in highlights
     assert (
         "Midpoint equity value",
-        "$2,249,000",
-        "Central shareholder-value indication after the enterprise-to-equity bridge.",
+        "$1,983,618",
+        "Central shareholder-value indication after debt, cash, surplus assets and marketability adjustment.",
     ) in highlights
     assert (
         "Net debt adjustment",
@@ -159,10 +446,10 @@ def test_executive_valuation_highlights_use_computed_summary_table():
     assert range_rows[0]["low_value"] == 1898000
     assert range_rows[0]["mid_value"] == 2314000
     assert range_rows[0]["high_value"] == 2831000
-    assert range_rows[1]["label"] == "Indicative equity value"
-    assert range_rows[1]["low_label"] == "$1,833,000"
-    assert range_rows[1]["mid_label"] == "$2,249,000"
-    assert range_rows[1]["high_label"] == "$2,766,000"
+    assert range_rows[1]["label"] == "Equity after marketability discount"
+    assert range_rows[1]["low_label"] == "$1,616,706"
+    assert range_rows[1]["mid_label"] == "$1,983,618"
+    assert range_rows[1]["high_label"] == "$2,439,612"
 
 
 def test_financial_trend_visual_uses_computed_financial_performance_table():
@@ -199,7 +486,7 @@ def test_sensitivity_spread_visual_uses_computed_sensitivity_matrix():
         "sensitivity_and_risks": {
             "table": {
                 "headers": [
-                    "Growth assumption",
+                    "Growth assumption / indicated equity value",
                     "High valuation / 9.9% WACC",
                     "Mid valuation / 11.5% WACC",
                     "Low valuation / 13.4% WACC",
@@ -216,7 +503,7 @@ def test_sensitivity_spread_visual_uses_computed_sensitivity_matrix():
     title, rows = sensitivity_spread_visual(sections)
 
     assert title == "Sensitivity spread visual"
-    assert rows[0]["label"] == "Adjusted enterprise value sensitivity"
+    assert rows[0]["label"] == "Indicated equity value sensitivity after marketability discount"
     assert rows[0]["low_label"] == "$1,765,000"
     assert rows[0]["mid_label"] == "$2,314,000"
     assert rows[0]["high_label"] == "$3,054,000"
@@ -238,7 +525,9 @@ def test_equity_bridge_visual_uses_computed_balance_sheet_bridge():
                     ["Surplus assets", "$0"],
                     ["Midpoint enterprise value", "$2,314,000"],
                     ["Less: net debt", "($65,000)"],
-                    ["Midpoint equity value", "$2,249,000"],
+                    ["Midpoint equity value before marketability discount", "$2,249,000"],
+                    ["Marketability discount", "$265,382"],
+                    ["Midpoint equity value after marketability discount", "$1,983,618"],
                 ],
             },
         },
@@ -250,11 +539,17 @@ def test_equity_bridge_visual_uses_computed_balance_sheet_bridge():
     assert row["enterprise_label"] == "$2,314,000"
     assert row["net_debt_label"] == "($65,000)"
     assert row["surplus_label"] == "$0"
-    assert row["equity_label"] == "$2,249,000"
+    assert row["equity_before_label"] == "$2,249,000"
+    assert row["marketability_discount_label"] == "$265,382"
+    assert row["equity_label"] == "$1,983,618"
     assert row["enterprise_value"] == 2314000
     assert row["net_debt_value"] == -65000
-    assert row["equity_value"] == 2249000
-    assert "shareholder value" in row["note"]
+    assert row["bridge_label"] == "Less net debt"
+    assert row["bridge_operator"] == "-"
+    assert row["bridge_amount_label"] == "$65,000"
+    assert row["equity_value"] == 1983618
+    assert row["equity_before_value"] == 2249000
+    assert "enterprise-to-equity bridge" in row["note"]
 
 
 def test_normalised_ebitda_bridge_visual_uses_confirmed_adjustments():
@@ -293,9 +588,13 @@ def test_dcf_value_build_visual_uses_computed_dcf_and_cash_flow_schedule():
             "table": {
                 "headers": ["DCF item", "High valuation", "Mid valuation", "Low valuation"],
                 "rows": [
-                    ["Enterprise value before illiquidity", "$3,209,000", "$2,624,000", "$2,152,000"],
-                    ["Illiquidity discount", "11.8%", "11.8%", "11.8%"],
-                    ["Adjusted enterprise value", "$2,831,000", "$2,314,000", "$1,898,000"],
+                    ["Enterprise value", "$3,209,000", "$2,624,000", "$2,152,000"],
+                    ["Less: net debt", "($65,000)", "($65,000)", "($65,000)"],
+                    ["Add: surplus assets", "$0", "$0", "$0"],
+                    ["Equity value before marketability discount", "$3,144,000", "$2,559,000", "$2,087,000"],
+                    ["Marketability discount rate", "11.8%", "11.8%", "11.8%"],
+                    ["Marketability discount amount", "$370,992", "$301,962", "$246,266"],
+                    ["Indicated equity value after marketability discount", "$2,773,008", "$2,257,038", "$1,840,734"],
                 ],
             },
             "cash_flow_schedule": {
@@ -312,13 +611,101 @@ def test_dcf_value_build_visual_uses_computed_dcf_and_cash_flow_schedule():
     assert title == "DCF value build visual"
     assert row["explicit_fcff_label"] == "$836,951"
     assert row["terminal_value_label"] == "$1,787,049"
-    assert row["ev_before_illiquidity_label"] == "$2,624,000"
-    assert row["illiquidity_discount_label"] == "$310,000"
-    assert row["adjusted_ev_label"] == "$2,314,000"
+    assert row["enterprise_value_label"] == "$2,624,000"
+    assert row["net_debt_label"] == "($65,000)"
+    assert row["equity_before_label"] == "$2,559,000"
+    assert row["marketability_discount_label"] == "$301,962"
+    assert row["equity_after_label"] == "$2,257,038"
     assert row["explicit_fcff_value"] == 836951
     assert row["terminal_value"] == 1787049
-    assert row["illiquidity_discount_value"] == 310000
-    assert "discounted cash flows and terminal value" in row["note"]
+    assert "discounted cash flows building enterprise value" in row["note"]
+
+
+def test_dcf_value_build_visual_retains_net_cash_addition():
+    sections = {
+        "dcf_analysis": {
+            "table": {
+                "headers": ["DCF item", "High", "Mid", "Low"],
+                "rows": [
+                    ["Enterprise value", "$1,000,000", "$900,000", "$800,000"],
+                    ["Add: net cash", "$30,000", "$30,000", "$30,000"],
+                    ["Add: surplus assets", "$0", "$0", "$0"],
+                    ["Equity value before marketability discount", "$1,030,000", "$930,000", "$830,000"],
+                    ["Marketability discount amount", "$103,000", "$93,000", "$83,000"],
+                    ["Indicated equity value after marketability discount", "$927,000", "$837,000", "$747,000"],
+                ],
+            },
+            "cash_flow_schedule": {
+                "headers": ["Mid-case forecast", "Year 1", "Year 2"],
+                "rows": [["Discounted free cash flow", "$400,000", "$300,000"]],
+            },
+        },
+    }
+
+    title, row = dcf_value_build_visual(sections)
+
+    assert title == "DCF value build visual"
+    assert row["net_debt_label"] == "$30,000"
+    assert row["bridge_label"] == "Add net cash"
+    assert row["bridge_operator"] == "+"
+    assert row["bridge_amount_label"] == "$30,000"
+    assert row["equity_before_label"] == "$930,000"
+
+
+def test_equity_bridge_visual_retains_net_cash_addition():
+    sections = {
+        "balance_sheet_summary": {
+            "table": {
+                "headers": ["Balance sheet item", "Value"],
+                "rows": [
+                    ["Cash and bank", "$80,000"],
+                    ["Interest-bearing debt", "$50,000"],
+                    ["Add: net cash", "$30,000"],
+                    ["Midpoint enterprise value", "$900,000"],
+                    ["Midpoint equity value before marketability discount", "$930,000"],
+                    ["Marketability discount", "$93,000"],
+                    ["Midpoint equity value after marketability discount", "$837,000"],
+                ],
+            },
+        },
+    }
+
+    title, row = equity_bridge_visual(sections)
+
+    assert title == "Enterprise-to-equity visual"
+    assert row["net_debt_label"] == "$30,000"
+    assert row["bridge_label"] == "Add net cash"
+    assert row["bridge_operator"] == "+"
+    assert row["bridge_amount_label"] == "$30,000"
+    assert "Cash exceeds interest-bearing debt" in row["bridge_note"]
+
+
+def test_balance_sheet_guidance_explains_net_cash_as_an_addition():
+    sections = {
+        "balance_sheet_summary": {
+            "table": {
+                "headers": ["Balance sheet item", "Value"],
+                "rows": [
+                    ["Cash and bank", "$80,000"],
+                    ["Interest-bearing debt", "$50,000"],
+                    ["Add: net cash", "$30,000"],
+                    ["Midpoint enterprise value", "$900,000"],
+                    ["Midpoint equity value before marketability discount", "$930,000"],
+                    ["Marketability discount", "$93,000"],
+                    ["Midpoint equity value after marketability discount", "$837,000"],
+                ],
+            },
+        },
+    }
+
+    title, rows = valuation_reader_guidance(sections, "balance_sheet_summary")
+
+    assert title == "Enterprise-to-equity bridge"
+    assert (
+        "Net cash bridge",
+        "$30,000",
+        "Cash exceeds interest-bearing debt by this amount, increasing the value attributable to shareholders.",
+    ) in rows
 
 
 def test_wacc_build_visual_uses_computed_wacc_inputs_without_owner_assumptions():
@@ -331,7 +718,7 @@ def test_wacc_build_visual_uses_computed_wacc_inputs_without_owner_assumptions()
                     ["Equity risk premium", "5.6%", "5.9%", "6.2%"],
                     ["Industry total beta", "1.05", "1.20", "1.35"],
                     ["WACC", "9.9%", "11.5%", "13.4%"],
-                    ["Illiquidity discount", "11.8%", "11.8%", "11.8%"],
+                    ["Marketability discount rate", "11.8%", "11.8%", "11.8%"],
                 ],
             },
         },
@@ -339,7 +726,7 @@ def test_wacc_build_visual_uses_computed_wacc_inputs_without_owner_assumptions()
 
     title, row = wacc_build_visual(sections)
 
-    assert title == "WACC build visual"
+    assert title == "Discount rate build visual"
     assert row["risk_free_label"] == "4.4%"
     assert row["erp_label"] == "5.9%"
     assert row["beta_label"] == "1.20"
@@ -349,7 +736,7 @@ def test_wacc_build_visual_uses_computed_wacc_inputs_without_owner_assumptions()
     assert row["risk_free_value"] == 4.4
     assert round(row["beta_adjusted_premium_value"], 1) == 7.1
     assert row["wacc_value"] == 11.5
-    assert "public market inputs" in row["note"]
+    assert "documented inputs" in row["note"]
     assert "1.20 total beta" in row["premium_note"]
 
 
@@ -367,11 +754,11 @@ def test_implied_multiple_reconciliation_compares_dcf_and_market_multiples():
         },
         "valuation_summary": {
             "table": {
-                "headers": ["Method / scenario", "Input", "Enterprise value", "Adjusted EV", "Equity value"],
+                "headers": ["Method / scenario", "Input", "Enterprise value", "Equity value before marketability discount", "Marketability discount", "Indicated equity value"],
                 "rows": [
-                    ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$2,831,000", "$2,766,000"],
-                    ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,314,000", "$2,249,000"],
-                    ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$1,898,000", "$1,833,000"],
+                    ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$3,144,000", "$370,992", "$2,773,008"],
+                    ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,559,000", "$301,962", "$2,257,038"],
+                    ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$2,087,000", "$246,266", "$1,840,734"],
                 ],
             }
         },
@@ -384,21 +771,20 @@ def test_implied_multiple_reconciliation_compares_dcf_and_market_multiples():
     assert title == "Implied multiple reconciliation"
     assert row["normalised_ebitda_label"] == "$287,000"
     assert row["market_range_label"] == "5.0x - 7.0x"
-    assert row["dcf_post_range_label"] == "6.6x - 9.9x"
-    assert row["dcf_pre_range_label"] == "7.5x - 11.2x"
-    assert row["dcf_post_mid_label"] == "8.1x"
-    assert row["midpoint_gap_label"] == "2.1x above market midpoint"
+    assert row["dcf_range_label"] == "7.5x - 11.2x"
+    assert row["dcf_mid_label"] == "9.1x"
+    assert row["midpoint_gap_label"] == "3.1x above cross-check midpoint"
 
 
 def test_valuation_method_selection_explains_adopted_and_rejected_approaches():
     sections = {
         "valuation_summary": {
             "table": {
-                "headers": ["Method / scenario", "Input", "Enterprise value", "Adjusted EV", "Equity value"],
+                "headers": ["Method / scenario", "Input", "Enterprise value", "Equity value before marketability discount", "Marketability discount", "Indicated equity value"],
                 "rows": [
-                    ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$2,831,000", "$2,766,000"],
-                    ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,314,000", "$2,249,000"],
-                    ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$1,898,000", "$1,833,000"],
+                    ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$3,144,000", "$370,992", "$2,773,008"],
+                    ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,559,000", "$301,962", "$2,257,038"],
+                    ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$2,087,000", "$246,266", "$1,840,734"],
                 ],
             }
         },
@@ -417,7 +803,9 @@ def test_valuation_method_selection_explains_adopted_and_rejected_approaches():
                 "rows": [
                     ["Midpoint enterprise value", "$2,314,000"],
                     ["Less: net debt", "($65,000)"],
-                    ["Midpoint equity value", "$2,249,000"],
+                    ["Midpoint equity value before marketability discount", "$2,249,000"],
+                    ["Marketability discount", "$265,382"],
+                    ["Midpoint equity value after marketability discount", "$1,983,618"],
                 ],
             }
         },
@@ -430,15 +818,15 @@ def test_valuation_method_selection_explains_adopted_and_rejected_approaches():
     assert title == "Valuation approach selection"
     assert rows[0]["approach"] == "Income approach - DCF"
     assert rows[0]["role"] == "Adopted as primary"
-    assert rows[0]["report_treatment"] == "Primary adjusted enterprise-value range: $1,898,000 - $2,831,000."
+    assert rows[0]["report_treatment"] == "Primary enterprise-value range before the marketability adjustment: $2,152,000 - $3,209,000."
     assert rows[1]["approach"] == "Market approach - EV/EBITDA"
     assert rows[1]["role"] == "Reasonableness cross-check"
     assert "participant-specific context" in rows[1]["rationale"]
     assert "buyer context" not in rows[1]["rationale"]
-    assert rows[1]["report_treatment"] == "Cross-check range: 5.0x - 7.0x EV/EBITDA."
+    assert rows[1]["report_treatment"] == "Selected EV/EBITDA cross-check range: 5.0x - 7.0x."
     assert rows[2]["approach"] == "Asset approach / net assets"
     assert rows[2]["role"] == "Not primary"
-    assert "midpoint equity value is $2,249,000" in rows[2]["report_treatment"]
+    assert "midpoint equity value is $1,983,618" in rows[2]["report_treatment"]
 
 
 def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_multiples_sources_and_equity_bridge():
@@ -546,7 +934,7 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
                 "headers": ["Component", "High valuation", "Mid valuation", "Low valuation"],
                 "rows": [
                     ["WACC", "9.9%", "11.5%", "13.4%"],
-                    ["Illiquidity discount", "11.8%", "11.8%", "11.8%"],
+                    ["Marketability discount rate", "11.8%", "11.8%", "11.8%"],
                 ],
             },
         },
@@ -554,7 +942,8 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
             "table": {
                 "headers": ["DCF item", "High valuation", "Mid valuation", "Low valuation"],
                 "rows": [
-                    ["Adjusted enterprise value", "$2,831,000", "$2,314,000", "$1,898,000"],
+                    ["Enterprise value", "$3,209,000", "$2,624,000", "$2,152,000"],
+                    ["Indicated equity value after marketability discount", "$2,773,008", "$2,257,038", "$1,840,734"],
                 ],
             },
             "cash_flow_schedule": {
@@ -567,29 +956,29 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
         },
         "valuation_summary": {
             "table": {
-                "headers": ["Method / scenario", "Input", "Enterprise value", "Adjusted EV", "Equity value"],
+                "headers": ["Method / scenario", "Input", "Enterprise value", "Equity value before marketability discount", "Marketability discount", "Indicated equity value"],
                 "rows": [
-                    ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$2,831,000", "$2,766,000"],
-                    ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,314,000", "$2,249,000"],
-                    ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$1,898,000", "$1,833,000"],
-                    ["Multiples - low", "5.0x EBITDA", "$1,435,000", "$1,435,000", "$1,370,000"],
-                    ["Multiples - midpoint", "6.0x EBITDA", "$1,722,000", "$1,722,000", "$1,657,000"],
-                    ["Multiples - high", "7.0x EBITDA", "$2,009,000", "$2,009,000", "$1,944,000"],
+                    ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$3,144,000", "$370,992", "$2,773,008"],
+                    ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,559,000", "$301,962", "$2,257,038"],
+                    ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$2,087,000", "$246,266", "$1,840,734"],
+                    ["Multiples - low", "5.0x EBITDA", "$1,435,000", "$1,370,000", "$161,660", "$1,208,340"],
+                    ["Multiples - midpoint", "6.0x EBITDA", "$1,722,000", "$1,657,000", "$195,526", "$1,461,474"],
+                    ["Multiples - high", "7.0x EBITDA", "$2,009,000", "$1,944,000", "$229,392", "$1,714,608"],
                 ],
             },
         },
         "sensitivity_and_risks": {
             "table": {
                 "headers": [
-                    "Growth assumption",
+                    "Growth assumption / indicated equity value",
                     "High valuation / 9.9% WACC",
                     "Mid valuation / 11.5% WACC",
                     "Low valuation / 13.4% WACC",
                 ],
                 "rows": [
-                    ["6.0%", "$2,621,000", "$2,147,000", "$1,765,000"],
-                    ["8.0% - base", "$2,831,000", "$2,314,000", "$1,898,000"],
-                    ["10.0%", "$3,054,000", "$2,492,000", "$2,040,000"],
+                    ["6.0%", "$2,563,580", "$2,089,580", "$1,707,580"],
+                    ["8.0% - base", "$2,773,580", "$2,256,580", "$1,840,580"],
+                    ["10.0%", "$2,996,580", "$2,434,580", "$1,982,580"],
                 ],
             },
             "specific_risk_factors": {
@@ -672,16 +1061,18 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
                     ["Inventory / stock", "$65,000"],
                     ["Fixed assets (net)", "$185,000"],
                     ["Accounts payable / trade creditors", "$155,000"],
-                    ["Short-term loans / current borrowings", "$60,000"],
+                    ["Current debt / borrowings", "$60,000"],
                     ["Total current liabilities", "$260,000"],
-                    ["Long-term loans / borrowings", "$100,000"],
+                    ["Non-current debt / borrowings", "$100,000"],
                     ["Total assets", "$850,000"],
                     ["Total liabilities", "$420,000"],
                     ["Shareholders' equity / net assets", "$430,000"],
                     ["Net tangible operating assets (NTOA)", "$260,000"],
                     ["Midpoint enterprise value", "$2,314,000"],
                     ["Less: net debt", "($65,000)"],
-                    ["Midpoint equity value", "$2,249,000"],
+                    ["Equity value before marketability discount", "$2,249,000"],
+                    ["Marketability discount", "$265,382"],
+                    ["Midpoint equity value after marketability discount", "$1,983,618"],
                 ],
             },
         },
@@ -738,7 +1129,7 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
     assert (
         "Wages and salaries",
         "($240,000) to ($335,000)",
-        "Highlights the main people-cost component inside operating expenses.",
+        "Shows the people-cost line from the source accounts; it may sit in direct costs or overheads.",
     ) in trading_rows
     assert (
         "Rent and occupancy",
@@ -811,16 +1202,16 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
     assert (
         "Discount-rate range",
         "9.9% - 13.4%",
-        "High, midpoint and low WACC scenarios create the valuation range.",
+        "High, midpoint and low discount-rate scenarios create the valuation range.",
     ) in methodology_rows
     assert (
-        "Market cross-check",
+        "Selected multiple cross-check",
         "5.0x - 7.0x EV/EBITDA",
-        "Researched market multiples are used as a reasonableness check.",
+        "The selected EV/EBITDA range is used as a reasonableness check; its evidence basis is stated in the report.",
     ) in methodology_rows
     assert (
         "Equity bridge",
-        "$2,249,000",
+        "$1,983,618",
         "Enterprise value is bridged to shareholder value using debt, cash and surplus assets.",
     ) in methodology_rows
     assert ratio_title == "Margin and growth at a glance"
@@ -890,18 +1281,18 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
     assert (
         "High valuation discount rate",
         "9.9%",
-        "Lower WACC means forecast cash flows are discounted less heavily, producing the upper valuation case.",
+        "A lower discount rate means forecast cash flows are discounted less heavily, producing the upper valuation case.",
     ) in wacc_rows
     assert (
-        "Illiquidity discount",
+        "Marketability discount rate",
         "11.8%",
         "Private-company marketability discount shown explicitly rather than hidden in the conclusion.",
     ) in wacc_rows
     assert dcf_title == "DCF forecast bridge at a glance"
     assert (
-        "Adjusted enterprise value range",
-        "$1,898,000 - $2,831,000",
-        "DCF valuation range after the private-company illiquidity adjustment.",
+        "DCF enterprise value range",
+        "$2,152,000 - $3,209,000",
+        "Operating-business value before debt, cash and the equity marketability adjustment.",
     ) in dcf_rows
     assert (
         "Revenue forecast bridge",
@@ -916,34 +1307,34 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
     assert valuation_summary_title == "Valuation range at a glance"
     assert (
         "Primary DCF range",
-        "$1,898,000 - $2,831,000",
-        "Primary enterprise-value range after the private-company illiquidity adjustment.",
+        "$2,152,000 - $3,209,000",
+        "Primary DCF enterprise-value range before the equity marketability adjustment.",
     ) in valuation_summary_rows
     assert (
         "Midpoint equity value",
-        "$2,249,000",
-        "Central shareholder-value indication after the net-debt bridge.",
+        "$2,257,038",
+        "Central shareholder-value indication after the net-debt bridge and marketability discount.",
     ) in valuation_summary_rows
     assert (
-        "Market cross-check range",
-        "$1,370,000 - $1,944,000",
-        "Market multiples provide an independent reasonableness check, not the selected conclusion.",
+        "Selected multiple cross-check range",
+        "$1,208,340 - $1,714,608",
+        "The selected range provides an independent reasonableness check, not the selected conclusion.",
     ) in valuation_summary_rows
     assert (
         "DCF vs multiple midpoint",
-        "$592,000 above",
-        "Shows where the primary DCF midpoint sits relative to the market cross-check midpoint.",
+        "$902,000 above",
+        "Shows where the primary DCF midpoint sits relative to the selected multiple cross-check midpoint.",
     ) in valuation_summary_rows
     assert sensitivity_title == "Sensitivity takeaway at a glance"
     assert (
         "Base sensitivity case",
-        "$2,314,000",
+        "$2,256,580",
         "Midpoint case using the base growth assumption and mid WACC scenario.",
     ) in sensitivity_rows
     assert (
-        "Quantified EV span",
-        "$1,765,000 - $3,054,000",
-        "Full adjusted enterprise-value span across the WACC and growth matrix.",
+        "Quantified equity span",
+        "$1,707,580 - $2,996,580",
+        "Full indicated equity-value span after the marketability discount across WACC and growth cases.",
     ) in sensitivity_rows
     assert (
         "Growth cases tested",
@@ -976,11 +1367,11 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
         "Limitations explained as a reasonableness check",
         "Explains that public evidence is used for context and cross-checking, not as a direct private-company price.",
     ) in comparable_rows
-    assert multiples_title == "How the market cross-check is used"
+    assert multiples_title == "How the selected multiple cross-check is used"
     assert (
-        "Market multiple range",
+        "Selected EV/EBITDA cross-check range",
         "5.0x - 7.0x",
-        "Indicative EV/EBITDA range from researched comparable evidence.",
+        "The basis for this selected multiple range is described in this section.",
     ) in multiples_rows
     assert (
         "Implied enterprise value range",
@@ -1041,9 +1432,9 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
         "Shows the main operating payable deducted in the NTOA position.",
     ) in bridge_rows
     assert (
-        "Loan detail",
-        "$60,000 current loans and $100,000 long-term loans",
-        "Shows borrowings separately from operating assets and liabilities.",
+        "Debt detail",
+        "$60,000 current debt and $100,000 non-current debt",
+        "Shows classified debt separately from operating assets and liabilities; amounts may include lease liabilities where source captions are grouped.",
     ) in bridge_rows
     assert (
         "NTOA position",
@@ -1053,12 +1444,12 @@ def test_valuation_reader_guidance_explains_trading_normalisations_wacc_dcf_mult
     assert (
         "Net debt bridge",
         "($65,000)",
-        "Debt exceeds cash by this amount, reducing the value attributable to shareholders.",
+        "Interest-bearing debt exceeds available cash by this amount, reducing the value attributable to shareholders.",
     ) in bridge_rows
     assert (
         "Midpoint equity value",
-        "$2,249,000",
-        "Central shareholder-value indication after the bridge from enterprise value.",
+        "$1,983,618",
+        "Central shareholder-value indication after the bridge and marketability discount.",
     ) in bridge_rows
 
 
@@ -1066,7 +1457,7 @@ def test_valuation_basis_of_preparation_documents_private_inputs_and_model_basis
     basis = valuation_basis_of_preparation(
         demo_mode=False,
         valuation_purpose="Prepare for a sale or transaction",
-        generated_at="2026-07-04 09:15:00",
+        generated_at="2026-10-15 15:04:00",
         intake_answers={
             "valuation_purpose": "sale_or_transaction",
             "owner_dependency": "shared",
@@ -1084,16 +1475,19 @@ def test_valuation_basis_of_preparation_documents_private_inputs_and_model_basis
     rows_text = " ".join(" ".join(row) for row in basis["table"]["rows"])
 
     assert report_letter["title"] == "Report letter"
-    assert "professional valuation report pack" in report_letter["narrative"]
-    assert "without requiring the owner to complete a long technical valuation questionnaire" in report_letter["narrative"]
+    assert "indicative valuation report draft" in report_letter["narrative"]
+    assert "operator review before release" in report_letter["narrative"]
+    assert "professional valuation report pack" not in report_letter["narrative"]
     assert "Prepared for The business reviewed" in report_letter_text
-    assert "Prepared by AccountIQ valuation team" in report_letter_text
-    assert "Preparer role Valuation report preparation and evidence synthesis" in report_letter_text
+    assert "Prepared by AccountIQ" in report_letter_text
+    assert "Preparer role Indicative report preparation and evidence synthesis" in report_letter_text
     assert "Organisation AccountIQ" in report_letter_text
-    assert "Report channel Secure AccountIQ workspace and downloadable PDF" in report_letter_text
+    assert "Engagement delivery channel to be agreed" in report_letter_text
+    assert "does not represent a verified hosted service" in report_letter_text
+    assert "Secure AccountIQ workspace" not in report_letter_text
     assert "Report type Indicative Valuation Report" in report_letter_text
     assert "Purpose and reliance Prepare for a sale or transaction" in report_letter_text
-    assert "Information relied upon Uploaded financial statements, five management-confirmed private inputs" in report_letter_text
+    assert "Information relied upon Uploaded financial statements, management-provided private responses" in report_letter_text
     assert "Important limitation This is an indicative valuation report only and is not an audit or assurance engagement" in report_letter_text
     assert basis["management_input_table"]["headers"] == [
         "Management input",
@@ -1108,17 +1502,21 @@ def test_valuation_basis_of_preparation_documents_private_inputs_and_model_basis
     assert "model-computed" not in basis["narrative"]
     assert "Python-computed" not in basis["narrative"]
     assert "Valuation purpose Prepare for a sale or transaction" in scope_text
-    assert "Valuation date 4 July 2026" in scope_text
+    assert "Valuation date 16 October 2026" in scope_text
     assert "Indicative fair-market value" in scope_text
     assert "Information basis" in scope_text
-    assert "uploaded financial statements" in scope_text
+    assert "uploaded financial statements" in scope_text.casefold()
     assert "earnings-adjustment review" in scope_text
     assert "public-source research" in scope_text
     assert "Scope exclusions" in scope_text
     assert "audit, assurance engagement, legal advice, tax advice" in scope_text
-    assert "Five management-confirmed private inputs" in rows_text
+    assert "Five management-provided private responses" in rows_text
     assert "Management input - Valuation purpose" not in rows_text
-    assert management_rows_text.count("Management-confirmed private input") == 5
+    assert management_rows_text.count("Management response") == 5
+    information_basis = next(
+        value for label, value in basis["scope_table"]["rows"] if label == "Information basis"
+    )
+    assert "not independently verified by this report" in information_basis.casefold()
     assert "Management input - Valuation purpose" in management_rows_text
     assert "Prepare for a sale or transaction" in management_rows_text
     assert "Management input - Owner or key-person dependency" in management_rows_text
@@ -1210,6 +1608,7 @@ def test_pdf_cover_includes_professional_report_brief(tmp_path):
         section_titles={"introduction": "Introduction"},
         report_id=42,
         generated_at="2026-07-04 09:15:00",
+        intake_answers={"valuation_date": "2026-07-06"},
         demo_mode=False,
     )
 
@@ -1220,7 +1619,7 @@ def test_pdf_cover_includes_professional_report_brief(tmp_path):
     assert "PREPARED BY AccountIQ" in first_page_text
     assert "REPORT TYPE Indicative Valuation Report" in first_page_text
     assert "REFERENCE AIQ-VAL-000042" in first_page_text
-    assert "VALUATION DATE 4 July 2026" in first_page_text
+    assert "VALUATION DATE 6 July 2026" in first_page_text
     assert "PURPOSE Prepare for a sale or transaction" in first_page_text
     assert "BASIS OF VALUE Indicative fair-market" in first_page_text
     assert "going-concern" in first_page_text
@@ -1253,22 +1652,36 @@ def test_bank_credit_pdf_cover_uses_credit_paper_language_not_valuation_language
         section_order=["executive_summary"],
         section_titles={"executive_summary": "Executive Summary"},
         report_id=55,
-        generated_at="2026-07-04 09:15:00",
+        generated_at="2026-10-15 15:04:00",
         demo_mode=True,
     )
 
     with pdfplumber.open(output_path) as pdf:
-        first_page_text = " ".join((pdf.pages[0].extract_text() or "").split())
+        cover_page = pdf.pages[0]
+        first_page_text = " ".join((cover_page.extract_text() or "").split())
+        cover_words = cover_page.extract_words()
 
     assert "REPORT TYPE Bank Credit Paper" in first_page_text
     assert "REFERENCE AIQ-REP-000055" in first_page_text
-    assert "PREPARED DATE 4 July 2026" in first_page_text
+    assert "PREPARED DATE 16 October 2026" in first_page_text
     assert "PURPOSE Credit paper / lender screening" in first_page_text
     assert "CREDIT POSTURE Screening-only" in first_page_text
     assert "diligence and bank" in first_page_text
     assert "approval" in first_page_text
-    assert "Lender inputs" in first_page_text
-    assert "Debt-capacity model" in first_page_text
+    assert "Fictional accounts" in first_page_text
+    assert "Sample facility" in first_page_text
+    assert "Lender inputs" not in first_page_text
+    assert "Credit model" in first_page_text
+    assert "EBITDA interest" in first_page_text
+    assert "cover; leverage; NTOA" in first_page_text
+    assert "Coverage proxy" in first_page_text
+    ntoa_note_words = [
+        word for word in cover_words
+        if word["text"].upper() == "NTOA" and 200 <= word["top"] <= 260
+    ]
+    assert ntoa_note_words
+    assert max(word["x1"] for word in ntoa_note_words) <= cover_page.width - 18 * mm + 1
+    assert max(char["x1"] for char in cover_page.chars) <= cover_page.width
     assert "VALUATION DATE" not in first_page_text
     assert "BASIS OF VALUE" not in first_page_text
     assert "DCF, WACC, multiples" not in first_page_text
@@ -1314,6 +1727,254 @@ def test_bank_credit_pdf_body_does_not_render_valuation_reader_guidance(tmp_path
     assert "Valuation conclusion at a glance" not in document_text
     assert "valuation purpose" not in document_text.lower()
     assert "indicative valuation pack" not in document_text.lower()
+
+
+def test_bank_credit_pdf_renders_historical_cash_flow_analysis(tmp_path):
+    output_path = tmp_path / "bank-credit-cash-flow.pdf"
+
+    write_report_pdf(
+        output_path,
+        company_name="Credit Borrower Limited",
+        report_label="Bank Credit Paper",
+        report_type="bank_credit_paper",
+        valuation_purpose="",
+        sections={
+            "financial_performance_forecast": {
+                "narrative": "Historical cash flows are shown separately from EBITDA-based debt coverage.",
+                "table": {"headers": ["Period", "EBITDA"], "rows": [["FY2025", "$240,000"]]},
+                "historical_cash_flow_table": {
+                    "headers": [
+                        "Source period", "Operating cash flow", "Investing cash flow",
+                        "Financing cash flow", "Exchange-rate effect on cash", "Net change in cash",
+                        "Operating CF / net profit", "Cash-flow check",
+                    ],
+                    "rows": [[
+                        "FY2025", "$143,000", "($45,000)", "($72,250)", "$1,250",
+                        "$26,000", "1.18x", "Reconciled",
+                    ]],
+                },
+            }
+        },
+        section_order=["financial_performance_forecast"],
+        section_titles={"financial_performance_forecast": "Financial Performance & Forecast"},
+        report_id=57,
+        generated_at="2026-10-15 09:00:00",
+        demo_mode=True,
+    )
+
+    with pdfplumber.open(output_path) as pdf:
+        document_text = " ".join(
+            " ".join((page.extract_text() or "").split()) for page in pdf.pages
+        )
+
+    assert "Historical cash-flow statement analysis" in document_text
+    assert "Operating CF" in document_text
+    assert "Investing CF" in document_text
+    assert "Financing CF" in document_text
+    assert "FX effect" in document_text
+    assert "Cash-conversion and reconciliation checks" in document_text
+    assert "Operating CF / net profit" in document_text
+    assert "$143,000" in document_text
+    assert "($45,000)" in document_text
+    assert "($72,250)" in document_text
+    assert "$1,250" in document_text
+    assert "Reconciled" in document_text
+
+
+def test_historical_cash_flow_display_split_preserves_all_values_and_periods():
+    source_table = {
+        "headers": [
+            "Source period", "Operating cash flow", "Investing cash flow",
+            "Financing cash flow", "Exchange-rate effect on cash", "Net change in cash",
+            "Operating CF / net profit", "Cash-flow check",
+        ],
+        "rows": [[
+            "FY2025", "$143,000", "($45,000)", "($72,250)", "$1,250",
+            "$26,000", "1.18x", "Reconciled",
+        ]],
+    }
+
+    display_tables = split_historical_cash_flow_display_tables(source_table)
+
+    assert [heading for heading, _table in display_tables] == [
+        "Historical cash-flow statement analysis",
+        "Cash-conversion and reconciliation checks",
+    ]
+    assert display_tables[0][1]["headers"] == [
+        "Source period", "Operating CF", "Investing CF", "Financing CF", "FX effect", "Net change",
+    ]
+    assert display_tables[0][1]["rows"] == [[
+        "FY2025", "$143,000", "($45,000)", "($72,250)", "$1,250", "$26,000",
+    ]]
+    assert display_tables[1][1]["rows"] == [["FY2025", "1.18x", "Reconciled"]]
+
+
+def test_compact_historical_cash_flow_display_keeps_source_headers():
+    compact_table = {
+        "headers": ["Source period", "Operating cash flow", "Cash-flow check"],
+        "rows": [["FY2025", "$143,000", "Reconciled"]],
+    }
+
+    assert split_historical_cash_flow_display_tables(compact_table) == [
+        ("Historical cash-flow statement analysis", compact_table),
+    ]
+
+
+def test_bank_credit_pdf_renders_cash_flow_data_gap_when_no_period_was_extracted(tmp_path):
+    from report_prompts import compute_bank_credit_figures
+
+    figures = compute_bank_credit_figures(
+        [{"canonical_key": "net_profit", "statement": "pnl", "values": {"2025": 100_000}}],
+        {},
+    )
+    output_path = tmp_path / "bank-credit-cash-flow-unavailable.pdf"
+    write_report_pdf(
+        output_path,
+        company_name="Credit Borrower Limited",
+        report_label="Bank Credit Paper",
+        report_type="bank_credit_paper",
+        valuation_purpose="",
+        sections={
+            "financial_performance_forecast": {
+                "narrative": (
+                    "No cash-flow statement periods were extracted from the uploaded financials. "
+                    "Historical cash generation and cash conversion cannot be analysed from these uploads."
+                ),
+                "table": {"headers": ["Period", "EBITDA"], "rows": [["FY2025", "$240,000"]]},
+                "historical_cash_flow_table": figures["historical_cash_flow_table"],
+            }
+        },
+        section_order=["financial_performance_forecast"],
+        section_titles={"financial_performance_forecast": "Financial Performance & Forecast"},
+        report_id=58,
+        generated_at="2026-11-07 09:00:00",
+        demo_mode=True,
+    )
+
+    with pdfplumber.open(output_path) as pdf:
+        document_text = " ".join(
+            " ".join((page.extract_text() or "").split()) for page in pdf.pages
+        )
+
+    assert "Historical cash-flow statement analysis" in document_text
+    assert "no cash-flow statement period extracted" in document_text.lower()
+    assert "Unavailable" in document_text
+    assert "cash conversion cannot be analysed" in document_text.lower()
+
+
+def test_bank_credit_pdf_renders_historical_dscr_as_unavailable(tmp_path):
+    from report_prompts import compute_bank_credit_figures
+
+    figures = compute_bank_credit_figures(
+        [
+            {"canonical_key": "ebitda", "statement": "pnl", "values": {"FY2025": 200_000}},
+            {"canonical_key": "operating_cashflow", "statement": "cf", "values": {"FY2025": 80_000}},
+        ],
+        {},
+    )
+    output_path = tmp_path / "bank-credit-historical-dscr-unavailable.pdf"
+    write_report_pdf(
+        output_path,
+        company_name="Credit Borrower Limited",
+        report_label="Bank Credit Paper",
+        report_type="bank_credit_paper",
+        valuation_purpose="",
+        sections={
+            "coverage_and_sensitivity": {
+                "narrative": "The proposed facility is screened separately from historical cash generation.",
+                "table": figures["coverage_table"],
+                "amortisation_profile_table": figures["amortisation_profile_table"],
+                "historical_credit_ratio_table": figures["historical_credit_ratio_table"],
+            },
+        },
+        section_order=["coverage_and_sensitivity"],
+        section_titles={"coverage_and_sensitivity": "Coverage Ratios & Sensitivity"},
+        report_id=60,
+        generated_at="2026-11-28 09:00:00",
+        demo_mode=True,
+    )
+
+    with pdfplumber.open(output_path) as pdf:
+        document_text = " ".join(
+            " ".join((page.extract_text() or "").split()) for page in pdf.pages
+        )
+
+    assert "Historical DSCR" in document_text
+    assert "Not calculated" in document_text
+    assert "scheduled historical principal and interest" in document_text
+    assert "proposed-facility EBITDA debt-service proxy is a separate" in document_text
+
+
+def test_bank_credit_pdf_renders_reported_debt_component_mismatch(tmp_path):
+    from financial_reconciliation import reconcile_financial_rows
+    from report_prompts import compute_bank_credit_figures
+
+    source_date = "As at 31 March 2025"
+    source_rows = [
+        {
+            "document_id": 1,
+            "filename": "accounts.pdf",
+            "statement": "bs",
+            "row_key": key,
+            "row_label": key.replace("_", " ").title(),
+            "period": "FY2025",
+            "source_period": source_date,
+            "value": value,
+            "currency": "NZD",
+            "unit": "whole",
+            "confidence": 0.9,
+        }
+        for key, value in (
+            ("total_debt", 120_000),
+            ("short_term_debt", 30_000),
+            ("long_term_debt", 100_000),
+        )
+    ]
+    financial_rows = [
+        {
+            "statement": "bs",
+            "canonical_key": row["row_key"],
+            "values": {"FY2025": row["value"]},
+            "period_labels": {"FY2025": source_date},
+            "currency": "NZD",
+        }
+        for row in source_rows
+    ]
+    figures = compute_bank_credit_figures(
+        financial_rows,
+        {},
+        balance_sheet_review=reconcile_financial_rows(source_rows)["balance_sheet"],
+    )
+    output_path = tmp_path / "bank-credit-debt-component-mismatch.pdf"
+    write_report_pdf(
+        output_path,
+        company_name="Debt Reconciliation Limited",
+        report_label="Bank Credit Paper",
+        report_type="bank_credit_paper",
+        sections={
+            "balance_sheet_debt_capacity": {
+                "narrative": (
+                    "Reported total debt does not reconcile to the disclosed short-term and "
+                    "long-term debt components; confirm debt coverage and classification."
+                ),
+                "table": figures["balance_sheet_strength_table"],
+            }
+        },
+        section_order=["balance_sheet_debt_capacity"],
+        section_titles={"balance_sheet_debt_capacity": "Balance Sheet and Debt Capacity"},
+        report_id=59,
+        generated_at="2026-11-27 09:00:00",
+        demo_mode=True,
+    )
+
+    with pdfplumber.open(output_path) as pdf:
+        document_text = " ".join(
+            " ".join((page.extract_text() or "").split()) for page in pdf.pages
+        )
+
+    assert "Reported debt components check" in document_text
+    assert "Review variance ($10,000)" in document_text
+    assert "confirm debt coverage and classification" in document_text
 
 
 def test_pdf_body_pages_repeat_report_reference_code(tmp_path):
@@ -1423,12 +2084,16 @@ def test_pdf_basis_page_renders_five_answer_management_trail_before_report_body(
     assert report_letter_index < scope_exclusions_index < management_trail_index
     assert management_trail_index < evidence_basis_index < introduction_index
     assert "Prepared for Management Trail Limited" in normalised_text
-    assert "Prepared by AccountIQ valuation team" in normalised_text
-    assert "Preparer role Valuation report preparation and evidence synthesis" in normalised_text
-    assert "Report channel Secure AccountIQ workspace and downloadable PDF" in normalised_text
+    assert "Prepared by AccountIQ" in normalised_text
+    assert "Indicative report preparation and evidence synthesis" in normalised_text
+    assert "Engagement delivery channel to be agreed" in normalised_text
+    assert "verified hosted service" in normalised_text
+    assert "AccountIQ valuation team" not in normalised_text
+    assert "Secure AccountIQ workspace" not in normalised_text
     assert "Purpose and reliance Prepare for a sale or transaction" in normalised_text
     assert "Important limitation This is an indicative valuation report only and is not an audit or assurance engagement" in normalised_text
-    assert normalised_text.count("Management-confirmed private input") >= 5
+    assert normalised_text.count("Management response") >= 5
+    assert "Management responses are representations and are not independently verified by this report" in normalised_text
     assert "Management input - Valuation purpose" in normalised_text
     assert "Management input - Owner or key-person" in normalised_text
     assert "Informs continuity, handover risk, transition risk and specific-risk commentary" in normalised_text
@@ -1567,7 +2232,7 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
                     "headers": ["Component", "High valuation", "Mid valuation", "Low valuation"],
                     "rows": [
                         ["WACC", "9.9%", "11.5%", "13.4%"],
-                        ["Illiquidity discount", "11.8%", "11.8%", "11.8%"],
+                        ["Marketability discount rate", "11.8%", "11.8%", "11.8%"],
                     ],
                 },
             },
@@ -1580,16 +2245,18 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
                         ["Inventory / stock", "$65,000"],
                         ["Total current assets", "$370,000"],
                         ["Accounts payable / trade creditors", "$155,000"],
-                        ["Short-term loans / current borrowings", "$60,000"],
+                        ["Current debt / borrowings", "$60,000"],
                         ["Total current liabilities", "$260,000"],
-                        ["Long-term loans / borrowings", "$100,000"],
+                        ["Non-current debt / borrowings", "$100,000"],
                         ["Total assets", "$850,000"],
                         ["Total liabilities", "$420,000"],
                         ["Shareholders' equity / net assets", "$430,000"],
                         ["Net tangible operating assets (NTOA)", "$260,000"],
                         ["Midpoint enterprise value", "$2,314,000"],
                         ["Less: net debt", "($65,000)"],
-                        ["Midpoint equity value", "$2,249,000"],
+                        ["Midpoint equity value before marketability discount", "$2,249,000"],
+                        ["Marketability discount", "$265,382"],
+                        ["Midpoint equity value after marketability discount", "$1,983,618"],
                     ],
                 },
             },
@@ -1608,7 +2275,15 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
                 "narrative": "DCF bridge explains the forecast free cash flows.",
                 "table": {
                     "headers": ["DCF item", "High valuation", "Mid valuation", "Low valuation"],
-                    "rows": [["Adjusted enterprise value", "$2,831,000", "$2,314,000", "$1,898,000"]],
+                    "rows": [
+                        ["Enterprise value", "$3,209,000", "$2,624,000", "$2,152,000"],
+                        ["Less: net debt", "($65,000)", "($65,000)", "($65,000)"],
+                        ["Add: surplus assets", "$0", "$0", "$0"],
+                        ["Equity value before marketability discount", "$3,144,000", "$2,559,000", "$2,087,000"],
+                        ["Marketability discount rate", "11.8%", "11.8%", "11.8%"],
+                        ["Marketability discount amount", "$370,992", "$301,962", "$246,266"],
+                        ["Indicated equity value after marketability discount", "$2,773,008", "$2,257,038", "$1,840,734"],
+                    ],
                 },
                 "cash_flow_schedule": {
                     "headers": ["Mid-case forecast", "Year 1", "Year 2", "Year 3", "Year 4", "Year 5"],
@@ -1621,14 +2296,14 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
             "valuation_summary": {
                 "narrative": "The DCF range is cross-checked against researched market multiples.",
                 "table": {
-                    "headers": ["Method / scenario", "Input", "Enterprise value", "Adjusted EV", "Equity value"],
+                    "headers": ["Method / scenario", "Input", "Enterprise value", "Equity value before marketability discount", "Marketability discount", "Indicated equity value"],
                     "rows": [
-                        ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$2,831,000", "$2,766,000"],
-                        ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,314,000", "$2,249,000"],
-                        ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$1,898,000", "$1,833,000"],
-                        ["Multiples - low", "5.0x EBITDA", "$1,435,000", "$1,435,000", "$1,370,000"],
-                        ["Multiples - midpoint", "6.0x EBITDA", "$1,722,000", "$1,722,000", "$1,657,000"],
-                        ["Multiples - high", "7.0x EBITDA", "$2,009,000", "$2,009,000", "$1,944,000"],
+                        ["DCF - high valuation", "9.9% WACC", "$3,209,000", "$3,144,000", "$370,992", "$2,773,008"],
+                        ["DCF - midpoint", "11.5% WACC", "$2,624,000", "$2,559,000", "$301,962", "$2,257,038"],
+                        ["DCF - low valuation", "13.4% WACC", "$2,152,000", "$2,087,000", "$246,266", "$1,840,734"],
+                        ["Multiples - low", "5.0x EBITDA", "$1,435,000", "$1,370,000", "$161,660", "$1,208,340"],
+                        ["Multiples - midpoint", "6.0x EBITDA", "$1,722,000", "$1,657,000", "$195,526", "$1,461,474"],
+                        ["Multiples - high", "7.0x EBITDA", "$2,009,000", "$1,944,000", "$229,392", "$1,714,608"],
                     ],
                 },
             },
@@ -1636,15 +2311,15 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
                 "narrative": "Sensitivity and qualitative risk are considered separately.",
                 "table": {
                     "headers": [
-                        "Growth assumption",
+                        "Growth assumption / indicated equity value",
                         "High valuation / 9.9% WACC",
                         "Mid valuation / 11.5% WACC",
                         "Low valuation / 13.4% WACC",
                     ],
                     "rows": [
-                        ["6.0%", "$2,621,000", "$2,147,000", "$1,765,000"],
-                        ["8.0% - base", "$2,831,000", "$2,314,000", "$1,898,000"],
-                        ["10.0%", "$3,054,000", "$2,492,000", "$2,040,000"],
+                        ["6.0%", "$2,563,580", "$2,089,580", "$1,707,580"],
+                        ["8.0% - base", "$2,773,580", "$2,256,580", "$1,840,580"],
+                        ["10.0%", "$2,996,580", "$2,434,580", "$1,982,580"],
                     ],
                 },
                 "specific_risk_factors": {
@@ -1747,7 +2422,7 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
             "financial_ratio_analysis": "Historical Ratio Analysis",
             "normalisations_schedule": "Normalisations",
             "valuation_assumptions": "Valuation Approach and Assumptions",
-            "wacc_assumptions": "Weighted Average Cost of Capital",
+            "wacc_assumptions": "Discount Rate and Cost of Capital",
             "dcf_analysis": "Discounted Cash Flow Analysis",
             "valuation_summary": "Indicative Valuation Summary",
             "multiples_crosscheck": "Multiples Cross-check",
@@ -1795,7 +2470,7 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
     assert "Asset approach / net assets" in normalised_text
     assert "Primary valuation method Discounted cash flow" in normalised_text
     assert "Discount-rate range 9.9% - 13.4%" in normalised_text
-    assert "Market cross-check 5.0x - 7.0x EV/EBITDA" in normalised_text
+    assert "Selected multiple cross-check 5.0x - 7.0x EV/EBITDA" in normalised_text
     assert "Trading performance at a glance" in normalised_text
     assert "Revenue bridge $980,000 to $1,350,000" in normalised_text
     assert "Direct-cost bridge ($392,000) to ($499,500)" in normalised_text
@@ -1848,32 +2523,33 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
     assert "Technical model inputs 1" in normalised_text
     assert "How the discount rate drives the range" in normalised_text
     assert "High valuation discount rate 9.9%" in normalised_text
-    assert "Illiquidity discount 11.8%" in normalised_text
-    wacc_first_index = normalised_text.index("Weighted Average Cost of Capital")
-    wacc_index = normalised_text.index("Weighted Average Cost of Capital", wacc_first_index + 1)
+    assert "Marketability discount rate 11.8%" in normalised_text
+    wacc_first_index = normalised_text.index("Discount Rate and Cost of Capital")
+    wacc_index = normalised_text.index("Discount Rate and Cost of Capital", wacc_first_index + 1)
     wacc_panel_index = normalised_text.index(
         "How the discount rate drives the range",
         wacc_index,
     )
     wacc_table_index = normalised_text.index("Component High valuation", wacc_index)
     assert wacc_panel_index < wacc_table_index
-    assert "How the market cross-check is used" in normalised_text
-    assert "Market multiple range 5.0x - 7.0x" in normalised_text
+    assert "How the selected multiple cross-check is used" in normalised_text
+    assert "selected multiple cross-check is used" in normalised_text.lower()
+    assert "5.0x - 7.0x" in normalised_text
     assert "Implied enterprise value range $1,435,000 - $2,009,000" in normalised_text
     assert "Implied multiple reconciliation" in normalised_text
-    assert "DCF post-illiquidity range" in normalised_text
-    assert "6.6x - 9.9x" in normalised_text
-    assert "2.1x above market midpoint" in normalised_text
+    assert "DCF implied EV/EBITDA range" in normalised_text
+    assert "7.5x - 11.2x" in normalised_text
+    assert "3.1x above cross-check midpoint" in normalised_text
     multiples_first_index = normalised_text.index("Multiples Cross-check")
     multiples_index = normalised_text.index("Multiples Cross-check", multiples_first_index + 1)
     multiples_panel_index = normalised_text.index(
-        "How the market cross-check is used",
+        "How the selected multiple cross-check is used",
         multiples_index,
     )
     multiples_table_index = normalised_text.index("Input Low Mid High", multiples_index)
     assert multiples_panel_index < multiples_table_index
     assert "DCF forecast bridge at a glance" in normalised_text
-    assert "Adjusted enterprise value range $1,898,000 - $2,831,000" in normalised_text
+    assert "DCF enterprise value range $2,152,000 - $3,209,000" in normalised_text
     assert "Revenue forecast bridge $1,350,000 to $1,836,660" in normalised_text
     assert "Free cash flow bridge $198,731 to $270,372" in normalised_text
     dcf_first_index = normalised_text.index("Discounted Cash Flow Analysis")
@@ -1882,9 +2558,9 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
     dcf_table_index = normalised_text.index("DCF item High valuation", dcf_index)
     assert dcf_forecast_panel_index < dcf_table_index
     assert "Valuation range at a glance" in normalised_text
-    assert "Primary DCF range $1,898,000 - $2,831,000" in normalised_text
-    assert "Market cross-check range $1,370,000 - $1,944,000" in normalised_text
-    assert "DCF vs multiple midpoint $592,000 above" in normalised_text
+    assert "Primary DCF range $2,152,000 - $3,209,000" in normalised_text
+    assert "Selected multiple cross-check range $1,208,340 - $1,714,608" in normalised_text
+    assert "DCF vs multiple midpoint $902,000 above" in normalised_text
     valuation_summary_first_index = normalised_text.index("Indicative Valuation Summary")
     valuation_summary_index = normalised_text.index(
         "Indicative Valuation Summary",
@@ -1900,8 +2576,8 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
     )
     assert valuation_range_panel_index < valuation_summary_table_index
     assert "Sensitivity takeaway at a glance" in normalised_text
-    assert "Base sensitivity case $2,314,000" in normalised_text
-    assert "Quantified EV span $1,765,000 - $3,054,000" in normalised_text
+    assert "Base sensitivity case $2,256,580" in normalised_text
+    assert "Quantified equity span $1,707,580 - $2,996,580" in normalised_text
     assert "Growth cases tested 6.0% to 10.0%" in normalised_text
     assert "Specific risk factors 5" in normalised_text
     sensitivity_first_index = normalised_text.index("Sensitivity and Specific Risks")
@@ -1914,7 +2590,7 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
         sensitivity_index,
     )
     sensitivity_matrix_index = normalised_text.index(
-        "Growth assumption High valuation",
+        "High valuation / 9.9% Mid valuation / 11.5%",
         sensitivity_index,
     )
     assert sensitivity_panel_index < sensitivity_matrix_index
@@ -1943,7 +2619,7 @@ def test_pdf_includes_reader_guidance_for_valuation_mechanics(tmp_path):
     assert "$420,000 total liabilities" in normalised_text
     assert "Reported net assets $430,000" in normalised_text
     assert "Net debt bridge ($65,000)" in normalised_text
-    assert "Midpoint equity value $2,249,000" in normalised_text
+    assert "Midpoint equity value after marketability discount $1,983,618" in normalised_text
     balance_first_index = normalised_text.index("Balance Sheet Summary")
     balance_index = normalised_text.index("Balance Sheet Summary", balance_first_index + 1)
     bridge_panel_index = normalised_text.index("Enterprise-to-equity bridge", balance_index)

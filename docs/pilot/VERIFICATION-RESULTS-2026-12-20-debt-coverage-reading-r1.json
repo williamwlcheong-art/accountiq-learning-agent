@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-20",
+  "scope": "Plain-language debt-service coverage",
+  "changes": [
+    "Distinguishes zero modelled payments, unavailable coverage and partial coverage from a checked period with no shortfall.",
+    "Explains that zero assumed payments do not establish that the business has no debt."
+  ],
+  "verification": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_contact_audit": "passed",
+    "standalone_sample_and_review_navigation_browser_tests": 11,
+    "full_standalone_browser": {
+      "passed": 172,
+      "flaky_passed_on_retry": 2,
+      "skipped": 12,
+      "retries": 1
+    }
+  },
+  "limitations": [
+    "Coverage wording edge cases use simulated response data in the browser. No independent owner/adviser acceptance was performed.",
+    "Two wizard tests passed on retry in the full browser run."
+  ]
+}

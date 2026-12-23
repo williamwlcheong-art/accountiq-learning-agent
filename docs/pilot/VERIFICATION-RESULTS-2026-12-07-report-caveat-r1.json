@@ -1,0 +1,59 @@
+{
+  "verification_id": "accountiq-report-caveat-source-to-report-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "issue_found": "Both report types displayed “Financial period limitation: Reporting currency limitation...” for a user-confirmed currency source.",
+  "change": "The deterministic caveat builder now preserves source identity and reporting currency headings instead of prefixing them as period limitations.",
+  "regression_tests": "tests/test_wizard_endpoints.py and tests/test_extraction_review.py: 147 passed, 1 existing Starlette/httpx deprecation warning.",
+  "synthetic_source_to_report": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output output/verification/20261207-report-caveat-clean-r2 --include-scanned-fx-effect",
+    "periods": [
+      "FY2024",
+      "FY2025",
+      "FY2026"
+    ],
+    "currency": "NZD; the image-only cash-flow schedule required owner confirmation because extraction did not identify its currency.",
+    "expected_source_period_rows": 84,
+    "all_expected_rows_matched": true,
+    "overlapping_source_conflicts_resolved": 6,
+    "all_three_source_entity_names_matched_selected_business": true,
+    "fx_effects_reconciled_nzd": {
+      "FY2024": 1250,
+      "FY2025": 1000,
+      "FY2026": 4000
+    },
+    "cash_conversion_ratio": {
+      "FY2024": 1.7094,
+      "FY2025": 1.3228,
+      "FY2026": 1.3625
+    },
+    "historical_balance_sheet_and_cash_flow_checks_passed": true
+  },
+  "scenario_model": {
+    "first_forecast_period": "Year ending 31 March 2027",
+    "base_balance_check_nzd": 0,
+    "downside_balance_check_nzd": 0,
+    "base_closing_cash_nzd": 171204,
+    "base_cash_available_for_debt_service_coverage": 3.9373,
+    "downside_closing_cash_nzd": 148636,
+    "downside_cash_available_for_debt_service_coverage": 3.0397
+  },
+  "reports": {
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-05",
+    "valuation_pdf_pages": 41,
+    "credit_pdf_pages": 26,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_html_pdf_audits_passed": true,
+    "currency_caveat_correctly_separated_in_both_pdfs": true,
+    "identity_warning_emitted_for_matched_sources": false,
+    "synthetic_watermark_verified": true,
+    "unpaid_release_blocked": true
+  },
+  "external_actions": {
+    "client_data_used": false,
+    "email_sent": false,
+    "payment": false,
+    "deployment": false
+  },
+  "limitation": "All accounts, entity details and assumptions were fictional. This verifies one regression case and does not establish accuracy on unseen client accounts or independent owner/adviser acceptance."
+}

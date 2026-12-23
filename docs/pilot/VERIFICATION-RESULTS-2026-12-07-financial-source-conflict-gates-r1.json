@@ -1,0 +1,60 @@
+{
+  "verification_id": "accountiq-financial-source-conflict-gates-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "issue": {
+    "area": "Financial reconciliation and report readiness",
+    "finding": "When conflicting scale metadata caused all normalized rows to be withheld, currency review ran against the empty row set and could report ready despite document-level currency conflict evidence.",
+    "before_fix_observation": "The synthetic combined-conflict case returned unit_review.ready=false, currency_review.ready=true and rows=[]."
+  },
+  "change": "When source rows contain document-level currency conflicts, reconciliation evaluates that original source evidence even if scale conflicts have removed normalized rows. Numeric rows remain withheld.",
+  "regressions": [
+    {
+      "test": "test_currency_source_conflict_remains_visible_when_scale_conflict_hides_rows",
+      "result": "passed",
+      "assertions": [
+        "normalized rows remain empty",
+        "currency review remains blocked",
+        "scale review remains blocked"
+      ]
+    },
+    {
+      "test": "test_same_page_currency_and_scale_conflicts_block_both_report_types",
+      "result": "passed",
+      "assertions": [
+        "financial review reports both source issues",
+        "valuation and credit readiness are both blocked",
+        "valuation and credit report generation each return HTTP 422",
+        "no report row is inserted"
+      ]
+    },
+    {
+      "test": "test_owner_review_blocks_same_page_conflicting_currency_and_scale",
+      "result": "passed",
+      "assertions": [
+        "source review prohibits both manual confirmations",
+        "both attempted confirmations return HTTP 409"
+      ]
+    }
+  ],
+  "focused_reconciliation_suite": {
+    "command": "venv/bin/python -m pytest tests/test_financial_reconciliation.py -q",
+    "passed": 65,
+    "failed": 0
+  },
+  "focused_api_cases": {
+    "command": "venv/bin/python -m pytest tests/test_wizard_endpoints.py::test_same_page_currency_and_scale_conflicts_block_both_report_types tests/test_extraction_review.py::test_owner_review_blocks_same_page_conflicting_currency_and_scale -q",
+    "passed": 2,
+    "failed": 0
+  },
+  "full_backend_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1188,
+    "skipped": 1,
+    "failed": 0,
+    "warnings": [
+      "Existing Starlette/httpx TestClient deprecation warning."
+    ]
+  },
+  "limitations": "Synthetic regression coverage does not establish accuracy across every statement layout or unseen business statements."
+}

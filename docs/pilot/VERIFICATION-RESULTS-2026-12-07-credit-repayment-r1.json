@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "change": "Model staged interest-only credit facilities through the stated grace period and remaining amortisation years; disclose full-term interest-only balloon principal and use a repayment-neutral schedule caption.",
+  "synthetic_case": {
+    "facility_amount_nzd": 300000,
+    "term_years": 5,
+    "interest_only_years": 2,
+    "funding_cost_pct": 8,
+    "ebitda_nzd": 300000,
+    "expected_annual_principal_after_grace_nzd": 100000,
+    "expected_first_amortising_year_debt_service_nzd": 124000,
+    "expected_first_amortising_year_ebitda_coverage": "2.42x",
+    "expected_gross_dscr_screening_ceiling_nzd": 518433
+  },
+  "checks": {
+    "report_prompt_tests": "55 passed",
+    "credit_intake_validation_tests": "2 passed",
+    "report_viewer_caption_test": "1 passed",
+    "full_backend_suite": "1200 passed, 1 skipped",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "isolated_production_credit_intake_and_report_browser_test": "1 passed"
+  },
+  "reporting": [
+    "Staged schedules show zero principal during the interest-only period and straight-line repayment across the remaining years.",
+    "Coverage separates Year 1 interest-only service from first amortising-year base, rate-stress and downside cases.",
+    "Pure interest-only schedules show the maturity balloon explicitly and disclose that annual coverage excludes it.",
+    "Screening capacity uses first amortising-year debt service for staged facilities."
+  ],
+  "limits": [
+    "Fictional inputs only; this does not verify extraction accuracy on unseen statements or replace owner/adviser review.",
+    "Facility screening excludes existing borrower debt service, tax, capex, working-capital needs, fees and intra-year payment timing.",
+    "No customer records, email, payment, commit, push or deployment were used."
+  ]
+}

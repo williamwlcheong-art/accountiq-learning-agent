@@ -1,0 +1,18 @@
+{
+  "scope": "Workspace business search recovery",
+  "changes": [
+    "Offer a return to the last successful search after an update fails.",
+    "Hide stale result counts while the current filters have no matching response."
+  ],
+  "verification": {
+    "development_browser": "2 passed",
+    "production_browser": "2 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "optimized_build_and_contact_audit": "passed"
+  },
+  "limitations": [
+    "Browser tests used simulated search failures and fictional businesses.",
+    "Independent owner and adviser acceptance remains unverified."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "revision": "financial-metric-source-traceability-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "Historical balance-sheet and cash-flow calculations showed results without a way for the owner to inspect the selected source lines behind those results.",
+  "changes": {
+    "available_historical_metrics_expose_expandable_source_inputs": true,
+    "source_links_open_the_selected_document_and_page": true,
+    "alias_precedence_matches_the_metric_model": true,
+    "source_links_hidden_when_local_choices_are_not_yet_rechecked": true,
+    "financial_calculation_logic_changed": false
+  },
+  "checks": {
+    "balance_sheet_and_cash_flow_source_link_browser_regression": "passed",
+    "stale_source_choice_links_hidden_until_recheck_browser_regression": "passed",
+    "targeted_playwright_tests": "2 passed",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "git_diff_check": "passed"
+  },
+  "test_boundary": "Playwright ran in an isolated temporary copy with its own E2E database and local server ports. Synthetic review responses verified selected source labels, document IDs, PDF page anchors, alias precedence and recheck behavior. The temporary copy was removed after the run.",
+  "boundary": "No source values or financial calculations changed. No live AI, client records, payment, email or deployment was used. Independent owner/adviser usability and hosted-pilot approvals remain open."
+}

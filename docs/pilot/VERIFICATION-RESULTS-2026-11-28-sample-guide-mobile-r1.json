@@ -1,0 +1,59 @@
+{
+  "snapshot_id": "2026-11-28-sample-guide-mobile-r1",
+  "created_on": "2026-11-28",
+  "status": "manual_mobile_sample_guide_review_passed_e2e_not_run",
+  "commercial_launch_approved": false,
+  "scope": "Sample-report guide legibility and financial-table containment on narrow phones",
+  "local_browser_measurements": [
+    {
+      "viewport": { "width": 320, "height": 844 },
+      "document_width_px": 320,
+      "body_width_px": 320,
+      "horizontal_page_overflow": false,
+      "sample_intro_and_fictional_notice_visible": true,
+      "financial_table_regions": [
+        {
+          "accessible_name": "Selected financial history in the fictional valuation sample · NZD",
+          "tab_index": 0,
+          "overflow_x": "auto",
+          "client_width_px": 238,
+          "scroll_width_px": 393
+        },
+        {
+          "accessible_name": "Fictional historical cash flow for Year ended 31 March 2026 · NZD",
+          "tab_index": 0,
+          "overflow_x": "auto",
+          "client_width_px": 238,
+          "scroll_width_px": 416
+        }
+      ]
+    },
+    {
+      "viewport": { "width": 390, "height": 844 },
+      "document_width_px": 390,
+      "horizontal_page_overflow": false,
+      "sample_intro_and_fictional_notice_visible": true
+    }
+  ],
+  "visual_review": {
+    "result": "passed",
+    "observation": "The guide title, synthetic-only notice, valuation and credit sample links, and example date/facility summary are readable on both tested phone widths. Wider financial tables remain in separate caption-named horizontal-scroll regions rather than widening the page.",
+    "route": "/sample-guide",
+    "original_browser_viewport_restored": true
+  },
+  "checks": {
+    "direct_local_browser_review": "passed",
+    "sample_pdfs_opened": false,
+    "financial_records_uploaded": false,
+    "contact_link_activated": false,
+    "email_sent": false,
+    "deployment_or_commit": false,
+    "marketing_playwright_regression": "not_run"
+  },
+  "automated_test_limit": "The existing responsive Playwright spec checks the sample-guide table regions' accessible names, tab stops and visible focus. It was not run in this pass; a CLI request to the local server from the command sandbox could not connect, while the direct browser review loaded successfully.",
+  "limitations": [
+    "The direct browser check did not manually operate the horizontal scroll with a physical keyboard. The existing Playwright assertion is present but was not rerun in this pass.",
+    "The local guide uses fictional examples. This review does not establish comprehension with business owners/advisers or report accuracy on real statements.",
+    "The in-app PDF viewer's visual rendering remains separately unverified; PDF files were not opened in this check."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Local report navigation and status recovery",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-15",
+  "backend": {
+    "focused_report_checks_passed": 255,
+    "full_suite_passed": 1408,
+    "full_suite_skipped": 1,
+    "warnings": 1
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_production_build": "passed",
+    "contact_artifact_audit": "passed",
+    "production_browser_passed": 116,
+    "configuration_gated_skipped": 8,
+    "configuration_gates_passed_separately": 8,
+    "report_navigation_desktop_and_mobile": "passed",
+    "status_manual_refresh_and_focus_recovery": "passed"
+  },
+  "synthetic_source_to_report": {
+    "verified_source_period_rows": 84,
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "valuation_html_and_pdf_audits": "passed",
+    "credit_html_and_pdf_audits": "passed",
+    "base_and_downside_balance_sheets_reconciled": true,
+    "unpaid_release_and_unreleased_download_blocked": true
+  },
+  "local_preview": {
+    "loopback_only": true,
+    "test_enquiry_draft_verified": true,
+    "public_contact_approved": false,
+    "external_message_sent": false
+  },
+  "limitations": [
+    "An earlier production browser run intermittently stalled at report status. Polling now resumes on focus and offers a manual refresh. The final full run passed.",
+    "Synthetic tests do not establish unseen-SME accuracy or independent owner and adviser acceptance.",
+    "Commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ]
+}

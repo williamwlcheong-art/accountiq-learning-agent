@@ -1,0 +1,17 @@
+{
+  "scope": "Independent credit audit across repayment profiles",
+  "status": "passed",
+  "checks": {
+    "focused_credit_audit_tests": 6,
+    "source_to_report_replay": "passed",
+    "full_backend_passed": 1857,
+    "full_backend_skipped": 3,
+    "existing_deprecation_warnings": 1
+  },
+  "profiles": [
+    "Principal and interest with fractional terms",
+    "Interest only with maturity balloon",
+    "Interest only then amortising"
+  ],
+  "limitations": "The full PDF replay uses a fictional straight-line facility. Other profiles are checked against generated credit tables in focused tests. The audit requires positive EBITDA and funding rate."
+}

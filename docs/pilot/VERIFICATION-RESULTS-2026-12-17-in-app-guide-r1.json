@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "scope": "Owner and adviser guide in the application",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "development_guide_browser": "passed",
+    "standalone_production_build": "passed",
+    "production_contact_audit": "passed",
+    "production_guide_browser": "passed"
+  },
+  "limitations": "The guide explains the proposed private pilot and fictional examples. Independent usability acceptance remains unverified."
+}

@@ -1,0 +1,68 @@
+{
+  "verification_id": "accountiq-full-browser-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "frontend_checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "development_browser_suite": {
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<user-supplied local test contact> PLAYWRIGHT_FRONTEND_PORT=3415 ACCOUNTIQ_E2E_BACKEND_PORT=8815 npm run test:e2e",
+      "passed": 102,
+      "skipped": 5,
+      "discovered": 107,
+      "status": "passed"
+    },
+    "standalone_production_browser_suite": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-market-20261214-r1 NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<user-supplied local test contact> ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false npm run test:e2e:prod",
+      "build": "passed",
+      "contact_artifact_audit": "passed; no unapproved local contact embedded",
+      "passed": 102,
+      "skipped": 5,
+      "discovered": 107,
+      "status": "passed"
+    }
+  },
+  "production_gated_paths_on_same_build": {
+    "runs": [
+      {
+        "case": "Password reset UI and token flow",
+        "result": "1 passed",
+        "configuration": "Unreachable loopback SMTP; browser-stubbed reset endpoints; no message delivery."
+      },
+      {
+        "case": "Configured pilot-enquiry layout and operator-only proposal routing",
+        "result": "2 passed",
+        "configuration": "Reserved .invalid test contact in an isolated local production server; no email client opened."
+      },
+      {
+        "case": "Conflicting P&L PDF is withheld pending source review",
+        "result": "1 passed",
+        "configuration": "Bundled synthetic PDF fixture with local extraction enabled."
+      },
+      {
+        "case": "Closed checkout route for a signed-in owner",
+        "result": "1 passed",
+        "configuration": "Registration enabled only against a generated disposable test database."
+      }
+    ],
+    "gated_cases_passed": 5,
+    "unique_browser_cases_with_current_production_build_pass_evidence": 107
+  },
+  "local_contact_test": {
+    "address_source": "User-supplied local test contact; exact value omitted from tracked evidence.",
+    "browser_suite": "Development-only enquiry draft check; the link points to a pre-addressed unsent draft.",
+    "email_client_opened": false,
+    "message_sent": false,
+    "public_contact_approval": false,
+    "embedded_in_production_artifacts": false
+  },
+  "test_data": "Bundled fictional PDF fixtures, synthetic statement rows, and generated temporary account/database records only.",
+  "external_actions": {
+    "client_records_used": false,
+    "live_ai_used": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limitations": "These browser regressions verify the current interface and deterministic report workflows on fixtures. They do not establish unseen-SME extraction accuracy, independent owner/adviser acceptance, professional or lender acceptance, or hosted production readiness."
+}

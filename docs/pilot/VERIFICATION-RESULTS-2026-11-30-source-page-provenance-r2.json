@@ -1,0 +1,40 @@
+{
+  "verification_id": "accountiq-source-page-provenance-2026-11-30-r2",
+  "run_date": "2026-11-30",
+  "status": "passed_actual_pdf_ingestion_and_owner_review_api",
+  "regression": {
+    "test": "tests/test_ingestion_no_key.py::test_pdf_ingestion_keeps_distinct_source_pages_when_text_is_identical",
+    "path": "Two-page synthetic text PDF -> pdfplumber page extraction -> deterministic parser -> persisted document review -> authenticated owner line-items API",
+    "input": "Two identical fictional profit-and-loss pages",
+    "result": "Revenue source links retained page numbers [1, 2] through the owner review API."
+  },
+  "earlier_defect_reproduction": {
+    "test": "tests/test_rule_extractor.py::test_identical_statement_pages_keep_distinct_source_page_provenance",
+    "before_fix": [1, 1],
+    "expected": [1, 2],
+    "fix": "The parser records the source page index from its page loop instead of searching for the first identical page string."
+  },
+  "automated_checks": {
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1160 passed, 1 skipped",
+      "exit_code": 0,
+      "warning": "Starlette deprecates httpx use in starlette.testclient; install httpx2 instead."
+    },
+    "source_to_report_verifier": {
+      "result": "passed on the same parser and ingestion code",
+      "evidence": "VERIFICATION-RESULTS-2026-11-30-source-to-report-r2.json"
+    }
+  },
+  "external_side_effects": {
+    "real_customer_data": false,
+    "provider_call": false,
+    "email_or_other_message": false,
+    "payment": false,
+    "deployment": false
+  },
+  "limitations": [
+    "The duplicate pages are synthetic and text-based; this does not establish accuracy on unseen statement layouts or scanned duplicates.",
+    "Independent owner/adviser acceptance is still required."
+  ]
+}

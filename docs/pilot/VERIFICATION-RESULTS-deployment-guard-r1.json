@@ -1,0 +1,16 @@
+{
+  "revision": "deployment-guard-r1",
+  "scope": "Deployment environment validation and consistent pilot flag handling",
+  "focused_configuration_pilot_auth": {"passed": 95},
+  "full_backend": {"passed": 1944, "skipped": 3},
+  "coverage": [
+    "Unknown deployment names reject startup before database initialization",
+    "Supported local and test values remain usable",
+    "Whitespace-padded production pilot flag closes registration and restricts operator access"
+  ],
+  "preview": "http://127.0.0.1:3591/",
+  "limitations": [
+    "Production validation still requires an explicit production environment value.",
+    "Hosted infrastructure and independent acceptance have not been verified."
+  ]
+}

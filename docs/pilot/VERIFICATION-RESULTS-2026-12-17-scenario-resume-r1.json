@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17",
+  "scope": "Saved financial scenario visibility and restoration",
+  "change": "A saved scenario opens automatically when returning to the financial review, including when its source basis has changed and requires attention. New scenarios remain collapsed.",
+  "verification": {
+    "real_ocr_workspace_resume_browser": "passed",
+    "saved_base_and_downside_results": "passed",
+    "simulated_scenario_persistence_and_changed_basis_browser": "passed",
+    "standalone_build_contact_audit": "passed",
+    "typescript": "passed",
+    "eslint": "passed"
+  },
+  "limitations": "Browser checks used fictional statements and assumptions. Independent owner and adviser acceptance and unseen-SME accuracy remain unverified."
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Monthly credit liquidity timing and disclosure",
+  "supersedes": "VERIFICATION-RESULTS-2026-12-21-credit-monthly-liquidity-r1.json",
+  "changes": [
+    "Identify the month of lowest cash for each forecast year and case.",
+    "Explain illustrative monthly allocations and within-month limitations in the credit narrative."
+  ],
+  "verification": {
+    "focused_backend": "84 passed",
+    "full_backend": "1875 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "synthetic_upload_to_report_replay": "passed",
+    "credit_pdf_pages": 33,
+    "credit_pdf_layout_text_checked": true,
+    "base_and_downside_monthly_cash_values": "verified against server scenario"
+  },
+  "limitations": "Fictional statements and timing assumptions. Independent owner and adviser acceptance and hosted market readiness remain unverified."
+}

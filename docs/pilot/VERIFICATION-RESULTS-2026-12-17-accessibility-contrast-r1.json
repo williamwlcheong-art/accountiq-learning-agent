@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "scope": "Owner and adviser guide and expanded financial scenario accessibility",
+  "finding": "Muted text and selected-card readiness text fell below 4.5:1 contrast on pale blue backgrounds.",
+  "change": "Darkened muted text and selected-card readiness text.",
+  "checks": {
+    "public_and_authenticated_pages_axe_desktop_mobile": "passed",
+    "expanded_yearly_rate_controls_axe_desktop_mobile": "passed",
+    "scenario_horizontal_overflow": "passed"
+  },
+  "limitations": "Automated accessibility checks do not establish screen-reader usability or independent participant acceptance."
+}

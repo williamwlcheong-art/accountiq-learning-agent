@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "2026-11-29-production-gated-paths-r1",
+  "verified_at": "2026-11-29",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "default_production_suite": {
+    "command": "npm run test:e2e:prod",
+    "tests_collected": 90,
+    "passed": 86,
+    "conditionally_skipped": 4,
+    "build_contact_audit": "passed; local user-supplied address absent from production artifacts",
+    "evidence": "VERIFICATION-RESULTS-2026-11-29-production-browser-regression-r1.json"
+  },
+  "conditional_production_checks": {
+    "additional_tests_passed": 4,
+    "unique_suite_cases_covered": 90,
+    "cases": [
+      {
+        "name": "password recovery request and reset-token UI",
+        "result": "passed",
+        "configuration": "ACCOUNTIQ_E2E_PASSWORD_RESET=true; SMTP points to unreachable 127.0.0.1:1; request and confirmation endpoints are browser-stubbed",
+        "boundary": "No reset email was delivered or sent to an external service."
+      },
+      {
+        "name": "private-pilot sign-in routes prospective users to the proposal",
+        "result": "passed",
+        "configuration": "ACCOUNTIQ_PILOT_MODE=true; production build used reserved pilot-e2e@example.invalid contact",
+        "boundary": "The generated link was checked without opening the email app. The reserved contact was removed from the final restored no-contact build."
+      },
+      {
+        "name": "closed checkout directs signed-in users to the pilot proposal",
+        "result": "passed",
+        "configuration": "ACCOUNTIQ_E2E_MODE=false; ACCOUNTIQ_SELF_REGISTRATION_ENABLED=true; ACCOUNTIQ_PAYMENTS_ENABLED=false; Stripe credentials and payment terms unset",
+        "boundary": "Registration used the isolated synthetic E2E database; no checkout or payment was created."
+      },
+      {
+        "name": "private-pilot enquiry layout stays below the call to action on desktop and mobile",
+        "result": "passed",
+        "configuration": "Production build used reserved pilot-e2e@example.invalid contact; layout checked at 390px and 1280px widths",
+        "boundary": "No email app was opened or message sent."
+      }
+    ]
+  },
+  "deployment_observation": "The /pilot page is statically rendered. A public enquiry contact must be present in the production build environment; adding it only when the server starts does not update the generated page. The current final local build has public contact disabled.",
+  "execution_boundary": "Production builds and servers ran locally on loopback with synthetic E2E storage. The user-supplied address was used in local development tests only; reserved example.invalid addresses were used for gated production-contact checks.",
+  "boundary": "No client data, external AI, external email, payment, deployment, commit or push was used. These checks do not establish independent owner/adviser acceptance, production security, backup readiness, legal approval or hosted-pilot readiness."
+}

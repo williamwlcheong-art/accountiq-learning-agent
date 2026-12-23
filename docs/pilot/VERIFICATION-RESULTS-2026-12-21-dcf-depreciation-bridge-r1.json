@@ -1,0 +1,16 @@
+{
+  "scope": "Valuation forecast depreciation and amortisation bridge",
+  "verification": {
+    "focused_backend": "617 passed",
+    "full_backend": "1873 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "fictional_source_to_report_replay": "passed with scanned FX schedule and opening balance difference",
+    "forecast_depreciation_bridge_verified": true,
+    "html_and_operator_pdf_label_verified": true,
+    "separate_fx_reconciliation_withheld_as_expected": true
+  },
+  "notes": [
+    "The replay verifier now expects the separate FX source to be identified as not comparable.",
+    "Previously generated reports remain readable and their quality checks retain the earlier schedule format.",
+    "The replay uses fictional statements and does not establish independent professional acceptance."
+  ]
+}

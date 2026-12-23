@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "revision": 1,
+  "created_at": "2026-12-15",
+  "scope": "Current AccountIQ development and private-pilot readiness regression",
+  "fixes": [
+    "Demo credit narratives now use the EBITDA interest cover wording required by the report quality audit.",
+    "Demo valuation and credit report checks now assert fictional-data cover disclosures rather than live-client basis labels.",
+    "The deterministic sample valuation HTML generator now passes its demo-mode flag to the shared cover-basis renderer."
+  ],
+  "backend": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1314,
+    "skipped": 1,
+    "failed": 0,
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "frontend": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "development_browser": {
+      "command": "npm run test:e2e",
+      "discovered": 112,
+      "passed": 105,
+      "configuration_gated_skips": 7,
+      "failed": 0,
+      "coverage": [
+        "desktop and mobile accessibility and layout",
+        "business owner and adviser workspaces",
+        "statement upload, extraction review, period/currency controls and reconciliation",
+        "balance-sheet, cash-flow and editable scenario models",
+        "valuation and credit intake, report review, operator release gates",
+        "valuation and credit public sample PDFs"
+      ],
+      "local_enquiry_draft_test": {
+        "passed": true,
+        "external_message_sent": false,
+        "purpose": "Verify that the scope-only enquiry action creates a mailto draft for the locally configured test contact."
+      },
+      "local_environment_browser_check": {
+        "passed": true,
+        "file": "web/.env.development.local",
+        "git_ignored": true,
+        "draft_contains_no_attachment_instruction": true,
+        "mail_app_opened": false
+      }
+    },
+    "local_contact_configuration": {
+      "development_loader_uses_test_contact": true,
+      "production_loader_excludes_development_only_contact": true
+    },
+    "production_build": {
+      "passed": true,
+      "pilot_contact_artifact_audit": "passed",
+      "public_contact_approved": false,
+      "test_contact_present_in_build_artifacts": false
+    },
+    "production_browser": {
+      "passed": 3,
+      "failed": 0,
+      "checks": [
+        "valuation and credit sample links serve real PDFs with clear limitations",
+        "completed valuation report viewer renders the professional report safely",
+        "unapproved pilot contact is omitted from production pages"
+      ]
+    }
+  },
+  "diff_check": "passed",
+  "deployment_or_payment": {
+    "deployed": false,
+    "payment_taken": false,
+    "customer_records_used": false
+  },
+  "remaining_limitations": [
+    "The private pilot remains closed to customer uploads and checkout.",
+    "Automated tests do not establish unseen-SME statement accuracy or independent owner/adviser acceptance.",
+    "Reviewer authority, approved service terms and fees, privacy/retention, secure intake/delivery and hosted operations/recovery still require owner decisions."
+  ]
+}

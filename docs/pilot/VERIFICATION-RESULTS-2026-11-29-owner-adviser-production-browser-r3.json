@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-11-29",
+  "environment": "Standalone Next.js production build and FastAPI E2E service in an isolated temporary project copy. Dedicated loopback ports and temporary E2E database/files were used; ignored environment files and existing user data were excluded.",
+  "suite": {
+    "command": "cd web && npm run test:e2e:prod",
+    "collected": 94,
+    "passed": 90,
+    "skipped": 4,
+    "failed": 0,
+    "skipped_cases": [
+      "Password recovery with test mail configuration",
+      "Private-pilot enquiry instructions with approved test contact configuration",
+      "Private-pilot sign-in routing with pilot mode enabled",
+      "Closed-checkout entry with checkout-disabled configuration"
+    ]
+  },
+  "build": {
+    "optimized_production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact address was embedded"
+  },
+  "coverage": [
+    "Owner and adviser workspaces, access controls and client separation",
+    "Statement upload guidance, extraction review, source conflicts, currency, scale and reporting-period checks",
+    "Historical financial analysis, editable cash-flow and selected balance-sheet scenarios, downside sensitivity and source-based prefill guards",
+    "Valuation and credit intake, report creation, operator review, release, delivery and recovery states",
+    "Public marketing, fictional scenario examples, accessibility and desktop/mobile layout"
+  ],
+  "safety": [
+    "No customer statements, credentials, external email, payments, or hosted services were used.",
+    "The supplied local test contact and web/.env.local were excluded from the isolated copy.",
+    "Temporary project files, E2E database and generated files were removed after the run.",
+    "No commit, push or deployment occurred."
+  ],
+  "limitations": [
+    "The four configuration-gated tests did not run in this default configuration; separate runs cover those routes.",
+    "Synthetic browser coverage does not replace independent first-time owner and adviser sessions.",
+    "This run does not establish hosted production operations, legal/privacy approval, reviewer authority, retention or backup approval."
+  ]
+}

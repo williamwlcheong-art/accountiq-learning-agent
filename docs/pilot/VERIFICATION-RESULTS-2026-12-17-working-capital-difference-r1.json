@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "scope": "Opening gross and net operating working-capital reconciliation",
+  "change": "Disclose accepted differences between opening gross components and entered net working capital, including their effect on forecast balance checks, in scenario warnings and report appendices.",
+  "verification": {
+    "focused_scenario_workbook_credit_tests": {"passed": 116},
+    "backend_full": {"passed": 1512, "skipped": 1, "warnings": 1}
+  },
+  "checks": [
+    "Positive and negative opening differences flow through all three forecast balance checks",
+    "Report appendix retains the signed difference and explanation"
+  ],
+  "limitations": [
+    "Synthetic scenario checks do not establish independent owner or adviser acceptance.",
+    "Existing Starlette/httpx deprecation warning remains."
+  ]
+}

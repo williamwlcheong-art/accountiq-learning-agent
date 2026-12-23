@@ -1,0 +1,43 @@
+{
+  "verification_id": "accountiq-opening-balance-browser-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "checks": {
+    "opening_balance_source_date_browser_regression": {
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3041 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3041 PLAYWRIGHT_FRONTEND_PORT=3041 ACCOUNTIQ_E2E_BACKEND_PORT=8841 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-market-readiness-20261207 npx playwright test e2e/wizard.spec.ts --grep 'opening balance snapshots show their source date in extraction review'",
+      "passed": 1,
+      "failed": 0
+    },
+    "full_isolated_browser_suite": {
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3041 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3041 PLAYWRIGHT_FRONTEND_PORT=3041 ACCOUNTIQ_E2E_BACKEND_PORT=8841 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-market-readiness-20261207 npx playwright test",
+      "total": 105,
+      "passed": 100,
+      "skipped": 5,
+      "failed": 0,
+      "configuration_gated_skips": [
+        "fake-SMTP password recovery",
+        "production-only contact audit",
+        "private-pilot sign-in",
+        "closed checkout",
+        "synthetic conflicting-P&L PDF ingestion"
+      ],
+      "browser_projects": ["chromium", "mobile"]
+    },
+    "frontend_static_checks": {
+      "typecheck_command": "npm run typecheck",
+      "typecheck_status": "passed",
+      "lint_command": "npm run lint",
+      "lint_status": "passed"
+    }
+  },
+  "test_data_and_runtime": {
+    "records": "synthetic test data only",
+    "database": "temporary isolated E2E database, cleaned by Playwright teardown",
+    "frontend_port": 3041,
+    "backend_port": 8841,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": "Automated browser coverage does not replace independent owner/adviser usability sessions or establish accuracy on unseen business statements. The five gated routes require separately configured runs. Hosted operations, service terms, reviewer authority, privacy and retention approvals remain open."
+}

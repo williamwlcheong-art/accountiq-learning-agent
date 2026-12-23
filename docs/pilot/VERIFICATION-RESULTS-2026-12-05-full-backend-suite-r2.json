@@ -1,0 +1,17 @@
+{
+  "evidence_id": "accountiq-full-backend-suite-2026-12-05-r2",
+  "run_date": "2026-12-05",
+  "command": "venv/bin/python -m pytest tests -q",
+  "status": "passed",
+  "passed": 1169,
+  "skipped": 1,
+  "duration_seconds": 61.16,
+  "warnings": [
+    "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead."
+  ],
+  "external_side_effects": {
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  }
+}

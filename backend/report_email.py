@@ -37,6 +37,25 @@ REPORT_TYPE_LABELS: dict[str, str] = {
 }
 
 
+def password_reset_email_available() -> bool:
+    """Require SMTP credentials and a safe configured app URL before exposing reset UI."""
+    if not all(os.getenv(key, "").strip() for key in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD")):
+        return False
+    app_base_url = os.getenv("APP_BASE_URL", "").strip()
+    try:
+        parsed = urlparse(app_base_url)
+        hostname = (parsed.hostname or "").lower()
+        has_authority = bool(parsed.netloc and hostname and not parsed.username and not parsed.password)
+        if not has_authority or parsed.query or parsed.fragment or parsed.path not in {"", "/"}:
+            return False
+        _ = parsed.port
+        if parsed.scheme == "https":
+            return True
+        return parsed.scheme == "http" and hostname in {"localhost", "127.0.0.1", "::1"}
+    except ValueError:
+        return False
+
+
 def _report_link(base_url: str, report_id: int) -> str:
     base = base_url.rstrip("/")
     parsed = urlparse(base)
@@ -174,3 +193,56 @@ async def send_report_ready_email(
             user_email, report_id, exc,
         )
         print(f"[EMAIL ERROR] Could not send email to {user_email}: {exc}")
+
+
+async def send_password_reset_email(user_email: str, reset_link: str) -> bool:
+    """Send a one-hour, single-use password reset link. Never log the link/token."""
+    smtp_host = os.getenv("SMTP_HOST", "").strip()
+    smtp_port_str = os.getenv("SMTP_PORT", "587")
+    smtp_user = os.getenv("SMTP_USER", "").strip()
+    smtp_password = os.getenv("SMTP_PASSWORD", "")
+    from_email = os.getenv("FROM_EMAIL", smtp_user).strip()
+    if not smtp_host or not smtp_user or not smtp_password:
+        logger.info("Password reset email skipped because SMTP is not configured")
+        return False
+
+    try:
+        smtp_port = int(smtp_port_str)
+    except ValueError:
+        smtp_port = 587
+
+    subject = "Reset your AccountIQ password"
+    text_body = (
+        "We received a request to reset the password for this AccountIQ account.\n\n"
+        f"Use this link within one hour: {reset_link}\n\n"
+        "The link can be used once. If you did not request a reset, you can ignore this email.\n\n"
+        "— AccountIQ"
+    )
+    html_body = f"""\
+<html><body style="font-family: Arial, sans-serif; color: #333; max-width: 600px; margin: 0 auto;">
+  <p>We received a request to reset the password for this AccountIQ account.</p>
+  <p><a href="{escape(reset_link, quote=True)}">Reset your password</a></p>
+  <p>This link expires in one hour and can be used once. If you did not request
+  a reset, you can ignore this email.</p>
+  <p>— AccountIQ</p>
+</body></html>"""
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = from_email
+    msg["To"] = user_email
+    msg.attach(MIMEText(text_body, "plain"))
+    msg.attach(MIMEText(html_body, "html"))
+
+    try:
+        loop = asyncio.get_running_loop()
+        await loop.run_in_executor(
+            None,
+            _send_smtp_blocking,
+            smtp_host, smtp_port, smtp_user, smtp_password,
+            from_email, user_email, msg.as_string(),
+        )
+        logger.info("Password reset email sent")
+        return True
+    except Exception as exc:
+        logger.error("Failed to send password reset email: %s", exc)
+        return False

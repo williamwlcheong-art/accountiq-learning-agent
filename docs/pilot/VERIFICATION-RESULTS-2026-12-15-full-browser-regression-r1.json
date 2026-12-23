@@ -1,0 +1,52 @@
+{
+  "verification_id": "2026-12-15-full-browser-regression-r1",
+  "date": "2026-12-15",
+  "scope": "Current AccountIQ frontend and local sample-statement usability change",
+  "optimized_build": {
+    "result": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact address was embedded"
+  },
+  "browser_suites": {
+    "development": {
+      "passed": 105,
+      "skipped": 7,
+      "failed": 0,
+      "discovered": 112,
+      "elapsed": "5.4 minutes"
+    },
+    "standalone_production": {
+      "passed": 105,
+      "skipped": 7,
+      "failed": 0,
+      "discovered": 112,
+      "elapsed": "3.0 minutes"
+    }
+  },
+  "focused_local_fixture_checks": {
+    "ordinary_configuration": "1 passed; homepage link absent and fixture route returned 404",
+    "dedicated_sandbox": "2 passed; narrow-screen banner, unsent enquiry draft, attachment name and exact fixture bytes verified",
+    "download_to_model": "1 passed; downloaded PDF uploaded to a disposable account, scale confirmation gated analysis, and source-linked financial metrics appeared",
+    "optimized_build_route": "1 passed; local fixture link absent and route returned 404"
+  },
+  "quality_checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "git_diff_check": "passed"
+  },
+  "test_configuration_adjustment": "Removed an explicit empty NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL override from the Playwright web-server config. It had hidden the ignored local test contact and caused its desktop/mobile enquiry-layout test to skip; after removal the focused test and full development suite passed.",
+  "email": {
+    "used_only_for_local_draft_test": true,
+    "mail_app_opened": false,
+    "message_sent": false,
+    "recipient_value_recorded": false
+  },
+  "backend": {
+    "rerun_for_this_frontend_only_change": false,
+    "last_full_suite": "1,297 passed, 1 skipped; see VERIFICATION-RESULTS-2026-12-15-current-browser-backend-r1.json"
+  },
+  "limitations": [
+    "Seven configuration-gated browser cases were skipped in each full suite; relevant real-OCR sample-to-model and fixture-route gates passed separately.",
+    "The browser and fixture checks use synthetic data and do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "Reviewer authority, approved service terms, privacy and retention, secure intake and delivery, and hosted operations and recovery remain open; public registration, customer uploads and checkout remain closed."
+  ]
+}

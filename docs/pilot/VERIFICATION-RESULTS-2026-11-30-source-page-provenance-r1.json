@@ -1,0 +1,59 @@
+{
+  "verification_id": "accountiq-source-page-provenance-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "status": "passed_with_source_provenance_defect_fixed",
+  "defect": {
+    "file": "backend/rule_extractor.py",
+    "description": "Identical extracted-text pages were assigned the first matching source-page number because provenance used pages.index(page). The owner source-review link could therefore open the wrong page when a PDF contains repeated page text.",
+    "reproduction_before_fix": {
+      "test": "tests/test_rule_extractor.py::test_identical_statement_pages_keep_distinct_source_page_provenance",
+      "observed": [1, 1],
+      "expected": [1, 2],
+      "result": "failed as expected before the fix"
+    },
+    "fix": "Use the page index already carried by the extraction loop when recording source-page provenance."
+  },
+  "regressions": [
+    {
+      "test": "tests/test_rule_extractor.py::test_identical_statement_pages_keep_distinct_source_page_provenance",
+      "result": "passed"
+    },
+    {
+      "test": "tests/test_extraction_review.py::test_line_item_review_preserves_page_for_identical_statement_pages",
+      "result": "passed",
+      "coverage": "The owner line-items API preserves page 1 and page 2 references for repeated statement text."
+    }
+  ],
+  "automated_checks": {
+    "focused_parser_review_ocr": {
+      "command": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_ingestion_no_key.py tests/test_extraction_review.py tests/test_ocr_layout.py tests/test_ocr_scanned_statements.py -q",
+      "result": "86 passed",
+      "exit_code": 0
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1158 passed, 1 skipped",
+      "exit_code": 0,
+      "warning": "Starlette deprecates httpx use in starlette.testclient; install httpx2 instead."
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "result": "passed",
+      "exit_code": 0,
+      "coverage": "All 76 TypeScript/JavaScript source, config and script files. No frontend code changed in this source-provenance fix."
+    },
+    "frontend_typecheck": {
+      "command": "npm run typecheck",
+      "result": "passed",
+      "exit_code": 0,
+      "note": "No frontend code changed in this source-provenance fix."
+    }
+  },
+  "external_side_effects": {
+    "customer_data": false,
+    "provider_call": false,
+    "email_or_other_message": false,
+    "payment": false,
+    "deployment": false
+  }
+}

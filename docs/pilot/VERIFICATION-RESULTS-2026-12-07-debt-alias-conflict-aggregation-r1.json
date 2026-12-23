@@ -1,0 +1,62 @@
+{
+  "verification_id": "accountiq-debt-alias-conflict-aggregation-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Withhold total debt when a recognized current/non-current debt alias conflicts",
+  "synthetic_case": {
+    "period": "FY2025 / as at 31 March 2025",
+    "currency": "NZD",
+    "short_term_debt_caption_a": 30000,
+    "short_term_debt_caption_b": 5000,
+    "long_term_debt": 50000,
+    "debt_maturity_unspecified": 5000,
+    "cash": 10000
+  },
+  "finding_before_fix": {
+    "alias_conflict_was_visible": true,
+    "valuation_required_debt_confirmation": false,
+    "valuation_debt_used": 55000,
+    "credit_paper_gross_debt": 55000,
+    "credit_paper_net_debt": 45000,
+    "credit_existing_debt_unresolved": true
+  },
+  "behavior_after_fix": {
+    "conflicting_total_or_maturity_alias_group": "withheld from aggregation",
+    "valuation": "Requires owner debt confirmation before report generation; confirmed amount is carried into report inputs.",
+    "credit_paper": "Gross debt, net debt, historical leverage and capacity headroom are unavailable until the debt captions are resolved.",
+    "direct_report_worker": "Fails closed if no confirmed override or complete debt amount is available."
+  },
+  "tests": {
+    "focused_command": "venv/bin/python -m pytest tests/test_financial_metrics.py tests/test_valuation.py tests/test_financial_reconciliation.py tests/test_report_readiness.py tests/test_report_prompts.py tests/test_wizard_endpoints.py tests/test_report_generation_validation.py -q",
+    "focused_result": "456 passed",
+    "full_backend_command": "venv/bin/python -m pytest tests -q",
+    "full_backend_result": "1195 passed, 1 skipped",
+    "backend_warning": "Existing Starlette/httpx TestClient deprecation warning.",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "isolated_production_build": {
+      "output_directory": ".next-e2e-debt-alias-prod-20261207",
+      "build": "passed",
+      "contact_artifact_audit": "passed; no unapproved contact embedded"
+    },
+    "full_production_browser": {
+      "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-debt-alias-prod-20261207 ACCOUNTIQ_E2E_BACKEND_PORT=18769 PLAYWRIGHT_FRONTEND_PORT=13004 npm run test:e2e:prod",
+      "total_cases": 103,
+      "passed": 98,
+      "skipped": 5,
+      "failed": 0,
+      "gated_cases_rerun_after_fix": true,
+      "gated_case_result": "All five passed against the same isolated production build in separate configurations; see VERIFICATION-RESULTS-2026-12-07-latest-build-gated-paths-r1.json."
+    },
+    "focused_owner_browser_command": "ACCOUNTIQ_E2E_BACKEND_PORT=18768 PLAYWRIGHT_FRONTEND_PORT=13003 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-debt-alias-review-20261207 npm run test:e2e -- e2e/wizard.spec.ts -g 'valuation explains withheld debt after recognised debt captions conflict'",
+    "focused_owner_browser_result": "1 passed"
+  },
+  "test_fixture_update": "A background-report test now supplies a zero current-debt component with its long-term debt, matching the report's requirement for a complete source schedule.",
+  "safety": {
+    "real_client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment": false
+  },
+  "limitations": "All values and records were synthetic. The focused browser test asserted owner-facing wording with the financial-review API response stubbed; the actual backend readiness and report-generation gate are covered by endpoint tests. This does not establish accuracy on unseen statements, independent owner/adviser acceptance, lender acceptance, or hosted production readiness."
+}

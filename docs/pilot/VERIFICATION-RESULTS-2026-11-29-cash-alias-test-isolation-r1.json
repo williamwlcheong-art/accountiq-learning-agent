@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-29",
+  "verification_id": "cash-alias-test-isolation-r1",
+  "status": "passed",
+  "financial_statement_finding": "Cash-flow review could compare net movement with one selected balance-sheet cash caption even when recognized cash aliases disagreed.",
+  "financial_statement_change": "The balance-sheet cash comparison is withheld when aliases in the current or adjacent prior period conflict on values, currency or reporting dates; an explicit review warning is returned. The activity-total check remains available.",
+  "test_isolation_finding": "Pytest used a temporary SQLite database but the application file store defaulted to the project data/pdfs and data/exports directories. Existing synthetic files caused the multi-file upload test to receive suffixed names.",
+  "test_isolation_change": "Each pytest process now uses its own temporary ACCOUNTIQ_DATA_DIR. Existing project data was left untouched.",
+  "focused_financial_reconciliation_tests": "61 passed",
+  "isolated_storage_upload_and_cash_alias_cases": "4 passed",
+  "full_backend_suite": "1,143 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+  "customer_data_used": false,
+  "external_contact_or_payment": false,
+  "deployment_performed": false
+}

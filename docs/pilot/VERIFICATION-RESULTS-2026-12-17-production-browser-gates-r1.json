@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "production_build": ".next-prod-20261217-review",
+  "unique_cases_with_passing_evidence": 128,
+  "initial_suite": {
+    "passed": 118,
+    "failed": 1,
+    "skipped": 9
+  },
+  "corrected_assertion_rerun": "passed",
+  "isolated_gates": {
+    "real_pdf_ocr": 5,
+    "simulated_password_recovery": 1,
+    "closed_checkout": 1,
+    "approved_test_contact_pilot_sign_in": 1,
+    "responsive_enquiry_instructions": 1
+  },
+  "contact": "Reserved .invalid address for pilot route. No email sent.",
+  "limitations": [
+    "Synthetic automated checks. Independent owner and adviser acceptance remains outstanding."
+  ]
+}

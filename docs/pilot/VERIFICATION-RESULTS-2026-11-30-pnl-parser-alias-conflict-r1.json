@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "verification_id": "pnl-parser-alias-conflict-r1",
+  "status": "passed",
+  "finding": "The deterministic statement parser retained conflicting P&L captions in its source review payload but collapsed them into one canonical financial row before persistence. This allowed the second value to bypass reconciliation.",
+  "change": "When recognized, non-aggregated source captions map to one canonical key and disagree for a period, extraction now persists each differing source value as a separate row. Existing reconciliation withholds the affected figure and requires source review before report use.",
+  "focused_backend_suite": "78 passed across tests/test_rule_extractor.py, tests/test_ingestion_no_key.py and tests/test_extraction_review.py, including synthetic PDF ingestion and owner resolution of the source-line conflict.",
+  "full_backend_suite": "1,152 passed, 1 skipped, 1 existing Starlette/httpx deprecation warning.",
+  "end_to_end_assertions": [
+    "Profit before tax of 150,000 and net profit before tax of 50,000 both persisted for FY2025.",
+    "Reconciliation returned needs_review and withheld the PBT value from report-ready rows.",
+    "The owner classified the alternate caption as ignore; re-extraction cleared the conflict and restored only the selected PBT value."
+  ],
+  "customer_data_used": false,
+  "external_contact_or_payment": false,
+  "deployment_performed": false
+}

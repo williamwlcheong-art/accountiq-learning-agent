@@ -1,0 +1,41 @@
+{
+  "verification_id": "accountiq-full-standalone-production-browser-2026-12-07-r4",
+  "run_date": "2026-12-07",
+  "captured_at_utc": "2026-12-07 04:17:18 UTC",
+  "status": "passed",
+  "build": {
+    "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_DIST_DIR=.next-production-regression-r1 npm run build",
+    "directory": ".next-production-regression-r1",
+    "contact_artifact_audit": "passed; no unapproved contact embedded",
+    "local_test_contact_in_build": false
+  },
+  "default_production_browser_suite": {
+    "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_DIST_DIR=.next-production-regression-r1 PLAYWRIGHT_FRONTEND_PORT=13003 PLAYWRIGHT_BASE_URL=http://127.0.0.1:13003 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:13003 ACCOUNTIQ_E2E_BACKEND_PORT=18768 PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" npm run test:e2e",
+    "passed": 99,
+    "skipped_for_isolated_configuration": 5,
+    "failed": 0
+  },
+  "isolated_gated_paths": [
+    {"path": "password recovery with fake loopback SMTP", "passed": 1, "failed": 0},
+    {"path": "approved pilot enquiry layout and operator-only sign-in using a reserved .invalid address", "passed": 2, "failed": 0},
+    {"path": "closed checkout with production E2E behavior disabled and synthetic registration enabled", "passed": 1, "failed": 0},
+    {"path": "synthetic conflicting-P&L PDF through local parser to owner review", "passed": 1, "failed": 0}
+  ],
+  "unique_browser_cases_with_passing_evidence": 104,
+  "coverage": [
+    "owner and adviser workspaces",
+    "statement identity, source-line conflicts, currency and scale review",
+    "balance-sheet and cash-flow metrics, editable scenarios and valuation/credit intake",
+    "report access, operator review and controlled release",
+    "marketing pages, accessibility and responsive layouts"
+  ],
+  "test_data_and_runtime": {
+    "records": "synthetic E2E records only",
+    "database": "disposable temporary E2E directory, cleaned after each run",
+    "external_services_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": "These browser checks are automated synthetic journeys. They do not establish accuracy on unseen statements or independent owner/adviser acceptance, and do not verify hosted operations."
+}

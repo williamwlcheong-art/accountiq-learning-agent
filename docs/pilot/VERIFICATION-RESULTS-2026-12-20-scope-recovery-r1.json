@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-20",
+  "scope": "Pilot scope draft, report navigation and stalled status recovery",
+  "verification": {
+    "market_sector_tests": {
+      "passed": 27
+    },
+    "backend": {
+      "passed": 1805,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "standalone_build_contact_audit": "passed",
+    "standalone_focused": {
+      "report_viewer": "passed",
+      "nonoverlapping_status_poll": "passed",
+      "transient_status_error": "passed",
+      "stalled_fetch_recovery": "passed"
+    },
+    "scope_draft": "See VERIFICATION-RESULTS-2026-12-20-scope-draft-r1.json"
+  },
+  "limitations": [
+    "The earlier full browser run had 166 passed, 12 skipped, 3 flaky and 1 failed. Focused checks passed after changes. A full browser rerun on the final build remains outstanding.",
+    "The requested email is configured for local testing only. No email was sent or public contact approved.",
+    "Independent user acceptance, secure intake, approved engagement terms and hosted operations remain outstanding."
+  ]
+}

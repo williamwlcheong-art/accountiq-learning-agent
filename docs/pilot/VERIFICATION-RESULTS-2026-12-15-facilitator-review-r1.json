@@ -1,0 +1,24 @@
+{
+  "verification_id": "2026-12-15-facilitator-review-r1",
+  "date": "2026-12-15",
+  "scope": "Local anonymous facilitator observation sheets and review summaries",
+  "status": "passed",
+  "checks": {
+    "local_record_edit_cancel_import_download": "passed",
+    "consent_and_import_validation": "passed",
+    "critical_and_repeated_material_issue_thresholds": "passed",
+    "coverage_by_role_and_device": "passed",
+    "desktop_and_narrow_screen_accessibility": "passed with axe",
+    "local_and_production_route_gates": "passed",
+    "typecheck_lint_build_contact_audit": "passed",
+    "production_browser": { "passed": 115, "configuration_gated_skips": 7 },
+    "separately_configured_gates": { "passed": 7 },
+    "separate_production_facilitator_checks": { "disabled": 2, "local_test": 2 }
+  },
+  "limitations": [
+    "Browser tests use simulated observations. No independent participant sessions were conducted.",
+    "Records are held in browser memory until downloaded. The facilitator must store files privately outside the repository.",
+    "The tool cannot establish participant identity, market demand or professional approval."
+  ],
+  "external_actions": { "email_sent": false, "payment_processed": false, "deployed": false }
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Fictional encrypted pilot recovery rehearsal",
+  "command": "venv/bin/python scripts/verify_pilot_recovery_replay.py",
+  "verification": {
+    "encrypted_readback_and_restore": "passed",
+    "source_files_verified": 3,
+    "report_fingerprints_preserved": true,
+    "valuation_pdf_pages": 47,
+    "credit_pdf_pages": 33,
+    "reviewed_client_summary_pages": 1,
+    "focused_backup_and_operator_tests": "17 passed"
+  },
+  "limitations": "Temporary local fictional store only. Off-device storage, hosted recovery, operational recovery time and encryption of the host volume remain unverified."
+}

@@ -1,0 +1,24 @@
+{
+  "evidence_id": "accountiq-adaptive-business-activity-browser-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "command": "PLAYWRIGHT_FRONTEND_PORT=3010 ACCOUNTIQ_E2E_BACKEND_PORT=8776 PLAYWRIGHT_BACKEND_ORIGIN=http://127.0.0.1:8776 npm run test:e2e -- e2e/adaptive.spec.ts -g 'valuation follow-ups'",
+  "result": "passed",
+  "passed": 1,
+  "duration_seconds": 23.0,
+  "test": "valuation follow-ups preserve a supported capex estimate in the calculated report",
+  "browser": "Chromium",
+  "assertion": "The valuation interview displays the specific business-activity guidance, then the synthetic follow-up and report journey completes.",
+  "isolation": {
+    "database": "generated temporary E2E database",
+    "backend_port": 8776,
+    "frontend_port": 3010,
+    "next_dev_output": ".next-e2e",
+    "existing_preview_stopped": false
+  },
+  "external_side_effects": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  }
+}

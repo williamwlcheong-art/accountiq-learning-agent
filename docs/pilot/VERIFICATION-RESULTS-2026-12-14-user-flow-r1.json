@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-14",
+  "scope": "Targeted AccountIQ account, statement-review, scenario-model and private-pilot enquiry verification",
+  "environment": {
+    "frontend": "Next.js 16.2.9 standalone production build and a separate loopback-only development E2E run",
+    "backend": "FastAPI E2E mode with generated temporary SQLite and file storage",
+    "external_services": "SMTP and live AI credentials disabled; no payment or external message",
+    "statement_data": "Bundled fictional PDF fixtures and synthetic mocked statement rows",
+    "final_local_build": "Public enquiry approval off; build artifact audit passed"
+  },
+  "results": {
+    "backend_pytest": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1286,
+      "skipped": 1,
+      "warnings": 1,
+      "status": "passed"
+    },
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "standalone_build_contact_off_audit": "passed",
+    "development_auth_browser": "passed",
+    "production_browser_cases": [
+      {
+        "case": "Regular user registers, reaches the business workspace, logs out and signs in again",
+        "status": "passed"
+      },
+      {
+        "case": "Configured private-pilot enquiry link uses the supplied test address and contains scope-only wording",
+        "status": "passed"
+      },
+      {
+        "case": "Private-pilot enquiry instructions remain below the action on narrow and desktop layouts",
+        "status": "passed"
+      },
+      {
+        "case": "Fictional conflicting P&L captions are withheld until source review, then accepted after classification",
+        "status": "passed"
+      },
+      {
+        "case": "Editable three-year cash-flow and selected balance-sheet scenario preserves the review residual and sensitivity outputs",
+        "status": "passed"
+      },
+      {
+        "case": "Scenario derives EBITDA from a complete same-file PBT bridge",
+        "status": "passed"
+      },
+      {
+        "case": "Contact-off production pages omit the enquiry link",
+        "status": "passed"
+      }
+    ]
+  },
+  "contact_test": {
+    "address_source": "User-provided address; omitted from this tracked evidence",
+    "mail_app_opened": false,
+    "message_sent": false,
+    "contact_enabled_build_was_local_test_only": true,
+    "final_local_build_contact_approval": false,
+    "deployed": false
+  },
+  "test_notes": [
+    "The PDF parser-to-screen case used the bundled conflicting-caption fixture with local extraction enabled.",
+    "The scenario browser cases use their intended simulated-extraction setting and synthetic mocked source rows. A combined exploratory run with real extraction enabled failed before those model screens because its separate sample.pdf fixture is not a readable source statement; the scenario cases passed when rerun in their intended mode.",
+    "A first cold development run did not complete cleanly and left a dead Next.js dev lock. The lock was removed after confirming its PID was gone; a subsequent development auth run passed. No application logic was changed during this verification."
+  ],
+  "release_gates_remaining": [
+    "Four independent first-time owner/adviser usability sessions",
+    "Accuracy on unseen SME source statements and independent professional acceptance",
+    "Approved contracting entity, fees, GST treatment, service terms, reviewer authority and credentials",
+    "Approved privacy, retention and deletion terms; secure customer intake and delivery",
+    "Encrypted off-device backup, recovery and hosted operational checks"
+  ],
+  "release_state": "Closed private, manually reviewed valuation pilot preparation; public registration, customer uploads, checkout and production deployment remain closed or unverified."
+}

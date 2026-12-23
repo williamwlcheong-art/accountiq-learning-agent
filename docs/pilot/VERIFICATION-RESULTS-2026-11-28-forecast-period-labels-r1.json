@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "revision": "forecast-period-labels-r1",
+  "status": "passed_with_conditional_skips_and_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "Forecast tables used relative Year 1/2/3 labels even when an exact source annual cutoff was available.",
+  "changes": {
+    "explicit_annual_cutoff_produces_calendar_year_end_labels": true,
+    "unconfirmed_fiscal_period_uses_relative_forecast_year_labels": true,
+    "leap_day_cutoff_rolls_to_last_valid_february_day": true,
+    "blank_saved_period_label_falls_back_to_forecast_year": true,
+    "labels_applied_to_income_cashflow_debt_balance_sheet_and_indicators": true
+  },
+  "checks": {
+    "financial_scenario_tests": "29 passed",
+    "full_backend_tests": "1,097 passed, 1 skipped, 1 existing deprecation warning; 109.43 seconds",
+    "frontend_typecheck": "passed",
+    "frontend_eslint": "passed",
+    "production_build": "passed",
+    "pilot_contact_build_audit": "passed",
+    "full_development_browser_suite": "83 passed, 4 conditionally skipped; 2 responsive cases initially failed on an ambiguous test locator",
+    "responsive_marketing_browser_suite_after_selector_fix": "10 passed across desktop Chromium and mobile",
+    "scenario_browser_regression": "1 passed",
+    "current_production_browser_suite": "85 passed, 4 configuration-gated skips in 1.8 minutes",
+    "production_contact_safety": "pilot-contact artifact audit passed; no unapproved contact embedded"
+  },
+  "browser_check": {
+    "execution": "isolated temporary app copy under /private/tmp; Webpack development and production servers; disposable database and storage",
+    "result": "The year-end labels passed in both the owner scenario and current production browser suite. The test address was used in development to verify the local enquiry link; the production build had no public contact configured. The hero section locator fix was verified by the 10-case responsive suite and current production suite."
+  },
+  "boundary": "Synthetic data only. The test enquiry link was checked with the supplied local test address; no email was opened or sent. The production build used no public contact address. No client data, payment, deployment or commit was used. Independent owner/adviser acceptance and commercial, professional, privacy, hosting and backup approvals remain open."
+}

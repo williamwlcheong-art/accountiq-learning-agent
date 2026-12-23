@@ -1,0 +1,890 @@
+{
+  "cases": [
+    {
+      "id": "fictional-workshop",
+      "business_name": "Fictional Workshop Limited",
+      "files": [
+        "tests/fixtures/synthetic-nz-financial-statements-scan.pdf"
+      ],
+      "source_confirmations": {
+        "synthetic-nz-financial-statements-scan.pdf": {
+          "unit": "whole"
+        }
+      },
+      "expected_source_reviews": [
+        {
+          "filename": "synthetic-nz-financial-statements-scan.pdf",
+          "currency": "NZD",
+          "unit": "whole"
+        }
+      ],
+      "expected_financials": [
+        {
+          "statement": "pnl",
+          "row_key": "revenue",
+          "period": "FY2026",
+          "value": 1440000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "revenue",
+          "period": "FY2025",
+          "value": 1350000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "cogs",
+          "period": "FY2026",
+          "value": -720000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "cogs",
+          "period": "FY2025",
+          "value": -675000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "gross_profit",
+          "period": "FY2026",
+          "value": 720000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "gross_profit",
+          "period": "FY2025",
+          "value": 675000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "operating_expenses",
+          "period": "FY2026",
+          "value": -510000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "operating_expenses",
+          "period": "FY2025",
+          "value": -500000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "ebitda",
+          "period": "FY2026",
+          "value": 210000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "ebitda",
+          "period": "FY2025",
+          "value": 175000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "depreciation",
+          "period": "FY2026",
+          "value": -40000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "depreciation",
+          "period": "FY2025",
+          "value": -35000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "interest_expense",
+          "period": "FY2026",
+          "value": -12000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "interest_expense",
+          "period": "FY2025",
+          "value": -14000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "pbt",
+          "period": "FY2026",
+          "value": 158000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "pbt",
+          "period": "FY2025",
+          "value": 126000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "tax",
+          "period": "FY2026",
+          "value": -44240,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "tax",
+          "period": "FY2025",
+          "value": -35280,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "net_profit",
+          "period": "FY2026",
+          "value": 113760,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "pnl",
+          "row_key": "net_profit",
+          "period": "FY2025",
+          "value": 90720,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 1
+        },
+        {
+          "statement": "bs",
+          "row_key": "cash_and_bank",
+          "period": "FY2026",
+          "value": 80000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "cash_and_bank",
+          "period": "FY2025",
+          "value": 65000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "trade_debtors",
+          "period": "FY2026",
+          "value": 180000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "trade_debtors",
+          "period": "FY2025",
+          "value": 165000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "inventory",
+          "period": "FY2026",
+          "value": 80000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "inventory",
+          "period": "FY2025",
+          "value": 75000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_current_assets",
+          "period": "FY2026",
+          "value": 340000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_current_assets",
+          "period": "FY2025",
+          "value": 305000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "fixed_assets_net",
+          "period": "FY2026",
+          "value": 360000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "fixed_assets_net",
+          "period": "FY2025",
+          "value": 345000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_assets",
+          "period": "FY2026",
+          "value": 700000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_assets",
+          "period": "FY2025",
+          "value": 650000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "trade_creditors",
+          "period": "FY2026",
+          "value": 100000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "trade_creditors",
+          "period": "FY2025",
+          "value": 90000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "short_term_debt",
+          "period": "FY2026",
+          "value": 20000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "short_term_debt",
+          "period": "FY2025",
+          "value": 20000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "other_current_liab",
+          "period": "FY2026",
+          "value": 40000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "other_current_liab",
+          "period": "FY2025",
+          "value": 40000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_current_liab",
+          "period": "FY2026",
+          "value": 160000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_current_liab",
+          "period": "FY2025",
+          "value": 150000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "long_term_debt",
+          "period": "FY2026",
+          "value": 120000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "long_term_debt",
+          "period": "FY2025",
+          "value": 140000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_liabilities",
+          "period": "FY2026",
+          "value": 280000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "total_liabilities",
+          "period": "FY2025",
+          "value": 290000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "shareholders_equity",
+          "period": "FY2026",
+          "value": 420000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "bs",
+          "row_key": "shareholders_equity",
+          "period": "FY2025",
+          "value": 360000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 2
+        },
+        {
+          "statement": "cf",
+          "row_key": "operating_cashflow",
+          "period": "FY2026",
+          "value": 155000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "operating_cashflow",
+          "period": "FY2025",
+          "value": 120000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "investing_cashflow",
+          "period": "FY2026",
+          "value": -50000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "investing_cashflow",
+          "period": "FY2025",
+          "value": -40000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "financing_cashflow",
+          "period": "FY2026",
+          "value": -90000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "financing_cashflow",
+          "period": "FY2025",
+          "value": -65000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "net_change_in_cash",
+          "period": "FY2026",
+          "value": 15000,
+          "currency": "NZD",
+          "period_label": "Year ended 31 March 2026",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        },
+        {
+          "statement": "cf",
+          "row_key": "net_change_in_cash",
+          "period": "FY2025",
+          "value": 15000,
+          "currency": "NZD",
+          "period_label": "FY2025",
+          "source_filename": "synthetic-nz-financial-statements-scan.pdf",
+          "source_page": 3
+        }
+      ],
+      "expected_scenario_pdf_text": [
+        "First breaching EBITDA margin reduction 3.70 percentage points",
+        "Lowest cash at tested level NZD 149,955.84",
+        "Net cash from operating activities NZD 205,914",
+        "Closing cash and bank NZD 192,153.60",
+        "Total assets NZD 884,794",
+        "Balance-check difference NZD 0"
+      ],
+      "financial_scenario": {
+        "minimum_cash_reserve": 150000,
+        "include_reverse_stress": true,
+        "base": {
+          "revenue": 1440000,
+          "ebitda": 210000,
+          "cash": 80000,
+          "debt": 140000,
+          "operating_working_capital": 120000,
+          "total_assets": 700000,
+          "total_liabilities": 280000,
+          "equity": 420000,
+          "fixed_assets": 360000,
+          "operating_current_assets": 260000,
+          "operating_current_liabilities": 140000,
+          "currency": "NZD",
+          "pnl_period": "Year ended 31 March 2026",
+          "balance_sheet_period": "As at 31 March 2026"
+        },
+        "assumptions": {
+          "revenue_growth_pct": 10,
+          "ebitda_margin_pct": 20,
+          "depreciation_pct": 3,
+          "cash_tax_rate_pct": 28,
+          "capex_pct": 4,
+          "operating_working_capital_pct": 10,
+          "operating_current_assets_pct": 20,
+          "operating_current_liabilities_pct": 10,
+          "interest_rate_pct": 8,
+          "annual_principal_repayment": 20000
+        }
+      },
+      "scenario_source_bindings": {
+        "revenue": [
+          {
+            "statement": "pnl",
+            "row_key": "revenue",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "ebitda": [
+          {
+            "statement": "pnl",
+            "row_key": "ebitda",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "cash": [
+          {
+            "statement": "bs",
+            "row_key": "cash_and_bank",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "debt": [
+          {
+            "statement": "bs",
+            "row_key": "short_term_debt",
+            "period": "FY2026",
+            "factor": 1
+          },
+          {
+            "statement": "bs",
+            "row_key": "long_term_debt",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "operating_working_capital": [
+          {
+            "statement": "bs",
+            "row_key": "trade_debtors",
+            "period": "FY2026",
+            "factor": 1
+          },
+          {
+            "statement": "bs",
+            "row_key": "inventory",
+            "period": "FY2026",
+            "factor": 1
+          },
+          {
+            "statement": "bs",
+            "row_key": "trade_creditors",
+            "period": "FY2026",
+            "factor": -1
+          },
+          {
+            "statement": "bs",
+            "row_key": "other_current_liab",
+            "period": "FY2026",
+            "factor": -1
+          }
+        ],
+        "total_assets": [
+          {
+            "statement": "bs",
+            "row_key": "total_assets",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "total_liabilities": [
+          {
+            "statement": "bs",
+            "row_key": "total_liabilities",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "equity": [
+          {
+            "statement": "bs",
+            "row_key": "shareholders_equity",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "fixed_assets": [
+          {
+            "statement": "bs",
+            "row_key": "fixed_assets_net",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "operating_current_assets": [
+          {
+            "statement": "bs",
+            "row_key": "trade_debtors",
+            "period": "FY2026",
+            "factor": 1
+          },
+          {
+            "statement": "bs",
+            "row_key": "inventory",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ],
+        "operating_current_liabilities": [
+          {
+            "statement": "bs",
+            "row_key": "trade_creditors",
+            "period": "FY2026",
+            "factor": 1
+          },
+          {
+            "statement": "bs",
+            "row_key": "other_current_liab",
+            "period": "FY2026",
+            "factor": 1
+          }
+        ]
+      },
+      "expected_scenario_tables": {
+        "cash_reserve_reverse_stress_table": {
+          "Status": ["Breach found"],
+          "Cash observation basis": ["Year-end"],
+          "Minimum cash reserve": ["NZD 150,000.00"],
+          "First breaching EBITDA margin reduction": ["3.70 percentage points"],
+          "Lowest cash at tested level": ["NZD 149,955.84"]
+        },
+        "income_scenario_table": {
+          "Revenue": [
+            "NZD 1,584,000"
+          ],
+          "EBITDA": [
+            "NZD 316,800"
+          ],
+          "Profit before tax": [
+            "NZD 258,880"
+          ]
+        },
+        "cash_flow_scenario_table": {
+          "Net cash from operating activities": [
+            "NZD 205,914"
+          ],
+          "Net cash from investing activities": [
+            "NZD (63,360)"
+          ],
+          "Net cash from financing activities": [
+            "NZD (30,400)"
+          ],
+          "Closing cash and bank": [
+            "NZD 192,153.60"
+          ]
+        },
+        "selected_balance_sheet_scenario_table": {
+          "Closing cash and bank": [
+            "NZD 192,154"
+          ],
+          "Total assets": [
+            "NZD 884,794"
+          ],
+          "Total liabilities and equity": [
+            "NZD 884,794"
+          ],
+          "Balance-check difference": [
+            "NZD 0"
+          ]
+        }
+      },
+      "credit_ebitda_source": { "statement": "pnl", "row_key": "ebitda", "period": "FY2026" },
+      "verify_dcf_cash_flows": true,
+      "dcf_depreciation_source": { "statement": "pnl", "row_key": "depreciation", "period": "FY2026" },
+      "verify_market_snapshot": true,
+      "verify_report_glance": true,
+      "verify_valuation_bridges": true,
+      "expected_report_tables": {
+        "valuation_advisory": {
+          "financial_performance": {
+            "Revenue": [
+              "$1,350,000",
+              "$1,440,000"
+            ],
+            "EBITDA": [
+              "$175,000",
+              "$210,000"
+            ],
+            "Profit before tax": [
+              "$126,000",
+              "$158,000"
+            ],
+            "Net profit after tax": [
+              "$90,720",
+              "$113,760"
+            ]
+          },
+          "balance_sheet_summary": {
+            "Total assets": [
+              "$700,000"
+            ],
+            "Total liabilities": [
+              "$280,000"
+            ],
+            "Shareholders' equity / net assets": [
+              "$420,000"
+            ],
+            "Operating working capital": [
+              "$120,000"
+            ],
+            "Interest-bearing debt": [
+              "$140,000"
+            ],
+            "Net debt": [
+              "$60,000"
+            ]
+          }
+        },
+        "bank_credit_paper": {
+          "financial_performance_forecast": {
+            "FY2025": [
+              "$1,350,000",
+              "$175,000",
+              "$90,720"
+            ],
+            "Year ended 31 March 2026": [
+              "$1,440,000",
+              "$210,000",
+              "$113,760"
+            ]
+          },
+          "balance_sheet_debt_capacity": {
+            "Total assets": [
+              "$700,000"
+            ],
+            "Total liabilities": [
+              "$280,000"
+            ],
+            "Gross interest-bearing debt": [
+              "$140,000"
+            ],
+            "Net debt / (net cash)": [
+              "$60,000"
+            ],
+            "Operating working capital": [
+              "$120,000"
+            ]
+          }
+        }
+      },
+      "intake_answers": {
+        "valuation_advisory": {
+          "valuation_purpose": "understand_value",
+          "owner_dependency": "shared",
+          "customer_concentration": "10_to_25",
+          "revenue_quality": "mixed",
+          "revenue_outlook": "not_sure",
+          "public_source_unavailable": true,
+          "operations_and_services": "The fictional workshop manufactures industrial machinery and replacement machine parts.",
+          "damodaran_industry": "Machinery",
+          "damodaran_industry_rationale": "The fictional business principally manufactures industrial machinery.",
+          "normalisations": []
+        },
+        "bank_credit_paper": {
+          "loan_purpose": "Refinance existing debt",
+          "amount_requested": 250000,
+          "proposed_term_years": 5,
+          "conservative_funding_cost_pct": 8.5,
+          "lvr_percent": 60,
+          "security_package": "general_security",
+          "public_source_unavailable": true,
+          "repayment_profile": "principal_and_interest"
+        }
+      },
+      "expected_report_text": {
+        "valuation_advisory": [
+          "Reporting currency: NZD."
+        ],
+        "bank_credit_paper": [
+          "Reporting currency: NZD."
+        ]
+      }
+    }
+  ]
+}

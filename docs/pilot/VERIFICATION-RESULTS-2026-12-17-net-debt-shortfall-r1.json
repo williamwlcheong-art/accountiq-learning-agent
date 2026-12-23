@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "scope": "Scenario funding shortfalls, saved-result integrity and production browser verification",
+  "checks": {
+    "net_debt_withheld_after_unfunded_shortfall": "passed",
+    "later_funding_does_not_erase_prior_shortfall": "passed",
+    "saved_scenario_integrity_guard": "passed",
+    "report_disclosure": "passed",
+    "focused_backend": "182 passed",
+    "full_backend": "1523 passed, 1 skipped",
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "production_browser": "135 passed, 10 configuration-gated skips"
+  },
+  "limitations": "Automated checks use controlled test data. Independent owner and adviser acceptance, unseen SME statement accuracy and hosted pilot readiness remain unverified."
+}

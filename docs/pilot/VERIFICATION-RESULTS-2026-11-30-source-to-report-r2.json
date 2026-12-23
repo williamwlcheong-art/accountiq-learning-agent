@@ -1,0 +1,82 @@
+{
+  "verification_id": "accountiq-source-to-report-2026-11-30-r2",
+  "run_date": "2026-11-30",
+  "status": "passed_synthetic_full_route_replay",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261130-financial-r3 --include-scanned-fx-effect",
+  "evidence_directory": "/private/tmp/accountiq-pilot-verification-20261130-financial-r3",
+  "input_scope": "Freshly generated fictional annual accounts plus an image-only synthetic FX cash-flow statement, processed by the actual upload, extraction, source-review, reconciliation, scenario, valuation and credit routes.",
+  "statement_compilation": {
+    "expected_source_period_rows": 84,
+    "all_expected_source_rows_matched": true,
+    "overlapping_source_choices_resolved": 6,
+    "balance_sheet_and_cash_flow_checks_verified": true,
+    "cash_generated_intermediate_subtotal_excluded": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "current_and_noncurrent_liabilities_classified": {
+      "FY2024": {"current_other_liabilities_nzd": 40000, "noncurrent_other_liabilities_nzd": 20000},
+      "FY2025": {"current_other_liabilities_nzd": 40000, "noncurrent_other_liabilities_nzd": 20000},
+      "FY2026": {"current_other_liabilities_nzd": 40000, "noncurrent_other_liabilities_nzd": 20000}
+    },
+    "cash_conversion": {
+      "FY2024": {"ratio": 1.7094, "status": "available"},
+      "FY2025": {"ratio": 1.3228, "status": "available"},
+      "FY2026": {"ratio": 1.3625, "status": "available"}
+    },
+    "scanned_fx_cash_effect": {
+      "FY2024": {"amount_nzd": 1250, "cash_movement_status": "reconciled"},
+      "FY2025": {"amount_nzd": 1000, "cash_movement_status": "reconciled"},
+      "FY2026": {"amount_nzd": 4000, "cash_movement_status": "reconciled"}
+    }
+  },
+  "modeling": {
+    "server_recomputed_report_appendices": true,
+    "base_and_downside_selected_balance_sheets_reconciled": true,
+    "year1_base_closing_cash_nzd": 171204,
+    "year1_downside_closing_cash_nzd": 148636,
+    "private_scenario_inputs_removed_from_report_context": true
+  },
+  "reports": {
+    "valuation": {
+      "pdf_pages": 41,
+      "content_html_pdf_audits_passed": true,
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3"
+    },
+    "bank_credit": {
+      "pdf_pages": 26,
+      "html_pdf_audits_passed": true,
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3"
+    },
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "verification_artifact_security": {
+    "private_umask": "077",
+    "output_directory_mode": "0700",
+    "all_nested_directory_modes": "0700",
+    "all_file_modes": "0600",
+    "files_checked": 35,
+    "directories_checked": "all",
+    "regression_test": "tests/test_pilot.py::test_source_to_report_verifier_keeps_nested_artifacts_private"
+  },
+  "automated_checks": {
+    "permissions_regression": {"result": "1 passed", "exit_code": 0},
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1159 passed, 1 skipped",
+      "exit_code": 0,
+      "warning": "Starlette deprecates httpx use in starlette.testclient; install httpx2 instead."
+    }
+  },
+  "external_side_effects": {
+    "real_customer_data": false,
+    "live_provider": false,
+    "payment": false,
+    "email_or_other_message": false,
+    "deployment": false
+  },
+  "limitations": [
+    "Synthetic statements do not establish accuracy on unseen business layouts or replace independent owner/adviser review.",
+    "The run verifies deterministic report compilation and release gates, not professional approval, lender acceptance, hosted-production readiness or market demand."
+  ]
+}

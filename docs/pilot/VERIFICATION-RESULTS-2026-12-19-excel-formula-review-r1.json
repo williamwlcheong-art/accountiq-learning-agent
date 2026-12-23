@@ -1,0 +1,21 @@
+{
+  "scope": "Excel saved formula result review",
+  "date": "2026-12-19",
+  "checks": {
+    "focused_backend": "31 passed",
+    "corrected_workbook_upload": "2 passed in focused formula suite",
+    "full_backend": "1766 passed, 3 skipped, 1 deprecation warning",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "development_browser": "1 passed",
+    "standalone_browser": "1 passed"
+  },
+  "limitations": [
+    "Checks saved formula results in XLSX and XLSM files without evaluating formulas or macros.",
+    "A saved result may be stale. Legacy XLS formula caches are not inspected.",
+    "Browser coverage uses a simulated review response. Backend tests exercise actual workbook uploads.",
+    "Independent owner and adviser acceptance and secure hosted intake remain unverified."
+  ],
+  "contact": "Local test address only. Public contact approval remains off. No email sent."
+}

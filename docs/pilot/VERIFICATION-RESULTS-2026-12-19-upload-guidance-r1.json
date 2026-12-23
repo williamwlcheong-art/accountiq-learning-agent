@@ -1,0 +1,14 @@
+{
+  "scope": "First-use financial statement upload guidance",
+  "changes": [
+    "Explain authorised handling and exclude passwords, bank login details and unrelated personal information.",
+    "Add an expandable explanation of extraction, source review and report preparation.",
+    "Show a fictional-data-only notice in the explicitly configured local usability sandbox."
+  ],
+  "verification": {
+    "frontend": "TypeScript, lint, optimized standalone build and contact audit passed",
+    "production_browser": "Focused ordinary-user upload guidance test passed, including absence of the sandbox notice",
+    "local_preview": "Full fictional OCR, forecast, Excel export, saved recovery, mobile layout and accessibility walkthrough passed"
+  },
+  "limitations": "Guidance does not establish secure hosted intake or independent owner/adviser acceptance."
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-16",
+  "scope": "Forecast cash precision, Excel parity and source-to-report regression",
+  "status": "passed",
+  "changes": [
+    "Closing cash below 0.005 currency units in magnitude is treated as zero. Larger shortfalls remain visible.",
+    "The workbook applies the same rule and displays opening and closing cash to two decimals.",
+    "The report discloses the rounding convention when applied. Debt-service warnings remain independent."
+  ],
+  "verification": {
+    "focused_backend": "96 passed",
+    "full_backend": "1439 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "workbook": "27 additional LibreOffice-recalculated workbooks cover cash boundaries and 12 stress scenarios, including base and downside cases. Forecast and available balance-sheet rows were compared with the application.",
+    "source_to_report": "Fictional PDF/OCR replay verified 84 source-period rows, annual schedules and base/downside balance sheets. Valuation and credit HTML/PDF audits passed. PDFs were 43 and 30 pages.",
+    "local_preview": "Desktop and mobile checks verified the test enquiry destination and no horizontal overflow on the homepage, pilot and sample guide. No email was sent."
+  },
+  "limitations": [
+    "LibreOffice recalculation does not establish desktop Excel compatibility.",
+    "Synthetic tests do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "The loopback preview uses disposable fictional data. Commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ]
+}

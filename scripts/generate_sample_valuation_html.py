@@ -335,7 +335,7 @@ def render_sample_html(
     {_demo_banner_html(demo_mode=demo_mode)}
     <section class="cover">
       <div class="brand">AccountIQ</div>
-      {_render_cover_report_basis_html()}
+      {_render_cover_report_basis_html(demo_mode=demo_mode)}
       {_render_cover_valuation_snapshot_html(sections)}
       <div class="cover-copy">
         <span class="cover-kicker">{html_lib.escape(cover_kicker)}</span>

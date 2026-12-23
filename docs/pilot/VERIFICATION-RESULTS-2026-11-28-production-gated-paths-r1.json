@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "revision": "production-gated-paths-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "default_full_suite": {
+    "tests_collected": 86,
+    "passed": 83,
+    "conditionally_skipped": 3,
+    "evidence": "VERIFICATION-RESULTS-2026-11-28-production-browser-regression-r2.json"
+  },
+  "conditional_production_checks": {
+    "tests_passed": 3,
+    "unique_suite_cases_covered": 86,
+    "cases": [
+      {
+        "name": "password recovery request and reset-token UI",
+        "result": "passed",
+        "boundary": "Fake SMTP was restricted to loopback and the browser stubbed the reset request/confirmation endpoints; no email was sent."
+      },
+      {
+        "name": "private-pilot sign-in routes prospective users to the proposal",
+        "result": "passed",
+        "configuration": "ACCOUNTIQ_PILOT_MODE=true",
+        "boundary": "The browser checked the configured enquiry link without opening or sending it."
+      },
+      {
+        "name": "closed checkout directs signed-in users to the pilot proposal",
+        "result": "passed",
+        "configuration": "ACCOUNTIQ_E2E_MODE=false; ACCOUNTIQ_SELF_REGISTRATION_ENABLED=true; payment credentials absent",
+        "boundary": "Registration used an isolated synthetic database; no report, payment or external service was created."
+      }
+    ]
+  },
+  "execution_boundary": "Each check ran in a temporary isolated production build with synthetic storage and local ports; temporary copies and data were removed.",
+  "boundary": "No client data, external AI, payment, email, deployment or public release was used. These local checks do not establish independent owner/adviser acceptance, production security, backup readiness, legal approval or hosted-pilot readiness."
+}

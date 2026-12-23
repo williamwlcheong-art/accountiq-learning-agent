@@ -1,0 +1,10 @@
+{
+  "scope": "Field-level input validation messages",
+  "change": "Format structured validation errors without echoing submitted values; suppress unrecognised HTML error responses.",
+  "verification": {
+    "focused_browser": "1 passed",
+    "typescript": "passed",
+    "eslint": "passed"
+  },
+  "limitations": "Only standard validation types receive specific guidance. Other types use a generic field message."
+}

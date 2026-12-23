@@ -1,0 +1,48 @@
+{
+  "verification_id": "accountiq-scenario-status-guidance-2026-12-14-r1",
+  "run_date": "2026-12-14",
+  "status": "passed",
+  "issue_found": {
+    "description": "The owner-facing model displayed the same generic instruction for every unavailable balance-sheet status, even when the required next action differed. The downside summary exposed internal status identifiers as plain words.",
+    "risk": "Owners and advisers could be directed to unrelated inputs or be left unsure whether income and cash-flow outputs were still usable."
+  },
+  "change": {
+    "status_guidance": "Added status-specific plain-language next steps for missing or inconsistent opening balances, working-capital inputs, negative cash, negative fixed assets, balance reconciliation, and numeric-range limits.",
+    "numeric_range_guidance": "Tells the user to check statement units and scale and confirms income and cash-flow projections remain available when valid.",
+    "downside_summary": "Uses readable status labels instead of underscore-separated internal codes."
+  },
+  "verification": {
+    "focused_owner_model_e2e": {
+      "command": "ACCOUNTIQ_E2E_BACKEND_PORT=8875 PLAYWRIGHT_FRONTEND_PORT=3335 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-accountiq-usability-20261214-r1 npm run test:e2e -- e2e/wizard.spec.ts --grep \"financial review runs an editable cash-flow|scenario withholds duplicate\"",
+      "passed": 2,
+      "failed": 0
+    },
+    "real_numeric_range_ui_e2e": {
+      "command": "ACCOUNTIQ_E2E_BACKEND_PORT=8875 PLAYWRIGHT_FRONTEND_PORT=3335 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-accountiq-overflow-20261214-r1 npm run test:e2e -- e2e/wizard.spec.ts --grep \"scenario explains when only balance-sheet calculations exceed numeric range\"",
+      "passed": 1,
+      "failed": 0,
+      "behavior_checked": "The real scenario endpoint withholds the projected balance sheet after gross current-asset/current-liability arithmetic overflows, while the user sees the scale guidance and still sees income and cash-flow projections."
+    },
+    "frontend_typecheck": {
+      "command": "npm run typecheck",
+      "status": "passed"
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "status": "passed"
+    }
+  },
+  "test_environment": {
+    "data": "Synthetic sample PDF and disposable E2E database/file directory.",
+    "network": "Loopback-only test servers on ports 8875 and 3335.",
+    "cleanup": "Run-specific Next.js output and duplicate ignored generated type-cache files were removed; generated test database cleanup ran at teardown."
+  },
+  "external_actions": {
+    "client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  },
+  "limitations": "This confirms synthetic UI and model behavior. It does not establish first-time owner/adviser comprehension, accuracy on unseen SME statements, lender acceptance, or hosted production readiness."
+}

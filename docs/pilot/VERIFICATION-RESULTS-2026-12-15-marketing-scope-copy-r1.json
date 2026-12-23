@@ -1,0 +1,61 @@
+{
+  "verification_id": "2026-12-15-marketing-scope-copy-r1",
+  "verified_at": "2026-12-15T08:26:45+13:00",
+  "scope": "Public homepage hero and search/social descriptions accurately describe the closed, scope-only private pilot",
+  "finding": "The hero said to start with existing accounts although the pilot cannot accept financial records. The page description also suggested visitors could already turn statements into reports, and the Open Graph description retained that same claim after the page description was corrected.",
+  "changes": [
+    "Replaced the hero's immediate account-use promise with a description of the valuation and funding story for owners and advisers.",
+    "Shortened the shared search and social description to 159 characters while stating that the private pilot is by arrangement and financial records are not accepted.",
+    "Made the page and Open Graph descriptions share one source value.",
+    "Added regression checks for the hero's scope-only context and both metadata descriptions."
+  ],
+  "verification": {
+    "homepage_scope_copy": {
+      "development": {"passed": 1, "failed": 0, "result": "passed"},
+      "standalone_production": {"passed": 1, "failed": 0, "result": "passed"}
+    },
+    "search_social_description": {
+      "description_characters": 159,
+      "development": {
+        "command": "PLAYWRIGHT_FRONTEND_PORT=3329 ACCOUNTIQ_E2E_BACKEND_PORT=8889 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-meta-current-dev-20261215 npm run test:e2e -- --grep 'search and social metadata use the same qualified proposed-pricing copy'",
+        "passed": 1,
+        "failed": 0,
+        "result": "passed"
+      },
+      "standalone_production": {
+        "command": "PLAYWRIGHT_FRONTEND_PORT=3330 ACCOUNTIQ_E2E_BACKEND_PORT=8890 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-meta-current-prod-20261215 npm run test:e2e:prod -- --grep 'search and social metadata use the same qualified proposed-pricing copy'",
+        "passed": 1,
+        "failed": 0,
+        "result": "passed"
+      }
+    },
+    "responsive_hero_visibility": {
+      "development": {
+        "desktop_and_mobile_cases_passed": 2,
+        "result": "passed"
+      },
+      "standalone_production": {
+        "desktop_and_mobile_cases_passed": 2,
+        "result": "passed"
+      },
+      "viewports_checked": [
+        "1280x720",
+        "1024x768",
+        "390x844"
+      ]
+    },
+    "optimized_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact address was embedded",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed"
+  },
+  "data_handling": {
+    "real_customer_records_used": false,
+    "email_sent": false,
+    "production_deployed": false
+  },
+  "limitations": [
+    "This copy regression does not replace the four independent first-time owner/adviser sessions in the usability protocol.",
+    "Unseen-SME statement accuracy, service/legal approvals, secure intake and delivery, and hosted operations remain unverified."
+  ]
+}

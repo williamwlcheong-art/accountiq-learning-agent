@@ -1,0 +1,87 @@
+{
+  "verification_id": "accountiq-public-nzx-statement-extraction-2026-12-07-r1",
+  "date": "2026-12-07",
+  "status": "passed",
+  "method": "Parsed the public NZX Annual Report 2025 PDF with the local PDF text extraction and deterministic statement reader, then passed the resulting rows through period reconciliation and the historical balance-sheet/cash-flow model.",
+  "input": {
+    "document": "NZX Annual Report 2025",
+    "source_url": "https://downloads.ctfassets.net/m5mydry9e35f/5q9AYrKagg8ReHkRG6gkWb/6f179a0625c195caf5832762d22a5704/NZX_2025_Annual_Report.pdf",
+    "sha256": "9c1d1192003f917460b6f760180bf703fb3a951bc33d05f730e48210242c77c5",
+    "bytes": 11009384,
+    "pages": 156,
+    "reporting_entity": "NZX Limited group",
+    "currency": "NZD",
+    "unit": "thousands of NZD"
+  },
+  "source_selection": {
+    "income_statement_page": 84,
+    "balance_sheet_page": 86,
+    "cash_flow_page": 87,
+    "restatement_schedule_excluded_page": 98,
+    "management_summary_with_different_scale_excluded_page": 23,
+    "scope": "Group statement pages selected ahead of Company-only statement pages.",
+    "unit_conflict": false
+  },
+  "before_fix": {
+    "revenue_selected_from_page": 98,
+    "revenue_values_nzd_thousands": {
+      "2025": 120756,
+      "2024": -634,
+      "2023": 120122
+    },
+    "issue": "A note reconciliation table headed Previously reported / Adjustments / Restated was treated as year columns; the formal Group Income Statement and Group Statement of Financial Position were missed. The summary page's $ million label also conflicted with audited statement $000 headings."
+  },
+  "after_fix": {
+    "pnl_periods": {
+      "2025": "For the year ended 31 December 2025",
+      "2024": "2024 comparative, restated in the source"
+    },
+    "pnl_nzd_thousands": {
+      "revenue": {"2025": 128948, "2024": 120122},
+      "ebitda": {"2025": 51689, "2024": 46549},
+      "profit_before_tax": {"2025": 29313, "2024": 32764},
+      "net_profit": {"2025": 21475, "2024": 25033}
+    },
+    "balance_sheet_periods": {
+      "2025": "As at 31 December 2025",
+      "2024": "As at 31 December 2024",
+      "ASAT:2024-01-01": "As at 1 January 2024"
+    },
+    "balance_sheet_nzd_thousands": {
+      "cash": {"2025": 32055, "2024": 28825, "ASAT:2024-01-01": 24670},
+      "total_current_assets": {"2025": 96938, "2024": 95515, "ASAT:2024-01-01": 82246},
+      "total_assets": {"2025": 277389, "2024": 282434, "ASAT:2024-01-01": 276470},
+      "total_liabilities": {"2025": 155204, "2024": 162749, "ASAT:2024-01-01": 165954},
+      "equity": {"2025": 122185, "2024": 119685, "ASAT:2024-01-01": 110516}
+    },
+    "cash_flow_periods": {
+      "2025": "For the year ended 31 December 2025",
+      "2024": "2024 comparative"
+    },
+    "cash_flow_nzd_thousands": {
+      "operating": {"2025": 39492, "2024": 35887},
+      "investing": {"2025": -14839, "2024": -13423},
+      "financing": {"2025": -21423, "2024": -18309},
+      "net_change_in_cash": {"2025": 3230, "2024": 4155}
+    },
+    "ebitda_caption": "Operating earnings (EBITDA)2 mapped to EBITDA after removing the attached footnote marker.",
+    "model_period_order": ["ASAT:2024-01-01", "FY2024", "FY2025"],
+    "opening_snapshot_remains_distinct_from_fy2024": true,
+    "historical_model_warnings": []
+  },
+  "tests": {
+    "focused_command": "venv/bin/python -m pytest tests/test_financial_metrics.py tests/test_rule_extractor.py tests/test_financial_reconciliation.py tests/test_ingestion_no_key.py -q",
+    "focused_result": "156 passed",
+    "backend_full_command": "venv/bin/python -m pytest tests -q",
+    "backend_full_result": "1237 passed, 1 skipped, 1 existing Starlette/httpx deprecation warning",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed"
+  },
+  "limits": "This external public report tests statement selection and period mapping for one audited NZX group report. It does not establish extraction accuracy on unseen SME statements or independent owner/adviser acceptance. The source labels the comparative P&L and cash-flow columns by year only; no extra comparative day-level date is inferred.",
+  "external_actions": {
+    "real_client_records_used": false,
+    "email_sent": false,
+    "payment": false,
+    "deployment": false
+  }
+}

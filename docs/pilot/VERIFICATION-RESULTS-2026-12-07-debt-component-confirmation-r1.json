@@ -1,0 +1,57 @@
+{
+  "verification_id": "accountiq-debt-component-confirmation-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Synthetic reported-total versus current/non-current debt reconciliation",
+  "fixture": {
+    "currency": "NZD",
+    "period": "FY2025",
+    "balance_sheet_date": "As at 31 March 2025",
+    "reported_total_debt": 120000,
+    "current_debt": -30000,
+    "non_current_debt": -100000,
+    "variance": -10000,
+    "review_tolerance": 1200
+  },
+  "finding_before_fix": {
+    "debt_check": "review variance of NZ$10,000",
+    "valuation_readiness_required_debt_confirmation": false,
+    "historical_metrics": {
+      "gross_debt": 120000,
+      "net_debt": 110000,
+      "gross_debt_to_ebitda": 2.4,
+      "net_debt_to_ebitda": 2.2
+    }
+  },
+  "behavior_after_fix": {
+    "valuation": "Debt-based figures remain unconfirmed; valuation generation returns HTTP 422 until the owner enters a debt amount. The tested override is carried into the queued report inputs.",
+    "historical_model": "Gross debt, net debt and debt/EBITDA ratios are withheld with source_conflict status.",
+    "credit_paper": "The component variance remains in the report table; gross debt, net debt and historical leverage are unavailable, existing debt remains unresolved, and headroom is not calculated."
+  },
+  "tests": {
+    "focused_command": "venv/bin/python -m pytest tests/test_financial_metrics.py tests/test_valuation.py tests/test_financial_reconciliation.py tests/test_report_readiness.py tests/test_report_prompts.py tests/test_wizard_endpoints.py -q",
+    "focused_result": "385 passed",
+    "full_backend_command": "venv/bin/python -m pytest tests -q",
+    "full_backend_result": "1192 passed, 1 skipped",
+    "frontend": {
+      "lint": "passed",
+      "typecheck": "passed"
+    },
+    "isolated_production_build": {
+      "output_directory": ".next-e2e-debt-prod-20261207",
+      "build": "passed",
+      "contact_artifact_audit": "passed; no unapproved contact embedded"
+    },
+    "default_production_browser": {
+      "command": "ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-debt-prod-20261207 ACCOUNTIQ_E2E_BACKEND_PORT=18767 PLAYWRIGHT_FRONTEND_PORT=13002 PLAYWRIGHT_FRONTEND_COMMAND='npm run start' npm run test:e2e --",
+      "total_cases": 102,
+      "passed": 97,
+      "skipped": 5,
+      "failed": 0,
+      "gated_cases_rerun_after_fix": false
+    },
+    "browser_command": "ACCOUNTIQ_E2E_BACKEND_PORT=18766 PLAYWRIGHT_FRONTEND_PORT=13001 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-debt-review-20261207 npm run test:e2e -- e2e/wizard.spec.ts -g 'valuation explains conflicting debt components|valuation requires separate debt and cash confirmations'",
+    "browser_result": "2 passed"
+  },
+  "limitations": "All amounts and records were synthetic. Browser verification ran in isolated development mode. This does not establish accuracy on unseen statements, independent valuation acceptance, lender acceptance, or hosted production readiness. The report release still requires operator review."
+}

@@ -1,0 +1,95 @@
+{
+  "run_id": "model-market-recheck-r1",
+  "run_date": "2026-12-09",
+  "objective": "Recheck the quarterly market snapshot status, financial-scenario calculations and user-facing pilot enquiry link.",
+  "market_snapshot": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09",
+    "file": "sector_reports/quarterly/2026-q4-2026-12-09.json",
+    "index_file": "sector_reports/quarterly/index.json",
+    "snapshot_cutoff": "2026-12-09 08:02 NZDT",
+    "source_recheck_time": "2026-12-09 09:15 NZDT",
+    "new_numeric_observations": false,
+    "decision": "Retain the immutable indexed snapshot. At the recheck time, the Stats NZ Population measures 2025 release scheduled for noon and the RBNZ OCR/MPS release scheduled for 2pm had not yet occurred. The snapshot already carries explicit pending-release notes and the 2025 ECE structural-data lag warning.",
+    "sources": [
+      {
+        "url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+        "finding": "Stats NZ published the September 2026 BFD release on 8 December. It reports all-industry sales of NZ$214 billion, up 8.3% year on year, and notes revisions to historical series. This is the latest BFD vintage used for the eight sector-scale proxies."
+      },
+      {
+        "url": "https://www.stats.govt.nz/release-calendar/",
+        "finding": "The release calendar scheduled Admin data-based statistics: Population measures 2025 for 9 December at 12:00pm."
+      },
+      {
+        "url": "https://www.rbnz.govt.nz/en/news-and-events/events/2026/december/monetary-policy-statement-and-ocr-december-2026",
+        "finding": "The RBNZ scheduled the 9 December MPS/OCR release for 2:00pm NZT; the 28 October 2026 2.75% OCR remained the latest published decision at the recheck time."
+      },
+      {
+        "url": "https://www.educationcounts.govt.nz/publications/ECE/annual-early-childhood-education-census/annual-ece-census-2025-fact-sheets",
+        "finding": "The 2025 ECE census factsheets remain the latest listed structural provider measures; 2026 structural factsheets and a publication date were not listed."
+      }
+    ]
+  },
+  "verification": {
+    "financial_scenario_and_metrics": {
+      "command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_financial_metrics.py -q",
+      "result": "70 passed in 1.38s",
+      "status": "passed"
+    },
+    "market_and_sector": {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+      "result": "25 passed in 1.89s",
+      "status": "passed"
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1271 passed, 1 skipped, 1 existing Starlette/httpx deprecation warning",
+      "status": "passed"
+    },
+    "frontend_typecheck": {
+      "command": "npm run typecheck",
+      "workdir": "web",
+      "result": "passed",
+      "status": "passed"
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "workdir": "web",
+      "result": "passed",
+      "status": "passed"
+    },
+    "local_pilot_enquiry_browser": {
+      "command": "npm run test:e2e -- e2e/marketing.spec.ts -g 'private pilot enquiry (link|instructions)'",
+      "workdir": "web",
+      "result": "2 passed",
+      "status": "passed",
+      "boundary": "The configured local test address was present in the prepared mailto draft. The test only inspected the link and layout; it did not open an email app or send a message."
+    },
+    "sample_scenario_browser": {
+      "command": "npm run test:e2e -- e2e/sample-scenario.spec.ts",
+      "workdir": "web",
+      "result": "2 passed",
+      "status": "passed"
+    },
+    "owner_scenario_browser": {
+      "command": "npm run test:e2e -- e2e/wizard.spec.ts -g 'financial review runs an editable cash-flow and selected balance-sheet scenario'",
+      "workdir": "web",
+      "result": "1 passed",
+      "status": "passed"
+    },
+    "sector_review_generator": {
+      "command": "venv/bin/python scripts/generate_sector_research_review.py",
+      "result": "Regenerated output/html/sector-research-library-review.html",
+      "status": "passed"
+    },
+    "repository_whitespace_check": {
+      "command": "git diff --check",
+      "result": "passed",
+      "status": "passed"
+    }
+  },
+  "limitations": [
+    "The scenario tests and browser accounts use synthetic data; they do not establish accuracy on unseen business statements or independent owner/adviser acceptance.",
+    "The current route remains a closed, manually reviewed valuation pilot. Customer record intake, checkout, public registration and hosted production are not approved by these checks.",
+    "The user's email is configured for local enquiry-link testing only; no email was sent."
+  ]
+}

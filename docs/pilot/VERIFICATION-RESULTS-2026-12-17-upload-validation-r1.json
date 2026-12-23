@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-17",
+  "scope": "Statement batch validation",
+  "change": "Reject unsupported or empty files before creating a business or saving any batch files. The browser preserves already selected files when an empty file is added.",
+  "verification": {
+    "backend_full": {
+      "passed": 1497,
+      "skipped": 1,
+      "warnings": 1
+    },
+    "invalid_batch_cases": 4,
+    "development_browser": "passed",
+    "standalone_production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build": "passed",
+    "contact_audit": "passed"
+  },
+  "limitations": [
+    "Preflight covers file extension, empty files and size limits. File contents still require extraction and review.",
+    "Browser test used fictional files."
+  ]
+}

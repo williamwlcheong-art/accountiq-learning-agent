@@ -1,0 +1,19 @@
+{
+  "scope": "Persistent sign-in throttling and consistent password verification for the private pilot",
+  "backend": {
+    "full": "1776 passed, 3 skipped, 1 Starlette/httpx deprecation warning",
+    "focused_auth_and_configuration": "58 passed before final input-length and startup-cleanup checks",
+    "final_throttling_checks": "6 passed",
+    "checks": ["Concurrent reservations", "Account and global expiry", "Successful sign-in resets account counter", "Unknown accounts use password verification", "Expired counters removed at startup", "Registration and login share length limits"]
+  },
+  "frontend": {
+    "typecheck_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "production_auth_browser": "8 passed, 1 configuration-gated skip after correcting a test locator"
+  },
+  "limitations": [
+    "The full backend run began before the final input-length and startup-cleanup refinements. The focused suite verified those refinements separately.",
+    "Hosted reverse-proxy limits, scanner operation, secure intake and independent user acceptance remain unverified.",
+    "The preview is local and uses disposable fictional data. No email was sent."
+  ]
+}

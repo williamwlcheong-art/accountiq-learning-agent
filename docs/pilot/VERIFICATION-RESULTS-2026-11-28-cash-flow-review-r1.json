@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-28",
+  "revision": "cash-flow-review-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "The source-line review API omitted cash-flow categories, leaving owners unable to classify unfamiliar cash-flow lines. The review also did not explain why cash generated from operations was withheld.",
+  "changes": {
+    "manual_cash_flow_categories_available": true,
+    "cash_generated_intermediate_subtotal_stays_unmapped": true,
+    "cash_generated_subtotal_reason_shown_and_review_panel_auto_opens": true,
+    "explicit_final_operating_cash_flow_can_be_classified": true
+  },
+  "synthetic_pipeline_evidence": {
+    "expected_source_period_rows": 81,
+    "overlapping_period_conflicts_resolved": 6,
+    "fy2026_cash_generated_before_interest_and_tax_nzd": 180000,
+    "fy2026_net_cash_from_operating_activities_nzd": 155000,
+    "credit_report_uses_final_net_operating_cash_flow": true,
+    "valuation_pages": 37,
+    "credit_pages": 22,
+    "report_artifact_audits": "passed"
+  },
+  "checks": {
+    "rule_extractor_and_prompt_tests": "64 passed",
+    "extraction_review_api_tests": "20 passed",
+    "full_backend_suite": "1083 passed, 1 skipped",
+    "frontend_eslint": "passed",
+    "frontend_typecheck": "passed",
+    "targeted_playwright_review": "1 passed",
+    "isolated_next_production_build": "passed"
+  },
+  "warning": "Existing Starlette/httpx TestClient deprecation warning.",
+  "boundary": "Synthetic accounts and isolated temporary stores only. No real client data, payment or external message was used. No commit, push or deployment was made. Independent owner/adviser sessions and hosted-pilot approvals remain open."
+}

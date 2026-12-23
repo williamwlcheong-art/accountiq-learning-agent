@@ -1,0 +1,37 @@
+{
+  "verification_id": "accountiq-current-ux-financial-regression-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "captured_at_utc": "2026-12-07 03:58:31 UTC",
+  "status": "passed",
+  "checks": {
+    "focused_financial_backend": {
+      "command": "venv/bin/python -m pytest tests/test_financial_metrics.py tests/test_financial_scenario.py tests/test_financial_reconciliation.py tests/test_ocr_scanned_statements.py tests/test_extraction_review.py -q",
+      "passed": 166,
+      "failed": 0
+    },
+    "accessibility_and_responsive_browser": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=13000 PLAYWRIGHT_BASE_URL=http://127.0.0.1:13000 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:13000 ACCOUNTIQ_E2E_BACKEND_PORT=18765 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-ux-r1 npm run test:e2e -- e2e/accessibility.spec.ts e2e/marketing-responsive.spec.ts",
+      "passed": 11,
+      "failed": 0,
+      "axe_page_viewport_combinations": 14,
+      "responsive_browser_projects": ["chromium", "mobile"]
+    },
+    "full_backend": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1234,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": ["Starlette/httpx TestClient deprecation warning"]
+    }
+  },
+  "test_data_and_runtime": {
+    "statement_and_browser_data": "synthetic test records only",
+    "browser_backend_storage": "generated temporary E2E directory, cleaned by Playwright teardown",
+    "frontend_and_backend_ports": [13000, 18765],
+    "external_services_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": "Automated accessibility, layout and financial regressions do not replace independent first-time owner/adviser acceptance or establish accuracy on unseen business statements. Hosted intake, legal/service terms, retention and operational approvals remain open."
+}

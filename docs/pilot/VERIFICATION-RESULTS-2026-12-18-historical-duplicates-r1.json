@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "scope": "Historical balance-sheet and cash-flow duplicate source lines",
+  "change": "Withhold affected historical measures and dependent ratios when duplicate source values disagree, including normalized period labels and cash-flow depreciation addbacks.",
+  "verification": {
+    "focused_financial_metrics_tests_passed": 45,
+    "backend_tests_passed": 1725,
+    "backend_tests_skipped": 3,
+    "backend_warnings": 1
+  },
+  "limitation": "Synthetic source-line tests do not establish accuracy on unseen SME statements."
+}

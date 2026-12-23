@@ -1,0 +1,59 @@
+{
+  "snapshot_id": "2026-11-29-production-browser-regression-r1",
+  "verified_at": "2026-11-29",
+  "status": "passed_with_configuration_gated_skips",
+  "scope": "Standalone production browser regression and test-selector repair",
+  "change": {
+    "file": "web/e2e/wizard.spec.ts",
+    "finding": "Two development browser assertions selected the first table in the financial snapshot. The income-statement arithmetic table was added before the reported-figures table, so those assertions read the wrong table even though the source link and mixed-period header were present.",
+    "fix": "The tests now locate the reported-figures table by its accessible caption rather than positional order. No product calculation or safety check was weakened."
+  },
+  "verification": {
+    "initial_development_browser_run": {
+      "result": "84 passed, 2 failed, 4 skipped",
+      "failures": [
+        "Financial snapshot test could not find a source link because its locator selected the newly inserted arithmetic table; the failure screenshot and accessibility tree showed the reported-figures source link was present.",
+        "Partial cash-flow test looked for the mixed-period column in the first table, which was the arithmetic table; the reported-figures table was the intended target."
+      ]
+    },
+    "focused_development_rerun_after_selector_fix": "2 passed",
+    "production_build": "passed",
+    "production_contact_artifact_audit": "passed; unapproved local test contact was absent from production artifacts",
+    "production_browser_suite": {
+      "command": "npm run test:e2e:prod",
+      "result": "86 passed, 4 skipped",
+      "total_cases": 90,
+      "covered": [
+        "public marketing and private-pilot offer",
+        "owner and adviser workspaces",
+        "financial statement source review and OCR arithmetic guard",
+        "historical financial analysis and cash-flow/balance-sheet scenario",
+        "valuation and credit intake",
+        "report viewer and operator release controls",
+        "accessibility and mobile layout"
+      ],
+      "conditional_skips": [
+        "password recovery email-token flow",
+        "pilot enquiry layout requiring a production-approved public contact",
+        "private-pilot operator sign-in route",
+        "checkout-disabled entry route"
+      ]
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "diff_check": "passed"
+  },
+  "pilot_contact": {
+    "local_development_enquiry_link_test": "passed; link points to the user-supplied address with a prefilled scope-enquiry subject",
+    "email_app_opened_or_message_sent": false,
+    "production_contact_approved": false,
+    "local_test_contact_embedded_in_production": false
+  },
+  "limits": [
+    "Browser tests use synthetic records and do not establish extraction accuracy on unseen customer statements.",
+    "Automated browser checks do not replace independent owner and adviser usability sessions.",
+    "The four conditional routes were not enabled in this run; separate gated-path tests are recorded elsewhere in the pilot evidence.",
+    "Secure hosted operation, privacy/legal, professional, backup-custody and commercial approval gates remain open.",
+    "No email, payment, commit, push or deployment occurred."
+  ]
+}

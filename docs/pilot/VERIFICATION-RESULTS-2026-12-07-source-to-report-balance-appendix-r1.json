@@ -1,0 +1,45 @@
+{
+  "verification_id": "accountiq-source-to-report-balance-appendix-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261207-continuation-r2 --include-scanned-fx-effect",
+  "method": "Fictional PDF financial statements processed through real local upload, OCR, source review, reconciliation, balance-sheet and cash-flow models, valuation/credit generation, operator preview, HTML/PDF rendering, and artifact audits.",
+  "source_checks": {
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "expected_source_period_rows": 84,
+    "all_expected_rows_matched": true,
+    "source_conflicts_resolved": 6,
+    "image_only_fx_effect_recognized_and_reconciled": true,
+    "annual_cash_flow_checks_reconciled": true,
+    "balance_sheet_checks_reconciled": true
+  },
+  "scenario_report_appendix": {
+    "base_and_downside_projections_recomputed_by_server": true,
+    "balance_check_status_difference_and_tolerance_match_model": true,
+    "balance_check_rows_rendered_in_html_and_pdf": true,
+    "base_year_one_balance_check_nzd": 0,
+    "base_year_one_balance_tolerance_nzd": 4037.82,
+    "base_year_one_closing_cash_nzd": 171204,
+    "downside_year_one_balance_check_nzd": 0,
+    "downside_year_one_balance_tolerance_nzd": 3859.18,
+    "downside_year_one_closing_cash_nzd": 148636
+  },
+  "reports": {
+    "valuation_pdf_pages": 41,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_pdf_pages": 26,
+    "credit_html_pdf_audits_passed": true,
+    "synthetic_watermark_verified": true,
+    "regular_download_blocked_before_review_release": true,
+    "unpaid_release_blocked": true
+  },
+  "verification_harness_change": "The first rerun reached successful report generation but stopped at a stale positional assertion that assumed the balance-check difference was the final table row. The verifier now matches rows by label and checks the status, difference, and tolerance independently, including their HTML/PDF rendering.",
+  "external_actions": {
+    "real_client_data_used": false,
+    "email_sent": false,
+    "external_message_sent": false,
+    "live_payment": false,
+    "deployment": false
+  },
+  "limitation": "The end-to-end account fixture is fictional and has exact opening identities. Non-zero in-tolerance differences are separately covered by focused source-review, scenario, report-appendix and browser regressions; this evidence does not establish accuracy on unseen client statements or independent owner/adviser acceptance."
+}

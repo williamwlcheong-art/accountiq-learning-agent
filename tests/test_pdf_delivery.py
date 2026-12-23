@@ -82,6 +82,19 @@ async def _register_and_seed_report(
 
 
 @pytest.mark.asyncio
+async def test_other_customer_cannot_open_report_status_view_or_pdf(client, fresh_all_db):
+    report_id = await _register_and_seed_report(client, "private-report-owner@example.com")
+    assert (await client.get(f"/wizard/report/{report_id}/status")).status_code == 200
+    other = await client.post(
+        "/auth/register", data={"email": "private-report-other@example.com", "password": "password123"}
+    )
+    assert other.status_code == 201
+    for route in ("status", "view", "pdf"):
+        response = await client.get(f"/wizard/report/{report_id}/{route}")
+        assert response.status_code == 404
+
+
+@pytest.mark.asyncio
 async def test_completed_report_downloads_as_pdf(client, fresh_all_db, tmp_path, monkeypatch):
     monkeypatch.setattr(main_module, "EXPORT_DIR", tmp_path)
     report_id = await _register_and_seed_report(client, "pdf-owner@example.com")
@@ -111,7 +124,7 @@ async def test_completed_report_downloads_as_pdf(client, fresh_all_db, tmp_path,
     assert "Valuation date" in text
     assert "Indicative fair-market value" in text
     assert "Information basis" in text
-    assert "uploaded financial statements" in text
+    assert "uploaded financial statements" in normalised_text.casefold()
     assert "earnings-adjustment review" in normalised_text
     assert "public-source research" in normalised_text
     assert "Scope exclusions" in text
@@ -119,14 +132,19 @@ async def test_completed_report_downloads_as_pdf(client, fresh_all_db, tmp_path,
     assert "AccountIQ valuation calculations" in text
     assert "model-computed" not in text
     assert "Python-computed" not in text
-    assert "Five management-confirmed private inputs" in text
+    assert "Five management-provided private responses" in text
+    assert "Engagement delivery channel to be agreed" in text
+    assert "verified hosted service" in text
+    assert "Secure AccountIQ workspace" not in text
     assert "Management input trail" in text
     assert "Management input - Valuation purpose" in text
     assert "Management input - Owner or key-person" in text
     assert "Responsibility is shared across leadership" in normalised_text
-    assert "dependency and team. Informs continuity" in normalised_text
+    assert "Management representation; review against supporting evidence where material" in normalised_text
+    assert "Informs continuity, handover risk, transition risk" in normalised_text
     assert "Management input - Largest-customer" in text
-    assert "concentration diligence focus" in normalised_text
+    assert "revenue-retention risk" in normalised_text
+    assert "concentration commentary" in normalised_text
     assert "10% to 25%" in text
     assert "Management input - Revenue predictability" in text
     assert "A mix of recurring and one-off revenue" in text
@@ -145,7 +163,7 @@ async def test_completed_report_downloads_as_pdf(client, fresh_all_db, tmp_path,
     assert "02 Executive Summary" in text
     assert "Valuation conclusion at a glance" in text
     assert "Valuation range visual" in text
-    assert "Mid $2,314,000" in text
+    assert "Mid $1,221,559" in text
     assert "Business context at a glance" in text
     assert "Revenue predictability" in text
     assert "Market context at a glance" in text
@@ -159,35 +177,34 @@ async def test_completed_report_downloads_as_pdf(client, fresh_all_db, tmp_path,
     assert "Asset approach / net assets" in text
     assert "Primary valuation method" in text
     assert "Enterprise value range" in text
-    assert "$1,898,000 - $2,831,000" in text
+    assert "$1,165,269 - $1,283,338" in text
     assert "Midpoint equity value" in text
     assert "How the discount rate drives the range" in text
-    assert "WACC build visual" in text
+    assert "Discount rate build visual" in text
     assert "Risk-free rate" in text
     assert "Beta-adjusted risk premium" in text
-    assert "Mid WACC" in text
+    assert "Mid unlevered return" in text
     assert "Technical inputs" in text
     assert "Derived" in text
     assert "DCF value build visual" in text
     assert "PV explicit FCFF" in text
-    assert "$836,951" in text
+    assert "$656,550" in text
     assert "PV terminal value" in text
-    assert "$1,787,049" in text
+    assert "$565,009" in text
     assert "DCF forecast bridge at a glance" in text
     assert "Valuation range at a glance" in text
     assert "DCF vs multiple midpoint" in text
     assert "Sensitivity spread visual" in text
-    assert "Downside, base and upside adjusted enterprise value" in text
+    assert "Downside, base and upside indicated equity value after the marketability discount" in text
     assert "Sensitivity takeaway at a glance" in text
     assert "Specific risk factors" in text
-    assert "How the market cross-check is used" in text
+    assert "How the selected multiple cross-check is used" in text
     assert "Implied multiple reconciliation" in text
-    assert "DCF post-illiquidity range" in text
-    assert "6.6x - 9.9x" in text
-    assert "2.1x above market midpoint" in text
+    assert "DCF implied EV/EBITDA range" in text
+    assert "4.1x - 4.5x" in text
     assert "Enterprise-to-equity bridge" in text
     assert "Enterprise-to-equity visual" in text
-    assert "Shows how operating-business value converts to shareholder value" in text
+    assert "Shows the enterprise-to-equity bridge from operating-business value to shareholder value" in text
     assert "Source trail at a glance" in text
     assert "About Business Valuations" in text
     assert "Historical Ratio Analysis" in text
@@ -327,8 +344,10 @@ async def test_demo_credit_pdf_uses_credit_filename_and_cover_language(
         text = "\n".join(page.extract_text() or "" for page in pdf.pages)
     assert "Bank Credit Paper" in text
     assert "CREDIT POSTURE Screening-only" in text
-    assert "Lender inputs" in text
-    assert "Debt-capacity model" in text
+    assert "Fictional accounts" in text
+    assert "Sample facility" in text
+    assert "Sector context" in text
+    assert "Credit model" in text
     assert "15 Disclaimer" in text
     assert "Conditions Precedent" in text
     assert "screening-only" in text
@@ -352,7 +371,7 @@ async def test_demo_html_viewer_is_unmistakably_labelled(client, fresh_all_db, m
     assert response.status_code == 200, response.text
     assert 'href="./pdf"' in response.text
     assert 'href="#basis-of-preparation"' in response.text
-    assert "a { color:var(--blue); text-decoration:none; overflow-wrap:anywhere; }" in response.text
+    assert "a { color:var(--blue); text-decoration:underline; overflow-wrap:anywhere; }" in response.text
     assert ".section-sources table.report-table td" in response.text
     assert "@page { size:A4; margin:0; }" in response.text
     assert (
@@ -362,6 +381,7 @@ async def test_demo_html_viewer_is_unmistakably_labelled(client, fresh_all_db, m
     assert "break-after:page; page-break-after:always;" in response.text
     assert "tr, p, li { break-inside:avoid; page-break-inside:avoid; }" in response.text
     assert ".viewer-toolbar { display:none; }" in response.text
+    assert ".section-return { display:none; }" in response.text
     assert "Front matter" in response.text
     assert "Valuation purpose" in response.text
     assert "Prepare for a sale or transaction" in response.text
@@ -392,8 +412,9 @@ async def test_credit_html_viewer_has_credit_cover_metadata(client, fresh_all_db
     assert response.status_code == 200, response.text
     assert "Bank Credit Paper" in response.text
     assert "Screening-only until diligence and bank approval" in response.text
-    assert "Lender inputs" in response.text
-    assert "Public client context" in response.text
+    assert "Fictional accounts" in response.text
+    assert "Sample facility" in response.text
+    assert "Sector context" in response.text
     assert "Credit model" in response.text
     assert "15 Disclaimer" in response.text
     assert "Conditions Precedent" in response.text

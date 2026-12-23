@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "scope": "Owner-facing scenario input guidance",
+  "change": "The scenario form identifies missing required entries, links to their inputs and updates when yearly schedules or downside assumptions are enabled.",
+  "verification": {
+    "standalone_build_and_contact_audit": "passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "fictional_scanned_statement_to_model_browser": "passed",
+    "missing_input_link_focus": "passed",
+    "yearly_tax_input_link_focus": "passed",
+    "scenario_guide_automated_accessibility_scan": "passed",
+    "downside_required_entry_count": "passed",
+    "base_and_downside_cash_and_balance_checks": "passed",
+    "editable_workbook_download": "passed"
+  },
+  "limitations": "The guide checks for entries, not financial validity. Model validation still applies when running the scenario. Independent owner and adviser acceptance remains unverified."
+}

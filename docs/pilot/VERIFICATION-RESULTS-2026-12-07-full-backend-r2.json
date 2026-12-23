@@ -1,0 +1,11 @@
+{
+  "verification_id": "accountiq-full-backend-suite-2026-12-07-r2",
+  "run_date": "2026-12-07",
+  "command": "venv/bin/python -m pytest tests -q",
+  "status": "passed",
+  "passed": 1240,
+  "failed": 0,
+  "skipped": 1,
+  "warnings": ["Starlette/httpx TestClient deprecation warning"],
+  "scope_note": "Includes the net-cash ratio report-label regression, versioned sample artifact hashes, synthetic watermark checks, and prior-sample immutability tests."
+}

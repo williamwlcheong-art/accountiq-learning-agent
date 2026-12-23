@@ -1,0 +1,12 @@
+{
+  "scope": "Credit-paper historical operating cash conversion source checks",
+  "finding": "When a reconciliation review was omitted, the credit schedule could divide cash flow by profit using only a shared fiscal-year key.",
+  "resolution": "The fallback now checks source periods, currencies and conflicting source lines before calculating conversion.",
+  "verification": {
+    "focused_credit_tests": "89 passed",
+    "full_backend": "1788 passed, 3 skipped, 1 Starlette/httpx deprecation warning",
+    "compiled_credit_schedule": "Five cases checked through deterministic report compilation",
+    "fictional_upload_to_report": "Passed valuation and credit HTML/PDF replay, 38 and 25 pages respectively"
+  },
+  "limitations": "The replay uses fictional statements. Independent owner/adviser acceptance and unseen-SME accuracy remain unverified."
+}

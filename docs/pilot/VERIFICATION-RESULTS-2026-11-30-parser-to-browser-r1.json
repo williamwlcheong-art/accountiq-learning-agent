@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "verification_id": "parser-to-browser-r1",
+  "status": "passed",
+  "finding": "The default Playwright E2E backend intentionally substituted simulated financial rows for uploaded files, so prior browser coverage did not exercise the real local statement parser.",
+  "change": "Added an opt-in E2E local-ingestion path for synthetic fixtures. Provider extraction is explicitly disabled in E2E mode. The browser regression uploads a PDF with competing PBT captions, verifies both amounts are withheld, classifies one caption as supporting information, rechecks the figures and continues to report selection.",
+  "focused_backend_suite": "79 passed across tests/test_rule_extractor.py, tests/test_ingestion_no_key.py and tests/test_extraction_review.py.",
+  "full_backend_suite": "1,153 passed, 1 skipped, 1 existing Starlette/httpx deprecation warning.",
+  "frontend_typecheck": "passed",
+  "frontend_lint": "passed",
+  "browser_regression": "1 passed against an isolated temporary project copy with separate local frontend/backend ports and disposable test storage.",
+  "browser_flow": [
+    "Synthetic PDF uploaded through the owner UI and parsed locally.",
+    "Conflicting PBT values of 150,000 and 50,000 appeared in the review warning and blocked continuation.",
+    "Owner classified the alternate source caption as supporting information; reconciliation cleared and the selected figures continued to report selection."
+  ],
+  "provider_extraction_enabled": false,
+  "customer_data_used": false,
+  "external_contact_or_payment": false,
+  "deployment_performed": false
+}

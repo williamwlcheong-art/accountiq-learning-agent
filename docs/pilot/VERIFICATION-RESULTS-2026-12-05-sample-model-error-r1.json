@@ -1,0 +1,34 @@
+{
+  "verification_id": "accountiq-sample-model-error-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "scope": "Public fictional sample model success and endpoint-error recovery in development and standalone production.",
+  "changes": [
+    "Replace raw sample-scenario API and network error details with a retryable visitor-facing message.",
+    "Keep the fictional report samples available when the interactive model service is unavailable."
+  ],
+  "observed_model_outputs_nzd": {
+    "base_fy2027_closing_cash": 171204,
+    "downside_fy2027_closing_cash": 148636,
+    "base_balance_checks": [0, 0, 0],
+    "downside_balance_checks": [0, 0, 0]
+  },
+  "automated_checks": {
+    "development_sample_model_browser": "2 passed",
+    "standalone_production_sample_model_browser": "2 passed",
+    "production_build_and_typescript": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved contact embedded",
+    "frontend_lint": "passed",
+    "git_diff_check": "passed"
+  },
+  "external_side_effects": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": [
+    "The calculation and error-path checks use a fictional sample and a stubbed HTTP 500; they do not establish accuracy on unseen business statements.",
+    "Independent owner/adviser acceptance and commercial, privacy, secure-intake and hosted-operations approvals remain open."
+  ]
+}

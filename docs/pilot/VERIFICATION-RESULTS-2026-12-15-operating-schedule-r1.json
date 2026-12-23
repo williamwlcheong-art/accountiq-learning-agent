@@ -1,0 +1,45 @@
+{
+  "verification_id": "2026-12-15-operating-schedule-r1",
+  "scope": "Year-specific revenue growth, EBITDA margin and capital expenditure in the editable scenario and both report routes",
+  "model": {
+    "forecast_years": 3,
+    "recurring_and_scheduled_operating_drivers_mutually_exclusive": true,
+    "downside_applies_percentage_point_changes_to_each_year": true,
+    "other_assumptions_repeat_annually": true,
+    "year_specific_funding_supported": true
+  },
+  "fictional_replay": {
+    "status": "passed",
+    "source_period_rows": 84,
+    "growth_pct": [5, -5, 12],
+    "ebitda_margin_pct_displayed": [14.58, 16, 18],
+    "capital_expenditure_pct": [3, 0, 8],
+    "revenue_nzd": [1512000, 1436400, 1608768],
+    "ebitda_nzd": [220500, 229824, 289578.24],
+    "capital_expenditure_nzd": [45360, 0, 128701.44],
+    "downside_and_balance_rollforwards_verified": true,
+    "opening_balance_difference_nzd": 3000,
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "both_report_artifact_audits": "passed"
+  },
+  "tests": {
+    "focused_financial_scenario": {"passed": 64},
+    "backend": {"passed": 1354, "skipped": 1, "deprecation_warnings": 1},
+    "production_browser": {"passed": 108, "configuration_gated_skips": 7, "schedule_draft_reload_passed": true},
+    "isolated_configuration_gates": {
+      "passed": 7,
+      "coverage": ["password recovery", "conflicting P&L ingestion", "scanned statement ingestion", "degraded OCR", "private-pilot sign-in", "closed checkout", "enquiry layout"],
+      "checkout_test_registration_enabled": true,
+      "email_delivery_disabled": true
+    },
+    "frontend_typecheck_lint_build_contact_audit": "passed"
+  },
+  "visual_review": "Valuation page 39 and credit page 25 show the operating and funding assumptions legibly.",
+  "limitations": [
+    "Depreciation, tax, working-capital ratios, interest, repayments and distributions remain recurring assumptions.",
+    "Fictional tests do not establish unseen-SME accuracy or independent owner/adviser acceptance.",
+    "Commercial, reviewer-authority, privacy, secure intake and hosted-operation approvals remain open."
+  ],
+  "external_actions": {"email_sent": false, "payment_processed": false, "deployed": false}
+}

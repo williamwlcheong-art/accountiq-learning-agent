@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-20",
+  "scope": "Version-bound manual delivery records",
+  "changes": [
+    "Delivery records require the current released report and client-summary fingerprints.",
+    "Duplicate delivery records and repeated releases of the same version are rejected.",
+    "The operator screen shows the recorded delivery and hides the duplicate action."
+  ],
+  "verification": {
+    "pilot_backend": {"passed": 26},
+    "full_backend": {"passed": 1806, "skipped": 3, "warnings": 1},
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_contact_audit": "passed",
+    "standalone_pilot_browser": {"passed": 1},
+    "development_browser_attempts": ["Page setup timed out", "Development server startup timed out"]
+  },
+  "limitations": "Browser workflow used synthetic responses. No report or email was sent. Independent acceptance and secure delivery approval remain open."
+}

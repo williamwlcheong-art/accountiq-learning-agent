@@ -1,0 +1,62 @@
+{
+  "verification_id": "accountiq-production-browser-2026-12-05-r2",
+  "run_date": "2026-12-05",
+  "status": "passed_with_configuration_gated_skips",
+  "command": "npm run test:e2e:prod",
+  "production_build": {
+    "next_version": "16.2.9",
+    "result": "passed",
+    "typescript_build": "passed",
+    "application_routes_built": 18,
+    "pilot_contact_artifact_audit": "passed; the local test address was absent from production artifacts and no public contact was approved"
+  },
+  "browser_suite": {
+    "collected": 96,
+    "passed": 91,
+    "configuration_gated_skips": 5,
+    "failed": 0,
+    "duration": "4.2 minutes",
+    "passed_areas": [
+      "Accessibility checks on public and authenticated owner pages",
+      "Owner and adviser workspace navigation and saved statements",
+      "Homepage, proposed pricing, sample report links and pilot copy",
+      "Desktop/mobile layout, menu keyboard interaction and table navigation",
+      "Statement ingestion, source conflicts, periods, units, currency and withholding rules",
+      "Historical balance-sheet and cash-flow analysis",
+      "Editable cash-flow and selected balance-sheet scenarios",
+      "Valuation and credit report intake, generation and controlled release"
+    ],
+    "skipped_cases": [
+      "Password recovery requiring the isolated fake SMTP configuration",
+      "Pilot contact layout requiring an explicitly configured contact",
+      "Private-pilot sign-in requiring pilot mode",
+      "Closed-checkout route requiring its isolated account configuration",
+      "Conflicting P&L PDF ingestion requiring the isolated real-ingestion fixture"
+    ]
+  },
+  "contact_handling": {
+    "local_test_contact_configured_for_run": true,
+    "contact_embedded_in_production_artifacts": false,
+    "email_app_opened": false,
+    "email_sent": false
+  },
+  "development_e2e_attempt": {
+    "result": "frontend webServer did not become ready within the configured 60-second timeout; no development-mode browser tests ran",
+    "backend": "started on loopback with temporary E2E storage",
+    "production_suite_used_as_fallback": true
+  },
+  "external_side_effects": {
+    "customer_data_used": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "related_evidence": [
+    "VERIFICATION-RESULTS-2026-12-05-full-production-browser-r1.json",
+    "VERIFICATION-RESULTS-2026-12-05-production-and-financial-replay-r2.json"
+  ],
+  "limitations": [
+    "Five configuration-gated cases were not rerun in this production pass; their isolated passing results remain in the related r1 evidence.",
+    "All browser records are synthetic and do not replace independent owner/adviser sessions or accuracy checks on unseen statements.",
+    "The private pilot remains closed to customer uploads, checkout and public launch."
+  ]
+}

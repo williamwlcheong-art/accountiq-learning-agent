@@ -1,0 +1,40 @@
+{
+  "verification_id": "accountiq-marketing-hero-cta-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "result": "passed",
+  "scope": "Public homepage primary action when private-pilot enquiry contact is absent or configured",
+  "change": "The no-contact homepage now labels its primary action Explore report options and links to the report section. The configured-contact state retains Ask about the private pilot and its mailto destination.",
+  "unconfigured_contact": {
+    "command": "npm run test:e2e:prod -- e2e/marketing.spec.ts e2e/marketing-responsive.spec.ts",
+    "build": "passed",
+    "typescript": "passed",
+    "contact_artifact_audit": "passed; no public contact configured",
+    "browser_tests": {
+      "collected": 21,
+      "passed": 19,
+      "skipped": 2,
+      "failed": 0,
+      "responsive_passes": 10
+    },
+    "primary_action": "Explore report options → #reports"
+  },
+  "configured_contact": {
+    "command": "npm run test:e2e:prod -- e2e/marketing.spec.ts -g 'private pilot enquiry link uses only a configured public email address'",
+    "result": "1 passed",
+    "recipient": "reserved example.invalid address",
+    "primary_action": "Ask about the private pilot; mailto link points to the configured address"
+  },
+  "lint": "npm run lint passed",
+  "local_preview": "Loopback-only preview with the supplied test contact showed the configured-contact CTA. No email was sent; the address is omitted from this record and tracked source.",
+  "side_effects": {
+    "real_email_sent": false,
+    "payment_taken": false,
+    "customer_data_used": false,
+    "deployment": false
+  },
+  "remaining_gates": [
+    "Independent business-owner and adviser acceptance",
+    "Approved price, service terms and reviewer authority",
+    "Privacy and retention decisions, secure hosted intake, backups and production operations"
+  ]
+}

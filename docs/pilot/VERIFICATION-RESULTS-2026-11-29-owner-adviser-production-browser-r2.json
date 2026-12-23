@@ -1,0 +1,55 @@
+{
+  "verification_id": "accountiq-owner-adviser-production-browser-2026-11-29-r2",
+  "date": "2026-11-29",
+  "scope": "Standalone production browser acceptance for public marketing, owner/adviser workflows, statement review, modeling, valuation and credit reports, operator review and responsive/accessibility behavior.",
+  "commands": {
+    "frontend_lint": "npm run lint",
+    "frontend_typecheck": "npm run typecheck",
+    "production_browser_suite": "npm run test:e2e:prod"
+  },
+  "results": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; local test contact was not embedded",
+    "browser_tests_collected": 92,
+    "browser_tests_passed": 88,
+    "browser_tests_conditionally_skipped": 4,
+    "browser_test_failures": 0,
+    "isolated_gated_routes": {
+      "result": "all four routes passed in separately configured production tests",
+      "evidence": "VERIFICATION-RESULTS-2026-11-29-production-gated-paths-r1.json",
+      "routes": [
+        "Password recovery UI with loopback-only mail configuration and browser-stubbed reset requests",
+        "Private-pilot enquiry instructions and layout with reserved example.invalid contact",
+        "Private-pilot sign-in routing with reserved example.invalid contact",
+        "Closed-checkout entry with registration enabled only in synthetic E2E storage and payments disabled"
+      ]
+    }
+  },
+  "covered_workflows": [
+    "Owner registration, login, saved applications and report status",
+    "Adviser workspace with multiple isolated client businesses and saved statement/report links",
+    "Valuation and credit adaptive interviews, including saved answers and information gaps",
+    "Multi-file upload, source mapping/conflict review, currency and scale confirmation",
+    "Historical balance-sheet and cash-flow analysis, ratio withholding, and editable base/downside scenarios",
+    "Report readiness, report viewer, PDF download and private-pilot operator release/hold controls",
+    "Public marketing and fictional sample reports, keyboard navigation, automated accessibility checks, and phone layouts"
+  ],
+  "execution_boundary": {
+    "frontend": "Local standalone production build on loopback.",
+    "backend": "FastAPI on loopback port 8876.",
+    "test_database": "/private/tmp/accountiq-owner-adviser-e2e-20261129-r1.db",
+    "test_file_store": "/private/tmp/accountiq-owner-adviser-e2e-20261129-r1-data",
+    "data": "Synthetic E2E accounts and browser inputs only.",
+    "email_app_opened_or_message_sent": false,
+    "payment_created": false,
+    "deployment": false,
+    "commit_or_push": false
+  },
+  "limits_and_open_gates": [
+    "The four conditional tests are evidenced by separate runs, not the default production suite invocation.",
+    "Automated synthetic journeys do not replace independent first-time owner/adviser acceptance or real statement-format validation.",
+    "Approved terms and reviewer authority, secure hosted intake/storage, retention/deletion, backup custody and production operations remain open before a private pilot can accept customer records."
+  ]
+}

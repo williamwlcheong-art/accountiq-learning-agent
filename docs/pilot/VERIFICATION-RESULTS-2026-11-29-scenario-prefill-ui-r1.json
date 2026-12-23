@@ -1,0 +1,80 @@
+{
+  "verification_id": "scenario-prefill-ui-r1",
+  "date": "2026-11-29",
+  "scope": "Scenario model opening balance-sheet prefill and user guidance",
+  "environments": [
+    {
+      "scope": "scenario model browser tests",
+      "frontend": "standalone production build",
+      "backend": "isolated E2E service on loopback",
+      "database": "dedicated temporary SQLite database",
+      "existing_preview_services_reused": false,
+      "customer_data_used": false
+    },
+    {
+      "scope": "public marketing browser suite",
+      "frontend": "existing local development server",
+      "backend_access": "read-only public preview/auth configuration requests",
+      "contact": "local test address checked in mailto href; no email was sent"
+    },
+    {
+      "scope": "production unapproved-contact gate",
+      "frontend": "standalone production build",
+      "backend": "isolated E2E service on loopback",
+      "database": "dedicated temporary SQLite database",
+      "public_contact_approval": false
+    }
+  ],
+  "browser_tests": [
+    {
+      "name": "financial scenario flags broad working-capital captions for owner review",
+      "result": "passed",
+      "checks": [
+        "same-date balance-sheet period is identified",
+        "missing opening inputs are named",
+        "broad receivables/payables captions do not populate operating working-capital fields"
+      ]
+    },
+    {
+      "name": "financial review runs an editable cash-flow and selected balance-sheet scenario",
+      "result": "passed",
+      "checks": [
+        "exactly mapped same-date balances prefill",
+        "historical assumptions are shown",
+        "base and downside three-year projections calculate and display"
+      ]
+    },
+    {
+      "name": "public marketing browser suite",
+      "result": "9 passed, 2 conditionally skipped",
+      "checks": [
+        "proposed pricing, scope and limitations",
+        "sample-report labeling, navigation, metadata and public PDF links",
+        "configured local enquiry href and desktop/mobile instructions"
+      ],
+      "skipped": [
+        "production contact omission was run separately against the production build",
+        "private-pilot operator sign-in requires pilot mode"
+      ]
+    },
+    {
+      "name": "unapproved pilot contact is omitted from production pages",
+      "result": "passed",
+      "checks": [
+        "public contact approval explicitly disabled",
+        "no mailto CTA on homepage or pilot proposal"
+      ]
+    }
+  ],
+  "frontend_checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "production_build": "passed",
+    "pilot_contact_artifact_audit": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Browser cases use synthetic statement rows and do not establish accuracy on unseen layouts.",
+    "This does not constitute independent owner/adviser acceptance or hosted-pilot security and operations approval."
+  ]
+}

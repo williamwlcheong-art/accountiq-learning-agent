@@ -1,0 +1,57 @@
+{
+  "verification_date": "2026-11-29",
+  "feature": "public fictional cash-flow and balance-sheet scenario walkthrough",
+  "endpoint": "/public/sample-scenario",
+  "fictional": true,
+  "requires_authentication": false,
+  "accepts_visitor_financial_inputs": false,
+  "persists_visitor_data": false,
+  "calculation_engine": "build_financial_cash_flow_scenario",
+  "source_period": "Year ended 31 March 2026",
+  "opening_balance_sheet_period": "As at 31 March 2026",
+  "forecast_periods": [
+    "Year ending 31 March 2027",
+    "Year ending 31 March 2028",
+    "Year ending 31 March 2029"
+  ],
+  "downside_changes_percentage_points": {
+    "revenue_growth": -5,
+    "ebitda_margin": -2,
+    "interest_rate": 2
+  },
+  "year_one_scenario_outputs_nzd": {
+    "base": {
+      "closing_cash": 171204,
+      "cash_available_for_debt_service_coverage": 3.9373,
+      "total_assets": 807564,
+      "total_liabilities": 287000,
+      "closing_equity": 520564,
+      "balance_check": 0
+    },
+    "downside": {
+      "closing_cash": 148636,
+      "cash_available_for_debt_service_coverage": 3.0397,
+      "total_assets": 771836,
+      "total_liabilities": 280000,
+      "closing_equity": 491836,
+      "balance_check": 0
+    }
+  },
+  "model_limitation_disclosure": true,
+  "backend_api_test": "1 passed",
+  "full_backend_suite": "1111 passed, 1 skipped",
+  "production_build_contact_audit": "passed; no unapproved contact embedded",
+  "standalone_production_browser_suite": "88 passed, 4 configuration-gated skips",
+  "targeted_sample_scenario_production_browser": "1 passed after final copy clarification",
+  "responsive_keyboard_and_a11y_regression": "11 passed",
+  "frontend_eslint": "passed",
+  "frontend_typescript_build": "passed after final copy clarification",
+  "external_messages_sent": false,
+  "payments_processed": false,
+  "deployment_performed": false,
+  "limitations": [
+    "This is a fixed fictional sample, not visitor-specific analysis or a probability-weighted forecast.",
+    "The scenario remains illustrative and is not a valuation, covenant test or lending recommendation.",
+    "Automated browser and model checks do not replace independent owner/adviser acceptance or review of unseen statement layouts."
+  ]
+}

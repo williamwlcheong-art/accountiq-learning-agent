@@ -12,13 +12,36 @@ AccountIQ is a financial intelligence prototype for SME business owners. Users u
 
 FastAPI remains the backend of record. The Next.js frontend calls `/api/backend/*`, which is proxied at runtime to `FASTAPI_ORIGIN`.
 
-## Current Development Status
+## Current Development and Pilot Status
 
-As of 2026-07-02, the Next.js refactor has been merged into `main`. The primary app UI is `web/`; `frontend/` is kept only as a legacy rollback/reference surface.
+AccountIQ is still in development. The current customer route is a proposed,
+operator-run valuation pilot by arrangement; public registration, customer
+uploads and online checkout are closed. Credit-paper generation is available
+for testing as a separate report route, but is not included in the current
+valuation pilot offer. The public pages label sample reports as fictional and
+fees as proposals. Do not treat them as an approved live offer.
 
-The active commercial workstream is the valuation-first report experience: a user-friendly five-answer valuation intake, optional public-source/private-context hints, researched valuation narrative, browser report viewer, and print-ready PDF artifact. The output/input specification lives at `docs/valuation-report-input-spec.md`; the broader paid MVP plan lives at `docs/superpowers/plans/2026-07-01-paid-valuation-mvp.md`.
+The primary application is `web/`, with FastAPI as the backend of record.
+Current work includes owner/adviser business workspaces, source-reviewed
+statement extraction, historical balance-sheet/cash-flow analysis, editable
+scenarios, valuation and credit-paper drafts, operator review and controlled
+report release. See `docs/pilot/READINESS.md` for the tested behavior and the
+remaining commercial, privacy, hosting and independent-user gates. The paid
+Valuation Advisory implementation plan is
+`docs/superpowers/plans/2026-07-01-paid-valuation-mvp.md`.
 
-Payment, admin review-before-release, purchase history, production legal/trust pages, and the public offer surface remain launch work. Keep `main` deployable and land feature work through small PRs rather than one large long-lived branch.
+The private-pilot enquiry link is intended for an initial scope discussion. A
+local development address is test-only; a production page displays a contact
+only after a separate public-contact approval setting is enabled. It does not
+send email automatically. The latest contact-gate and production-browser
+evidence is in
+`docs/pilot/VERIFICATION-RESULTS-2026-11-28-production-contact-gate-r1.json`.
+
+The app has not been deployed as an internet-facing customer service. Do not
+open registration, uploads or checkout until the contracting entity, reviewer
+authority, approved terms/pricing, privacy and retention arrangements, secure
+hosting/intake, off-device backup and restoration, and independent owner/adviser
+acceptance are resolved. Keep `frontend/` as the legacy reference only.
 
 ## Local Development
 
@@ -174,7 +197,7 @@ npm run test:e2e
 npm run test:e2e:prod
 ```
 
-Playwright uses deterministic E2E mode through `scripts/start-e2e-backend.sh` and a disposable SQLite database at `data/accountiq_e2e.db`.
+Playwright uses deterministic E2E mode through `scripts/start-e2e-backend.sh` and a generated temporary SQLite database and PDF directory outside the repository. The normal runner removes this temporary root after the suite; explicit `ACCOUNTIQ_E2E_DB_PATH` and `ACCOUNTIQ_E2E_DATA_DIR` overrides are reset by the backend launcher, so do not point them at local or pilot data.
 
 ## Agent Notes
 

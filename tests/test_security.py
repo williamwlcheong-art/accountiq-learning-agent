@@ -1,5 +1,4 @@
 """Tests for AUTH-01 (CORS) and AUTH-02 (filename sanitisation)."""
-import io
 import pytest
 
 
@@ -41,40 +40,33 @@ async def test_cors_allowed_origin_localhost(client):
 # AUTH-02: Filename path traversal
 # ------------------------------------------------------------------
 
-async def test_filename_traversal_basename_only(client, tmp_path, monkeypatch):
+async def test_filename_traversal_basename_only(client, fresh_all_db, monkeypatch):
     """Uploading with filename '../../evil.pdf' must save to basename 'evil.pdf' only."""
-    # Need a company first — create one (this also exercises auth in later phases)
-    cr = await client.post(
-        "/companies",
-        data={"name": "TraversalTest Co", "exchange": "NZX"},
-    )
-    # Accept 200/201 OR 401 (after auth lands). For Plan 01 RED, current code returns 200.
-    # This test will be revisited once auth is wired (Plan 03).
-    if cr.status_code in (401, 403):
-        pytest.skip("Auth gate active — re-run after authenticated upload helper added")
-    company_id = cr.json()["id"]
+    import aiosqlite
+    import main
+    from pathlib import Path
 
-    # Use a .pdf extension so the upload extension allowlist passes;
-    # the traversal components (../../) must be stripped by Path(...).name.
-    evil_name = "../../evil.pdf"
-    files = {"file": (evil_name, io.BytesIO(b"%PDF-1.4 fake"), "application/pdf")}
+    async def finish_ingestion(document_id, *_args, **_kwargs):
+        async with aiosqlite.connect(main.DB_PATH) as db:
+            await db.execute("UPDATE documents SET extraction_status='done' WHERE id=?", (document_id,))
+            await db.commit()
+
+    monkeypatch.setattr(main, "_run_ingestion", finish_ingestion)
+    registration = await client.post("/auth/register", data={
+        "email": "traversal-test@example.invalid", "password": "password123",
+    })
+    assert registration.status_code == 201
     r = await client.post(
-        "/documents/upload",
-        data={
-            "company_id": str(company_id),
-            "report_type": "annual_report",
-            "entity_type": "listed",
-            "fiscal_year_end": "",
-        },
-        files=files,
+        "/wizard/upload",
+        data={"business_name": "TraversalTest Co"},
+        files=[("files", ("../../evil.pdf", b"%PDF-1.4\n% fictional", "application/pdf"))],
     )
-    assert r.status_code in (200, 201), r.text
+    assert r.status_code == 201, r.text
     body = r.json()
-    # Filename returned to client should be basename only (no path components)
-    assert "/" not in body["filename"], (
-        f"filename leaked path: {body['filename']!r}"
-    )
-    assert ".." not in body["filename"], (
-        f"filename leaked traversal: {body['filename']!r}"
-    )
-    assert body["filename"] == "evil.pdf"
+    assert body["filenames"] == ["evil.pdf"]
+    async with aiosqlite.connect(main.DB_PATH) as db:
+        async with db.execute("SELECT filename, filepath FROM documents WHERE id=?", (body["document_id"],)) as cursor:
+            filename, filepath = await cursor.fetchone()
+    assert filename == "evil.pdf"
+    assert Path(filepath).name != ".."
+    assert Path(filepath).resolve().is_relative_to(Path(main.DATA_DIR).resolve())

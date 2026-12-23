@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "2026-11-28-first-screen-enquiry-r2",
+  "created_on": "2026-11-28",
+  "status": "manual_responsive_verified_with_e2e_automation_open",
+  "commercial_launch_approved": false,
+  "area": "first-screen visibility of the private-pilot enquiry and status disclosure",
+  "change": "Reduced homepage hero spacing and headline size to show the enquiry action without scrolling.",
+  "local_browser_measurements": [
+    {
+      "viewport": { "width": 1280, "height": 720 },
+      "primary_action_bottom_px": 707.63,
+      "pilot_status_bottom_px": 628.63,
+      "both_fully_visible": true
+    },
+    {
+      "viewport": { "width": 1024, "height": 768 },
+      "primary_action_bottom_px": 696.13,
+      "pilot_status_bottom_px": 617.13,
+      "both_fully_visible": true
+    },
+    {
+      "viewport": { "width": 390, "height": 844 },
+      "primary_action_bottom_px": 728.14,
+      "pilot_status_bottom_px": 649.14,
+      "both_fully_visible": true
+    }
+  ],
+  "mobile_visual_review": {
+    "viewport": { "width": 390, "height": 844 },
+    "result": "passed",
+    "observation": "Pilot status, full enquiry action, and sample link stack cleanly with no clipping or horizontal overflow."
+  },
+  "checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "isolated_production_build": "passed",
+    "unapproved_contact_build_audit": "passed",
+    "git_diff_check": "passed",
+    "responsive_playwright_regression": "not_run"
+  },
+  "automated_test_limit": "The E2E web server could not bind a new loopback port. A run against the existing local app could not launch Playwright Chromium because macOS denied its MachPort rendezvous. The local browser viewport override was used for the three direct layout measurements instead.",
+  "execution_boundaries": {
+    "local_development_page_only_for_visual_measurement": true,
+    "local_test_contact_recorded": false,
+    "external_message_sent": false,
+    "deployment_or_commit": false,
+    "original_browser_viewport_restored": true
+  },
+  "limitations": [
+    "Responsive layout visibility was measured directly in the local browser, including a phone screenshot; the automated Playwright regression remains unexecuted in this environment.",
+    "This does not replace independent owner/adviser sessions or commercial, professional, privacy, hosting and backup approvals."
+  ]
+}

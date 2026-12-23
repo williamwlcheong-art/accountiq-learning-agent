@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-18",
+  "scope": "Bounded public-source downloads and local pilot enquiry verification",
+  "changes": [
+    "Stream public sources with limits on transferred and decompressed bytes",
+    "Reject unsupported and incomplete compressed responses"
+  ],
+  "verification": {
+    "focused_evidence_tests_passed": 17,
+    "backend_tests_passed": 1715,
+    "backend_tests_skipped": 3,
+    "backend_warnings": 1,
+    "local_enquiry_browser_tests_passed": 2,
+    "local_draft_destination_and_wording_verified": true,
+    "public_contact_approval_enabled": false,
+    "email_sent": false
+  },
+  "limitations": [
+    "The public AFT homepage was reachable, but its About page returned HTTP 503. The homepage-only replay did not retain sufficient supported client facts and failed its website acceptance check.",
+    "Local enquiry checks do not establish public release readiness or independent owner acceptance."
+  ]
+}

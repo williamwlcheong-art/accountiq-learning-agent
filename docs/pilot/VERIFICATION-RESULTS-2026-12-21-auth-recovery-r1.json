@@ -1,0 +1,13 @@
+{
+  "scope": "Workspace authentication outage recovery",
+  "change": "Protected pages redirect to sign in for authentication failures and show a retry page for service failures.",
+  "verification": {
+    "local_fault_proxy_browser": { "passed": 2 },
+    "optimized_production_fault_proxy_browser": { "passed": 2 },
+    "full_production_browser": { "passed": 192, "configuration_gated_skips": 13 },
+    "production_build_contact_audit": "passed",
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "limitations": "The fault proxy simulates a 503 response. Its two gated checks passed separately from the full browser suite."
+}

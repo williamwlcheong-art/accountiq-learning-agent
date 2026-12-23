@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-28",
+  "revision": "production-contact-gate-r1",
+  "status": "passed_with_conditional_skips_and_open_launch_gates",
+  "commercial_launch_approved": false,
+  "production_build": {
+    "command": "npm run build",
+    "nextjs": "16.2.9",
+    "bundler": "webpack",
+    "result": "passed",
+    "routes_generated": 20
+  },
+  "pilot_contact_safety": {
+    "public_contact_approved": false,
+    "production_behavior": "private enquiry links are omitted unless public contact approval is explicit",
+    "artifact_audit": {
+      "command": "node scripts/verify-pilot-contact-build.mjs",
+      "result": "passed",
+      "scanned": [".next/server", ".next/static", ".next/standalone"],
+      "unapproved_test_address_found": false
+    },
+    "no_address_recorded": true
+  },
+  "browser_tests": {
+    "command": "ACCOUNTIQ_E2E_PRODUCTION_BUILD=true PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" npm run test:e2e",
+    "tests_collected": 87,
+    "passed": 83,
+    "conditionally_skipped": 4,
+    "duration": "2.7 minutes",
+    "projects": ["desktop Chromium", "mobile Pixel 5"]
+  },
+  "coverage": [
+    "production homepage and pilot offer omit unapproved contact links",
+    "responsive marketing and sample report pages",
+    "owner and adviser workspaces, saved applications and account isolation",
+    "financial statement extraction review, source conflicts, currency and period safeguards",
+    "editable balance-sheet and cash-flow scenarios and valuation readiness",
+    "valuation and credit intake, report status, access and release controls",
+    "accessibility, keyboard navigation and responsive layouts"
+  ],
+  "conditional_skips": [
+    "password recovery requires isolated E2E email configuration",
+    "pilot enquiry instruction placement requires a contact link, which is withheld in this unapproved production build",
+    "private-pilot sign-in routing requires ACCOUNTIQ_PILOT_MODE=true",
+    "closed-checkout route requires checkout-disabled E2E configuration"
+  ],
+  "other_checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "git_diff_check": "passed"
+  },
+  "execution_boundary": "Production-mode Playwright used isolated local ports and synthetic database and files under /private/tmp/accountiq-pilot-prod-qa/.",
+  "boundary": "The local test enquiry address was not written to the verification record, was not approved for public use, and was not found in production artifacts. No message was sent. No real client statements, external AI provider, payment, deployment or public release was used. Passing local checks do not establish independent owner/adviser acceptance, production security, backup readiness, live-provider extraction quality or hosted-pilot approval."
+}

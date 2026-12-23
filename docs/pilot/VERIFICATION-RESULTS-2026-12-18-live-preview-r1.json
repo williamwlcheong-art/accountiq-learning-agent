@@ -1,0 +1,14 @@
+{
+  "scope": "Current standalone loopback usability preview",
+  "preview": "http://127.0.0.1:58972/",
+  "checks": {
+    "build_and_contact_audit": "passed",
+    "homepage_and_api_health": "HTTP 200",
+    "fictional_sample_download": "passed",
+    "disposable_registration_and_real_ocr": "passed",
+    "scale_confirmation_and_reported_figures": "passed",
+    "mobile_overflow": "none at 390px",
+    "reusable_smoke_script": "passed"
+  },
+  "limitations": "The preview is available only while the local sandbox process runs. It uses temporary fictional data and disables live email and AI credentials. Automated smoke checks do not establish independent owner/adviser acceptance or hosted readiness."
+}

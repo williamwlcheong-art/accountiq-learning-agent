@@ -1,0 +1,14 @@
+{
+  "scope": "Scenario opening balance-sheet source scope",
+  "change": "Withhold opening balance-sheet prefill when selected rows come from different source files. Keep matched P&L figures available.",
+  "verification": {
+    "development_browser_regression": "passed",
+    "standalone_production_browser": {"passed": 188, "configuration_gated_skips": 11},
+    "focused_scenario_workbook_credit_tests": 156,
+    "full_backend": {"passed": 1829, "skipped": 3, "warnings": 1},
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed"
+  },
+  "limitations": "The mixed-file browser case uses simulated review data. Separate files can legitimately cover the same entity. Users can select a complete balance sheet or enter verified balances after review."
+}

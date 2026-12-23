@@ -1,0 +1,121 @@
+{
+  "verification_id": "2026-12-15-comvita-current-credit-replay-r1",
+  "verified_at": "2026-12-15",
+  "scope": "Official-source statement extraction, financial reconciliation, bank-credit-paper compilation and PDF visual review",
+  "result": "passed_with_source_limits",
+  "source": {
+    "issuer": "Comvita Limited",
+    "document": "Annual Report 2026",
+    "official_pdf_url": "https://comvita.co.nz/cdn/shop/files/Annual_Report_2026_WEB_FA.pdf?v=532612328412886246",
+    "official_investor_centre_url": "https://comvita.co.nz/pages/investor-centre-1",
+    "publication_date": "2026-08-28",
+    "reporting_periods": {
+      "income_statement_and_cash_flow": [
+        "For the year ended 30 June 2025",
+        "For the year ended 30 June 2026"
+      ],
+      "balance_sheet": [
+        "As at 30 June 2025",
+        "As at 30 June 2026"
+      ]
+    },
+    "currency": "NZD",
+    "source_unit": "NZD thousands, rounded to nearest thousand",
+    "pdf_pages": 68,
+    "pdf_sha256": "84292af6048bcd88f592496fa8e5fc6bdb3263f1f31e638bf4a714ed09a875ab",
+    "statement_pdf_pages": {
+      "income_statement": [33],
+      "balance_sheet_and_cash_flow": [35],
+      "cash_flow_reconciliation_note": [37]
+    }
+  },
+  "execution": {
+    "command": "venv/bin/python scripts/verify_accounts_to_reports.py --spec /private/tmp/accountiq-comvita-fy2026-spec-r5.json --output /private/tmp/accountiq-comvita-fy2026-current-r6",
+    "engine": "rule_based extraction; evidence-mode upload, source review and report generation",
+    "extracted_line_items": 36,
+    "source_period_rows_reviewed": 72,
+    "source_expectations_tied": 56,
+    "tieout_fields": [
+      "normalized amount",
+      "exact source period label",
+      "source filename",
+      "PDF page",
+      "raw source caption",
+      "currency"
+    ],
+    "source_currency_and_unit": "NZD and thousands, both identified from the source",
+    "entity_identity": {
+      "status": "matched",
+      "detected_name": "COMVITA LIMITED",
+      "source_pdf_page": 1
+    },
+    "unresolved_conflicts": 0,
+    "external_messages_sent": false,
+    "payment_processed": false,
+    "smtp": "Not configured; no email was sent."
+  },
+  "key_results": {
+    "FY2026_NZD000": {
+      "revenue": 212964,
+      "gross_profit": 114798,
+      "operating_profit_before_financing_costs": 14018,
+      "profit_before_tax": 8152,
+      "profit_after_tax": 7743,
+      "total_assets": 164881,
+      "total_liabilities": 68055,
+      "equity": 96826,
+      "cash": 13002,
+      "operating_cash_flow": 40260,
+      "investing_cash_flow": -1447,
+      "financing_cash_flow": -35466,
+      "exchange_rate_effect_on_cash": 654,
+      "net_increase_in_cash": 3347,
+      "derived_ebitda": 23010,
+      "gross_interest_bearing_debt_including_leases": 30544,
+      "net_debt_including_leases": 17542
+    },
+    "derived_ebitda_basis": "FY2026 operating profit plus D&A from the cash-flow reconciliation note: NZ$14.018m + NZ$8.992m = NZ$23.010m. FY2025 EBITDA is negative NZ$16.692m using FY2025 D&A of NZ$12.294m. Both are derived; the supporting note is not relabelled as P&L or cash-flow activity.",
+    "historical_cash_flow_checks": {
+      "FY2025": "Operating, investing and financing cash flows reconcile to the reported net increase before FX. Opening cash is not available in the extracted period, so the balance-sheet cash roll-forward is not tested.",
+      "FY2026": "Operating, investing and financing cash flows reconcile to the reported net increase before FX; adding the NZ$654k FX effect reconciles to closing cash."
+    },
+    "cash_conversion": {
+      "FY2025_operating_cash_flow_to_net_profit": "N/M because net profit is negative.",
+      "FY2026_operating_cash_flow_to_net_profit": "5.20x. This is a cash-conversion indicator, not DSCR or free cash flow."
+    },
+    "balance_sheet_review": {
+      "assets_equal_liabilities_plus_equity": "Balanced at both year ends.",
+      "classification_limit": "Pure trade creditors are not separately available because the source reports a combined trade-and-other-payables caption; complete normalized balance-sheet readiness is withheld and the combined caption is excluded from NTOA and working-capital calculations.",
+      "lease_limit": "Borrowing captions combine loans and lease liabilities. The report labels debt and includes an explicit instruction to confirm the loan/lease split and maturity schedule.",
+      "right_of_use_assets": "Reported separately; book value is excluded from NTOA and collateral proxies."
+    }
+  },
+  "report": {
+    "type": "bank_credit_paper",
+    "pages": 24,
+    "html_audit": "passed; 15 sections, 11 source URLs, no issues",
+    "expected_content_checks": "passed for source-period labels, derived-EBITDA provenance, debt/lease caveat, unavailable ratios and cash-flow checks in HTML/PDF",
+    "visual_review": {
+      "pages": [10, 12],
+      "result": "Sensitivity-table headings and EBITDA values are legible without split words; cash-conversion and debt/lease disclosures are readable with no clipping or overlap observed."
+    },
+    "facility_assumptions": "Illustrative verification inputs only: NZ$250,000, five-year term and 8.5% cost. They do not represent an actual borrower request or credit recommendation.",
+    "valuation_report": "Not generated in this replay."
+  },
+  "code_changes": [
+    "Source-page provenance now uses a uniquely titled income-statement page to disambiguate a repeated net-profit line; if exact matching values remain duplicated without distinguishing statement headings, provenance stays unresolved.",
+    "Cash conversion is labelled not meaningful when net profit is zero or negative.",
+    "Credit-report debt labels and narrative disclose that the source captions combine loans and lease liabilities.",
+    "Sensitivity-table EBITDA uses compact NZ$ millions formatting and the narrow coverage headings were shortened to prevent broken words in the PDF."
+  ],
+  "test_suites": {
+    "focused_provenance_and_verifier_tests": "21 passed after the provenance refinement.",
+    "full_backend_suite": "1,311 passed, 1 skipped, 1 Starlette/httpx TestClient deprecation warning."
+  },
+  "limitations": [
+    "This is one listed-company annual-report case, not an SME sample; it does not establish accuracy on unseen SMEs or independent owner/adviser acceptance.",
+    "The balance-sheet identity reconciles, but pure trade creditors and a loan/lease split are not available from the extracted statements; reviewer follow-up remains necessary.",
+    "Facility assumptions are fictitious QA inputs; the report is not lender advice or an actual credit decision.",
+    "The current market release remains a manually reviewed private pilot. Customer uploads, public registration, checkout and deployment remain closed."
+  ]
+}

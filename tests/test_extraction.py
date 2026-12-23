@@ -37,12 +37,14 @@ async def _register_and_login(client, email="ext-test@test.com", password="Pass1
 
 
 def _docx_file(name="financials.docx"):
-    """Minimal docx-like bytes — enough to pass suffix check."""
-    return (
-        name,
-        io.BytesIO(b"PK\x03\x04fake-docx"),
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    )
+    """A real minimal Word document for upload-format validation."""
+    from docx import Document
+    data = io.BytesIO()
+    document = Document()
+    document.add_paragraph("Fictional financial statement")
+    document.save(data)
+    data.seek(0)
+    return (name, data, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
 
 
 # ---------------------------------------------------------------------------
@@ -58,12 +60,12 @@ def test_row_schema_includes_cf_eq():
 
 
 def test_cf_eq_statement_types():
-    """CF_ROWS must have 4 entries; EQ_ROWS must have 5 entries."""
+    """CF_ROWS must cover three activity totals, FX effect and net change."""
     try:
         from ingestion import CF_ROWS, EQ_ROWS
     except ImportError:
         pytest.fail("CF_ROWS/EQ_ROWS not yet defined in ingestion.py — RED stub")
-    assert len(CF_ROWS) == 4, f"Expected 4 CF rows, got {len(CF_ROWS)}"
+    assert len(CF_ROWS) == 5, f"Expected 5 CF rows, got {len(CF_ROWS)}"
     assert len(EQ_ROWS) == 5, f"Expected 5 EQ rows, got {len(EQ_ROWS)}"
 
 
@@ -109,6 +111,48 @@ def test_normalize_signs_does_not_flip_revenue():
     )
 
 
+def test_normalize_signs_preserves_tax_direction_for_source_review():
+    """A positive tax amount may be an expense or a benefit; the caption decides."""
+    from ingestion import _normalize_signs
+
+    rows = [{
+        "canonical_key": "tax",
+        "raw_label": "Tax",
+        "values": {"2025": 10_000.0},
+    }]
+
+    assert _normalize_signs(rows)[0]["values"]["2025"] == 10_000.0
+
+
+def test_extraction_withholds_non_finite_and_malformed_financial_amounts():
+    from ingestion import _sanitize_extracted_financial_values
+
+    parsed = {
+        "rows": [
+            {
+                "canonical_key": "revenue",
+                "raw_label": "Total revenue",
+                "values": {"FY2025": 1_250_000, "FY2024": float("inf")},
+            },
+            {
+                "canonical_key": "ebitda",
+                "raw_label": "EBITDA",
+                "values": {"FY2025": float("nan"), "FY2024": "not an amount", "FY2023": None},
+            },
+        ]
+    }
+
+    warnings = _sanitize_extracted_financial_values(parsed)
+
+    assert parsed["rows"][0]["values"] == {"FY2025": 1_250_000, "FY2024": None}
+    assert parsed["rows"][1]["values"] == {"FY2025": None, "FY2024": None, "FY2023": None}
+    assert len(warnings) == 3
+    assert "Total revenue (FY2024)" in warnings[0]
+    assert all("withheld an unusable extracted amount" in warning for warning in warnings)
+    assert parsed["financial_value_warnings"] == warnings
+    assert _sanitize_extracted_financial_values(parsed) == []
+
+
 # ---------------------------------------------------------------------------
 # Pre-existing behaviour — already GREEN from Wave 0
 # ---------------------------------------------------------------------------
@@ -124,20 +168,54 @@ def test_detect_periods_normalizes_fy_prefix():
 # Task 3 targets — SME synonym additions
 # ---------------------------------------------------------------------------
 
-def test_sme_label_owners_drawings():
-    """PNL_SYNS['operating_expenses'] must contain 'owners drawings'."""
+def test_owner_drawings_are_not_an_operating_expense_synonym():
+    """Drawings are equity withdrawals and must not become P&L expenses."""
     from rule_extractor import PNL_SYNS
-    assert "owners drawings" in PNL_SYNS["operating_expenses"], (
-        "'owners drawings' not in PNL_SYNS['operating_expenses'] — RED stub"
-    )
+    assert not any("drawing" in synonym for synonym in PNL_SYNS["operating_expenses"])
 
 
-def test_sme_label_directors_fees():
-    """PNL_SYNS['operating_expenses'] must contain 'directors fees'."""
+def test_director_fees_are_detail_not_a_total_expense_synonym():
+    """Director fees can be expense detail, but never a P&L total."""
     from rule_extractor import PNL_SYNS
-    assert "directors fees" in PNL_SYNS["operating_expenses"], (
-        "'directors fees' not in PNL_SYNS['operating_expenses'] — RED stub"
-    )
+    assert "directors fees" not in PNL_SYNS["operating_expenses"]
+    assert "directors fees" in PNL_SYNS["other_operating_expenses"]
+
+
+def test_provider_extraction_prompt_keeps_drawings_out_of_pnl_expenses():
+    from ingestion import SYSTEM_PROMPT
+    prompt = " ".join(SYSTEM_PROMPT.split())
+    assert "equity movements, not P&L expenses" in prompt
+    assert "never classify it as operating_expenses" in prompt
+    assert "Director fees or remuneration are expense detail, not a total" in prompt
+
+
+def test_provider_extraction_prompt_requires_context_for_asset_liquidity():
+    from ingestion import SYSTEM_PROMPT
+    prompt = " ".join(SYSTEM_PROMPT.split())
+    assert "Generic \"other assets\"" in prompt
+    assert "investments do not establish current versus non-current classification" in prompt
+    assert "leave the line unmapped for review rather than treating it as current" in prompt
+
+
+def test_provider_extraction_prompt_requires_context_for_generic_liability_maturity():
+    from ingestion import SYSTEM_PROMPT
+    prompt = " ".join(SYSTEM_PROMPT.split())
+    assert "Generic provisions, accrued liabilities/expenses" in prompt
+    assert "leave them unmapped for review instead of assuming they fall due within 12 months" in prompt
+
+
+def test_provider_extraction_prompt_does_not_map_cash_generated_subtotals_to_operating_cash_flow():
+    from ingestion import SYSTEM_PROMPT
+    prompt = " ".join(SYSTEM_PROMPT.split())
+    assert '"Cash generated from operations" and "cash generated from operating activities" are intermediate subtotals' in prompt
+    assert "never substitute the intermediate subtotal for a missing final total" in prompt
+
+
+def test_provider_extraction_prompt_preserves_tax_direction_evidence():
+    from ingestion import SYSTEM_PROMPT
+    prompt = " ".join(SYSTEM_PROMPT.split())
+    assert "preserve the source sign and exact label" in prompt
+    assert "a generic tax label does not establish its direction" in prompt
 
 
 # ---------------------------------------------------------------------------
@@ -381,8 +459,12 @@ def test_ingest_dispatches_docx(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_upload_routes_accept_docx(client, fresh_all_db):
-    """Both /documents/upload and /wizard/upload must accept .docx without 400."""
+async def test_upload_routes_accept_docx(client, fresh_all_db, monkeypatch):
+    """The upload route accepts a valid Word document."""
+    import main
+    async def skip_ingestion(*args, **kwargs):
+        return None
+    monkeypatch.setattr(main, "_run_ingestion", skip_ingestion)
     await _register_and_login(client, "docx-upload@test.com")
 
     # Create a company first

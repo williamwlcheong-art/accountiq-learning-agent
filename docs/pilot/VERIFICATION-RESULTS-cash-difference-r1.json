@@ -1,0 +1,16 @@
+{
+  "scope": "Base and downside closing-cash reconciliation in the forecast, reports and editable workbook",
+  "preview": "http://127.0.0.1:3569/",
+  "checks": {
+    "full_backend_suite": "1914 passed, 3 skipped, 1 existing Starlette/httpx deprecation warning",
+    "focused_scenario_report_and_endpoint_tests": "331 passed",
+    "workbook_tests": "11 passed, including LibreOffice recalculation",
+    "focused_production_browser_tests": "4 passed",
+    "production_browser_suite": "211 passed, 18 configuration-gated skips",
+    "frontend_typecheck_lint_build_and_contact_audit": "passed",
+    "fictional_source_to_report_replay": "passed for valuation and credit",
+    "valuation_and_credit_browser_walkthroughs_with_accessibility_audit": "passed",
+    "visual_pdf_review": "valuation page 44 and credit page 30 checked"
+  },
+  "limitations": "Differences describe modelled cash-flow categories under entered assumptions. They do not establish causation, funding availability, independent financial review or market readiness. Missing or unreconciled cash roll-forwards are withheld."
+}

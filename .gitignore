@@ -15,6 +15,9 @@ build/
 data/accountiq_learning.db
 data/accountiq_learning.db-wal
 data/accountiq_learning.db-shm
+# All SQLite stores are local runtime data, including numbered test copies and WAL files.
+data/*.db
+data/*.db-*
 
 # Uploaded PDFs (large binary files)
 data/pdfs/
@@ -40,6 +43,21 @@ web/out/
 web/playwright-report/
 web/test-results/
 web/openapi.json
+# Private account-to-report acceptance evidence and source review scratch data
+output/verification/
+tmp/real-accounts-verification/
+tmp/website-background/
 data/accountiq_e2e.db
 data/accountiq_e2e.db-wal
 data/accountiq_e2e.db-shm
+
+# Private operator pilot database, uploads and exports
+data/pilot/
+
+# Temporary PDF rendering, source-review and report-layout workspace.
+# Keep only the reusable JSON templates visible; supplied PDFs and generated
+# pages/reports can contain private or third-party financial information.
+tmp/pdfs/*
+!tmp/pdfs/reference-examples/
+tmp/pdfs/reference-examples/*
+!tmp/pdfs/reference-examples/*.template.json

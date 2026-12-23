@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "scope": "Local usability review preservation and collection recovery",
+  "changes": [
+    "Warn before leaving unexported review work and before clearing self-guided answers.",
+    "Include anonymous assigned records in the self-reported summary download and restore them with validation."
+  ],
+  "verification": {
+    "development_browser": "3 passed with local sandbox enabled",
+    "standalone_browser": "3 passed with local sandbox enabled",
+    "typecheck_and_lint": "passed",
+    "standalone_build_and_contact_audit": "passed after preserving a malformed ignored generated Next.js validator file outside the build tree"
+  },
+  "limitations": "Browser exit warnings depend on browser support. Older summary-only files cannot restore individual records. No independent acceptance sessions were conducted."
+}

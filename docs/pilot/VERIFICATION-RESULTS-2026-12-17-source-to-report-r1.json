@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-17",
+  "scope": "Isolated fictional PDF to valuation and credit reports",
+  "verification": {
+    "data": "entirely fictional",
+    "engine": "evidence",
+    "demo_mode": false,
+    "e2e_mode": false,
+    "live_payment": false,
+    "external_message_sent": false,
+    "expected_market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+    "scanned_fx_pdf_included": true,
+    "cash_generated_intermediate_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used": true,
+    "scanned_fx_effect_source_line_recognized": true,
+    "simulated_source_transcription_corrected": {
+      "filename": "synthetic-accounts-2026.pdf",
+      "page": 1,
+      "period": "2026",
+      "extracted": 710000,
+      "reviewed": 720000,
+      "unit": "NZD whole dollars"
+    },
+    "all_source_documents_match_selected_business": true,
+    "all_extracted_rows_match_expected_source_keys": true,
+    "expected_source_period_row_count": 84,
+    "fx_effect_values_and_reconciliations_verified": {
+      "FY2024": {
+        "effect_of_exchange_rate_changes": 1250.0,
+        "cash_flow_check": "reconciled"
+      },
+      "FY2025": {
+        "effect_of_exchange_rate_changes": 1000.0,
+        "cash_flow_check": "reconciled"
+      },
+      "FY2026": {
+        "effect_of_exchange_rate_changes": 4000.0,
+        "cash_flow_check": "reconciled"
+      }
+    },
+    "all_extracted_statement_rows_verified": true,
+    "cash_conversion_values_and_annual_period_alignment_verified": {
+      "FY2024": {
+        "ratio": 1.7094,
+        "status": "available"
+      },
+      "FY2025": {
+        "ratio": 1.3228,
+        "status": "available"
+      },
+      "FY2026": {
+        "ratio": 1.3625,
+        "status": "available"
+      }
+    },
+    "liability_maturity_values_verified": {
+      "FY2024": {
+        "other_current_liab": 40000.0,
+        "other_noncurrent_liab": 20000.0
+      },
+      "FY2025": {
+        "other_current_liab": 40000.0,
+        "other_noncurrent_liab": 20000.0
+      },
+      "FY2026": {
+        "other_current_liab": 40000.0,
+        "other_noncurrent_liab": 20000.0
+      }
+    },
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "scenario_opening_balance_difference_nzd": 3000.0,
+    "scenario_funding_case": false,
+    "scenario_year_specific_funding": true,
+    "scenario_year_specific_operations": true,
+    "scenario_year_specific_repayments": true,
+    "scenario_year_specific_working_capital": true,
+    "pdf_pages": 44,
+    "status": "passed",
+    "report_id": 1,
+    "upload": {
+      "company_id": 1,
+      "document_id": 3,
+      "document_ids": [
+        1,
+        2,
+        3
+      ],
+      "reused_document_ids": [],
+      "filenames": [
+        "synthetic-accounts-2025.pdf",
+        "synthetic-accounts-2026.pdf",
+        "synthetic-cash-flow-fx-scan.pdf"
+      ],
+      "status": "processing",
+      "demo_mode": false
+    },
+    "conflicts_resolved": 6,
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "watermark_verified": true,
+    "financed_valuation_verified": {
+      "target_de_pct": 40,
+      "cost_of_debt_pct": 8,
+      "tax_pct": 25,
+      "source_disclosed": true,
+      "forecast_tax_and_wacc_tied": true
+    },
+    "valuation_working_capital_verified": {
+      "ratio_pct": 15.25,
+      "source_and_date_disclosed": true,
+      "forecast_and_terminal_changes_tied": true,
+      "base_sensitivity_tied": true
+    },
+    "terminal_growth_reinvestment_verified": {
+      "basis": "Scenario discount-rate hurdle with scaled maintenance capex floor; review required.",
+      "growth_funded_from_terminal_nopat": true,
+      "maintenance_capex_floor_preserved": true,
+      "terminal_fcff_reconciles_to_nopat_less_net_reinvestment": true,
+      "calculated_values_match_reported_terminal_schedule": true
+    },
+    "selected_industry_disclosure": {
+      "industry": "Business & Consumer Services",
+      "source_date": "2026-01-05",
+      "source_cell": "F22",
+      "total_unlevered_beta": 2.882775046714589,
+      "mid_discount_rate_pct": 19.294172560006654,
+      "user_reason_preserved": true,
+      "independent_review_claimed": false,
+      "scenario_rates_dcf_equity_bridge_and_multiples_tied": true
+    },
+    "valuation_scenario_debt_rollforward_verified": true,
+    "report_scenario_appendix_verified": {
+      "server_recomputed": true,
+      "base_projections_match": true,
+      "downside_rows": 18,
+      "balance_sheet_checks_match": true,
+      "balance_sheet_status_and_tolerances_match": true,
+      "rendered_in_html_and_pdf": true,
+      "private_inputs_removed_from_report_context": true
+    },
+    "valuation_market_snapshot_verified": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "usage_boundary": "This is a generic New Zealand market baseline. It is not evidence of the subject company's performance, market share, equity value, enterprise value or addressable market. Sector monetary measures are broad nominal turnover proxies and must be read with their stated industry boundary."
+    },
+    "valuation_earnings_source_verified": true,
+    "valuation_historical_pnl_and_balance_sheet_verified": true,
+    "valuation_artifact_audits": {
+      "content": {
+        "artifact": "valuation_report_content",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 21,
+          "expected_section_count": 21,
+          "optional_section_count": 1,
+          "table_section_count": 14,
+          "source_url_count": 12,
+          "source_rows_missing_url_count": 0,
+          "source_rows_thin_support_count": 0,
+          "comparable_url_count": 1,
+          "comparable_rows_missing_url_count": 0,
+          "comparable_caveat_missing": [],
+          "non_public_source_url_count": 0
+        }
+      },
+      "html": {
+        "artifact": "valuation_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "url_count": 13,
+          "non_public_source_url_count": 0,
+          "demo_mode": false,
+          "text_length": 91989
+        }
+      },
+      "pdf": {
+        "artifact": "valuation_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 44,
+          "url_count": 11,
+          "non_public_source_url_count": 0,
+          "demo_mode": false
+        }
+      }
+    },
+    "credit_modelled_cash_coverage_verified": {
+      "base_and_downside_tied": true,
+      "facility_scope_disclosed": true,
+      "user_reported_scope_preserved": true
+    },
+    "source_period_guard_verified": {
+      "fy2025_reported_ebitda_retained": true,
+      "fy2025_pbt_bridge_withheld_for_mixed_period_labels": true,
+      "fy2025_historical_credit_ratios_withheld": [
+        "Gross debt / EBITDA",
+        "Net debt / EBITDA",
+        "Operating cash flow / EBITDA"
+      ],
+      "withholding_reason_preserved_in_report": "Exact source-period alignment is not established; no ratio calculated."
+    },
+    "credit_scenario_debt_rollforward_verified": true,
+    "bank_credit_scenario_appendix_verified": {
+      "server_recomputed": true,
+      "base_projections_match": true,
+      "downside_rows": 18,
+      "balance_sheet_status_difference_and_tolerance_match": true,
+      "private_inputs_removed_from_report_context": true
+    },
+    "credit_market_snapshot_verified": {
+      "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17",
+      "as_of_date": "2026-12-17",
+      "next_review_date": "2026-12-18",
+      "usage_boundary": "This is a generic New Zealand market baseline. It is not evidence of the subject company's performance, market share, equity value, enterprise value or addressable market. Sector monetary measures are broad nominal turnover proxies and must be read with their stated industry boundary."
+    },
+    "bank_credit_pdf_pages": 31,
+    "bank_credit_report_id": 2,
+    "bank_credit_evidence_report_generated": true,
+    "bank_credit_artifact_audits": {
+      "html": {
+        "artifact": "bank_credit_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 15,
+          "url_count": 11,
+          "demo_mode": false
+        }
+      },
+      "pdf": {
+        "artifact": "bank_credit_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 31,
+          "url_count": 3,
+          "demo_mode": false
+        }
+      }
+    },
+    "credit_historical_pnl_balance_sheet_and_cash_flow_verified": true,
+    "credit_operating_working_capital_verified": true,
+    "cash_flow_subtotal_not_used_in_credit_reports": true,
+    "historical_balance_sheet_and_cash_flow_model_verified": true,
+    "interactive_cash_flow_scenario_verified": true,
+    "interactive_balance_sheet_scenario_verified": true,
+    "downside_sensitivity_from_extracted_statements_verified": true,
+    "scenario_forecast_period_labels_verified": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "scenario_year1_balance_sheet": {
+      "year": 1,
+      "period_label": "Year ending 31 March 2027",
+      "closing_cash": 254368.0,
+      "closing_operating_current_assets": 273000.0,
+      "closing_operating_current_liabilities": 147000.0,
+      "closing_operating_working_capital": 126000.0,
+      "closing_fixed_assets": 363360.0,
+      "gross_interest_bearing_debt": 180000.0,
+      "total_assets": 890728.0,
+      "total_liabilities": 347000.0,
+      "opening_equity": 397000.0,
+      "net_profit_after_tax": 118728.0,
+      "owner_capital_contributions": 25000.0,
+      "owner_distributions": 0.0,
+      "closing_equity": 540728.0,
+      "total_liabilities_and_equity": 887728.0,
+      "balance_check": 3000.0,
+      "balance_tolerance": 4453.64,
+      "status": "within_review_tolerance"
+    },
+    "downside_year1_balance_sheet": {
+      "year": 1,
+      "period_label": "Year ending 31 March 2027",
+      "closing_cash": 231368.0,
+      "closing_operating_current_assets": 260000.0,
+      "closing_operating_current_liabilities": 140000.0,
+      "closing_operating_working_capital": 120000.0,
+      "closing_fixed_assets": 363200.0,
+      "gross_interest_bearing_debt": 180000.0,
+      "total_assets": 854568.0,
+      "total_liabilities": 340000.0,
+      "opening_equity": 397000.0,
+      "net_profit_after_tax": 89568.0,
+      "owner_capital_contributions": 25000.0,
+      "owner_distributions": 0.0,
+      "closing_equity": 511568.0,
+      "total_liabilities_and_equity": 851568.0,
+      "balance_check": 3000.0,
+      "balance_tolerance": 4272.84,
+      "status": "within_review_tolerance"
+    },
+    "scenario_opening_operating_working_capital": 120000.0,
+    "scenario_opening_operating_current_assets": 260000.0,
+    "scenario_opening_operating_current_liabilities": 140000.0,
+    "year1_projected_closing_cash": 254368.0,
+    "year1_cash_available_debt_service_coverage": 3.6598,
+    "downside_changes_percentage_points": {
+      "revenue_growth_percentage_points": -5.0,
+      "ebitda_margin_percentage_points": -2.0,
+      "interest_rate_percentage_points": 2.0
+    },
+    "downside_year1_projected_closing_cash": 231368.0,
+    "downside_year1_cash_available_debt_service_coverage": 2.8035,
+    "downside_forecast_period_labels_verified": true,
+    "base_and_downside_balance_sheets_reconciled": true
+  },
+  "limitations": [
+    "Synthetic data only. Independent owner and adviser acceptance and unseen SME accuracy remain unverified.",
+    "No live payment or external email."
+  ]
+}

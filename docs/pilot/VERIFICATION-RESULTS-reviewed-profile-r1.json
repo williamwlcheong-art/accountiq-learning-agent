@@ -1,0 +1,34 @@
+{
+  "revision": "reviewed-profile-r1",
+  "scope": "Explicit saved business context in valuation and credit drafts",
+  "data": "fictional test data",
+  "backend": {
+    "passed": 1924,
+    "skipped": 3,
+    "warnings": ["Starlette TestClient httpx deprecation"]
+  },
+  "production_browser": {
+    "passed_initial": 213,
+    "gated_skips": 18,
+    "failed_initial": 5,
+    "passed_on_isolated_retry": 5,
+    "initial_failure_cause": "Not established"
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_and_contact_audit": "passed"
+  },
+  "synthetic_source_to_report_replay": "passed, including context in stored reports, HTML and PDF",
+  "local_preview": {
+    "url": "http://127.0.0.1:3586/",
+    "supplied_test_contact_link_verified": true,
+    "public_contact_approved": false,
+    "email_sent": false
+  },
+  "limitations": [
+    "Account-user supplied context requires independent verification.",
+    "Independent owner and adviser acceptance and unseen statement accuracy remain unverified.",
+    "No public launch or secure customer intake was enabled."
+  ]
+}

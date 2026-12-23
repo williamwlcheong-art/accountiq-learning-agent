@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-17",
+  "scope": "Latest saved application selection",
+  "change": "Use a per-account save sequence to select the latest draft even when timestamps tie.",
+  "checks": {
+    "same_timestamp_save_order": "passed",
+    "existing_draft_schema_migration": "passed",
+    "scoped_and_legacy_drafts": "passed",
+    "backend_passed": 1478,
+    "backend_skipped": 1
+  },
+  "limitations": "Existing records without a save sequence retain timestamp-based ordering until saved again."
+}

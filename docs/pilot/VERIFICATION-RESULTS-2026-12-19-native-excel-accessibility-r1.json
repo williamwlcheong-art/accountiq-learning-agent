@@ -1,0 +1,24 @@
+{
+  "scope": "Native Excel statement dates and keyboard access to financial scenario tables",
+  "findings": [
+    "Native Excel year-end date cells could lose comparative dates when the heading was Year ended.",
+    "Mobile scenario tables could scroll horizontally without keyboard focus."
+  ],
+  "changes": [
+    "Preserve annual comparative dates for native Excel headers while avoiding annual classification of interim headings.",
+    "Make scenario and conflicting-source table containers keyboard-focusable with accessible names."
+  ],
+  "verification": {
+    "focused_extraction_and_reconciliation": "152 passed",
+    "full_backend": "1783 passed, 3 skipped, 1 Starlette/httpx deprecation warning",
+    "frontend": "Typecheck, lint, optimized standalone build and contact-artifact audit passed",
+    "browser": "Targeted scanned-statement and keyboard-navigation regression passed",
+    "preview": "OCR, forecasts, Excel export, saved recovery, mobile layout and accessibility audit passed",
+    "local_contact": "Homepage and proposal draft recipients verified without sending email"
+  },
+  "limitations": [
+    "Automated tests use fictional statements and do not establish accuracy on unseen SME accounts or independent user acceptance.",
+    "One repeated contact walkthrough timed out waiting for OCR review after verifying the links. An isolated retry passed the complete walkthrough and accessibility audit.",
+    "The preview is loopback-only. Secure intake, approved terms and hosted operations remain unverified."
+  ]
+}

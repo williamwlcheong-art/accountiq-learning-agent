@@ -1,0 +1,35 @@
+{
+  "revision": "reserve-source-replay-r1",
+  "scope": "Fictional statement upload through valuation and bank credit HTML/PDF",
+  "focused_backend": {"passed": 27},
+  "full_backend": {"passed": 1959, "skipped": 3, "warnings": 1},
+  "pilot_contact": {
+    "local_test_setting_matches_owner_supplied_address": true,
+    "public_contact_approved": false,
+    "email_sent": false
+  },
+  "replay": {
+    "status": "passed",
+    "source": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+    "source_periods": ["FY2026", "FY2025"],
+    "currency": "NZD",
+    "minimum_cash_reserve": 150000,
+    "first_breaching_margin_reduction_percentage_points": 3.70,
+    "lowest_cash_at_breach": 149955.84,
+    "cash_observation_basis": "Year-end",
+    "reports": ["valuation_advisory", "bank_credit_paper"],
+    "checks": [
+      "Reviewed source bindings and compiled financial tables",
+      "Reverse-stress table values in stored report content",
+      "Reverse-stress heading in HTML and PDF",
+      "Reverse-stress threshold and cash amount in PDF",
+      "Valuation and credit bridge audits"
+    ]
+  },
+  "limitations": [
+    "The statements and assumptions are fictional.",
+    "Year-end observations can conceal intra-year cash needs.",
+    "No customer email was sent or hosted service deployed.",
+    "Independent owner and adviser acceptance remains unverified."
+  ]
+}

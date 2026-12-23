@@ -1,0 +1,148 @@
+{
+  "verification_id": "2026-12-15-industry-review-r1",
+  "scope": "Private pilot industry selection disclosure, source comparison and fictional source-to-report replay",
+  "industry_selection": {
+    "user_reason_optional": true,
+    "independent_review_claimed": false,
+    "legacy_selections_treated_as_unverified": true
+  },
+  "source_comparison": {
+    "status": "passed",
+    "source_date": "2026-01-05",
+    "region": "Australia, NZ and Canada",
+    "industry_rows_compared": 96,
+    "regional_members_compared": 4278,
+    "maximum_numeric_difference": 4.263256414560601e-14,
+    "numeric_tolerance": "1e-12 relative and absolute",
+    "source_hashes": {
+      "beta": {
+        "download_sha256": "91670aedf4fd7a396672186853bb4418044c0f1ff767ca2cec2e34d47067fef7",
+        "pinned_sha256": "8de3265a64941b40cd6bdc498764a844e4736ac07f0e6fa971fb19613ef6b766",
+        "bytes_match_pin": false
+      },
+      "constituents": {
+        "download_sha256": "a1f4d70aa2cff728d846ca0b2fbdf7ea94030d2df6e140418920d3addb22c363",
+        "pinned_sha256": "d6fa94e5745f6afeaad25ab7281d5b3b5a797b31d628c7846b4be34e35ce1c81",
+        "bytes_match_pin": false
+      }
+    },
+    "limitation": "Content comparison uses converted workbooks. A different download hash does not establish identity with the original pinned bytes. The membership workbook has no embedded date.",
+    "source_urls": {
+      "beta": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/totalbetaRest.xls",
+      "constituents": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/indname.xls"
+    }
+  },
+  "fictional_replay": {
+    "status": "passed",
+    "expected_source_period_row_count": 84,
+    "all_extracted_statement_rows_verified": true,
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "conflicts_resolved": 6,
+    "selected_industry_disclosure": {
+      "industry": "Business & Consumer Services",
+      "source_date": "2026-01-05",
+      "source_cell": "F22",
+      "total_unlevered_beta": 2.882775046714589,
+      "mid_discount_rate_pct": 19.85526275693024,
+      "user_reason_preserved": true,
+      "independent_review_claimed": false,
+      "scenario_rates_dcf_equity_bridge_and_multiples_tied": true
+    },
+    "valuation_scenario_debt_rollforward_verified": true,
+    "valuation_artifact_audits": {
+      "content": {
+        "artifact": "valuation_report_content",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "section_count": 21,
+          "expected_section_count": 21,
+          "optional_section_count": 1,
+          "table_section_count": 14,
+          "source_url_count": 12,
+          "source_rows_missing_url_count": 0,
+          "source_rows_thin_support_count": 0,
+          "comparable_url_count": 1,
+          "comparable_rows_missing_url_count": 0,
+          "comparable_caveat_missing": [],
+          "non_public_source_url_count": 0
+        }
+      },
+      "html": {
+        "artifact": "valuation_report_html",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "url_count": 13,
+          "non_public_source_url_count": 0,
+          "demo_mode": false,
+          "text_length": 87126
+        }
+      },
+      "pdf": {
+        "artifact": "valuation_report_pdf",
+        "passed": true,
+        "issues": [],
+        "metadata": {
+          "page_count": 41,
+          "url_count": 11,
+          "non_public_source_url_count": 0,
+          "demo_mode": false
+        }
+      }
+    },
+    "report_scenario_appendix_verified": {
+      "server_recomputed": true,
+      "base_projections_match": true,
+      "downside_rows": 18,
+      "balance_sheet_checks_match": true,
+      "balance_sheet_status_and_tolerances_match": true,
+      "rendered_in_html_and_pdf": true,
+      "private_inputs_removed_from_report_context": true
+    },
+    "regular_download_blocked_before_release": true,
+    "unpaid_release_blocked": true,
+    "external_message_sent": false,
+    "live_payment": false
+  },
+  "checks": {
+    "backend": {
+      "passed": 1330,
+      "skipped": 1,
+      "warnings": 1,
+      "command": "venv/bin/python -m pytest tests -q --tb=short"
+    },
+    "market_and_sector": {
+      "passed": 25,
+      "html_review_regenerated": true
+    },
+    "production_browser": {
+      "passed": 108,
+      "configuration_gated_skips": 7,
+      "additional_gated_runs": {
+        "real_ingestion_and_password_reset": 4,
+        "local_contact_and_pilot": 3,
+        "closed_checkout": 1
+      }
+    },
+    "frontend": {
+      "typecheck": true,
+      "lint": true,
+      "optimized_build": true,
+      "unapproved_contact_artifact_audit": true
+    },
+    "preview": {
+      "desktop_home_http": 200,
+      "mobile_pilot_http": 200,
+      "login_http": 200,
+      "synthetic_fixture_http": 200,
+      "backend_health": "ok"
+    }
+  },
+  "limitations": [
+    "The downloaded XLS files have different hashes from the pinned files. Comparison used converted workbooks. Original pinned bytes were unavailable for a byte-for-byte comparison. The membership workbook has no embedded date.",
+    "The fictional replay and automated browser checks do not establish unseen-SME extraction accuracy or independent owner/adviser acceptance.",
+    "The local preview uses disposable fictional data. No email, payment, deployment or public registration was enabled for customers.",
+    "Secure intake and delivery, reviewer authority, legal and pricing approvals, privacy and retention, and resilient hosted operations and recovery remain open."
+  ]
+}

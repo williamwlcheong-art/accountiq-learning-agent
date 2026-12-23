@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "scope": "Repeatable fictional scanned statements to valuation and bank credit reports",
+  "fixture": "tests/fixtures/synthetic-report-replay.json",
+  "checks": {
+    "source_period_values_and_provenance": "54 matched",
+    "source_currency_and_unit": "NZD identified, whole units explicitly confirmed",
+    "compiled_financial_tables": "Valuation and credit rows matched fixture expectations",
+    "valuation_bridges": "Discount rate, enterprise-to-equity, marketability and multiples reconciled",
+    "html_and_pdf": "Passed, 38-page valuation and 24-page credit paper",
+    "verifier_tests": "12 passed",
+    "full_backend": "1528 passed, 1 skipped, 1 deprecation warning",
+    "git_diff_check": "passed"
+  },
+  "limitations": "Fictional source and engagement assumptions. No public website was supplied, and no email or payment was sent. This does not establish accuracy on unseen SME statements or independent adviser acceptance."
+}

@@ -1,0 +1,105 @@
+{
+  "verification_id": "2026-12-15-current-source-to-report-r1",
+  "verified_at": "2026-12-15T06:34:33+13:00",
+  "scope": "Current-code fictional statement extraction, modeling, report compilation and user-facing model browser checks",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261215-current-r2 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-15",
+  "test_environment": {
+    "financial_data": "Entirely fictional workshop accounts and an image-only fictional cash-flow FX schedule.",
+    "source_files": [
+      {
+        "filename": "synthetic-accounts-2025.pdf",
+        "sha256": "fcaee7e011d71845a7b5c14caa31c0b6ab2be3276549466734c9f35bd5827a0d"
+      },
+      {
+        "filename": "synthetic-accounts-2026.pdf",
+        "sha256": "62a21bad84669f6bdf9a2572cb1453e21104d0112e72a6490d80db4022b1a738"
+      },
+      {
+        "filename": "synthetic-cash-flow-fx-scan.pdf",
+        "sha256": "ea7a81dca9624d8734b7a98fda4cd955d1c2b36fe411f5244bdd4d45b9764c28"
+      }
+    ],
+    "execution": "Evidence mode through the real upload, extraction, source-review, reconciliation, modeling, valuation and bank-credit routes; private disposable local storage.",
+    "output_directory_permissions": "0700",
+    "external_messages_sent": false,
+    "payment_processed": false,
+    "email_delivery": "SMTP was not configured; no message was sent.",
+    "source_files_note": "Generated afresh by scripts/verify_pilot.py in the private output directory for this run."
+  },
+  "results": {
+    "status": "passed",
+    "selected_market_snapshot": "nz-market-intelligence-2026-q4-2026-12-15",
+    "source_period_rows_tied": 84,
+    "source_conflicts_resolved": 6,
+    "source_identity": "All uploaded statements matched the selected fictional business.",
+    "balance_sheet_and_cash_flow_checks": "All tested historical checks reconciled across FY2024\u2013FY2026.",
+    "scanned_cash_flow_fx_effects": {
+      "FY2024_NZD": 1250,
+      "FY2025_NZD": 1000,
+      "FY2026_NZD": 4000
+    },
+    "historical_model_and_scenario": {
+      "historical_balance_sheet_and_cash_flow_model_verified": true,
+      "base_and_downside_recomputed_by_server": true,
+      "three_forecast_periods_checked": true,
+      "source_inputs_removed_from_report_context": true,
+      "intentional_opening_balance_difference_NZD": 3000,
+      "status": "within_review_tolerance",
+      "difference_and_tolerance_visible_in_both_reports": true
+    },
+    "source_period_guard": {
+      "FY2025_reported_EBITDA_retained": true,
+      "FY2025_PBT_bridge_withheld_due_to_mixed_period_labels": true,
+      "FY2025_gross_debt_to_EBITDA_net_debt_to_EBITDA_and_operating_cash_flow_to_EBITDA": "Not comparable; exact source-period alignment not established.",
+      "guard_assertions_added_to_verifier": true
+    },
+    "valuation_report": {
+      "pages": 41,
+      "content_html_pdf_audits": "passed",
+      "market_snapshot_and_boundary_checked": true
+    },
+    "bank_credit_report": {
+      "pages": 26,
+      "content_html_pdf_audits": "passed",
+      "market_snapshot_and_boundary_checked": true
+    },
+    "release_controls": {
+      "regular_download_blocked_before_release": true,
+      "unpaid_release_blocked": true,
+      "synthetic_watermark_present": true
+    },
+    "visual_review": {
+      "valuation_pages": [
+        1,
+        40,
+        41
+      ],
+      "credit_pages": [
+        11,
+        25,
+        26
+      ],
+      "result": "Tables, source periods, review-tolerance labels and limitations were legible; no clipping or overlap observed."
+    },
+    "browser_checks": {
+      "passed": 3,
+      "cases": [
+        "Sample guide base/downside cash-flow and balance-sheet scenarios, including keyboard horizontal scrolling and narrow-phone overflow.",
+        "Editable owner cash-flow and selected balance-sheet scenario.",
+        "Public and authenticated owner-page accessibility audit across 14 desktop/mobile page-viewport combinations."
+      ]
+    }
+  },
+  "limitations": [
+    "The statements are fictional and do not establish accuracy on unseen SME accounts or independent owner/adviser acceptance.",
+    "The source-period guard is deliberately conservative where a comparative column is year-only and other source lines carry an exact date.",
+    "Public customer registration, uploads, checkout and production deployment remain closed or unverified."
+  ],
+  "test_suites": {
+    "focused_backend_tests": "60 passed: report verifier, financial metrics and pilot regressions.",
+    "full_backend_suite": "1,303 passed, 1 skipped on the same backend code; one existing Starlette/httpx deprecation warning.",
+    "frontend_lint": "passed on the current UI code.",
+    "frontend_typecheck": "passed on the current UI code.",
+    "browser_regressions": "3 passed in the isolated local browser run."
+  }
+}

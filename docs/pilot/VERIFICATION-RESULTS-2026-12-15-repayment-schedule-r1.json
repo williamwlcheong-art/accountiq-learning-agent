@@ -1,0 +1,40 @@
+{
+  "verification_id": "2026-12-15-repayment-schedule-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Year-specific principal repayments and owner distributions in the editable financial scenario",
+  "model": {
+    "years": 3,
+    "base_and_downside_recalculated": true,
+    "cash_debt_interest_and_equity_rollforwards_verified": true,
+    "requested_principal_above_opening_debt_flagged": true,
+    "invalid_and_conflicting_inputs_rejected": true,
+    "report_appendices_show_requested_schedule_and_modelled_payments": true
+  },
+  "source_to_report_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output NEW_PRIVATE_TEMP_DIR --scenario-year-specific-repayments --scenario-year-specific-funding --scenario-year-specific-operations --scenario-opening-balance-difference-nzd 3000",
+    "source_period_rows_verified": 84,
+    "overlapping_source_conflicts_resolved": 6,
+    "base_and_downside_balance_sheets_reconciled": true,
+    "valuation_and_credit_html_pdf_audits": "passed",
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "valuation_pdf_sha256": "df5b63a52a92d30ad0fe9f45b3f108eaff304a01fd5127c4a21a383f2a7d6645",
+    "credit_pdf_sha256": "bb04f4674b41ec5aae904f29f0382bbb16053d5a8f01a0ab31b704b1c83b4a07",
+    "visual_review": "Valuation pages 39–40 and credit page 26 were legible with no clipping observed."
+  },
+  "tests": {
+    "financial_scenario": { "passed": 73 },
+    "backend": { "passed": 1371, "skipped": 1, "deprecation_warnings": 1 },
+    "production_browser": { "passed": 113, "configuration_gated_skips": 7 },
+    "separately_configured_gates": { "passed": 7 },
+    "typecheck_lint_build_contact_audit": "passed",
+    "local_preview_health": "passed"
+  },
+  "limitations": [
+    "The replay uses fictional accounts and does not establish accuracy on unseen SME statements.",
+    "The model caps repayments at opening debt; it does not model same-year repayment of new borrowing.",
+    "Independent owner/adviser sessions and commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ],
+  "external_actions": { "email_sent": false, "payment_processed": false, "deployed": false }
+}

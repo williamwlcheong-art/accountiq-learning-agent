@@ -1,0 +1,52 @@
+{
+  "verification_date": "2026-11-29",
+  "verification_run": "current-workspace-regression-r1",
+  "data": "entirely fictional",
+  "status": "passed",
+  "statement_pipeline": {
+    "expected_statement_period_rows": 81,
+    "all_expected_rows_matched": true,
+    "source_conflicts_resolved": 6,
+    "balance_sheet_and_cash_flow_checks_passed": true,
+    "cash_generated_intermediate_subtotal_held_for_review": true,
+    "explicit_net_operating_cash_flow_used": true
+  },
+  "reports": {
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29",
+    "valuation_pdf_pages": 37,
+    "credit_pdf_pages": 23,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_html_pdf_audits_passed": true,
+    "pre_release_download_blocked": true,
+    "unpaid_release_blocked": true,
+    "preview_watermark_verified": true
+  },
+  "scenario_model": {
+    "forecast_years": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "base_year_one_closing_cash_nzd": 171204,
+    "base_year_one_cash_available_for_debt_service_coverage": 3.9373,
+    "base_year_one_balance_sheet_check_nzd": 0,
+    "downside_year_one_closing_cash_nzd": 148636,
+    "downside_year_one_cash_available_for_debt_service_coverage": 3.0397,
+    "downside_year_one_balance_sheet_check_nzd": 0
+  },
+  "automated_checks": {
+    "backend_pytest": "1110 passed, 1 skipped",
+    "frontend_eslint": "passed",
+    "frontend_typecheck": "passed",
+    "standalone_production_browser": "87 passed, 4 configuration-gated skips",
+    "pilot_contact_build_audit": "passed"
+  },
+  "limitations": [
+    "Synthetic statement inputs do not establish accuracy on unseen layouts or replace independent professional review.",
+    "Four configuration-gated browser cases were skipped in the default production run; their isolated opt-in runs are recorded in VERIFICATION-RESULTS-2026-11-29-production-gated-paths-r1.json.",
+    "The full backend suite reports the existing Starlette/httpx TestClient deprecation warning."
+  ],
+  "external_message_sent": false,
+  "live_payment": false,
+  "deployment_performed": false
+}

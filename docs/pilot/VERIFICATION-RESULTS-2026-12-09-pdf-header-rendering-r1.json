@@ -1,0 +1,41 @@
+{
+  "run_id": "pdf-header-rendering-r1",
+  "run_date": "2026-12-09",
+  "objective": "Prevent long company names from being truncated in the repeated valuation and credit PDF page header, then verify the current statement-to-report workflow.",
+  "issue": {
+    "observed": "The valuation report header displayed 'Fictional Worksh...' even though the A4 page had sufficient width.",
+    "cause": "The renderer truncated the combined report/company label to 82 characters before considering the physical page width.",
+    "resolution": "The header now measures text against the available PDF width, preserving the company name when it fits and reserving the right-side warning-banner width in demo mode."
+  },
+  "verification": {
+    "rendering_suite": {
+      "command": "venv/bin/python -m pytest tests/test_report_rendering.py -q",
+      "result": "47 passed in 3.27s",
+      "status": "passed"
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1272 passed, 1 skipped, 1 existing Starlette/httpx deprecation warning in 81.18s",
+      "status": "passed"
+    },
+    "synthetic_source_to_report_replay": {
+      "command": "venv/bin/python scripts/verify_pilot.py --output tmp/private-pilot-verification-20261209-header-r1 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-09",
+      "result": "Passed with 84 expected statement-period rows matched; six source conflicts resolved; image-only FY2024-FY2026 FX effects of NZ$1,250, NZ$1,000 and NZ$4,000 reconciled; selected balance-sheet and cash-flow checks passed; base/downside scenarios were server-recomputed; unpaid release/download safeguards remained active.",
+      "report_artifacts": "The 41-page valuation report and 26-page bank credit paper passed content, HTML and PDF audits.",
+      "status": "passed",
+      "evidence_output": "tmp/private-pilot-verification-20261209-header-r1/verification.json"
+    },
+    "visual_review": {
+      "pages": [
+        "valuation report page 40",
+        "bank credit report page 25"
+      ],
+      "result": "Both repeated headers display the complete synthetic company name. Scenario and balance-check tables remain legible with no clipping or overlap.",
+      "status": "passed"
+    }
+  },
+  "limitations": [
+    "The statement-to-report replay uses entirely fictional accounts. It does not establish accuracy on unseen SME statements or replace independent owner/adviser acceptance.",
+    "No live provider call, customer record, external message, payment or deployment was used."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17",
+  "scope": "Wizard unsaved-work protection",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "chromium_failed_save_navigation_signout_retry": "passed"
+  },
+  "limitations": "The browser controls reload warnings. Client navigation through the wizard links and sign-out are guarded. Browser history navigation is not explicitly guarded."
+}

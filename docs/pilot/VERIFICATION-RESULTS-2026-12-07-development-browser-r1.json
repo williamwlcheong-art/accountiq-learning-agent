@@ -1,0 +1,63 @@
+{
+  "verification_id": "accountiq-development-browser-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Full owner/adviser browser suite in Next.js development mode, plus separately gated development routes",
+  "default_run": {
+    "command": "PLAYWRIGHT_FRONTEND_PORT=3300 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3300 ACCOUNTIQ_E2E_BACKEND_PORT=18765 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-dev npm run test:e2e",
+    "tests": 104,
+    "passed": 99,
+    "skipped": 5,
+    "failed": 0
+  },
+  "separate_development_gates": [
+    {
+      "path": "Password recovery with generic response",
+      "result": "1 passed",
+      "safety": "Fake unreachable loopback SMTP; browser-stubbed reset endpoints"
+    },
+    {
+      "path": "Private-pilot sign-in to enquiry proposal",
+      "result": "1 passed",
+      "safety": "Reserved .invalid address; no email client opened"
+    },
+    {
+      "path": "Conflicting P&L PDF through upload and source review",
+      "result": "1 passed",
+      "safety": "Synthetic fixture and temporary E2E storage"
+    },
+    {
+      "path": "Closed-checkout route to private-pilot proposal",
+      "result": "1 passed",
+      "safety": "Temporary E2E database; no payment provider"
+    }
+  ],
+  "coverage": [
+    "Accessibility, keyboard navigation and mobile layouts",
+    "Owner and adviser workspaces, saved statements and report links",
+    "Statement ingestion, conflicting values, source review and reconciliation",
+    "Balance-sheet and cash-flow analysis, editable scenarios and valuation readiness",
+    "Valuation and credit intake, report viewing and operator release controls",
+    "Retry, validation, closed-checkout and private-pilot journeys"
+  ],
+  "configuration_fix": {
+    "problem": "The closed-checkout case disables E2E application behavior; Next.js then used the shared .next directory and collided with an already-running developer server.",
+    "change": "An explicit ACCOUNTIQ_E2E_DIST_DIR now selects a separate Next.js distDir even when ACCOUNTIQ_E2E_MODE is false.",
+    "regression": "The closed-checkout browser gate passed after the change while the existing developer server was left untouched."
+  },
+  "frontend_checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_production_build": "passed",
+    "contact_artifact_audit": "passed; unapproved address absent"
+  },
+  "limits_and_safety": {
+    "production_only_no_contact_gate": "Not applicable to development mode; separately covered by production-build browser evidence.",
+    "real_client_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false,
+    "unseen_statement_accuracy_established": false,
+    "independent_owner_adviser_acceptance_established": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "verification_id": "2026-12-15-liquidity-ratio-definitions-r1",
+  "verified_at": "2026-12-15",
+  "scope": "Explain the current-ratio and quick-ratio formulas on the statement-review screen",
+  "finding": {
+    "calculation_review": "The existing current ratio uses total current assets divided by total current liabilities. The existing quick ratio uses cash plus trade receivables divided by total current liabilities; it excludes inventory and other current assets.",
+    "user_risk": "The screen said the ratios compare short-term assets and obligations but did not show which extracted assets make up the quick ratio."
+  },
+  "change": {
+    "ui": "The financial-analysis screen now states both formulas and says they are point-in-time balance-sheet measures, not cash-flow coverage or lender covenants.",
+    "calculation": "Unchanged. Period, currency and source-conflict guards are unchanged."
+  },
+  "verification": {
+    "frontend_typecheck": "passed after cleanup of the isolated build config entries",
+    "frontend_lint": "passed after cleanup of the isolated build config entries",
+    "optimized_production_build": "passed",
+    "pilot_contact_artifact_audit": "passed; no unapproved enquiry contact embedded",
+    "production_browser": {
+      "result": "1 passed in 10.0 seconds",
+      "test": "financial analysis explains when a ratio is withheld for different source currencies",
+      "checks": [
+        "Both displayed formulas matched the underlying calculation definitions.",
+        "The currency mismatch status remained visible when ratio inputs used NZD and USD.",
+        "Source-period, currency and review-state explanation remained present."
+      ],
+      "financial_review_fixture": "Controlled Playwright API response; no customer records."
+    },
+    "isolated_next_build_directory": "web/.next-e2e-liquidity-ratio-20261215-r1, removed after verification"
+  },
+  "limitations": [
+    "This wording test does not add a new arithmetic calculation test; the ratio builder was unchanged.",
+    "The browser response is controlled and does not establish comprehension by independent business owners or advisers.",
+    "Validation on unseen SME statements remains open."
+  ]
+}

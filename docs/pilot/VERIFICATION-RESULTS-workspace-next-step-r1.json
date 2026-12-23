@@ -1,0 +1,18 @@
+{
+  "revision": "workspace-next-step-r1",
+  "scope": "Status-based next actions on business workspace cards",
+  "frontend": {"typecheck": "passed", "lint": "passed", "standalone_build": "passed", "contact_audit": "passed"},
+  "focused_production_browser": {"passed": 5},
+  "full_production_browser": {"passed": 221, "skipped": 18},
+  "coverage": [
+    "Saved applications, completed reports and reports awaiting review select the corresponding action",
+    "Unit checks cover empty, failed, processing and ready statement states",
+    "Workspace cards retain their other actions and fit the mobile viewport"
+  ],
+  "preview": "http://127.0.0.1:3595/",
+  "limitations": [
+    "The preview uses disposable fictional data.",
+    "Configuration-gated browser cases were skipped in the full run.",
+    "Independent owner and adviser acceptance remains unverified."
+  ]
+}

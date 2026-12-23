@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-21",
+  "scope": "Statement numeric-range review and fictional report replay",
+  "changes": [
+    "Withhold statement rows when source amounts exceed the supported exact whole-unit range or are nonfinite.",
+    "Show source details and block report preparation until the figures are reviewed."
+  ],
+  "verification": {
+    "focused_reconciliation_tests_passed": 93,
+    "full_backend": {
+      "passed": 1821,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "standalone_build_contact_audit": "passed",
+    "focused_production_browser": "passed",
+    "fictional_source_period_rows": 84,
+    "valuation_pdf_pages": 45,
+    "credit_pdf_pages": 33,
+    "report_artifact_audits": "passed",
+    "local_enquiry_draft": "matches user-supplied address; production contact remains hidden without approval"
+  },
+  "limitations": "Fictional accounts do not establish accuracy on unseen SME statements. Independent owner and adviser acceptance and secure intake and delivery approval remain open. No email or payment was sent."
+}

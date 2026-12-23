@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "revision": 2,
+  "created_at": "2026-12-15",
+  "supersedes": "VERIFICATION-RESULTS-2026-12-15-sample-parity-r1.json",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-15",
+  "source_replay": {
+    "data": "entirely fictional",
+    "verification_sha256": "cfc96a04ae5567e89289227c41e7e3ebbca8a00ba35859ed7a6975c825f3aed6",
+    "expected_source_period_rows": 84,
+    "matched_source_period_rows": 84,
+    "resolved_overlapping_statement_conflicts": 6,
+    "valuation_and_credit_source_periods_verified": true,
+    "base_and_downside_scenarios_recomputed": true,
+    "unpaid_release_blocked": true,
+    "regular_download_blocked_before_release": true,
+    "external_message_sent": false,
+    "live_payment": false
+  },
+  "market_context": {
+    "as_at": "2026-12-15",
+    "latest_ocr": "3.0% from 2026-12-09",
+    "latest_net_migration": "22,501 for the year ended October 2026; provisional",
+    "business_financial_data": "September 2026 quarter; NZ$214bn all-industry sales; +8.3% y/y",
+    "other_periods": "September 2026 CPI and labour measures; June 2026 GDP; September 2026 official ERP; October 2026 goods trade; 2025 ECE census week",
+    "scheduled_releases": "September GDP on 2026-12-17 and November goods trade on 2026-12-18 were not yet published at the snapshot cut-off",
+    "boundaries": "Private monetary measures are broad turnover/scale proxies, not market capitalisation. Industry boundaries and inter-industry sales limit comparability. The reports do not infer company market share, addressable market, equity value or enterprise value from sector totals.",
+    "source_periods_and_urls": "Retained in each sample report's market data tables and official source list; the sample reading guide identifies the current snapshot and release caveat."
+  },
+  "versioned_artifacts": [
+    {
+      "report_type": "valuation",
+      "public_path": "web/public/pilot-synthetic-sample-2026-12-15-r1.pdf",
+      "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-15-r1.pdf",
+      "pages": 41,
+      "sha256": "6dac88c336aaed38544db4c90aa693e8827235956974a523ae8ecc1eca475aea",
+      "demo_watermark_every_page": true,
+      "pdf_quality_audit_passed": true
+    },
+    {
+      "report_type": "credit",
+      "public_path": "web/public/bank-credit-synthetic-sample-2026-12-15-r2.pdf",
+      "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-15-r2.pdf",
+      "pages": 29,
+      "sha256": "eb194757fb65caf335cb35c6cf6e7db94ea560f8500960d15ee95b1744cc9e8a",
+      "demo_watermark_every_page": true,
+      "pdf_quality_audit_passed": true
+    }
+  ],
+  "changes": [
+    "The valuation sample remains revision 1 because its audited output did not change.",
+    "The credit sample is revision 2; its fictional cover basis now names the EBITDA interest-cover measure alongside the coverage proxy, leverage and NTOA.",
+    "Updated the public homepage, proposal and reading guide to point to current per-report versions. Prior version 1 files remain byte-for-byte unchanged.",
+    "The credit sample cover explicitly identifies demo data; no confidential-client or preliminary-draft language remains.",
+    "Both samples show a source-traceable 15 December snapshot reference and retain distinct underlying source periods and units."
+  ],
+  "visual_review": {
+    "passed": true,
+    "valuation_pages": [1, 10, 41],
+    "credit_pages": [1, 16, 29],
+    "result": "No clipping or overlap observed; current OCR and migration context is readable and chart legends fit within the charts."
+  },
+  "email_payment_deployment": {
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false,
+    "customer_records_used": false
+  }
+}

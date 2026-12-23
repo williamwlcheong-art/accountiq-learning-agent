@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "title": "Public sample-model browser walkthrough",
+  "environment": "Local Next.js development server with the repository E2E backend launcher and its disposable temporary database. The backend ran without external email or AI calls. No account, business records, or user-entered figures were used.",
+  "routes": ["/", "/sample-guide"],
+  "checks": [
+    "Reviewed the homepage and sample-guide content in the browser.",
+    "With the frontend running alone, the sample-model request showed the unavailable message and retry control.",
+    "After starting the E2E backend, retry loaded the fictional model with source period Year ended 31 March 2026 and opening balance sheet As at 31 March 2026.",
+    "Switched between base and downside cases and checked the changed projections and displayed balance checks."
+  ],
+  "base_case": {
+    "periods": ["Year ending 31 March 2027", "Year ending 31 March 2028", "Year ending 31 March 2029"],
+    "revenue_nzd": [1512000, 1587600, 1666980],
+    "closing_cash_nzd": [171204, 269590, 375456],
+    "cash_available_to_debt_service_coverage": [3.94, 4.35, 4.83],
+    "balance_check_nzd": [0, 0, 0]
+  },
+  "downside_case": {
+    "changes": {
+      "revenue_growth_reduction_percentage_points": 5,
+      "ebitda_margin_reduction_percentage_points": 2,
+      "interest_rate_increase_percentage_points": 2
+    },
+    "revenue_nzd": [1440000, 1440000, 1440000],
+    "closing_cash_nzd": [148636, 218784, 290444],
+    "balance_check_nzd": [0, 0, 0]
+  },
+  "result": "Passed. The interactive model recovered once the required backend was available, showed the selected case and periods, changed values under downside assumptions, and balanced each selected projected balance sheet to NZ$0. The initial frontend-only failure is a local setup dependency, not a financial-calculation failure.",
+  "limitations": [
+    "Fictional sample data and one local browser walkthrough do not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "The interactive model requires the FastAPI backend; a frontend-only local preview shows the unavailable/retry state."
+  ]
+}

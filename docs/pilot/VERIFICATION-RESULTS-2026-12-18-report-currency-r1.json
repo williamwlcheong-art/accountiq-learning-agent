@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Verified NZD labels in valuation and bank credit report sections",
+  "checks": {
+    "currency_basis_unit_tests": "2 passed",
+    "fictional_source_replay": "54 source-period values and provenance matched",
+    "valuation_and_credit_html_pdf": "passed, including reporting-currency note",
+    "visual_review": "Rendered and inspected valuation pages 16 and 27 and credit pages 9 and 10",
+    "full_backend": "1530 passed, 1 skipped, 1 deprecation warning",
+    "git_diff_check": "passed"
+  },
+  "limitations": "Fictional statements and assumptions. Currency notes are added only when the source review confirms NZD. Existing reports are unchanged."
+}

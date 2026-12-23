@@ -1,19 +1,22 @@
 # AccountIQ valuation example-report parity checklist
 
-Date: 2026-07-07
+Started: 2026-07-07; refreshed: 2026-10-10
 
 ## Purpose
 
-This checklist compares the current AccountIQ deterministic valuation sample against the available local extracts from the user-provided indicative valuation examples.
+This checklist records structural parity for the deterministic sample and a fresh visual comparison of a real-account Barakat report against the user-provided Venture Build valuation example.
 
 Available reference material in the current workspace:
 
 - `tmp/pdfs/marina.txt` — usable extracted text for the Marina Terrace indicative company valuation report.
+- `tmp/pdfs/reference-examples/venture-build/DRAFT_Venture Build (APS Homes Limited) - Bayleys Business Indicative Valuation Report.pdf` — original 29-page valuation example.
+- `output/verification/20261010-readiness/barakat-valuation-owner-pay-r4/barakat-valuation-owner-pay-final-r5.pdf` — latest original-account Barakat valuation, 43 pages, including the owner-pay bridge and disclosed reused website evidence.
+- `output/html/barakat-venture-build-valuation-parity-review.html` — generated side-by-side visual review pack with nine mapped reference pages.
 - `tmp/pdfs/propellerhead.txt` — sparse extracted headings only; useful for confirming broad section spine, not page-level presentation or detailed wording.
 - `output/html/accountiq-demo-sample-indicative-valuation.html` and `output/pdf/accountiq-demo-sample-indicative-valuation.pdf` — current AccountIQ deterministic demo artifacts.
 - `output/html/valuation-visual-parity-review.html` — generated visual review pack linking the current rendered AccountIQ PDF pages to the parity criteria in this checklist.
 
-This is a structural and content-parity checklist. It is not a final visual side-by-side QA against the original PDF pages because the original reference PDFs are not stored as durable source artifacts in the repo.
+This is a structural and content-parity checklist. A visual comparison now exists for the Venture Build valuation and Barakat report. The files are private local QA artifacts under `tmp/` and `output/`; they are not checked into the repository. The comparison is about report structure and presentation, not valuation accuracy across different businesses.
 
 ## Reference spine observed
 
@@ -65,7 +68,38 @@ The Propellerhead extract is thin, but its headings corroborate the same broad r
 | Disclaimer | AccountIQ section 19 has reliance-at-a-glance plus disclaimer wording. | Pass | The audit rejects live reports missing reliance context or demo reports without demo labels. |
 | General principles | AccountIQ section 20 covers basis of value and timing/information principles. | Pass | Matches the professional-report close of the examples. |
 | Glossary | AccountIQ section 21 defines DCF, enterprise value, equity value, EBITDA, maintainable earnings, normalisation, terminal value, WACC, illiquidity discount and FMCA. | Pass | Matches the examples’ glossary pattern. |
-| Professional visual polish | Current sample PDF has 29 pages and passed the valuation PDF artifact audit. Preview PNGs exist under `tmp/pdfs/valuation-preview/`, and `scripts/build_valuation_visual_parity_pack.py` generated `output/html/valuation-visual-parity-review.html` with 20 rendered pages and 20 automatic report targets. The pack can now also accept mapped original-report page images through an optional reference manifest. | Partial pass | A final side-by-side visual review against the original reference PDF pages is still recommended when those PDFs are available as durable inputs. |
+| Professional visual polish | The deterministic sample PDF has 29 pages and passed its artifact audit. The fresh Barakat report has 43 pages and passed its HTML/PDF audits. `output/html/barakat-venture-build-valuation-parity-review.html` compares 20 AccountIQ report targets with nine mapped Venture Build pages. | Partial pass | AccountIQ is clean and traceable but longer and denser than the 29-page reference. Its cover and business-specific narrative can be made more concise and visually distinctive. |
+
+## Real-account comparison — 2026-10-10
+
+The 43-page Barakat report was compared with the 29-page Venture Build (APS Homes Limited) report using the generated review pack. The cover is clear and information-rich but lacks the reference's custom photographic identity. AccountIQ's valuation summary and methods pages are more table-dense; the reference gives more room to a concise narrative and visual method explanation. AccountIQ's financial trends and source detail are useful for audit, but the report is 14 pages longer. The businesses and valuation dates differ, so the comparison does not validate the numeric value or multiples. Barakat's unanswered management and forecast questions also limit how tailored its narrative can be.
+
+## Compact-layout recheck — 2026-10-15
+
+After changing the PDF renderer so short neighboring sections can share a page, the same
+saved Barakat valuation content re-renders in 34 pages (down from 43) and the credit paper
+in 18 pages (down from 25). No report sections or calculations were removed. The valuation
+now sits five pages above the Venture Build example, including the requested private-beta
+source and regional-constituent evidence; the credit paper sits one page above Avon. Both
+updated PDFs pass the content audits. Representative pages were rendered and inspected,
+including the valuation conclusion, beta-source table, credit conditions and recommendation.
+
+The refreshed visual comparison pack is
+`output/html/barakat-venture-build-valuation-parity-review-compact-20261015.html`. It maps
+the condensed valuation against nine Venture Build pages. The visual comparison remains
+about report structure and presentation; it does not compare values across different
+businesses or establish independent valuation accuracy.
+
+## Towing dated-balance-sheet recheck — 2026-10-15
+
+The new Towing valuation includes a visible source-period row on page 19: its
+FY2025 debt/cash bridge is marked provisional beside FY2026 earnings. The
+33-page output remains four pages longer than the 29-page Venture Build
+example. This page-level check verifies that the new disclosure fits and reads
+cleanly in the existing report structure; it is not a side-by-side numerical
+valuation comparison. The combined report, which also contains reused website
+evidence, is in
+`output/verification/20261015-towing-combined-website-period/valuation_advisory.pdf`.
 
 ## Product adaptations from the examples
 
@@ -79,75 +113,25 @@ Those adaptations are aligned with the user objective: make the report feel prof
 
 ## Remaining parity recommendations
 
-1. Store the original example PDFs or sanctioned page images in a durable, ignored QA folder, then create a visual comparison pack against the AccountIQ cover, contents, introduction, valuation conclusion, methodology, WACC, DCF, sensitivity, sources, disclaimer and glossary pages.
-2. Add optional white-label/adviser branding fields if the desired output should look like a Bayleys/adviser report rather than an AccountIQ-branded self-serve report.
-3. When live research is configured, run `scripts/run_live_valuation_smoke.py` and confirm named market/comparable evidence is only included when backed by retained public source URLs.
+1. Reduce the report page count and table density while preserving its source trail, key calculations and risk disclosures.
+2. Consider optional adviser branding if the product should resemble a Bayleys/adviser report rather than an AccountIQ-branded self-serve report.
+3. Re-run this comparison when report rendering or section structure changes.
 
-## Visual review pack
+Latest generated pack: `output/html/barakat-venture-build-valuation-parity-review.html`
+(20 AccountIQ page targets and nine mapped Venture Build reference pages).
 
-The current visual review pack can be regenerated with:
+## Three-entity final output comparison — 2026-10-18
 
-```bash
-python scripts/render_valuation_pdf_preview.py --pdf output/pdf/accountiq-demo-sample-indicative-valuation.pdf --pages auto
-python scripts/build_valuation_visual_parity_pack.py
-```
+The latest original-account outputs contain 35 pages for Barakat's valuation
+and 18 for each of the three credit papers. Against the supplied Venture Build
+valuation (29 pages) and Avon credit paper (17 pages), Barakat is six pages
+longer and the credit paper is one page longer. These are different businesses
+and intake scenarios, so the comparison covers structure, disclosures and
+presentation rather than headline values. The latest generated PDFs and visual
+checks are under `output/verification/20261018-current-three-entity/`.
 
-When original example-report PDFs are available, create a PDF/page map:
-
-```bash
-python scripts/render_reference_pdf_pages.py --write-template
-cp tmp/pdfs/reference-examples/reference-pdf-map.template.json tmp/pdfs/reference-examples/reference-pdf-map.json
-```
-
-Then place the original PDFs in `tmp/pdfs/reference-examples/`, fill in the
-copied map with each PDF path and the original page number that corresponds to
-each AccountIQ target, and render the mapped reference pages:
-
-```bash
-python scripts/render_reference_pdf_pages.py --spec tmp/pdfs/reference-examples/reference-pdf-map.json
-```
-
-This writes the PNGs and `tmp/pdfs/reference-examples/reference-manifest.json`
-for the visual parity pack.
-
-If original example-report pages are already available as images, add a manifest
-directly instead:
-
-```bash
-python scripts/build_valuation_visual_parity_pack.py --write-reference-template
-cp tmp/pdfs/reference-examples/reference-manifest.template.json tmp/pdfs/reference-examples/reference-manifest.json
-```
-
-Then place original example-report page images in `tmp/pdfs/reference-examples/`
-and fill in the copied manifest:
-
-```json
-{
-  "references": [
-    {
-      "accountiq_target": "Cover valuation snapshot",
-      "title": "Marina Terrace cover",
-      "source": "Marina Terrace example",
-      "path": "marina-cover.png",
-      "notes": "Cover/title and prepared-for party"
-    }
-  ]
-}
-```
-
-Then regenerate the pack with:
-
-```bash
-python scripts/render_valuation_pdf_preview.py --pdf output/pdf/accountiq-demo-sample-indicative-valuation.pdf --pages auto
-python scripts/build_valuation_visual_parity_pack.py --reference-manifest tmp/pdfs/reference-examples/reference-manifest.json
-```
-
-Latest generated pack:
-
-- `output/html/valuation-visual-parity-review.html`
-- 20 rendered AccountIQ pages included
-- 20 automatic report targets checked
-- 0 mapped reference images currently supplied
-- Reference PDF map template: `tmp/pdfs/reference-examples/reference-pdf-map.template.json`
-- Reference manifest template: `tmp/pdfs/reference-examples/reference-manifest.template.json`
-- Source manifest: `tmp/pdfs/valuation-preview/accountiq-demo-sample-indicative-valuation-preview-manifest.json`
+The page-7 valuation range graphic now uses a concise equity label and note so
+the midpoint marker and range band remain readable. The valuation reports keep
+the full debt/cash/surplus-asset and marketability bridge in the adjacent table.
+This fixes the overlap identified during final visual review without removing
+the explanatory detail from the report.

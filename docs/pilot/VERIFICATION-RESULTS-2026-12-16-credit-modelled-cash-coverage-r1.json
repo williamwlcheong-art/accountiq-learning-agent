@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "scope": "Illustrative modelled cash coverage in the separate bank credit paper",
+  "status": "passed",
+  "changes": [
+    "Added an opt-in credit table showing base and downside cash available, modelled interest and principal, debt service, coverage, closing cash and shortfall flags.",
+    "Kept the proposed-facility screen separate and added a reminder to verify debt scope, currency and source periods.",
+    "Made the browser polling-recovery test control response timing and corrected the replay verifier's negative-zero formatting."
+  ],
+  "verification": {
+    "backend": "1428 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "production_browser": "119 passed, 8 configuration-gated skips; the eight gates were not rerun in this build",
+    "polling_regression": "3 consecutive passes",
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "source_to_report": "Fictional multi-year funding, operations, repayment and working-capital schedules passed base/downside cash coverage and HTML/PDF audits.",
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 30,
+    "initial_browser_run": "Five cases failed under concurrent suite execution. Four passed on isolated rerun and the polling test was made deterministic before the final full run."
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3550/",
+    "scope": "Loopback-only disposable test environment",
+    "test_enquiry_contact_verified": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The scenario is user-entered and its debt scope must be checked against the proposed facility and existing debt. It is not a verified lender covenant.",
+    "Synthetic replay does not establish accuracy on unseen SME statements or independent owner and adviser acceptance.",
+    "Commercial terms, privacy, reviewer authority and hosted operations remain unapproved. Public deployment and payment remain disabled."
+  ]
+}

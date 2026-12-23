@@ -1,0 +1,18 @@
+{
+  "scope": "Portfolio visibility for reports still processing",
+  "finding": "An older report could still be generating while the newest report was ready, causing the workspace to stop tracking activity.",
+  "changes": [
+    "Count processing reports across each business and include them in the processing filter and refresh state.",
+    "Show the count alongside the latest report and provide manual refresh and focus recovery."
+  ],
+  "verification": {
+    "workspace_backend": "7 passed, including older processing reports in paged and unpaged responses",
+    "full_backend": "1789 passed, 3 skipped, 1 Starlette/httpx deprecation warning",
+    "frontend": "Lint, TypeScript and optimized standalone build with contact audit passed",
+    "production_account_browser": "18 passed, including processing refresh and workspace navigation"
+  },
+  "limitations": [
+    "Browser polling was tested with foreground visibility explicitly simulated.",
+    "Independent owner/adviser acceptance and hosted pilot operations remain unverified."
+  ]
+}

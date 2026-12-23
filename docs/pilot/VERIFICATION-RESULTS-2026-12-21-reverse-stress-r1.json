@@ -1,0 +1,14 @@
+{
+  "scope": "Cash reserve reverse stress test",
+  "behavior": "Find the first uniform EBITDA margin reduction on a 0.01 percentage point grid that breaches the entered reserve. Use saved month-end timing when available and year-end balances otherwise.",
+  "verification": {
+    "focused_reverse_stress": { "passed": 10 },
+    "full_backend": { "passed": 1846, "skipped": 3, "warnings": 1 },
+    "standalone_production_browser": { "passed": 191, "configuration_gated_skips": 11 },
+    "focused_development_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed"
+  },
+  "limitations": "The exploration uses the scenario model assumptions and does not change the saved report. Monthly results depend on the saved timing allocations. Browser checks used fictional data. The backend warning concerns the existing Starlette test client dependency."
+}

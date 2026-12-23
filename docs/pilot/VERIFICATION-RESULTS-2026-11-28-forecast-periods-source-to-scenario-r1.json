@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-28",
+  "revision": "forecast-periods-source-to-scenario-r1",
+  "status": "passed_with_open_pilot_gates",
+  "commercial_launch_approved": false,
+  "verification": "Two generated fictional annual PDFs were uploaded through the real FastAPI upload and extraction routes; extracted financial review values were then used by the owner-entered scenario and both report compilers.",
+  "source_rows": {
+    "expected_statement_period_rows": 81,
+    "all_rows_matched": true,
+    "overlapping_source_conflicts_resolved": 6,
+    "balance_sheet_and_cash_flow_checks_passed": true
+  },
+  "scenario": {
+    "source_pnl_period": "Year ended 31 March 2026",
+    "source_balance_sheet_period": "As at 31 March 2026",
+    "expected_forecast_period_labels": [
+      "Year ending 31 March 2027",
+      "Year ending 31 March 2028",
+      "Year ending 31 March 2029"
+    ],
+    "cash_flow_projection_labels_verified": true,
+    "selected_balance_sheet_projection_labels_verified": true,
+    "year_one_closing_cash_nzd": 171204,
+    "year_one_total_assets_nzd": 807564,
+    "year_one_total_liabilities_nzd": 287000,
+    "year_one_closing_equity_nzd": 520564,
+    "year_one_balance_check_nzd": 0
+  },
+  "reports": {
+    "valuation_pages": 37,
+    "valuation_content_html_pdf_audits_passed": true,
+    "credit_pages": 22,
+    "credit_html_pdf_audits_passed": true,
+    "regular_download_before_review_blocked": true,
+    "unpaid_release_blocked": true,
+    "preview_watermark_verified": true
+  },
+  "boundary": "Entirely fictional synthetic accounts and local application routes. Evidence-mode generation only; no live AI, client data, payment or outbound email was used. SMTP was unconfigured and the synthetic notification was suppressed. Independent owner/adviser acceptance and commercial, professional, privacy, hosting and backup approvals remain open."
+}

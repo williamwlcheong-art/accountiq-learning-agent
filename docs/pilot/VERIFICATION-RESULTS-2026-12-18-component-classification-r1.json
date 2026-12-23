@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-18",
+  "scope": "Inventory and intangible-asset component classification and local enquiry preview",
+  "checks": {
+    "rule_extractor": "60 passed, including component-only and explicit-total regressions",
+    "full_backend": "1532 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "local_preview": "Homepage and pilot page returned 200 and contained the supplied test enquiry mailto link"
+  },
+  "limitations": "Individual components remain unmapped until reviewed or a reported total is available. The enquiry link opens a draft only. The preview uses disposable fictional data and is not a hosted customer service."
+}

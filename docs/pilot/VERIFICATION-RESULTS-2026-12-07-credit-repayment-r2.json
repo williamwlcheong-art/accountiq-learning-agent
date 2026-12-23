@@ -1,0 +1,78 @@
+{
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "change": "Verify the staged interest-only facility terms through the generated production-mode credit report, not only through intake and backend calculations.",
+  "browser_case": {
+    "name": "regular user can complete bank credit paper intake",
+    "result": "1 passed",
+    "assertions": [
+      "An interest-only period equal to the facility term is rejected.",
+      "The generated report shows the Year 1 interest-only coverage row.",
+      "The generated report shows the first amortising-year base case.",
+      "The repayment/deleveraging table shows $83,333 annual principal and a Year 3 row for the synthetic $250,000 five-year facility with two interest-only years."
+    ]
+  },
+  "current_standalone_production_browser_suite": {
+    "passed": 98,
+    "configuration_gated_skipped": 5,
+    "total": 103,
+    "failures": 0,
+    "isolated_build": ".next-e2e-market-current",
+    "contact_artifact_audit": "passed; no unapproved address embedded"
+  },
+  "other_checks": {
+    "full_backend_suite": "1200 passed, 1 skipped",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed"
+  },
+  "limits": [
+    "Inputs and uploaded statement fixtures were synthetic; this is not verification on unseen client statements.",
+    "All 103 unique browser cases have current-build passing evidence, split between the default suite and mutually exclusive isolated configuration gates.",
+    "No independent owner/adviser usability session, customer-data intake, outbound email, payment, commit, push or deployment occurred."
+  ],
+  "current_build_gated_browser_paths": {
+    "evidence": "VERIFICATION-RESULTS-2026-12-07-latest-build-gated-paths-r2.json",
+    "build": ".next-e2e-market-current",
+    "results": [
+      {
+        "case": "password recovery uses a generic request",
+        "result": "1 passed",
+        "safety": "fake unreachable loopback SMTP; reset endpoints stubbed"
+      },
+      {
+        "case": "private pilot enquiry instructions stay below the call to action on desktop and mobile",
+        "result": "1 passed",
+        "safety": "reserved .invalid test address"
+      },
+      {
+        "case": "private-pilot sign-in routes prospective owners to the enquiry proposal",
+        "result": "1 passed",
+        "safety": "reserved .invalid test address"
+      },
+      {
+        "case": "closed checkout guides signed-in owners to the private pilot proposal",
+        "result": "1 passed",
+        "safety": "registration enabled only in isolated temporary test database"
+      },
+      {
+        "case": "uploaded conflicting P&L captions are withheld and can be reviewed",
+        "result": "1 passed",
+        "safety": "synthetic PDF and isolated local extraction"
+      }
+    ],
+    "aggregate": "5 passed, 0 failed; together with 98 default-suite passes, 103 unique current-build browser cases have passing evidence"
+  },
+  "local_enquiry_contact_smoke": {
+    "result": "1 passed",
+    "environment": "local development only; owner-supplied address from ignored local settings",
+    "assertions": [
+      "mailto destination matches the configured local address",
+      "draft scope and no-sensitive-attachments warning are present",
+      "homepage and pilot page use the same draft"
+    ],
+    "email_client_opened": false,
+    "email_sent": false,
+    "public_contact_approval_enabled": false,
+    "address_embedded_in_production_build": false
+  }
+}

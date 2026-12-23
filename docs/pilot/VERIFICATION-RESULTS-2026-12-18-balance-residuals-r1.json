@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "scope": "Selected balance-sheet residuals and overlapping opening categories",
+  "changes": [
+    "Show other assets and liabilities held constant in the scenario, report appendix and formula-linked workbook.",
+    "Withhold selected balance-sheet projections when distinct opening categories exceed their respective totals.",
+    "Show opening residuals and review guidance in the scenario form."
+  ],
+  "verification": {
+    "focused_financial_tests": "114 passed, including workbook recalculation with LibreOffice",
+    "market_and_sector": "27 passed",
+    "full_backend": "1575 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "typecheck_lint_build_contact_audit": "passed",
+    "production_browser": "144 passed, 1 flaky passed on retry, 11 configuration-gated skips",
+    "focused_browser": "Balance-sheet scenario and all seven failures from the first full run passed in isolation.",
+    "local_enquiry": "Homepage and pilot page returned the supplied local test mailto link. No email was sent."
+  },
+  "limitations": [
+    "The selected balance sheet holds residual balances constant and does not forecast detailed current and non-current classifications.",
+    "Browser runs experienced local timeouts. The final run used one retry.",
+    "Unseen-SME accuracy, independent owner and adviser acceptance, secure intake and hosted operations remain unverified."
+  ],
+  "release": "Loopback-only fictional-data preview. No public deployment, payment or customer intake."
+}

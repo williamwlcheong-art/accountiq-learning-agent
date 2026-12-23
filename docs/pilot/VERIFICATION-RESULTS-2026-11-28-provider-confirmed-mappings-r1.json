@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "revision": "provider-confirmed-mappings-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "Owner-confirmed source-line classifications were reused by the rule-based reader, but a later provider-backed extraction could reclassify the same line or count a confirmed supporting line again.",
+  "changes": {
+    "provider_rows_checked_against_deterministic_source_lines": true,
+    "statement_section_period_caption_and_amount_must_match_before_override": true,
+    "confirmed_category_overrides_provider_category": true,
+    "confirmed_ignore_removes_provider_row": true,
+    "ambiguous_or_unreproduced_rows_are_not_automatically_reclassified": true
+  },
+  "synthetic_pipeline_evidence": {
+    "previous_owner_confirmed_mapping": "Fleet service receipts => revenue; Total income => ignore",
+    "provider_revenue_mapping_before_override": "Fleet service receipts => other_income",
+    "provider_duplicate_before_override": "Total income => revenue",
+    "later_upload_saved_rows": {
+      "revenue_fy2029_nzd": 1100000,
+      "ebitda_fy2029_nzd": 220000
+    },
+    "confirmed_duplicate_row_saved": false,
+    "financial_review_unresolved_source_conflicts": 0
+  },
+  "checks": {
+    "confirmed_provider_mapping_integration_regression": "1 passed",
+    "extraction_review_tests": "22 passed",
+    "full_backend_suite": "1085 passed, 1 skipped",
+    "git_diff_check": "passed"
+  },
+  "warning": "Existing Starlette/httpx TestClient deprecation warning.",
+  "boundary": "Synthetic source statements and a mocked provider response only; no live AI, real client files, payment, email or external message was used. No commit, push or deployment was made. Independent owner/adviser sessions and hosted-pilot approvals remain open."
+}

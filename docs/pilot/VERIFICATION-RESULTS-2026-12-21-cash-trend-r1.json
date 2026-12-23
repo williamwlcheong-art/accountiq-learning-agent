@@ -1,0 +1,16 @@
+{
+  "scope": "Owner-facing forecast cash trend",
+  "changes": [
+    "Show year-end cash for each case on a shared scale with a zero line.",
+    "Mark negative cash and show the exact values as accessible text.",
+    "Explain that year-end balances can conceal intra-year needs."
+  ],
+  "verification": {
+    "typescript_and_lint": "passed",
+    "development_sample_scenario_browser": "12 passed",
+    "development_editable_scenario_browser": "1 passed",
+    "optimized_build_and_contact_audit": "passed",
+    "focused_production_browser": "3 passed"
+  },
+  "limitations": "The chart presents annual model outputs. It does not establish within-year funding availability or independent user acceptance."
+}

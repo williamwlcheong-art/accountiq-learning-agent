@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-18",
+  "source": {
+    "issuer": "PaySauce Limited",
+    "report": "FY2025 annual report",
+    "publication_date": "2025-05-21",
+    "url": "https://smoothpay.paysauce.com/investor/docs/PaySauce%20Annual%20Report%202025%20Final.pdf",
+    "sha256": "02207b644e66c45916decc04d76c76d6995840bee1af24e140b7d5d290a762d7",
+    "periods": [
+      "31 March 2025",
+      "31 March 2024 comparative"
+    ],
+    "unit": "NZD thousands"
+  },
+  "changes": [
+    "Separate identified customer cash, deposits and liabilities during extraction",
+    "Withhold operating working capital and NTOA pending review where customer funds are identified",
+    "Explain customer-funds treatment in valuation, credit and scenario screens"
+  ],
+  "replay": {
+    "status": "passed",
+    "selected_values_tied": 27,
+    "credit_pdf_pages": 25,
+    "limitations": "Cash-flow perimeter includes customer funds; the reconciliation warning remains. Facility inputs are hypothetical. Listed-company replay does not establish unseen-SME accuracy."
+  },
+  "verification": {
+    "focused_backend_passed": 49,
+    "full_backend_passed": 1655,
+    "full_backend_skipped": 2,
+    "full_backend_warnings": 1,
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "isolated_production_build": "passed",
+    "contact_artifact_audit": "passed",
+    "focused_development_browser": "passed",
+    "focused_production_browser": "passed"
+  },
+  "limitations": [
+    "Independent owner and adviser acceptance remains unverified",
+    "Secure hosted intake, commercial approvals and production operations remain open"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-07-workspace-deletion-r1",
+  "date": "2026-12-07",
+  "scope": "Owner-confirmed business workspace deletion and current regression suite",
+  "backend_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1234,
+    "skipped": 1,
+    "warnings": 1,
+    "warning": "Starlette deprecation notice for httpx integration"
+  },
+  "focused_tests": {
+    "workspace_deletion_api": { "passed": 3 },
+    "pilot_operator_erasure": { "passed": 6, "deselected": 7 }
+  },
+  "production_browser": {
+    "workspace_deletion_confirmation": { "passed": 1 },
+    "default_suite": { "passed": 99, "gated_skipped": 5 },
+    "separate_gated_runs": { "passed": 5 },
+    "unique_cases_with_passing_evidence": 104
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_production_build": "passed",
+    "contact_artifact_audit": "passed; unapproved address absent"
+  },
+  "deletion_controls": [
+    "Exact displayed business name confirmation",
+    "Signed-in ownership check, rechecked under SQLite writer lock",
+    "Blocked during active statement/report processing",
+    "Blocked for paid or released reports",
+    "Unsafe paths and ambiguous shared-label mappings stop deletion",
+    "Minimal erasure audit entry is retained"
+  ],
+  "known_limits": [
+    "Separate backups and previously downloaded or delivered copies are not removed",
+    "No automatic retention period, backup expiry or forensic sanitisation is configured",
+    "Closed private-pilot mode still denies this action to non-admin users",
+    "Automated synthetic coverage is not independent owner/adviser acceptance or unseen-statement validation",
+    "No hosted production service has been verified"
+  ],
+  "data_and_release": {
+    "real_client_records_used": false,
+    "email_sent": false,
+    "payment_taken": false,
+    "deployed": false,
+    "committed_or_pushed": false
+  }
+}

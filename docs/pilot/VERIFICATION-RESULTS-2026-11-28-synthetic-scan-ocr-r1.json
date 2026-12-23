@@ -1,0 +1,84 @@
+{
+  "snapshot_id": "2026-11-28-synthetic-scan-ocr-r1",
+  "created_on": "2026-11-28",
+  "status": "passed_with_open_launch_gates",
+  "area": "scanned financial statement OCR, currency detection and source-row extraction",
+  "issue_found": "The synthetic scanned statements explicitly stated NZ dollars, but the parser did not recognize that wording as NZD and would request an unnecessary manual currency confirmation.",
+  "change": "The explicit phrase NZ dollars is now recognized in statement currency declarations and headers. The detector still requires separate evidence for amount scale.",
+  "synthetic_fixture": {
+    "path": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+    "sha256": "9d67e33c79f94fcfdc5a156068554e9974f192509d8032272673256e42a6f930",
+    "pdf_pages": 3,
+    "image_only": true,
+    "business": "Fictional Workshop Limited",
+    "source_periods": ["Year ended 31 March 2026", "Year ended 31 March 2025"],
+    "statements": ["profit and loss", "financial position", "cash flows"],
+    "ocr_engine": "Tesseract 5.5.2"
+  },
+  "verification": {
+    "ocr_path_used": true,
+    "canonical_statement_rows_matched": 27,
+    "period_values_matched": 54,
+    "currency_detected": "NZD",
+    "unit_scale": null,
+    "unit_conflict": false,
+    "cash_generated_from_operations_subtotal": "remained unmapped; not substituted for net operating cash flow",
+    "parentheses_cost_signs": "preserved as negative expenses and outflows",
+    "unmatched_or_wrong_rows": 0,
+    "historical_balance_sheet_cash_flow_model": {
+      "period": "FY2026",
+      "status": "available with no warnings",
+      "working_capital_nzd": 180000,
+      "cash_ratio": 0.5,
+      "gross_debt_nzd": 140000,
+      "net_debt_nzd": 60000,
+      "gross_debt_to_ebitda": 0.6667,
+      "net_operating_cash_flow_nzd": 155000,
+      "operating_plus_investing_cash_flow_nzd": 105000,
+      "operating_cash_flow_to_ebitda": 0.7381,
+      "investing_cash_flow_treated_as_capex_or_free_cash_flow": false
+    }
+  },
+  "tests": {
+    "ocr_scanned_fixture_and_layout": {
+      "command": "venv/bin/python -m pytest tests/test_ocr_scanned_statements.py tests/test_ocr_layout.py -q",
+      "passed": 3,
+      "failed": 0,
+      "duration_seconds": 21.70
+    },
+    "parser_and_extraction_regressions": {
+      "command": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_extraction.py -q",
+      "passed": 66,
+      "failed": 0,
+      "duration_seconds": 13.73
+    },
+    "scanned_ocr_to_model_assertion_rerun": {
+      "command": "venv/bin/python -m pytest tests/test_ocr_scanned_statements.py -q",
+      "passed": 1,
+      "failed": 0,
+      "duration_seconds": 4.30,
+      "scope_note": "Reran after adding period-matched balance-sheet and cash-flow metric assertions to the OCR fixture test."
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1096,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 680.87
+    }
+  },
+  "execution_boundaries": {
+    "fictional_data_only": true,
+    "ocr_provider": "local Tesseract; no external AI service",
+    "client_files_used": false,
+    "email_sent": false,
+    "payment_or_live_provider_used": false,
+    "deployment_or_commit": false
+  },
+  "warnings_and_limitations": [
+    "The full backend run emitted the existing Starlette/httpx TestClient deprecation warning recommending httpx2.",
+    "The fixture is one clean, high-resolution synthetic scan and does not establish OCR accuracy on noisy, skewed, low-resolution or unseen statement layouts.",
+    "Tesseract is optional; the fixture test skips in environments without the optional OCR dependency.",
+    "Independent owner/adviser sessions, automated frontend Playwright regression and commercial, professional, privacy, hosted-security and backup approvals remain open."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "scope": "Current market snapshot report replay and local facilitator import safety",
+  "verification": {
+    "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-17-r2",
+    "fictional_source_rows_matched": 84,
+    "valuation_and_credit_snapshot_ids_match": true,
+    "valuation_pdf_pages": 44,
+    "credit_pdf_pages": 31,
+    "report_artifact_audits": "passed",
+    "development_browser_tests": 2,
+    "standalone_production_browser_tests": 2,
+    "typescript_lint_build_contact_audit": "passed"
+  },
+  "change": "Prevent overlapping local facilitator imports and edits while files are being read. The browser regression holds an import open and checks that conflicting actions are disabled.",
+  "limitations": "The replay uses fictional statements. The local facilitator tool has not been used to establish independent owner or adviser acceptance."
+}

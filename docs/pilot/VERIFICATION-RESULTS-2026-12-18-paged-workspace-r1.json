@@ -1,0 +1,21 @@
+{
+  "verification_id": "2026-12-18-paged-workspace-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "changes": [
+    "Load the adviser workspace in server-side pages of 12 with account-scoped search, activity filtering and sorting.",
+    "Preserve duplicate-name references and processing refresh across the complete account portfolio.",
+    "Keep the unpaged API response available for existing callers."
+  ],
+  "verification": {
+    "workspace_api": "6 passed, including account isolation, Unicode search, duplicate names, paging and activity filters",
+    "development_browser": "16 account cases passed before final loading-state refinement, 3 targeted cases passed after it",
+    "production_browser": "16 account cases passed on final optimized build",
+    "full_backend": "1672 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "typecheck_lint_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "Offset pages can shift when portfolio activity changes during browsing.",
+    "The private pilot remains operator controlled. Independent owner/adviser acceptance and hosted operations remain unverified."
+  ]
+}

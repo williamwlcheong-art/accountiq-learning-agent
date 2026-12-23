@@ -66,9 +66,13 @@ def test_sample_pdf_generator_creates_current_report_pack(tmp_path):
     assert "Front matter - Report letter and basis of preparation" in contents_text
     assert "Report letter" in text
     assert "Prepared for Sample Generator Limited" in text
-    assert "Prepared by AccountIQ valuation team" in text
-    assert "Preparer role Valuation report preparation and evidence synthesis" in text
-    assert "Report channel Secure AccountIQ workspace and downloadable PDF" in text
+    assert "Prepared by AccountIQ sample generator" in text
+    assert "Generated from fictional sample inputs for demonstration" in text
+    normalised_text = " ".join(text.split())
+    assert "Illustrative PDF sample; it does not represent a live or secure customer workspace" in normalised_text
+    assert "No customer records are used" in normalised_text
+    assert "AccountIQ valuation team" not in text
+    assert "Secure AccountIQ workspace" not in text
     assert "Purpose and reliance Finance or investment discussions" in text
     assert "Important limitation" in text
     assert "FM Basis of preparation" not in contents_text
@@ -112,7 +116,11 @@ def test_sample_pdf_generator_creates_live_label_report_pack(tmp_path):
     assert "Management input trail" in text
     assert "Management input - Owner or key-person" in text
     assert "dependency" in text
-    assert "Management-confirmed private input" in text
+    normalised_text = " ".join(text.split())
+    assert "Management response" in normalised_text
+    assert "Management responses are representations and are not independently verified by this report" in normalised_text
+    assert "Engagement delivery channel to be agreed" in text
+    assert "verified hosted service" in text
     assert "Derived technical assumptions" in text
     assert "DEMO DATA - NOT FOR RELIANCE" not in text
     assert "This demo indicative valuation" not in text

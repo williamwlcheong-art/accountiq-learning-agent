@@ -1,0 +1,19 @@
+{
+  "scope": "Named financial scenario checkpoints",
+  "changes": [
+    "Save up to three named calculated cases in the application.",
+    "Recalculate saved cases for annual comparison and require confirmation to restore.",
+    "Disable restore when the statement basis changes and clear report inclusion on restore."
+  ],
+  "verification": {
+    "checkpoint_and_draft_tests": 14,
+    "full_backend": {"passed": 1836, "skipped": 3, "warnings": 1},
+    "standalone_production_browser": {"passed": 189, "configuration_gated_skips": 11},
+    "development_checkpoint_journey": "passed",
+    "checkpoint_accessibility_and_phone_width": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed"
+  },
+  "limitations": "Comparisons show annual base cases. Checkpoints belong to the saved application and are not shared with another account or automatically included in reports. Browser checks used fictional statements."
+}

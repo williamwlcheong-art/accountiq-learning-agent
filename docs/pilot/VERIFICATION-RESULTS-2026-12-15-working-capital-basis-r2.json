@@ -1,0 +1,61 @@
+{
+  "verification_id": "2026-12-15-working-capital-basis-r2",
+  "verified_at": "2026-12-15",
+  "scope": "Clarify historical balance-sheet working capital and verify the current production user journey",
+  "finding": {
+    "metric_key": "working_capital",
+    "existing_calculation": "total current assets less total current liabilities",
+    "risk": "The label 'Net working capital' could be read as operating working capital used in forecast, valuation or NTOA calculations, although the historical subtotal includes cash, current debt and grouped current balances present in the statement totals."
+  },
+  "change": {
+    "ui": "Added a visible definition beside the historical metrics table: net working capital is total current assets less total current liabilities; it includes cash, current debt and grouped current balances, and is distinct from operating working capital used in forecasts, valuation or NTOA.",
+    "calculation": "Unchanged. Source selection, period alignment and source links are unchanged."
+  },
+  "verification": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "development_real_scan_browser": {
+      "result": "1 passed in 14.2 seconds",
+      "test": "scanned statements unlock source-linked financial analysis only after scale confirmation",
+      "fixture": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+      "checks": [
+        "The analysis remained gated until the owner confirmed statement scale.",
+        "The new working-capital definition appeared beside the table.",
+        "Historical working capital remained linked to current-asset and current-liability source lines.",
+        "Historical balance-sheet and cash-flow values remained source-linked.",
+        "The mobile layout had no horizontal overflow."
+      ]
+    },
+    "production_build": {
+      "result": "optimized standalone build passed",
+      "contact_artifact_audit": "passed; no unapproved enquiry contact embedded"
+    },
+    "production_browser_suite": {
+      "result": "105 passed, 7 configuration-gated skips, 112 discovered, no failures",
+      "coverage": [
+        "accessibility and desktop/mobile layout",
+        "owner and adviser workspaces",
+        "statement review and financial modeling",
+        "valuation and credit intake",
+        "report viewer and operator review",
+        "private-pilot and closed-checkout routes"
+      ]
+    },
+    "targeted_production_browser": {
+      "result": "1 passed in 7.8 seconds",
+      "test": "historical balance-sheet and cash-flow calculations expose selected source inputs",
+      "assertion": "The built production page shows the working-capital definition while preserving source links for total current assets and total current liabilities."
+    },
+    "recent_backend_suite_reference": "1,314 passed, 1 skipped; one existing Starlette/httpx TestClient deprecation warning (15 December 2026). No backend code changed in this clarification."
+  },
+  "cleanup": {
+    "temporary_e2e_database_and_data": "Removed at Playwright teardown.",
+    "isolated_next_build_directory": "Removed after the production browser checks.",
+    "next_generated_tsconfig_entries": "Removed for the two isolated build directories used in this verification."
+  },
+  "limitations": [
+    "The scan is fictional and covers one layout; these tests do not establish accuracy or comprehension for unseen SME accounts.",
+    "Seven browser paths were gated in the full production run; they are not represented as passing in this run.",
+    "Independent first-time owner/adviser sessions remain unrun."
+  ]
+}

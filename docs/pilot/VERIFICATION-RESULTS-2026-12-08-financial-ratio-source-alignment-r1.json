@@ -1,0 +1,83 @@
+{
+  "run_id": "financial-ratio-source-alignment-r1",
+  "run_date": "2026-12-08",
+  "objective": "Prevent financial ratios and growth rates from combining incompatible source dates, periods, currencies, or conflicting captions; verify statement review and valuation compilation preserve warnings.",
+  "reproduced_issues": [
+    {
+      "metric": "Current ratio",
+      "input": "Current assets NZ$200,000 at 31 March 2025 and current liabilities NZ$100,000 at 31 December 2025, both normalised under FY2025.",
+      "previous_output": "2.00x",
+      "problem": "The ratio combined different balance-sheet dates."
+    },
+    {
+      "metric": "Current ratio",
+      "input": "Same-period total_current_assets NZ$200,000 and current_assets NZ$100,000, with current liabilities NZ$100,000.",
+      "previous_output": "2.00x",
+      "problem": "The calculation silently selected one of two disagreeing aliases."
+    },
+    {
+      "metric": "Margins and revenue growth",
+      "input": "Source rows share an FY key but report different annual cutoffs.",
+      "previous_output": "A gross margin of 40.0% and revenue growth of 20.0% were calculated in the reproduced cases.",
+      "problem": "P&L amounts from non-matching reporting durations were compared."
+    }
+  ],
+  "changes": [
+    "The ratio builder retains source period labels, currencies and captions for each value.",
+    "Conflicting aliases produce Review source lines; incompatible dates or annual cutoffs produce Not comparable; incompatible or unidentified currencies produce a currency warning.",
+    "Revenue growth is calculated only across adjacent fiscal years with compatible annual cutoff signatures and currencies.",
+    "The statement-review screen explains the warning statuses and the valuation report prompt preserves the compiled ratio table verbatim, with instructions not to combine incompatible inputs.",
+    "Added statement-review and valuation-compilation regressions for source conflicts."
+  ],
+  "verification": {
+    "focused_financial_tests": {
+      "command": "venv/bin/python -m pytest tests/test_valuation.py tests/test_wizard_endpoints.py -q",
+      "result": "241 passed",
+      "status": "passed"
+    },
+    "valuation_compilation_regression": {
+      "command": "venv/bin/python -m pytest tests/test_wizard_endpoints.py::test_background_report_generation_uses_selected_upload_financial_rows -q",
+      "result": "1 passed",
+      "status": "passed"
+    },
+    "statement_review_browser_regression": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-ratio-review npx playwright test e2e/wizard.spec.ts -g 'financial analysis labels conflicting balance-sheet aliases for source review'",
+      "result": "1 passed (Chromium)",
+      "status": "passed",
+      "environment": "Local Next.js and FastAPI with Playwright's disposable synthetic E2E database."
+    },
+    "frontend_typecheck_and_lint": {
+      "command": "npm run typecheck && npm run lint",
+      "result": "passed",
+      "status": "passed"
+    },
+    "production_build_and_contact_audit": {
+      "command": "npm run build",
+      "result": "Optimized build passed; pilot-contact artifact audit passed and no unapproved contact address was embedded.",
+      "status": "passed"
+    },
+    "standalone_production_browser_suite": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-prod-ratio npm run test:e2e:prod",
+      "result": "100 passed, 5 expected configuration-gated skips, 0 failures.",
+      "status": "passed",
+      "coverage": "Production Chromium and mobile browser journeys, including accessibility, statement source review, balance-sheet and cash-flow modeling, valuation/credit intake, report access, pilot marketing and responsive layouts."
+    },
+    "rerun_note": "The first isolated build attempt encountered a malformed validator.ts left in a disposable output folder from the targeted dev-browser run. That generated folder and its generated TypeScript include entries were removed; the clean standalone production build and full browser suite then passed.",
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1257 passed, 1 skipped, 1 warning in 140.51s",
+      "status": "passed",
+      "warning": "Existing Starlette deprecation warning for httpx with starlette.testclient."
+    },
+    "diff_check": {
+      "command": "git diff --check on the financial-ratio, prompt, UI, test, and acceptance-note files",
+      "result": "passed",
+      "status": "passed"
+    }
+  },
+  "limitations": [
+    "All new cases use synthetic inputs; this does not establish accuracy on unseen business statements.",
+    "Automated checks do not replace independent first-time business-owner and adviser sessions.",
+    "No customer records, email delivery, payment, deployment, or public-contact approval were used."
+  ]
+}

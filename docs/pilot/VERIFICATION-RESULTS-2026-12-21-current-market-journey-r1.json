@@ -1,0 +1,16 @@
+{
+  "scope": "Current production browser suite and statement-to-report replay",
+  "verification": {
+    "full_production_browser": "203 passed, 17 configuration-gated skips",
+    "build_and_contact_audit": "passed",
+    "synthetic_replay": "passed",
+    "source_period_rows": 84,
+    "valuation_pdf_pages": 47,
+    "credit_pdf_pages": 33,
+    "market_snapshot": "nz-market-intelligence-2026-q4-2026-12-21-r2",
+    "separate_fx_reconciliation": "withheld as expected",
+    "reviewed_client_summary_release": "verified on fictional data",
+    "base_and_downside_balance_sheets": "reconciled with disclosed opening difference"
+  },
+  "limitations": "The replay used fictional statements. Configuration-gated browser cases were skipped. Independent owner and adviser acceptance, secure intake approval and hosted operations remain unverified. No external messages or live payments were made."
+}

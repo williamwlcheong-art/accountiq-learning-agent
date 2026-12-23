@@ -79,10 +79,16 @@ def test_research_brief_rejects_negative_risk_free_rate():
         ResearchBrief(**kwargs)
 
 
-def test_research_brief_rejects_oversized_beta():
-    """Pydantic Field(lt=10) must reject industry_beta=15.0."""
+def test_research_brief_allows_positive_large_beta_without_arbitrary_ceiling():
     kwargs = _valid_brief_kwargs()
     kwargs["industry_beta"] = 15.0
+    assert ResearchBrief(**kwargs).industry_beta == 15.0
+
+
+@pytest.mark.parametrize("beta", [float("inf"), float("nan"), -1, 0])
+def test_research_brief_rejects_invalid_beta(beta):
+    kwargs = _valid_brief_kwargs()
+    kwargs["industry_beta"] = beta
     with pytest.raises(ValidationError):
         ResearchBrief(**kwargs)
 
@@ -255,26 +261,24 @@ def test_guardrail_rejects_lookalike_damodaran_source_host():
 # Guardrail tests — WACC range check
 # ---------------------------------------------------------------------------
 
-def test_guardrail_wacc_too_low():
-    """mid WACC = 2.0 + 0.6*3.0 = 3.8 < 8.0 → ValueError."""
+def test_guardrail_has_no_arbitrary_return_floor():
+    """A low positive beta is not rejected merely for a return below 8%."""
     kwargs = _valid_brief_kwargs()
     kwargs["risk_free_rate"] = 2.0
     kwargs["industry_beta"] = 0.6
     kwargs["erp"] = 3.0
     brief = ResearchBrief(**kwargs)
-    with pytest.raises(ValueError, match="8-20"):
-        _apply_guardrails(brief)
+    _apply_guardrails(brief)
 
 
-def test_guardrail_wacc_too_high():
-    """mid WACC = 8.0 + 2.5*8.0 = 28.0 > 20.0 → ValueError."""
+def test_guardrail_has_no_arbitrary_return_ceiling():
+    """A total-risk required return may legitimately exceed 20%."""
     kwargs = _valid_brief_kwargs()
     kwargs["risk_free_rate"] = 8.0
     kwargs["industry_beta"] = 2.5
     kwargs["erp"] = 8.0
     brief = ResearchBrief(**kwargs)
-    with pytest.raises(ValueError, match="8-20"):
-        _apply_guardrails(brief)
+    _apply_guardrails(brief)
 
 
 def test_guardrail_wacc_in_range_accepted():

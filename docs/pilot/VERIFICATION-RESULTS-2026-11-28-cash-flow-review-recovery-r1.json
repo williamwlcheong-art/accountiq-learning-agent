@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-28",
+  "revision": "cash-flow-review-recovery-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "When the API rejected a partial provider cash-flow reclassification, the page explained that all source lines needed classification but left an already-classified contributor hidden. Owners had to discover the Show already classified lines too control themselves.",
+  "changes": {
+    "partial_category_rejection_automatically_reveals_classified_lines": true,
+    "owner_choices_remain_available_after_rejection": true,
+    "complete_retry_sends_subtotal_as_supporting_and_final_cashflow_as_operating": true
+  },
+  "synthetic_browser_evidence": {
+    "provider_cash_generated_subtotal_nzd": 200000,
+    "final_net_operating_cash_flow_nzd": 130000,
+    "partial_request_rejected_with_http_409": true,
+    "subtotal_visible_after_error": true,
+    "complete_retry_payload_verified": true
+  },
+  "checks": {
+    "targeted_playwright_regression": "1 passed",
+    "full_development_browser_suite": "81 passed, 4 conditional skips",
+    "frontend_eslint": "passed",
+    "frontend_typecheck": "passed",
+    "isolated_next_production_build": "passed",
+    "git_diff_check": "passed"
+  },
+  "warning": "Initial in-checkout browser attempts were blocked by sandbox loopback restrictions and an existing Next dev-server lock. Successful runs used an isolated /private/tmp frontend copy, a Webpack dev server and disposable database; no existing user server was stopped or modified.",
+  "boundary": "Synthetic statement and browser route fixtures only. No real client files, test-contact address, live AI, payment, external message, commit, push or deployment was used. Independent owner/adviser sessions and hosted-pilot approvals remain open."
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Balance-check precision and fictional income schedule",
+  "backend": {"command": "venv/bin/python -m pytest tests -q", "passed": 1485, "skipped": 1, "warnings": ["Starlette httpx TestClient deprecation"]},
+  "frontend": {"typecheck": "passed", "lint": "passed", "focused_owner_scenario_browser": "passed", "focused_public_sample_browser": "5 passed"},
+  "checks": ["Positive and negative half-unit opening residuals remain visible in model and report", "Owner browser shows a 0.50 balance difference and review status", "Public fictional income schedules reconcile to cash-flow projections"],
+  "limitations": ["Automated tests use synthetic data", "Independent owner and adviser acceptance and secure customer intake remain outstanding"]
+}

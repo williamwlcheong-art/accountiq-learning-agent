@@ -1,0 +1,61 @@
+{
+  "verification_id": "accountiq-development-browser-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed_with_configuration_gated_skips",
+  "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<configured local test contact> npm run test:e2e",
+  "frontend": "Next.js development server on loopback; local access enabled for this test run",
+  "backend": "FastAPI E2E server using generated temporary database and file storage",
+  "browser_suite": {
+    "collected": 96,
+    "passed": 91,
+    "configuration_gated_skips": 5,
+    "failed": 0,
+    "duration": "5.1 minutes",
+    "areas": [
+      "Accessibility and responsive layouts",
+      "Owner and adviser workspaces",
+      "Statement reading, conflict review, source periods, units and currency",
+      "Balance-sheet and cash-flow analysis and editable scenarios",
+      "Valuation and credit intake, report generation, report access and operator review",
+      "Private-pilot marketing and sample-report journeys"
+    ],
+    "skipped_cases": [
+      "Password recovery requiring isolated fake SMTP configuration",
+      "Production-only test that omits an unapproved public contact",
+      "Private-pilot sign-in requiring pilot mode",
+      "Closed checkout requiring its isolated account configuration",
+      "Conflicting P&L PDF ingestion requiring the isolated real-ingestion fixture"
+    ]
+  },
+  "targeted_pilot_contact_checks": {
+    "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<configured local test contact> ACCOUNTIQ_PILOT_MODE=true ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false npm run test:e2e -- e2e/marketing.spec.ts -g 'private.*pilot.*enquiry|private-pilot sign-in'",
+    "passed": 3,
+    "failed": 0,
+    "coverage": [
+      "Configured local mailto draft link and no-attachments guidance",
+      "Desktop and mobile placement of pilot enquiry instructions",
+      "Private-pilot sign-in route to the proposal"
+    ]
+  },
+  "contact_handling": {
+    "local_test_contact_used_for_rendered_draft_link": true,
+    "public_contact_approval": false,
+    "email_app_opened": false,
+    "email_sent": false
+  },
+  "external_side_effects": {
+    "customer_data_used": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "startup_note": "The earlier sandbox run failed before browser tests because loopback binding returned EPERM. With local loopback access for the test process, the Next.js dev server started and the full suite passed.",
+  "limitations": [
+    "Five configuration-gated cases skipped in the default development run; see the production-browser evidence for isolated route coverage.",
+    "Automated browser results do not replace independent owner/adviser acceptance or validation against unseen client accounts.",
+    "The private pilot remains closed to customer uploads and checkout."
+  ],
+  "related_evidence": [
+    "VERIFICATION-RESULTS-2026-12-05-production-browser-r2.json",
+    "VERIFICATION-RESULTS-2026-12-05-full-production-browser-r1.json"
+  ]
+}

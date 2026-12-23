@@ -1,0 +1,16 @@
+{
+  "scope": "Plain-language forecast review actions",
+  "status": "passed",
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_optimized_build_and_contact_audit": "passed",
+    "focused_production_browser_tests": 3
+  },
+  "coverage": [
+    "Cash shortfall and unavailable balance-sheet guidance",
+    "No modelled debt-service guidance",
+    "Debt-service shortfall and capped repayment guidance"
+  ],
+  "limitations": "The debt flag display test uses an intercepted fictional response. Independent owner and adviser comprehension remains unverified."
+}

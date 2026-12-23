@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "scope": "Optional yearly depreciation and amortisation assumptions",
+  "checks": {
+    "backend_full": {
+      "passed": 1707,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "development_browser": {
+      "passed": 1
+    },
+    "optimized_browser": {
+      "passed": 1
+    },
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_contact_audit": "passed",
+    "updated_local_preview_http": 200,
+    "backend_health_http": 200
+  },
+  "limitations": [
+    "Focused browser journeys only for this change",
+    "All modelled depreciation and amortisation reduce the selected fixed-asset balance",
+    "Independent acceptance and hosted release remain unverified"
+  ]
+}

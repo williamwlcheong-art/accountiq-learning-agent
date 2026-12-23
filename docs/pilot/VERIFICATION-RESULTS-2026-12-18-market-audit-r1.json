@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-18",
+  "scope": "Current standalone owner/adviser workflows and fictional statement-to-report replay",
+  "production_build": "passed with contact artifact audit",
+  "browser": {
+    "full_suite_passed": 156,
+    "configuration_gated_skips": 11,
+    "real_pdf_ocr_passed": 5,
+    "password_recovery_and_operator_queue_passed": 2,
+    "pilot_access_proxy_passed": 1,
+    "private_enquiry_with_reserved_contact_passed": 3,
+    "closed_checkout_passed": 1
+  },
+  "fictional_replay": {
+    "status": "passed",
+    "source_period_rows": 84,
+    "source_transcription_correction_verified": true,
+    "scanned_fx_reconciliation_verified": true,
+    "balance_sheet_cash_flow_and_scenarios_verified": true,
+    "valuation_pdf_pages": 43,
+    "credit_pdf_pages": 31,
+    "html_and_pdf_audits_passed": true,
+    "balance_sheet_pages_visually_reviewed": [42, 29],
+    "external_message_sent": false,
+    "live_payment": false
+  },
+  "limitations": "All checks used isolated local services and fictional financial data. Independent owner/adviser acceptance, secure intake and hosted recovery remain unverified."
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Scenario appendix reserve timing",
+  "change": "Report the first year-end below the reserve alongside monthly timing availability for each case.",
+  "verification": {
+    "scenario_reserve_financial_and_credit_tests": { "passed": 145 },
+    "valuation_and_credit_html_pdf_rendering": "passed"
+  },
+  "limitations": "Year-end timing uses displayed cent precision. A focused test rendered both report types. Full browser and backend suites were not rerun for this change."
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "scope": "Current AccountIQ development browser and backend regression",
+  "backend": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "result": "passed",
+    "passed": 1297,
+    "skipped": 1,
+    "warnings": [
+      "Existing Starlette/httpx TestClient deprecation warning"
+    ],
+    "duration_seconds": 236.5
+  },
+  "frontend": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "playwright": {
+      "command": "PLAYWRIGHT_FRONTEND_PORT=3480 ACCOUNTIQ_E2E_BACKEND_PORT=8880 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-release-20261215 npm run test:e2e",
+      "result": "passed",
+      "discovered": 111,
+      "passed": 104,
+      "skipped": 7,
+      "failed": 0,
+      "duration": "5.3 minutes",
+      "data": "Fresh disposable E2E database and files; loopback-only services"
+    }
+  },
+  "report_viewer_accessibility": {
+    "change": "The long report remains covered by the full structural axe scan; colour contrast is checked on the toolbar, cover, contents, basis, first report section and representative financial trend at desktop and phone widths.",
+    "focused_result": "1 passed",
+    "full_suite_result": "passed"
+  },
+  "initial_concurrent_browser_run": {
+    "result": "100 passed, 7 skipped, 4 timed out while the full backend suite ran concurrently",
+    "follow_up": "Three timed-out journeys passed in isolation. The report viewer timeout was traced to a full-report axe scan and passed after the accessibility audit was scoped as documented above. The subsequent full browser suite passed without failures."
+  },
+  "data_handling": {
+    "real_customer_records_used": false,
+    "outbound_email_sent": false,
+    "public_registration_or_customer_intake_opened": false,
+    "local_test_registration_or_uploads": "Available only inside disposable loopback E2E and user-walkthrough sandboxes using fictional data",
+    "test_email": "Used only in the ignored local enquiry-draft setting; address omitted from this record"
+  },
+  "limitations": [
+    "Automated and synthetic checks do not establish accuracy on unseen SME statements.",
+    "Independent first-time owner/adviser acceptance remains unrun.",
+    "Approved service terms and reviewer authority, privacy and retention, secure intake and delivery, and hosted operations and recovery remain open.",
+    "Public registration, customer record intake, checkout and production deployment remain closed or unverified."
+  ]
+}

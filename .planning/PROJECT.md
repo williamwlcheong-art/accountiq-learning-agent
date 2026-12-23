@@ -2,11 +2,11 @@
 
 ## What This Is
 
-AccountIQ is a SaaS financial intelligence platform for SME business owners. Users upload their financial statements (PDFs, Excel files, and other formats), the system extracts and normalises the financial data, and then generates first-draft quality professional reports — valuations, bank credit papers, financial forecasts, capital raising documents, and information memorandums — that users select and purchase on a pay-per-report basis.
+AccountIQ is an SME financial intelligence application in development. The current customer workflow accepts financial statements, reconciles extracted figures, and prepares valuation advisory reports and bank credit screening papers for professional review. Access is by arrangement: public registration and checkout remain closed. Forecasts, capital raising documents and information memorandums are future report types, not current customer features.
 
 ## Core Value
 
-A business owner uploads their financials, answers a few questions about their business, and receives a first-draft professional financial report in minutes — the kind that would otherwise cost thousands and take days through an advisor.
+A business owner or adviser can organise separate businesses under one account, select uploaded financial statements, and prepare a first-draft report for review. Owners can work on their own business; advisers can keep client work together without sharing one client's records with another. Generated outputs are screening or advisory drafts and are not automatically ready for lending or transaction reliance.
 
 ## Requirements
 
@@ -16,15 +16,16 @@ A business owner uploads their financials, answers a few questions about their b
 
 - ✓ PDF text extraction with pdfplumber + OCR fallback for scanned pages — existing
 - ✓ Excel ingestion (.xlsx/.xls/.xlsm via pandas) — existing
-- ✓ Claude tool-use extraction with GAAP/IFRS system prompt — existing
-- ✓ Rule-based extraction fallback (works when no API key or Claude fails) — existing
+- ✓ OpenAI Responses API extraction/report generation with structured output and hosted research when configured — current integration
+- ✓ Deterministic extraction and evidence-mode report fallback without a provider key — current integration; it must not be presented as provider-backed work
 - ✓ Pattern learning (label → canonical key mapping improves over time) — existing
 - ✓ Company and document management (CRUD + upload flow) — existing
 - ✓ Next.js frontend UI for auth, wizard, admin dashboard, companies, uploads, documents, financials, patterns, settings — Next.js refactor
+- ✓ Account-scoped business workspace for owners and advisers, including saved statement reuse and latest report links — active worktree
 - ✓ CORS restricted to localhost:8765 (no wildcard) — Phase 1
 - ✓ Filename sanitisation via Path(file.filename).name — Phase 1
-- ✓ XSS eliminated: all server/AI data uses textContent/createTextNode — Phase 1
-- ✓ User registration + login with Argon2-hashed passwords and HttpOnly/SameSite=Lax cookies — Phase 1
+- ✓ User/AI text is rendered safely in the Next.js UI, and report HTML is escaped and audited — current frontend/report path
+- ✓ Registration + login with Argon2-hashed passwords and HttpOnly/SameSite=Lax cookies — implemented; public registration is closed by default
 - ✓ JWT session cookies (7-day expiry, 15 protected routes) — Phase 1
 - ✓ Frontend auth wall gates the app via `/auth/me` and role-based Next.js redirects — Phase 1 + Next.js refactor
 
@@ -51,13 +52,14 @@ A business owner uploads their financials, answers a few questions about their b
 - [ ] User can manage a durable full business profile outside the valuation flow (industry, products/services, market position, management team, EBITDA adjustments)
 
 **Authentication & accounts:**
-- ✓ User can create an account and log in — Validated in Phase 1: Security & Auth Foundation
+- [~] Registration and login are implemented; new public account creation is closed by default and existing users can sign in
 - ✓ Each user's companies and documents are isolated (no cross-user data leakage) — Validated in Phase 2: Multi-User Data Isolation
+- ✓ One owner/adviser account can list several businesses, see processing and report status, reopen completed statements, and open the latest report — active worktree
 - [ ] User can manage their account and report purchase history
 
 **Report generation:**
 - [~] Valuation report — active worktree includes computed DCF, WACC scenarios, multiples cross-check, sensitivity, source trail, management-input trail, and report-quality gates
-- [ ] Bank credit paper — structured write-up suitable for a lending submission
+- [~] Bank credit paper — current output is a source-linked screening draft with debt, balance-sheet and cash-flow caveats; lender-specific repayment, security and approval evidence can remain outstanding
 - [ ] Financial forecast — forward projections based on historical financials and growth assumptions
 - [ ] Capital raising document — investor-ready summary of business and financials
 - [ ] Information memorandum (IM) — full document suitable for selling the business
@@ -65,28 +67,27 @@ A business owner uploads their financials, answers a few questions about their b
 **Report delivery:**
 - [~] Web viewer — active worktree includes professional valuation browser report structure and safe source-link rendering
 - [~] PDF export — active worktree includes professional valuation PDF rendering and artifact audits
-- [ ] Pay-per-report purchasing — user selects and pays for a report before it is generated
+- [~] Valuation checkout and human-review path are implemented but disabled until approved pricing, terms, processor configuration and public access decisions are supplied; no live payment or hosted fulfilment has been verified
 
 ### Out of Scope
 
 - Full advisor-replacement quality — first-draft quality is the bar; a professional can edit and finalise
-- Team / multi-user accounts — individual business owners only for v1
+- Shared client workspaces, invitations and multi-user teams — v1 lets one business owner or adviser manage multiple businesses under one account; clients do not sign into that adviser account
 - API access or third-party integrations — web UI only for v1
 - Automated financial ratio dashboards — focus is on narrative reports, not analytics screens
 
 ## Context
 
-- The backend is Python FastAPI with SQLite (aiosqlite). The primary frontend is a Next.js App Router app in `web/`; the old `frontend/index.html` app is now an opt-in legacy fallback.
-- Extraction already uses Claude (claude-sonnet-4-6) with forced tool-use and a GAAP/IFRS system prompt. The same Claude API powers live valuation research/report generation when `ANTHROPIC_API_KEY` is configured.
-- Local valuation-flow testing without an Anthropic key is explicit demo mode via `ACCOUNTIQ_DEMO_MODE=true` or `scripts/start-demo-backend.sh`. Demo mode must remain visibly labelled and must not silently replace live mode in production.
-- Security gaps from pre-Phase 1 (wildcard CORS, unsanitised filenames, innerHTML XSS, no auth) are now fixed. 4 code review criticals remain (empty SECRET_KEY, exception message leakage, env path disclosure, unvalidated claude_model write) — flagged for Phase 1 gap closure before external launch.
-- Phase 2 isolation: all company/document routes enforce `WHERE user_id=?` filters; IDOR returns 404 not 403 (D-01); analytics scoped per-user; `label_patterns` intentionally global (D-03). 3 code review criticals remain (retry_document write scope, analytics/overview label_patterns leakage, executescript transaction split) — flagged for gap closure.
+- The backend is Python FastAPI with SQLite (`aiosqlite`). The primary frontend is a Next.js App Router app in `web/`; `frontend/index.html` is an opt-in legacy fallback.
+- The AI integration uses the OpenAI Responses API with structured output and hosted research. Deterministic evidence mode is available without an AI key; it is distinct from provider-backed output.
+- Local demo/E2E modes are test configurations. Customer registration and valuation checkout are closed by default; bank credit is available only by arrangement. The private pilot uses a separate local data store and manual operator review.
+- Commercial/production gates remain: approved contracting and reviewer authority, price/GST and engagement terms, secure intake and delivery, retention and encrypted backup decisions, hosted infrastructure, and live payment configuration. The project has not verified an internet-exposed production deployment. See `docs/pilot/READINESS.md`.
 - The codebase map is at `.planning/codebase/` — read it before planning any backend phase.
 
 ## Constraints
 
 - **Tech stack**: Python FastAPI + SQLite + Next.js — keep FastAPI as the backend of record for uploads, extraction, reports, and DB writes
-- **AI**: Anthropic Claude API — already integrated, continue using it for both extraction and report generation
+- **AI**: OpenAI Responses API — current provider integration; deterministic evidence mode is not a substitute for a provider-backed report
 - **Quality bar**: Report output must be first-draft quality — accurate enough that a professional would use it as a starting point, not start over
 - **Security**: Auth, input sanitisation, and CORS lockdown must ship before any external user access
 - **No lockfile**: `requirements.txt` uses `>=` constraints — pin versions when adding dependencies to avoid reproducibility issues
@@ -95,8 +96,8 @@ A business owner uploads their financials, answers a few questions about their b
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Pay-per-report (not subscription) | Matches infrequent, high-value use case for SME owners | — Pending |
-| First-draft quality bar | Makes accuracy achievable; professionals still add value | — Pending |
+| Pay-per-report (not subscription) | Matches infrequent, high-value use case for SME owners | — Commercial terms pending approval |
+| First-draft quality bar | Makes accuracy achievable; professionals still add value | — Accepted; professional review remains required |
 | Valuation-first self-serve wedge before all five report types | Trust and willingness-to-pay are best proven with one high-value report before broadening the questionnaire/report surface | — Accepted for MVP |
 | Keep FastAPI as backend of record and migrate UI to Next.js | Preserves working ingestion/report engine while fixing frontend maintainability | — Accepted |
 
@@ -118,4 +119,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-05 - valuation-first report pack work in progress*
+*Last updated: 2026-12-05 - private, manually reviewed valuation pilot remains the release path; current sample PDFs and interactive scenario guide are versioned, while customer intake, terms, privacy, reviewer, hosting and independent-user gates remain open. See `docs/pilot/READINESS.md`.*

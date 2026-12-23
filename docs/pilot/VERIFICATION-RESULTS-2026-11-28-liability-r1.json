@@ -1,0 +1,144 @@
+{
+  "data": "entirely fictional",
+  "engine": "evidence",
+  "demo_mode": false,
+  "e2e_mode": false,
+  "live_payment": false,
+  "external_message_sent": false,
+  "all_extracted_rows_match_expected_source_keys": true,
+  "expected_source_period_row_count": 81,
+  "all_extracted_statement_rows_verified": true,
+  "liability_maturity_values_verified": {
+    "FY2024": {
+      "other_current_liab": 40000.0,
+      "other_noncurrent_liab": 20000.0
+    },
+    "FY2025": {
+      "other_current_liab": 40000.0,
+      "other_noncurrent_liab": 20000.0
+    },
+    "FY2026": {
+      "other_current_liab": 40000.0,
+      "other_noncurrent_liab": 20000.0
+    }
+  },
+  "all_balance_sheet_and_cash_flow_checks_verified": true,
+  "pdf_pages": 37,
+  "status": "passed",
+  "report_id": 1,
+  "upload": {
+    "company_id": 1,
+    "document_id": 2,
+    "document_ids": [
+      1,
+      2
+    ],
+    "reused_document_ids": [],
+    "filenames": [
+      "synthetic-accounts-2025.pdf",
+      "synthetic-accounts-2026.pdf"
+    ],
+    "status": "processing",
+    "demo_mode": false
+  },
+  "conflicts_resolved": 6,
+  "regular_download_blocked_before_release": true,
+  "unpaid_release_blocked": true,
+  "watermark_verified": true,
+  "valuation_earnings_source_verified": true,
+  "valuation_historical_pnl_and_balance_sheet_verified": true,
+  "valuation_artifact_audits": {
+    "content": {
+      "artifact": "valuation_report_content",
+      "passed": true,
+      "issues": [],
+      "metadata": {
+        "section_count": 21,
+        "expected_section_count": 21,
+        "table_section_count": 14,
+        "source_url_count": 10,
+        "source_rows_missing_url_count": 0,
+        "source_rows_thin_support_count": 0,
+        "comparable_url_count": 1,
+        "comparable_rows_missing_url_count": 0,
+        "comparable_caveat_missing": [],
+        "non_public_source_url_count": 0
+      }
+    },
+    "html": {
+      "artifact": "valuation_report_html",
+      "passed": true,
+      "issues": [],
+      "metadata": {
+        "url_count": 11,
+        "non_public_source_url_count": 0,
+        "demo_mode": false,
+        "text_length": 75761
+      }
+    },
+    "pdf": {
+      "artifact": "valuation_report_pdf",
+      "passed": true,
+      "issues": [],
+      "metadata": {
+        "page_count": 37,
+        "url_count": 10,
+        "non_public_source_url_count": 0,
+        "demo_mode": false
+      }
+    }
+  },
+  "bank_credit_pdf_pages": 22,
+  "bank_credit_report_id": 2,
+  "bank_credit_evidence_report_generated": true,
+  "bank_credit_artifact_audits": {
+    "html": {
+      "artifact": "bank_credit_report_html",
+      "passed": true,
+      "issues": [],
+      "metadata": {
+        "section_count": 15,
+        "url_count": 9,
+        "demo_mode": false
+      }
+    },
+    "pdf": {
+      "artifact": "bank_credit_report_pdf",
+      "passed": true,
+      "issues": [],
+      "metadata": {
+        "page_count": 22,
+        "url_count": 3,
+        "demo_mode": false
+      }
+    }
+  },
+  "credit_historical_pnl_balance_sheet_and_cash_flow_verified": true,
+  "credit_operating_working_capital_verified": true,
+  "historical_balance_sheet_and_cash_flow_model_verified": true,
+  "interactive_cash_flow_scenario_verified": true,
+  "interactive_balance_sheet_scenario_verified": true,
+  "scenario_year1_balance_sheet": {
+    "year": 1,
+    "closing_cash": 171204.0,
+    "closing_operating_current_assets": 273000.0,
+    "closing_operating_current_liabilities": 147000.0,
+    "closing_operating_working_capital": 126000.0,
+    "closing_fixed_assets": 363360.0,
+    "gross_interest_bearing_debt": 120000.0,
+    "total_assets": 807564.0,
+    "total_liabilities": 287000.0,
+    "opening_equity": 400000.0,
+    "net_profit_after_tax": 120564.0,
+    "owner_distributions": 0.0,
+    "closing_equity": 520564.0,
+    "total_liabilities_and_equity": 807564.0,
+    "balance_check": 0.0,
+    "status": "balanced"
+  },
+  "scenario_opening_operating_working_capital": 120000.0,
+  "scenario_opening_operating_current_assets": 260000.0,
+  "scenario_opening_operating_current_liabilities": 140000.0,
+  "year1_projected_closing_cash": 171204.0,
+  "year1_cash_available_debt_service_coverage": 3.9373
+}

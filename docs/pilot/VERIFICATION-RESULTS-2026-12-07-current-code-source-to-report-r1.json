@@ -1,0 +1,79 @@
+{
+  "verification_id": "accountiq-current-code-source-to-report-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261207-continuation-r3 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000",
+  "method": "Fictional annual-account and image-only FX PDFs processed through isolated real upload, extraction, source-review, reconciliation, scenario, valuation, credit and release-control routes against the current worktree.",
+  "source_review": {
+    "periods": ["FY2024", "FY2025", "FY2026"],
+    "currency": "NZD, explicitly stated in the source and confirmed in source review",
+    "expected_source_period_rows": 84,
+    "all_expected_source_keys_matched": true,
+    "all_source_documents_matched_selected_business": true,
+    "resolved_source_conflicts": 6,
+    "cash_generated_subtotal_held_for_review": true,
+    "scanned_fx_line_recognized": true,
+    "fx_effect_and_cash_flow_checks": {
+      "FY2024": {"fx_effect_nzd": 1250, "status": "reconciled"},
+      "FY2025": {"fx_effect_nzd": 1000, "status": "reconciled"},
+      "FY2026": {"fx_effect_nzd": 4000, "status": "reconciled"}
+    },
+    "historical_cash_conversion_by_period": {
+      "FY2024": 1.7094,
+      "FY2025": 1.3228,
+      "FY2026": 1.3625
+    },
+    "balance_sheet_and_cash_flow_checks": "passed"
+  },
+  "scenario_model": {
+    "deliberate_opening_equity_difference_nzd": 3000,
+    "base_year_one_period": "Year ending 31 March 2027",
+    "base_closing_cash_nzd": 171204,
+    "base_cash_available_for_debt_service_coverage": 3.9373,
+    "downside_changes_percentage_points": {
+      "revenue_growth": -5,
+      "ebitda_margin": -2,
+      "interest_rate": 2
+    },
+    "downside_closing_cash_nzd": 148636,
+    "downside_cash_available_for_debt_service_coverage": 3.0397,
+    "base_balance_check_nzd": 3000,
+    "base_balance_tolerance_nzd": 4037.82,
+    "base_balance_status": "within_review_tolerance",
+    "downside_balance_check_nzd": 3000,
+    "downside_balance_tolerance_nzd": 3859.18,
+    "downside_balance_status": "within_review_tolerance",
+    "scenario_server_recomputed_in_both_reports": true,
+    "scenario_status_difference_and_tolerance_visible_in_reports": true
+  },
+  "reports": {
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-07",
+    "market_snapshot_as_of": "2026-12-07",
+    "valuation_pdf_pages": 41,
+    "credit_pdf_pages": 26,
+    "valuation_content_html_pdf_audits": "passed with no issues",
+    "credit_html_pdf_audits": "passed with no issues",
+    "market_boundary_caveat_present": true,
+    "source_rows_missing_urls": 0,
+    "unreleased_download_blocked": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "visual_review": {
+    "valuation_pages": [40, 41],
+    "credit_pages": [25, 26],
+    "result": "Model tables, status labels, residuals, tolerance thresholds and warning text were legible with no clipping or overlap."
+  },
+  "isolation_and_safety": {
+    "data": "Entirely fictional",
+    "temporary_output_directory_mode": "0700",
+    "verifier_generated_file_mode": "0600",
+    "verifier_generated_file_count": 35,
+    "visual_review_images": "Stored under a separate 0700 subdirectory of the private temporary output directory.",
+    "external_message_sent": false,
+    "payment_processed": false,
+    "customer_records_used": false,
+    "deployment": false
+  },
+  "limitations": "This replay verifies the declared fictional source formats, expectations and scenarios only. It does not establish accuracy on unseen business statements, independent owner/adviser usability, professional or lender acceptance, or hosted-production readiness."
+}

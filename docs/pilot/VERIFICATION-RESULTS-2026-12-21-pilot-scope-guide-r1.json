@@ -1,0 +1,21 @@
+{
+  "scope": "Private valuation pilot scope preparation for owners and advisers",
+  "changes": [
+    "Show a preparation checklist tailored to role, purpose and available accounts.",
+    "Show the proposed fee band when turnover is selected, with scope and timing subject to agreement.",
+    "Clear the prepared checklist and draft when an answer changes."
+  ],
+  "verification": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "focused_production_browser": "2 passed, including desktop and phone accessibility scans",
+    "full_production_browser": "202 passed, 17 configuration-gated skips",
+    "backend": "No backend changes in this increment. Previous full suite passed 1873 with 3 skipped."
+  },
+  "limitations": [
+    "Fees remain proposals subject to agreement.",
+    "No enquiry was sent and no client records were collected.",
+    "Independent owner and adviser acceptance remains unverified."
+  ]
+}

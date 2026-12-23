@@ -1,0 +1,65 @@
+{
+  "verification_id": "ryman-statement-parser-r1",
+  "verified_at": "2026-12-07",
+  "status": "passed_after_parser_fix",
+  "source": {
+    "publisher": "Ryman Healthcare Limited",
+    "document": "Consolidated Financial Statements – 31 March 2025",
+    "reporting_period": "Year ended / as at 31 March 2025",
+    "approved_for_issue": "2025-05-28",
+    "url": "https://www.rymanhealthcare.co.nz/hubfs/Investor%20Centre/Annual%20and%20interim%20reports/Ryman%20Healthcare%20Limited%20-%20Consolidated%20Financial%20Statements%20-%2031%20March%202025.pdf",
+    "pages": 93,
+    "sha256": "92328db7b1ef82376705816636eea4c78bc53b740b9c45724d06d6d6cabbd921",
+    "statement_page_references": {
+      "income_statement": 2,
+      "balance_sheet": 6,
+      "cash_flow_statement": 7
+    },
+    "source_unit": "$000",
+    "currency": "not stated in the statement headers; intentionally left unknown",
+    "periods": ["FY2025", "FY2024 restated", "FY2023 restated"]
+  },
+  "defects_found": [
+    "The PDF text layer split current and comparative year headings across lines. The parser dropped the current year or assigned the comparative amount to the current period.",
+    "Repeated $000 column headers were not recognized as a thousand-unit marker when a repeated cash-flow heading appeared in explanatory notes without the unit row.",
+    "Net operating, investing, and financing cash-flow subtotal captions used by this report were not mapped to the canonical cash-flow rows.",
+    "The (restated) qualifiers on comparative periods were not retained in the period labels."
+  ],
+  "changes": [
+    "When a statement header has one explicit $000 marker per amount column, reconstruct split year headers in source order and require an exact column-count match.",
+    "Ignore only an unmarked repeated heading for a statement type when another context of that same type has an explicit unit; retain uncertainty for a genuinely unmarked statement type and conflicts for incompatible explicit scales.",
+    "Preserve restated qualifiers only when the repeated-unit column count matches and every comparative column is explicitly marked restated.",
+    "Map the report's net operating, net investing, and net financing cash-flow subtotal captions."
+  ],
+  "actual_pdf_replay": {
+    "reader": "backend.ingestion.extract_pdf_text + backend.rule_extractor.rule_based_extract",
+    "ocr_used": true,
+    "currency": null,
+    "unit": "thousands",
+    "unit_conflict": false,
+    "values_as_reported_in_$000": {
+      "revenue": {"FY2025": 760695, "FY2024_restated": 689886},
+      "finance_costs": {"FY2025": -140263, "FY2024_restated": -53831},
+      "cash": {"FY2025": 17658, "FY2024_restated": 41809, "FY2023_restated": 27879},
+      "total_assets": {"FY2025": 12063362, "FY2024_restated": 11903502, "FY2023_restated": 11451438},
+      "total_equity": {"FY2025": 4261123, "FY2024_restated": 3746373, "FY2023_restated": 4198267},
+      "total_liabilities": {"FY2025": 7802239, "FY2024_restated": 8157129, "FY2023_restated": 7253171},
+      "operating_cash_flow": {"FY2025": 410250, "FY2024_restated": 595261},
+      "investing_cash_flow": {"FY2025": -525579, "FY2024_restated": -778832},
+      "financing_cash_flow": {"FY2025": 91178, "FY2024_restated": 197501},
+      "net_change_in_cash": {"FY2025": -24151, "FY2024_restated": 13930}
+    }
+  },
+  "verification": {
+    "focused_tests": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_extraction.py tests/test_financial_reconciliation.py tests/test_report_readiness.py -q",
+    "focused_result": "152 passed",
+    "full_backend_tests": "venv/bin/python -m pytest tests -q",
+    "full_backend_result": "1241 passed, 1 skipped",
+    "warning": "FastAPI TestClient emits a Starlette deprecation warning about httpx; tests pass."
+  },
+  "limitations": [
+    "This validates one independently sourced audited company report and a permanent text-layout regression; it does not establish accuracy on unseen owner-prepared statements.",
+    "The company report uses a bare dollar sign, so the parser deliberately does not infer NZD from the issuer's domicile.",
+    "Independent business-owner and adviser acceptance sessions remain outstanding."
+  ]
+}

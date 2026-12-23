@@ -8,7 +8,9 @@ Covers:
   - Upload with explicit company_id uses that company (existing path)
   - PDF upload with no company_id falls back to extracted name (mocked) or filename stem
 """
+import asyncio
 import io
+from pathlib import Path
 import pytest
 import pytest_asyncio
 
@@ -32,8 +34,14 @@ async def _create_company(client, name):
 
 
 def _excel_file(name="financials.xlsx"):
-    """Minimal xlsx-like bytes — enough to pass filename check; ingestion runs async so we don't care about content."""
-    return (name, io.BytesIO(b"PK\x03\x04fake-xlsx"), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    """A real minimal workbook for upload-format validation."""
+    from openpyxl import Workbook
+    data = io.BytesIO()
+    workbook = Workbook()
+    workbook.active["A1"] = "Fictional financial statement"
+    workbook.save(data)
+    data.seek(0)
+    return (name, data, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
 def _pdf_file(name="report.pdf"):
@@ -116,6 +124,105 @@ async def test_upload_with_explicit_company_id(client, fresh_all_db):
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["company_id"] == cid
+
+
+@pytest.mark.asyncio
+async def test_admin_upload_with_changed_same_name_preserves_both_source_versions(
+    client, fresh_all_db, monkeypatch, tmp_path
+):
+    import aiosqlite
+    import main as main_module
+
+    pdf_root = tmp_path / "pilot-data" / "pdfs"
+    pdf_root.mkdir(parents=True)
+    monkeypatch.setattr(main_module, "PDF_DIR", pdf_root)
+
+    async def skip_ingestion(*_args, **_kwargs):
+        return None
+
+    monkeypatch.setattr(main_module, "_run_ingestion", skip_ingestion)
+    monkeypatch.setattr(
+        main_module,
+        "_extract_company_name_from_pdf_sync",
+        lambda _path: "Versioned Admin Upload Ltd",
+    )
+    await _register_admin(client, "upload-versioned-admin@test.com")
+    original_bytes = b"%PDF-1.4 original signed statement"
+    revised_bytes = b"%PDF-1.4 revised signed statement"
+    pdf_mime = "application/pdf"
+
+    original = await client.post(
+        "/documents/upload",
+        data={"entity_type": "sme"},
+        files={"file": ("FY2025.pdf", original_bytes, pdf_mime)},
+    )
+    revised = await client.post(
+        "/documents/upload",
+        data={"entity_type": "sme"},
+        files={"file": ("FY2025.pdf", revised_bytes, pdf_mime)},
+    )
+
+    assert original.status_code == revised.status_code == 200
+    assert original.json()["company_id"] == revised.json()["company_id"]
+    assert original.json()["company_name"] == revised.json()["company_name"] == (
+        "Versioned Admin Upload Ltd"
+    )
+    assert original.json()["document_id"] != revised.json()["document_id"]
+    async with aiosqlite.connect(main_module.DB_PATH) as db:
+        async with db.execute(
+            "SELECT filename, filepath FROM documents WHERE company_id=? ORDER BY id",
+            (original.json()["company_id"],),
+        ) as cur:
+            documents = await cur.fetchall()
+
+    assert [row[0] for row in documents] == ["FY2025.pdf", "FY2025-2.pdf"]
+    assert Path(documents[0][1]).read_bytes() == original_bytes
+    assert Path(documents[1][1]).read_bytes() == revised_bytes
+    assert list((pdf_root / "_tmp").iterdir()) == []
+
+
+@pytest.mark.asyncio
+async def test_concurrent_admin_uploads_with_same_name_create_distinct_sources(
+    client, fresh_all_db, monkeypatch, tmp_path
+):
+    import aiosqlite
+    import main as main_module
+
+    pdf_root = tmp_path / "pilot-data" / "pdfs"
+    pdf_root.mkdir(parents=True)
+    monkeypatch.setattr(main_module, "PDF_DIR", pdf_root)
+
+    async def skip_ingestion(*_args, **_kwargs):
+        return None
+
+    monkeypatch.setattr(main_module, "_run_ingestion", skip_ingestion)
+    await _register_admin(client, "upload-concurrent-admin@test.com")
+    company_id = await _create_company(client, "Concurrent Admin Upload Ltd")
+    sources = {
+        b"%PDF-1.4 concurrent source A",
+        b"%PDF-1.4 concurrent source B",
+    }
+
+    async def upload(source: bytes):
+        return await client.post(
+            "/documents/upload",
+            data={"company_id": str(company_id), "entity_type": "sme"},
+            files={"file": ("FY2025.pdf", source, "application/pdf")},
+        )
+
+    responses = await asyncio.gather(*(upload(source) for source in sources))
+
+    assert all(response.status_code == 200 for response in responses)
+    assert len({response.json()["document_id"] for response in responses}) == 2
+    async with aiosqlite.connect(main_module.DB_PATH) as db:
+        async with db.execute(
+            "SELECT filename, filepath FROM documents WHERE company_id=? ORDER BY filename",
+            (company_id,),
+        ) as cur:
+            documents = await cur.fetchall()
+
+    assert {row[0] for row in documents} == {"FY2025.pdf", "FY2025-2.pdf"}
+    assert {Path(row[1]).read_bytes() for row in documents} == sources
 
 
 @pytest.mark.asyncio

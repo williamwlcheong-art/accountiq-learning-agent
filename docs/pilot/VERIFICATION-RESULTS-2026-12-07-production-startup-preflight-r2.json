@@ -1,0 +1,50 @@
+{
+  "verification_id": "accountiq-production-startup-preflight-2026-12-07-r2",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "change": "Require explicit hosted data and SQLite paths in the production-only FastAPI startup preflight.",
+  "guard_activation": "ACCOUNTIQ_DEPLOYMENT_ENV=production; local and test modes bypass production-only checks.",
+  "production_contract": {
+    "required": [
+      "private, non-placeholder SECRET_KEY with at least 32 characters",
+      "COOKIE_SECURE=true",
+      "APP_BASE_URL uses HTTPS and a non-local, non-reserved host with no embedded credentials, query or fragment",
+      "ACCOUNTIQ_PILOT_MODE=true using values accepted by the application",
+      "ACCOUNTIQ_DATA_DIR is an explicit absolute path outside the application source tree and is not the filesystem root",
+      "ACCOUNTIQ_DB_PATH is an explicit absolute file path outside the application source tree and beneath ACCOUNTIQ_DATA_DIR"
+    ],
+    "must_remain_disabled_for_the_current_private_pilot": [
+      "ACCOUNTIQ_AUTH_DISABLED",
+      "ACCOUNTIQ_DEMO_MODE",
+      "ACCOUNTIQ_E2E_MODE",
+      "ACCOUNTIQ_PAYMENTS_ENABLED",
+      "ACCOUNTIQ_SELF_REGISTRATION_ENABLED",
+      "ACCOUNTIQ_SERVE_LEGACY_FRONTEND"
+    ],
+    "failure_behavior": "Raise before database initialization and list only unsafe setting names and requirements; never echo secret values."
+  },
+  "verification": {
+    "focused_auth_and_configuration_tests": "54 passed",
+    "full_backend_suite": "1,230 passed, 1 skipped",
+    "positive_production_lifespan_smoke": "passed with an isolated temporary SQLite and file store; synthetic settings and data were removed after process exit",
+    "negative_startup_checks": "passed; unsafe cookie and missing explicit storage paths block startup before database initialization",
+    "targeted_credit_paper_production_browser_regression": "1 passed",
+    "production_browser_default": "98 passed, 5 configuration-gated skips, 0 failed",
+    "isolated_gated_browser_cases": "5 passed: password recovery; private-pilot enquiry layout; private-pilot sign-in routing; closed checkout; synthetic PDF conflict review",
+    "production_no_contact_browser_case": "passed in the default production suite",
+    "unique_browser_cases_with_passing_evidence": 103,
+    "production_build": ".next-e2e-market-current; frontend source was unchanged by the backend storage guard"
+  },
+  "safety": {
+    "database_and_files": "Temporary synthetic storage only",
+    "email_sent": false,
+    "payments_processed": false,
+    "client_records_used": false,
+    "deployment": false
+  },
+  "limitations": [
+    "The hosted service must explicitly set ACCOUNTIQ_DEPLOYMENT_ENV=production and provide paths on the intended persistent volume; code validation cannot prove that a mount is persistent.",
+    "The guard does not verify DNS ownership, TLS termination, storage encryption at rest, monitoring, provider approval, backup recovery, legal terms or independent user acceptance.",
+    "This does not establish accuracy on unseen business statements or professional/lender acceptance."
+  ]
+}

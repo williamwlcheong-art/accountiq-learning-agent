@@ -1,0 +1,111 @@
+{
+  "snapshot_id": "2026-11-28-sample-pdf-rendering-r1",
+  "created_on": "2026-11-28",
+  "status": "passed_with_open_launch_gates",
+  "area": "public synthetic sample PDF rendering and report artifact regression",
+  "issues_found": [
+    "The prior public valuation PDF showed raw decimal forecast amounts such as 1576800.0 instead of currency-formatted values.",
+    "The prior bank credit cover note exceeded its report-basis column and was clipped."
+  ],
+  "changes": [
+    "Cover basis notes now use a bounded paragraph layout and raise an explicit error if the note cannot fit.",
+    "The credit cover note is shortened while retaining EBITDA interest cover, facility coverage proxy, leverage and NTOA.",
+    "Public synthetic sample PDFs were regenerated from a fresh end-to-end report replay."
+  ],
+  "synthetic_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-visual-report-replay-r4-20261128",
+    "status": "passed",
+    "business": "Fictional Workshop Ltd",
+    "source_files": 2,
+    "source_periods": ["FY2024", "FY2025", "FY2026"],
+    "currency": "NZD",
+    "expected_statement_rows_matched": 81,
+    "overlapping_period_conflicts_resolved": 6,
+    "balance_sheet_and_cash_flow_checks": "passed",
+    "valuation": {
+      "pdf_pages": 37,
+      "valuation_date": "2026-11-28",
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-27-r2",
+      "market_snapshot_as_of_date": "2026-11-27",
+      "content_html_and_pdf_audits": "passed"
+    },
+    "credit_paper": {
+      "pdf_pages": 22,
+      "prepared_date": "2026-11-28",
+      "html_and_pdf_audits": "passed"
+    },
+    "year_one_balance_sheet": {
+      "total_assets_nzd": 807564,
+      "liabilities_and_equity_nzd": 807564,
+      "balance_difference_nzd": 0
+    }
+  },
+  "current_public_artifacts": {
+    "valuation_pdf": {
+      "path": "web/public/pilot-synthetic-sample.pdf",
+      "sha256": "c628e2427f678290b0c320eac599fa37f18c7e3a40cde567b98d186f8de40388",
+      "matching_document_copy": "docs/pilot/pilot-synthetic-sample.pdf"
+    },
+    "credit_pdf": {
+      "path": "web/public/bank-credit-synthetic-sample.pdf",
+      "sha256": "0fbada59c8ffbc4b81863d98f223fe057f3d8abb50d8b4dd6f48ba466f11b5fb"
+    },
+    "visual_review": {
+      "credit_page_1": "rendered and checked; report-basis note wraps inside its column and all cover content stays within the page",
+      "valuation_page_29": "rendered and checked; forecast amounts use currency formatting, including $1,576,800"
+    }
+  },
+  "previous_public_artifacts_archived": [
+    {
+      "path": "docs/pilot/pilot-synthetic-sample-2026-11-15-r1.pdf",
+      "sha256": "f8666a171996ef359d3fef54b6f0e2d05c06114ed36f21c6fa3ee5f972360d21"
+    },
+    {
+      "path": "docs/pilot/bank-credit-synthetic-sample-2026-11-27-r1.pdf",
+      "sha256": "606b686e0ea955247114b03c8efa351043566fb8e4bcfe030f0962310771882c"
+    }
+  ],
+  "tests": {
+    "focused_pdf_regressions": {
+      "command": "venv/bin/python -m pytest tests/test_report_rendering.py tests/test_public_sample_artifacts.py tests/test_pdf_delivery.py -q",
+      "passed": 50,
+      "failed": 0,
+      "duration_seconds": 37.24
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1095,
+      "skipped": 1,
+      "failed": 0,
+      "duration_seconds": 246.41
+    },
+    "frontend_static_checks": {
+      "typecheck_command": "npm run typecheck",
+      "typecheck_status": "passed",
+      "lint_command": "npm run lint",
+      "lint_status": "passed"
+    }
+  },
+  "local_contact_browser_check": {
+    "routes": ["/", "/pilot"],
+    "contact_links_match_owner_supplied_local_test_contact": true,
+    "email_safety_guidance_visible": true,
+    "mail_app_opened": false,
+    "email_sent": false
+  },
+  "execution_boundaries": {
+    "synthetic_data_only": true,
+    "email_sent": false,
+    "financial_statements_uploaded": false,
+    "payment_or_live_provider_used": false,
+    "deployment_or_commit": false,
+    "local_enquiry_contact_matches_owner_supplied_test_contact": true
+  },
+  "warnings_and_limitations": [
+    "The backend suite emitted the existing Starlette/httpx TestClient deprecation warning recommending httpx2.",
+    "This verifies the included synthetic statements and generated artifacts, not extraction accuracy on unseen layouts or client financial statements.",
+    "Automated frontend Playwright regression and independent owner/adviser usability sessions remain outstanding.",
+    "The focused Playwright contact test was attempted but could not start its backend because the environment denied binding the local loopback test port; its browser assertions did not run.",
+    "Commercial, professional, privacy, hosted-security and backup approvals remain open; this does not approve public launch."
+  ]
+}

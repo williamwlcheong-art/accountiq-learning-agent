@@ -10,10 +10,12 @@ type Settings = {
   demo_mode_configured?: boolean;
   demo_mode_forced?: boolean;
   api_key_set: boolean;
-  api_key_preview: string;
   openai_model: string;
   report_generation_mode?: "provider" | "evidence" | "demo" | "unavailable";
   evidence_mode_available?: boolean;
+  pilot_mode?: boolean;
+  statement_extraction_mode?: "openai" | "local";
+  statement_extraction_sends_financial_data?: boolean;
 };
 
 type AiConnectionCheck = {
@@ -145,6 +147,26 @@ export function SettingsPage() {
       ) : null}
       {message ? <div className="alert alert-success">{message}</div> : null}
 
+      {settings ? (
+        <div
+          className={settings.statement_extraction_sends_financial_data ? "alert alert-warning" : "alert alert-info"}
+          role="status"
+        >
+          <div>
+            <strong>
+              Statement extraction {settings.statement_extraction_sends_financial_data ? "sends financial data to OpenAI" : "runs locally"}.
+            </strong>
+            <p>
+              {settings.statement_extraction_sends_financial_data
+                ? "When a statement is uploaded, AccountIQ sends its extracted text to OpenAI for structured financial extraction."
+                : settings.pilot_mode
+                  ? "The private pilot keeps uploaded statement text local, even if an OpenAI key is configured. Provider extraction requires the operator-only ACCOUNTIQ_PILOT_OPENAI_EXTRACTION_ENABLED=true setting and a server restart. Tell the client before enabling it."
+                  : "Without an enabled OpenAI extraction connection, AccountIQ processes statement text with its local rule-based extractor."}
+            </p>
+          </div>
+        </div>
+      ) : null}
+
       {settings?.demo_mode ? (
         <div className="alert alert-info">
           <div>
@@ -169,12 +191,51 @@ export function SettingsPage() {
         </div>
       ) : null}
 
+      {settings?.pilot_mode ? (
+        <section className="panel admin-form" aria-labelledby="pilot-settings-title">
+          <div>
+            <h2 id="pilot-settings-title">Private pilot configuration</h2>
+            <p className="muted">
+              These settings come from the operator launch environment. To change them, adjust the operator
+              configuration and restart the backend. API keys are not written to the project .env from this screen.
+            </p>
+          </div>
+          {connectionCheck ? (
+            <div className={connectionAlertClass} role="status">
+              <strong>
+                {connectionCheck.status === "verified"
+                  ? "Live AI connection verified"
+                  : connectionCheck.status === "demo_mode"
+                    ? "Demo mode active"
+                    : connectionCheck.status === "evidence_mode"
+                      ? "Evidence-mode reports available"
+                      : "Live AI connection not verified"}
+              </strong>
+              <p>{connectionCheck.message}</p>
+              <p className="muted">
+                Model: {connectionCheck.model}
+                {connectionCheck.cached ? " — recently verified" : ""}
+              </p>
+            </div>
+          ) : null}
+          <div className="wizard-delivery-actions">
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={verifyConnection}
+              disabled={checkingConnection}
+            >
+              {checkingConnection ? "Checking..." : "Verify current AI connection"}
+            </button>
+          </div>
+        </section>
+      ) : (
       <form className="panel admin-form" onSubmit={save}>
         <div>
           <h2>Demo mode, evidence mode and live research</h2>
           <p className="muted">
-            Turn demo mode off for real uploaded figures. Without a live provider key, AccountIQ automatically
-            uses evidence mode: deterministic financial extraction, approved public URLs and source-scoped reports.
+            Turn demo mode off for real uploaded figures. Without live provider processing, AccountIQ uses local
+            financial extraction and source-scoped evidence-mode reports.
           </p>
         </div>
         <label className="checkbox-row" htmlFor="demo-mode">
@@ -195,7 +256,7 @@ export function SettingsPage() {
           </span>
         </label>
         <p className="muted">
-          Live API key: {settings?.api_key_set ? `configured (${settings.api_key_preview})` : "not configured"}
+          Live API key: {settings?.api_key_set ? "configured" : "not configured"}
         </p>
         {connectionCheck ? (
           <div className={connectionAlertClass}>
@@ -250,6 +311,7 @@ export function SettingsPage() {
           </button>
         </div>
       </form>
+      )}
     </section>
   );
 }

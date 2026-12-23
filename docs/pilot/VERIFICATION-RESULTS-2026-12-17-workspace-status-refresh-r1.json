@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "scope": "Business workspace processing status refresh",
+  "change": "Refresh active statement and report processing while the workspace is visible. Retry failed refreshes and stop polling once processing finishes or deletion begins.",
+  "verification": {
+    "development_browser": {"passed": 1},
+    "standalone_production_account_browser": {"passed": 13},
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed"
+  },
+  "checks": [
+    "A failed refresh preserves the workspace and shows a retry notice",
+    "A successful retry exposes the ready report and clears the notice",
+    "Polling stops after processing completes"
+  ],
+  "limitations": "The status transitions were simulated in the browser test. Independent owner and adviser acceptance remains unverified."
+}

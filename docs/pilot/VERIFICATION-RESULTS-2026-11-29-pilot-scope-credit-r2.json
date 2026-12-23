@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29",
+  "status": "passed",
+  "test_data": "none; public pilot proposal page only",
+  "browser_case": "pilot offer stays draft and contains no checkout or customer intake",
+  "assertions": {
+    "valuation_scope_and_proposed_fee_visible": true,
+    "credit_paper_labeled_separate": true,
+    "separate_credit_scope_link_targets_homepage_product": true,
+    "no_customer_intake_form": true,
+    "no_checkout_or_payment": true,
+    "fictional_valuation_sample_available": true
+  },
+  "frontend_lint": "passed",
+  "frontend_typescript": "passed",
+  "email_sent": false,
+  "payment_processed": false,
+  "customer_records_used": false,
+  "deployment_performed": false,
+  "production_build": "passed",
+  "production_contact_artifact_audit": "passed; no unapproved contact embedded",
+  "production_browser_case": "passed; pilot offer remains draft with no checkout or customer intake"
+}

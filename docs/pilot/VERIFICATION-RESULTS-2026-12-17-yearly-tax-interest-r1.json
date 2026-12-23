@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-17",
+  "scope": "Year-specific tax and interest scenario assumptions",
+  "checks": {
+    "base_and_downside_calculations": "passed",
+    "invalid_and_conflicting_rates": "passed",
+    "report_assumption_disclosure": "passed",
+    "recalculated_excel_base_and_downside": "passed",
+    "chromium_scenario_controls": "passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "backend_passed": 1483,
+    "backend_skipped": 1
+  },
+  "limitations": "Rates are annual assumptions applied to average debt and positive profit before tax. Tax losses, credits and payment timing are outside this model."
+}

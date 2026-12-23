@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "revision": "scope-first-copy-r1",
+  "status": "passed_with_conditional_skips_and_open_launch_gates",
+  "commercial_launch_approved": false,
+  "finding": "The homepage's final call to action asked visitors to prepare statements even though registration and uploads are closed, and described the private operator login as a general sign-in.",
+  "changes": {
+    "closing_call_to_action_says_no_documents_are_needed_for_initial_scope_discussion": true,
+    "homepage_header_closing_and_footer_label_access_as_operator_sign_in": true
+  },
+  "verification": {
+    "production_build": "passed",
+    "targeted_production_browser_tests": "16 passed, 2 conditionally skipped",
+    "covered_files": [
+      "e2e/marketing.spec.ts",
+      "e2e/marketing-responsive.spec.ts",
+      "e2e/auth.spec.ts"
+    ],
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "git_diff_check": "passed"
+  },
+  "test_boundary": "A temporary application copy used a synthetic database and isolated localhost ports. Browser assertions checked the rendered enquiry address, scope-first call to action, operator sign-in destinations, responsive layouts and existing account login behavior.",
+  "boundary": "The enquiry link was inspected but not opened or sent. No client records, live AI, payment, external message or deployment was used. Independent owner/adviser acceptance, approved offer terms and hosted-pilot readiness remain open."
+}

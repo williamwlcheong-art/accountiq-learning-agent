@@ -1,0 +1,374 @@
+{
+  "status": "passed",
+  "recorded_at": "2026-12-09",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-09-r5",
+  "snapshot_file": "2026-q4-2026-12-09-r5.json",
+  "as_of_date": "2026-12-09",
+  "next_review_date": "2026-12-10",
+  "revision": 5,
+  "revision_note": "Uses Stats NZ’s explicit “not official statistics” wording for the 2025 admin-data population context in the refresh note. No numeric observations or chart values changed; prior revisions remain unchanged.",
+  "source_audit": {
+    "checked_date": "2026-12-09",
+    "checked_at": "2026-12-09 17:36:00 NZDT",
+    "bfd_observations_matched": 63,
+    "bfd_periods": [
+      "September 2024",
+      "December 2024",
+      "March 2025",
+      "June 2025",
+      "September 2025",
+      "December 2025",
+      "March 2026",
+      "June 2026",
+      "September 2026"
+    ],
+    "manufacturing_reconciliation_difference_nzd_m": 2,
+    "ece_structural_measures_matched": 4,
+    "numeric_changes_from_previous_snapshot": false,
+    "numeric_change_summary": "No numeric observations or chart values changed from r4. Revision 5 quotes Stats NZ’s explicit “not official statistics” status in the refresh note.",
+    "macro_source_rechecks": [
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/",
+        "checked_date": "2026-12-09",
+        "supports": "September 2026 annual CPI remains 3.7%."
+      },
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/",
+        "checked_date": "2026-12-09",
+        "supports": "June 2026 real GDP remains +0.2% q/q and +1.7% y/y; September release scheduled for 17 December. September GDP remains scheduled for 17 December."
+      },
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+        "checked_date": "2026-12-09",
+        "supports": "September unemployment remains 5.7%; annual LCI wage-rate growth remains 2.1%."
+      },
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/national-population-estimates-at-30-september-2026/",
+        "checked_date": "2026-12-09",
+        "supports": "The official provisional ERP remains 5,372,400 at 30 September 2026. Stats NZ published Population measures 2025 at noon, but expressly labels it an initial technical release, not official statistics; no series substitution is made."
+      },
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/international-migration-september-2026/",
+        "checked_date": "2026-12-09",
+        "supports": "Provisional outcomes-based annual net migration remains +22,611 for the year ended September 2026. October migration is scheduled for 10 December."
+      },
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+        "checked_date": "2026-12-09",
+        "supports": "October 2026 exports/imports and monthly goods balance remain the latest release; November data is scheduled for 18 December. November trade remains scheduled for 18 December."
+      },
+      {
+        "publisher": "Reserve Bank of New Zealand",
+        "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+        "checked_date": "2026-12-09",
+        "supports": "RBNZ published the 9 December Monetary Policy Statement and increased the OCR by 25 basis points to 3.0%; further increases are likely if inflation develops broadly as expected."
+      },
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/information-releases/admin-data-based-statistics-population-measures-2025/",
+        "checked_date": "2026-12-09",
+        "supports": "Published at 12pm on 9 December. Initial technical release, explicitly not official statistics; annual at-30-June admin resident population measure is not used to replace the official September 2026 ERP."
+      }
+    ],
+    "release_calendar_sources": [
+      {
+        "publisher": "Stats NZ",
+        "url": "https://www.stats.govt.nz/release-calendar/",
+        "checked_date": "2026-12-09",
+        "supports": "Population measures 2025 was published at noon on 9 December as an initial technical, non-official release; October migration remains scheduled for 10 December, September GDP for 17 December, and November goods trade for 18 December."
+      },
+      {
+        "publisher": "Reserve Bank of New Zealand",
+        "url": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+        "checked_date": "2026-12-09",
+        "supports": "The 9 December 2026 Monetary Policy Statement/OCR decision is now published; the next scheduled decision is 10 February 2027."
+      }
+    ]
+  },
+  "principal_data_changes": [
+    {
+      "item": "Official Cash Rate",
+      "value": 3.0,
+      "unit": "% per annum",
+      "period": "9 December 2026 decision",
+      "published_date": "2026-12-09",
+      "source_id": "rbnz_ocr",
+      "source_url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "comment": "Raised by 25 basis points from 2.75%; RBNZ says further increases are likely. OCR is not a company borrowing rate or valuation risk-free rate."
+    },
+    {
+      "item": "Admin-data population release",
+      "value": null,
+      "unit": "people; separate source series, no substitutable ERP value used",
+      "period": "Annual at 30 June, 2006–2025; latest 30 June 2025",
+      "published_date": "2026-12-09",
+      "source_id": "stats_nz_admin_population_2025",
+      "source_url": "https://www.stats.govt.nz/information-releases/admin-data-based-statistics-population-measures-2025/",
+      "comment": "Initial technical release explicitly not official statistics; used only as qualified context. Official ERP remains 5,372,400 at 30 September 2026."
+    },
+    {
+      "item": "Business Financial Data",
+      "value": 214,
+      "unit": "NZD billion, all-industry nominal sales headline; rounded to nearest billion",
+      "period": "September 2026 quarter",
+      "published_date": "2026-12-08",
+      "source_id": "stats_nz_bfd",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+      "comment": "All-industry sales rose 8.3% year on year. Eight sector-scale entries use the audited September workbook vintage and remain turnover/scale proxies with broad-boundary/inter-industry-sales caveats."
+    },
+    {
+      "item": "Early childhood education structural measures",
+      "value": null,
+      "unit": "services, children, staff, occupancy",
+      "period": "2025 ECE census week (23–29 June 2025)",
+      "published_date": "2025-12",
+      "source_id": "education_counts_ece",
+      "source_url": "https://www.educationcounts.govt.nz/publications/ECE/annual-early-childhood-education-census/annual-ece-census-2025-fact-sheets",
+      "comment": "Latest listed structural factsheet remains 2025; 2026 census return week was 22–28 June 2026, with no final 2026 factsheet or release date listed. Education and Training turnover remains a low-fit comparator."
+    }
+  ],
+  "macro_indicators": [
+    {
+      "id": "cpi",
+      "label": "Annual CPI inflation",
+      "value": 3.7,
+      "unit": "%",
+      "period": "September 2026 quarter",
+      "published_date": "2026-10-22",
+      "source_id": "stats_nz_cpi",
+      "source_series_identifier": "Stats NZ CPI all groups; September 2026 quarter",
+      "source_url": "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/"
+    },
+    {
+      "id": "ocr",
+      "label": "Official Cash Rate",
+      "value": 3.0,
+      "unit": "%",
+      "period": "9 December 2026",
+      "published_date": "2026-12-09",
+      "source_id": "rbnz_ocr",
+      "source_series_identifier": "RBNZ Monetary Policy Committee OCR decision, 9 December 2026; 3.0% per annum",
+      "source_url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
+    },
+    {
+      "id": "gdp_qoq",
+      "label": "Real GDP growth",
+      "value": 0.2,
+      "unit": "% q/q",
+      "period": "June 2026 quarter",
+      "published_date": "2026-09-17",
+      "source_id": "stats_nz_gdp",
+      "source_series_identifier": "Stats NZ quarterly GDP, production measure, chain volume",
+      "source_url": "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/"
+    },
+    {
+      "id": "net_migration",
+      "label": "Annual net migration",
+      "value": 22611,
+      "unit": "people",
+      "period": "Year ended September 2026",
+      "published_date": "2026-11-12",
+      "source_id": "stats_nz_migration",
+      "source_series_identifier": "ITM.SEMANE — net migration mean estimate, year ended monthly (outcomes-based; provisional)",
+      "source_url": "https://www.stats.govt.nz/information-releases/international-migration-september-2026/"
+    },
+    {
+      "id": "population",
+      "label": "Estimated population",
+      "value": 5372400,
+      "unit": "people",
+      "period": "30 September 2026",
+      "published_date": "2026-11-17",
+      "source_id": "stats_nz_population",
+      "source_series_identifier": "Stats NZ estimated resident population, national total, 30 September 2026 (provisional)",
+      "source_url": "https://www.stats.govt.nz/information-releases/national-population-estimates-at-30-september-2026/"
+    },
+    {
+      "id": "unemployment",
+      "label": "Unemployment rate",
+      "value": 5.7,
+      "unit": "%",
+      "period": "September 2026 quarter",
+      "published_date": "2026-11-04",
+      "source_id": "stats_nz_unemployment",
+      "source_series_identifier": "Stats NZ Household Labour Force Survey, unemployment rate, total, seasonally adjusted, September 2026 quarter",
+      "source_url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/"
+    },
+    {
+      "id": "goods_trade_balance",
+      "label": "Monthly goods-trade balance",
+      "value": -2771.696917,
+      "unit": "NZD million",
+      "period": "October 2026",
+      "published_date": "2026-11-19",
+      "source_id": "stats_nz_trade",
+      "source_series_identifier": "Table 1.02 monthly trade balance; EXPM.SCT99F exports fob less IMPM.SCT99C imports cif, October 2026",
+      "source_url": "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/"
+    },
+    {
+      "id": "wage_growth_lci",
+      "label": "Annual wage inflation (LCI)",
+      "value": 2.1,
+      "unit": "%",
+      "period": "September 2026 quarter",
+      "published_date": "2026-11-04",
+      "source_id": "stats_nz_labour",
+      "source_series_identifier": "Stats NZ Labour Cost Index, all salary and wage rates including overtime, annual percent change, September 2026 quarter",
+      "source_url": "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/"
+    },
+    {
+      "id": "bfd_all_industries_sales",
+      "label": "BFD aggregate sales (all covered industries)",
+      "value": 214,
+      "unit": "NZD billion",
+      "period": "September 2026 quarter",
+      "published_date": "2026-12-08",
+      "source_id": "stats_nz_bfd",
+      "source_series_identifier": "Stats NZ release headline: sales for all Business Financial Data industries; no series code is stated on the release page",
+      "source_url": "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/"
+    }
+  ],
+  "sector_scale_entries": [
+    "logistics",
+    "construction",
+    "retail",
+    "hospitality",
+    "manufacturing",
+    "professional_services",
+    "early_childhood_education_and_care",
+    "import_distribution"
+  ],
+  "sector_scale_count": 8,
+  "source_availability": [
+    {
+      "source_id": "stats_nz_unemployment",
+      "status": "latest_release_available",
+      "retained_period": "September 2026 quarter",
+      "next_expected_release": "2027-02-03",
+      "warning": "The September-quarter release was published 4 November 2026; no stale-period warning applies."
+    },
+    {
+      "source_id": "stats_nz_migration",
+      "status": "latest_release_available",
+      "retained_period": "Year ended September 2026",
+      "next_expected_release": "2026-12-10",
+      "warning": "The September 2026 outcomes-based estimate was published 12 November and remains provisional, subject to monthly revision. October migration is scheduled for 10 December 2026; no October release was available at the 9 December 2026 snapshot cut-off."
+    },
+    {
+      "source_id": "stats_nz_population",
+      "status": "latest_release_available",
+      "retained_period": "30 September 2026",
+      "next_expected_release": "2027-02-17",
+      "warning": "The provisional 30 September 2026 estimated resident population remains the latest official ERP; the next national estimate is scheduled for 17 February 2027. Stats NZ published Admin data-based statistics: Population measures 2025 at 12pm on 9 December. Stats NZ explicitly says this initial technical release is not official statistics; its annual 30 June admin resident population measure has a different period and method and is not substituted for or combined with the official ERP.",
+      "related_source_id": "stats_nz_admin_population_2025",
+      "related_source_url": "https://www.stats.govt.nz/information-releases/admin-data-based-statistics-population-measures-2025/",
+      "related_period": "Annual admin resident population count as at 30 June, 2006–2025; latest 30 June 2025 (non-official technical release)"
+    },
+    {
+      "source_id": "stats_nz_gdp",
+      "status": "latest_release_available",
+      "retained_period": "June 2026 quarter",
+      "next_expected_release": "2026-12-17",
+      "warning": "June 2026 is the latest released GDP quarter as at 9 December. September-quarter GDP is scheduled for 17 December 2026; retain the June period and do not impute September activity."
+    },
+    {
+      "source_id": "stats_nz_cpi",
+      "status": "latest_release_available",
+      "retained_period": "September 2026 quarter",
+      "next_expected_release": "2027-01-27",
+      "warning": "September 2026 remains the latest quarterly CPI observation; December-quarter CPI is scheduled for 27 January 2027. Retain the published period and do not infer intervening inflation."
+    },
+    {
+      "source_id": "stats_nz_bfd",
+      "status": "latest_release_available",
+      "retained_period": "September 2026 quarter",
+      "next_expected_release": "2027-03-11",
+      "warning": "September 2026 BFD was published on 8 December and is the latest period. The release revised 15 earlier quarters through June 2026; selected chart series use the revised workbook. The September workbook publishes values in whole NZ$ millions and the existing industry/inter-industry-sales caveats apply."
+    },
+    {
+      "source_id": "stats_nz_trade",
+      "status": "latest_release_available",
+      "retained_period": "October 2026",
+      "next_expected_release": "2026-12-18",
+      "warning": "October 2026 is the latest published monthly goods-trade period. November trade is scheduled for 18 December 2026; Stats NZ marks recent monthly observations provisional and revises them monthly."
+    },
+    {
+      "source_id": "education_counts_ece",
+      "status": "latest_annual_structural_release_available",
+      "retained_period": "2025 ECE census week (23–29 June 2025)",
+      "next_expected_release": null,
+      "warning": "STALE-PERIOD NOTE: Education Counts still lists 2025 as the latest official ECE provider-structure census. The 2026 census return week was 22–28 June, but 2026 structural factsheets and a publication date are not listed as at 9 December 2026. Retain the exact 2025 census-week service, attendance, staffing and occupancy measures; the September 2026 prior-participation workbook is attendance-only, not provider structure.",
+      "related_source_id": "education_counts_ece_prior_participation",
+      "related_source_url": "https://www.educationcounts.govt.nz/statistics/participation",
+      "related_period": "Year ended September 2026 (prior participation; not a structural measure)",
+      "structural_collection_status_url": "https://www.educationcounts.govt.nz/data-services/national/annual-ece-child-and-staff-return-july",
+      "structural_collection_status_period": "22–28 June 2026",
+      "structural_collection_status_checked_date": "2026-12-09"
+    },
+    {
+      "source_id": "rbnz_ocr",
+      "status": "latest_release_available",
+      "retained_period": "9 December 2026",
+      "next_expected_release": "2027-02-10",
+      "warning": "RBNZ published the 9 December decision and increased the OCR by 25 basis points to 3.0%. The next scheduled decision is 10 February 2027. Further increases are likely if inflation develops broadly as expected; the OCR is not a borrower-specific funding rate."
+    },
+    {
+      "source_id": "stats_nz_labour",
+      "status": "latest_release_available",
+      "retained_period": "September 2026 quarter",
+      "next_expected_release": "2027-02-03",
+      "warning": "The September 2026 LCI release was published 4 November 2026; the December 2026 labour-market release is scheduled for 3 February 2027."
+    },
+    {
+      "source_id": "stats_nz_admin_population_2025",
+      "status": "context_only_not_official",
+      "retained_period": "Annual reference date 30 June, 2006–2025; latest 30 June 2025",
+      "next_expected_release": null,
+      "warning": "Initial technical release only. Stats NZ explicitly states the data is not official statistics. Use only as qualified methodological context; do not substitute it for, merge it with or derive trends in the official ERP series."
+    }
+  ],
+  "immutability": {
+    "2026-q4-2026-12-09.json": "aa26520d982e57a0f20c522b78619d5686b6187fe57ff482761c10a7de916d79",
+    "2026-q4-2026-12-09-r2.json": "8c3b371a4efe637f691cd2fb16f47d50915b5000a6e246a3da4d0812ca54b720",
+    "2026-q4-2026-12-09-r3.json": "2de7ca9e56a41a0ceecdb749b076fcd1f0c979fe317f857dd1528288ad168282",
+    "2026-q4-2026-12-09-r4.json": "f4af16d7b9b629559da0bb9f79478b9efdb4ce6370882aeea2f349613023b205"
+  },
+  "review_html": {
+    "path": "output/html/sector-research-library-review.html",
+    "sha256": "7a4b2b91e6967bdc34032c941a45afae19ef564506476380f6b9729c5a2e6e99"
+  },
+  "test_results": [
+    {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+      "status": "passed",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "command": "venv/bin/python scripts/generate_sector_research_review.py",
+      "status": "passed",
+      "output": "output/html/sector-research-library-review.html"
+    },
+    {
+      "command": "venv/bin/python -m pytest tests -q",
+      "status": "passed",
+      "passed": 1286,
+      "skipped": 1,
+      "failed": 0,
+      "warnings": [
+        "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead."
+      ]
+    }
+  ],
+  "limitations": [
+    "No current client-specific evidence is supplied by this generic market baseline.",
+    "Turnover proxies are not market capitalisation and do not establish company market share, addressable market, equity value or enterprise value.",
+    "The snapshot does not establish the latest releases after its 9 December 2026 checked date."
+  ]
+}

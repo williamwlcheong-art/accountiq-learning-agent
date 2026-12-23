@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-28",
+  "revision": "production-enquiry-path-r1",
+  "status": "passed_with_open_launch_gates",
+  "commercial_launch_approved": false,
+  "change": "When a contact is configured, the homepage hero's primary action opens a private-pilot scope enquiry; without a contact it continues to the report list.",
+  "production_build": {
+    "command": "npm run build",
+    "nextjs": "16.2.9",
+    "bundler": "webpack",
+    "result": "passed",
+    "routes_generated": 20,
+    "pilot_contact_artifact_audit": "passed"
+  },
+  "browser_checks": {
+    "command": "npx playwright test e2e/marketing.spec.ts --project=chromium --grep \"private pilot enquiry link uses only a configured public email address|unapproved pilot contact is omitted from production pages\"",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "mode": "standalone production, public contact unapproved",
+    "ports": "isolated localhost ports",
+    "data": "synthetic E2E database and files under /private/tmp/accountiq-hero-cta-e2e/"
+  },
+  "local_visual_check": {
+    "result": "passed",
+    "observation": "The configured development contact appears as the homepage hero action and the pilot offer action. The destination is a mailto link; no email app was opened and no message was sent.",
+    "contact_recorded": false
+  },
+  "other_checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed after the production build",
+    "git_diff_check": "passed"
+  },
+  "boundary": "The local contact was not approved for public use. The production build hides it and the artifact audit passed. No real client data, external message, payment or deployment was used. This change does not replace independent owner/adviser usability sessions, approved commercial/privacy terms, or hosted security and backup decisions."
+}

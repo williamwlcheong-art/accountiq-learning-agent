@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-18",
+  "scope": "Equal earnings amounts with conflicting source provenance",
+  "finding": "Duplicate EBIT rows from different documents could make the EBITDA bridge depend on input order.",
+  "change": "The shared earnings bridge checks duplicate source identities and currencies. Credit trend compilation also withholds conflicting same-caption sources.",
+  "focused_tests": "269 passed",
+  "full_backend": "1735 passed, 3 skipped, 1 deprecation warning",
+  "limitations": "These are controlled regression cases. Independent review of unseen SME statements remains unverified."
+}

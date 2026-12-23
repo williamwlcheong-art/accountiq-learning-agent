@@ -1,0 +1,58 @@
+{
+  "snapshot_id": "2026-11-28-first-screen-enquiry-r3",
+  "created_on": "2026-11-28",
+  "status": "manual_responsive_verified_with_isolated_production_build_passed_e2e_pending",
+  "commercial_launch_approved": false,
+  "area": "first-screen private-pilot scope enquiry and safe-contact instructions",
+  "change": "Clarified that the current arrangement is operator-run valuation by agreement, registration/uploads/checkout are closed, enquiries need no documents, statements or credentials must not be emailed, and credit papers need a separate agreement. Aligned hero content to the top to preserve space for the longer disclosure.",
+  "local_browser_measurements": [
+    {
+      "viewport": { "width": 1280, "height": 720 },
+      "scope_disclosure_bottom_px": 574.20,
+      "primary_action_bottom_px": 653.20,
+      "primary_action_fully_visible": true
+    },
+    {
+      "viewport": { "width": 1024, "height": 768 },
+      "scope_disclosure_bottom_px": 547.88,
+      "primary_action_bottom_px": 626.88,
+      "sample_action_bottom_px": 617.88,
+      "both_actions_fully_visible": true
+    },
+    {
+      "viewport": { "width": 390, "height": 844 },
+      "scope_disclosure_bottom_px": 693.94,
+      "primary_action_bottom_px": 772.94,
+      "sample_action_bottom_px": 831.94,
+      "both_actions_fully_visible": true
+    }
+  ],
+  "visual_review": {
+    "desktop_viewport": { "width": 1280, "height": 720 },
+    "mobile_viewport": { "width": 390, "height": 844 },
+    "result": "passed",
+    "observation": "The scope and email-safety copy reads clearly, and the enquiry action remains visible. The sample link also fits on the mobile first screen with about 12 px below it. The original browser viewport was restored."
+  },
+  "checks": {
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "isolated_production_build_without_local_environment_files": "passed",
+    "unapproved_contact_build_audit": "passed",
+    "git_diff_check": "passed",
+    "marketing_playwright_regression": "not_run"
+  },
+  "build_location": "/private/tmp/accountiq-first-screen-enquiry-r3-20261128/web",
+  "automated_test_limit": "The marketing Playwright assertions were added but were not run in this pass. Earlier E2E attempts in this environment were blocked by loopback-port binding restrictions and a macOS MachPort denial when launching Chromium. The local page was instead measured directly at all three viewports.",
+  "execution_boundaries": {
+    "local_development_email_destination_used_for_test": true,
+    "email_address_recorded_in_snapshot": false,
+    "external_message_sent": false,
+    "production_build_included_local_environment_files": false,
+    "deployment_or_commit": false,
+    "original_browser_viewport_restored": true
+  },
+  "limitations": [
+    "Playwright marketing regression remains unexecuted in this environment; direct browser measurements and frontend static checks do not replace it.",
+    "This verification does not replace independent business-owner/adviser sessions or open commercial, professional, privacy, hosting and backup approvals."
+  ]
+}

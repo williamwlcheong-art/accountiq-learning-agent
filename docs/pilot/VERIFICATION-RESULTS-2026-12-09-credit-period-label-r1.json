@@ -1,0 +1,44 @@
+{
+  "run_id": "credit-period-label-r1",
+  "run_date": "2026-12-09",
+  "objective": "Preserve exact source-period labels in the compiled credit P&L table without repeating identical detail, and make the synthetic source-to-report verifier assert the exact labels.",
+  "reproduced_issue": {
+    "prior_credit_forecast_label": "Year ended 31 March 2026 - Year ended 31 March 2026",
+    "cause": "The display header already contained the exact source-period label, and the trend table appended the same descriptive period again.",
+    "verifier_issue": "The integration verifier indexed display rows using FY2025/FY2026 labels even though the compiled report intentionally preserves exact source labels."
+  },
+  "changes": [
+    "Credit trend construction now omits a source-period detail when it exactly matches the selected display label; distinct cutoff labels remain visible for mixed-period lines.",
+    "A regression checks both the deterministic credit figure and the compiled credit report for one exact source-period label.",
+    "The synthetic verifier now asserts the exact FY2024, year-ended 31 March 2025 and year-ended 31 March 2026 headers before mapping the rows to the source periods."
+  ],
+  "verification": {
+    "focused_regressions": {
+      "command": "venv/bin/python -m pytest tests/test_report_prompts.py -k 'does_not_repeat_source_period_label or financial_trend_discloses_and_does_not_mix_pnl_cutoffs or financial_trend_withholds_margin_when_revenue_aliases_conflict' -q",
+      "result": "3 passed, 59 deselected",
+      "status": "passed"
+    },
+    "report_prompt_suite": {
+      "command": "venv/bin/python -m pytest tests/test_report_prompts.py -q",
+      "result": "62 passed",
+      "status": "passed"
+    },
+    "synthetic_source_to_report_replay": {
+      "command": "venv/bin/python scripts/verify_pilot.py --output tmp/private-pilot-verification-20261209-active-goal-r2 --include-scanned-fx-effect --scenario-opening-balance-difference-nzd 3000 --valuation-date 2026-12-09",
+      "result": "Passed on entirely fictional accounts: 84 source-period rows matched; scanned FX effects reconciled for FY2024-FY2026; six conflicts resolved; valuation and credit HTML/PDF audits passed at 41 and 26 pages; base/downside forecasts and balance-check disclosures matched; exact credit forecast period labels verified.",
+      "status": "passed",
+      "evidence_output": "tmp/private-pilot-verification-20261209-active-goal-r2/verification.json"
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1271 passed, 1 skipped, 1 warning in 77.65s",
+      "status": "passed",
+      "warning": "Existing Starlette deprecation warning for httpx with starlette.testclient."
+    }
+  },
+  "limitations": [
+    "All statements in the end-to-end replay are fictional; this does not establish accuracy on unseen business statements.",
+    "Independent first-time business-owner and adviser acceptance and hosted-operation readiness remain open.",
+    "No customer records, external message, live payment, deployment, commit or push occurred."
+  ]
+}

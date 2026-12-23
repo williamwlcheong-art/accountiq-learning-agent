@@ -1,0 +1,158 @@
+{
+  "verification_id": "market-snapshot-r3",
+  "verified_at": "2026-12-08",
+  "status": "passed",
+  "scope": "Versioned New Zealand quarterly market-intelligence layer for valuation and bank-credit reports.",
+  "snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r3",
+  "snapshot_file": "sector_reports/quarterly/2026-q4-2026-12-08-r3.json",
+  "prior_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-08-r2",
+  "prior_snapshot_sha256": "3485a30c4cbab7025e10ca845a9f5f274fc2fd8fa3ca4a3e486a142ecb5e3aed",
+  "numeric_changes_from_prior": false,
+  "refresh_findings": {
+    "latest_new_data_in_existing_current_snapshot": "Stats NZ Business Financial Data for the September 2026 quarter, published 8 December 2026. Revision 3 rechecked the official sources and publication calendar and found no further numeric release or revision after revision 2.",
+    "macro_periods_retained": [
+      "CPI: September 2026 quarter; published 22 October 2026.",
+      "OCR: decision of 28 October 2026; published 28 October; next decision scheduled 9 December 2026.",
+      "GDP: June 2026 quarter; published 17 September 2026.",
+      "Net migration: year ended September 2026; published 12 November 2026; provisional outcomes-based estimate.",
+      "Estimated resident population: 30 September 2026; published 17 November 2026; provisional.",
+      "Unemployment and LCI wage inflation: September 2026 quarter; published 4 November 2026.",
+      "Goods trade: October 2026; published 19 November 2026; recent monthly estimates provisional.",
+      "Business Financial Data: September 2026 quarter; published 8 December 2026; seasonally adjusted current-price sales in whole NZD millions."
+    ],
+    "sector_scale": {
+      "period": "September 2026 quarter; rolling four-quarter totals compare December 2025–September 2026 with December 2024–September 2025.",
+      "published_date": "2026-12-08",
+      "unit": "NZD million",
+      "entries": {
+        "logistics": {
+          "series_identifier": "BDCQ.SF1II1CS",
+          "quarterly_sales": 11871,
+          "rolling_four_quarter_sales": 45498,
+          "rolling_four_quarter_change_pct": 7.7
+        },
+        "construction": {
+          "series_identifier": "BDCQ.SF1EE1CS",
+          "quarterly_sales": 24455,
+          "rolling_four_quarter_sales": 95643,
+          "rolling_four_quarter_change_pct": 5.2
+        },
+        "retail": {
+          "series_identifier": "BDCQ.SF1GH1CS",
+          "quarterly_sales": 27539,
+          "rolling_four_quarter_sales": 107012,
+          "rolling_four_quarter_change_pct": 6.3
+        },
+        "hospitality": {
+          "series_identifier": "BDCQ.SF1GH2CS",
+          "quarterly_sales": 5817,
+          "rolling_four_quarter_sales": 23008,
+          "rolling_four_quarter_change_pct": 5.3
+        },
+        "manufacturing": {
+          "series_identifiers": [
+            "BDCQ.SF1CC1CS",
+            "BDCQ.SF1CC2CS",
+            "BDCQ.SF1CC3CS",
+            "BDCQ.SF1CC4CS",
+            "BDCQ.SF1CC5CS",
+            "BDCQ.SF1CC6CS",
+            "BDCQ.SF1CC7CS",
+            "BDCQ.SF1CC8CS",
+            "BDCQ.SF1CC9CS"
+          ],
+          "quarterly_sales": 37421,
+          "rolling_four_quarter_sales": 144888,
+          "note": "Latest release-at-a-glance total; nine rounded subseries sum to NZ$37,419m, a NZ$2m difference shown in the snapshot.",
+          "rolling_four_quarter_change_pct": 7.1
+        },
+        "professional_services": {
+          "series_identifier": "BDCQ.SF1MN1CS",
+          "quarterly_sales": 16460,
+          "rolling_four_quarter_sales": 64219,
+          "rolling_four_quarter_change_pct": 6.1
+        },
+        "import_distribution": {
+          "series_identifier": "BDCQ.SF1FF1CS",
+          "quarterly_sales": 45404,
+          "rolling_four_quarter_sales": 174322,
+          "rolling_four_quarter_change_pct": 11.9
+        },
+        "early_childhood_education_and_care": {
+          "measure_kind": "structural_scale",
+          "source_period": "ECE census week 23–29 June 2025",
+          "published_date": "December 2025",
+          "metrics": {
+            "licensed_services": 4390,
+            "children_attending": 193033,
+            "teaching_staff": 33712,
+            "education_and_care_occupancy_pct": 82
+          },
+          "broad_comparator": {
+            "series_identifier": "BDCQ.SF1PP1CS",
+            "quarterly_sales_nzd_m": 1085,
+            "fit": "low"
+          }
+        }
+      }
+    },
+    "boundary": "All seven BFD values are nominal sector turnover/scale proxies with broad NZSIOC boundaries. They are not market capitalisation, company market share, addressable market, equity value, enterprise value, borrower cash flow, or company forecasts. Inter-industry sales and the low-fit broad Education and Training comparator remain explicit. ECE structural measures are service, attendance, staffing, and occupancy counts, not revenue estimates."
+  },
+  "unavailable_or_future_sources": [
+    {
+      "source": "Education Counts 2026 ECE structural factsheets",
+      "status": "not listed as available",
+      "retained_period": "2025 ECE census week (23–29 June 2025)",
+      "warning": "The 2026 census return week was 22–28 June 2026, but no final 2026 structural factsheet or publication date is listed as at 8 December. The 2025 structural measures are retained with an explicit stale-period warning; the September 2026 prior-participation workbook is attendance-only."
+    },
+    {
+      "source": "RBNZ OCR",
+      "next_expected_release": "2026-12-09",
+      "retained_period": "28 October 2026 decision"
+    },
+    {
+      "source": "Stats NZ international migration",
+      "next_expected_release": "2026-12-10",
+      "retained_period": "Year ended September 2026"
+    },
+    {
+      "source": "Stats NZ GDP",
+      "next_expected_release": "2026-12-17",
+      "retained_period": "June 2026 quarter"
+    },
+    {
+      "source": "Stats NZ goods trade",
+      "next_expected_release": "2026-12-18",
+      "retained_period": "October 2026"
+    }
+  ],
+  "official_sources_rechecked": [
+    "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/",
+    "https://www.rbnz.govt.nz/news-and-events/news/2026/10/ocr-held-at-2-75-percent",
+    "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/",
+    "https://www.stats.govt.nz/information-releases/international-migration-september-2026/",
+    "https://www.stats.govt.nz/information-releases/national-population-estimates-at-30-september-2026/",
+    "https://www.stats.govt.nz/information-releases/labour-market-statistics-september-2026-quarter/",
+    "https://www.stats.govt.nz/information-releases/overseas-merchandise-trade-october-2026/",
+    "https://www.stats.govt.nz/information-releases/business-financial-data-september-2026-quarter/",
+    "https://www.educationcounts.govt.nz/publications/ECE/annual-early-childhood-education-census/annual-ece-census-2025-fact-sheets",
+    "https://www.stats.govt.nz/release-calendar/",
+    "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028"
+  ],
+  "generated_artifact": "output/html/sector-research-library-review.html",
+  "checks": [
+    {
+      "command": "venv/bin/python -m pytest tests/test_market_intelligence.py tests/test_sector_library.py -q",
+      "result": "25 passed"
+    },
+    {
+      "command": "venv/bin/python -m pytest tests -q",
+      "result": "1249 passed, 1 skipped; one existing Starlette/httpx deprecation warning"
+    }
+  ],
+  "limitations": [
+    "Revision 3 introduced no numeric changes relative to revision 2; it records a same-day source and release-calendar recheck and preserves the revised September 2026 BFD vintage.",
+    "Broad sector sales are nominal scale proxies and do not establish subject-company performance or valuation.",
+    "The latest ECE structural census remains from 2025; the next national migration, GDP, trade, and OCR publications are scheduled after the snapshot date."
+  ]
+}

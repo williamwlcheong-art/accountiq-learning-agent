@@ -1,0 +1,109 @@
+{
+  "verification_id": "2026-12-15-turners-current-credit-replay-r1",
+  "verified_at": "2026-12-15T05:26:37+13:00",
+  "scope": "Current-code public-source upload, statement extraction, credit-model compilation, HTML report, and PDF delivery. This is QA of the credit route only; no valuation report was generated.",
+  "source": {
+    "issuer": "Turners Automotive Group Limited",
+    "title": "Annual Report 2026",
+    "official_url": "https://www.turnersautogroup.co.nz/wp-content/uploads/2026/06/Turners-Annual-Report-2026_electronic.pdf",
+    "publication_or_authorisation_date": "2026-06-25",
+    "sha256": "b36db4147377e85a86c6b4412347f0b6b4997e24f00a9cc4e84eeac50729ca0e",
+    "page_count": 100,
+    "currency": "NZD",
+    "unit": "NZD thousands",
+    "source_periods": [
+      "For the year ended 31 March 2026; comparative year 2025",
+      "Balance sheet 2026 and comparative 2025"
+    ],
+    "statement_pages_printed": {
+      "income_statement": 45,
+      "balance_sheet": 47,
+      "cash_flow": 48,
+      "lease_liability_note": "6.4, printed page 59",
+      "borrowings_note": "8.2, printed page 62"
+    }
+  },
+  "parser_changes": [
+    "A generic Assets or Liabilities heading no longer implies non-current classification unless the statement supplies a non-current subtotal or an explicit current/non-current heading.",
+    "Numbered lease-liability notes with a tying total and explicit current/non-current rows are reconciled to the matching balance-sheet liability and added to the debt maturity split.",
+    "Debt-note period labels use the note heading and table through its tying total; later date references elsewhere on the page no longer contaminate the schedule period."
+  ],
+  "source_values_nzd_thousands": {
+    "FY2026": {
+      "revenue": 450171,
+      "profit_before_tax": 55750,
+      "interest_expense": 28067,
+      "depreciation_and_amortisation": 11097,
+      "profit_for_year": 38172,
+      "total_assets": 1070585,
+      "total_liabilities": 752719,
+      "equity": 317866,
+      "cash": 20243,
+      "borrowings_current": 79692,
+      "borrowings_non_current": 506630,
+      "lease_liabilities_current": 5155,
+      "lease_liabilities_non_current": 14910,
+      "cash_flow_operating": -74981,
+      "cash_flow_investing": -38521,
+      "cash_flow_financing": 111706,
+      "net_change_in_cash": -1796
+    },
+    "FY2025": {
+      "revenue": 412904,
+      "profit_before_tax": 54274,
+      "interest_expense": 27451,
+      "depreciation_and_amortisation": 11651,
+      "profit_for_year": 38587,
+      "total_assets": 917772,
+      "total_liabilities": 619279,
+      "equity": 298493,
+      "cash": 22039,
+      "borrowings_current": 16343,
+      "borrowings_non_current": 429716,
+      "lease_liabilities_current": 5534,
+      "lease_liabilities_non_current": 16586,
+      "cash_flow_operating": 33457,
+      "cash_flow_investing": -30030,
+      "cash_flow_financing": 1089,
+      "net_change_in_cash": 4516
+    }
+  },
+  "model_checks": {
+    "expected_source_rows_tied": 13,
+    "balance_sheet_identity": "Assets equal liabilities plus equity for FY2026 and FY2025.",
+    "cash_flow_identity": "Operating plus investing plus financing cash flow equals the reported net change in cash for both periods.",
+    "FY2026_derived_ebitda_nzd": 94914000,
+    "FY2026_gross_interest_bearing_debt_nzd": 606387000,
+    "FY2026_net_debt_nzd": 586144000,
+    "FY2026_reported_current_debt_including_current_lease_nzd": 84847000,
+    "FY2026_reported_noncurrent_debt_including_noncurrent_lease_nzd": 521540000,
+    "FY2026_gross_debt_to_ebitda": "6.39x",
+    "FY2026_net_debt_to_ebitda": "6.18x",
+    "FY2026_operating_cash_flow_to_ebitda": "-0.79x",
+    "historical_dscr": "Not calculated; historical scheduled interest and principal are not established by these extracted inputs."
+  },
+  "report_delivery": {
+    "report_type": "bank_credit_paper",
+    "status": "passed",
+    "financial_readiness": "ready, no extraction warnings",
+    "html_generation_and_audit": "passed",
+    "pdf_generation_and_text_audit": "passed",
+    "pdf_pages": 23,
+    "visual_review": {
+      "pages": [9, 11, 12],
+      "result": "Financial values remain intact on one line; cash-flow, historical-ratio, and balance-sheet debt tables have no clipping or overlap."
+    },
+    "email_sent": false
+  },
+  "tests": {
+    "focused_rule_extractor_and_report_width_regressions": "2 passed",
+    "full_backend_suite": "1299 passed, 1 skipped",
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "remaining_limitations": [
+    "One listed-company source replay does not establish accuracy on unseen SME statements or replace independent owner/adviser sessions.",
+    "The report deliberately does not calculate historical DSCR without a comparable cash-available-for-debt-service measure and scheduled historical interest and principal.",
+    "The business legal name was not detected on PDF page 1, so the report retains a source-identity check even though the issuer is named in the annual report body.",
+    "The facility inputs were explicitly illustrative QA assumptions and do not represent a company request, lender offer, or credit approval."
+  ]
+}

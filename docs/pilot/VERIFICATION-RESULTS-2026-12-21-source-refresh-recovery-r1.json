@@ -1,0 +1,19 @@
+{
+  "scope": "Source review recovery after saved changes or an uncertain write response",
+  "status": "passed",
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "isolated_production_build_and_contact_audit": "passed",
+    "development_real_pdf_browser_tests": 5,
+    "production_real_pdf_browser_tests": 5
+  },
+  "coverage": [
+    "Confirmed source correction and restoration",
+    "Retry after source-line refresh failure",
+    "Retry after financial-analysis refresh failure",
+    "Retry after a lost write response following a successful save",
+    "Refresh after a conflicting source edit"
+  ],
+  "limitations": "Tests use fictional PDFs and locally intercepted failures. Independent owner and adviser acceptance remains unverified."
+}

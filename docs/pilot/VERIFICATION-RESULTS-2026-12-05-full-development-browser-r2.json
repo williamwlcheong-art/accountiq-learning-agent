@@ -1,0 +1,34 @@
+{
+  "verification_id": "accountiq-full-development-browser-2026-12-05-r2",
+  "run_date": "2026-12-05",
+  "status": "passed_with_configuration_gated_skips",
+  "command": "PLAYWRIGHT_FRONTEND_PORT=3010 ACCOUNTIQ_E2E_BACKEND_PORT=8776 PLAYWRIGHT_BACKEND_ORIGIN=http://127.0.0.1:8776 npm run test:e2e",
+  "frontend": {"mode": "Next.js development server", "isolated_output": ".next-e2e", "port": 3010},
+  "backend": {"mode": "FastAPI E2E server with generated temporary database and file storage", "port": 8776},
+  "browser_suite": {
+    "browser_projects": ["chromium", "mobile"],
+    "collected": 98,
+    "passed": 93,
+    "configuration_gated_skips": 5,
+    "failed": 0,
+    "duration_seconds": 192,
+    "coverage": [
+      "Marketing pages, sample reports and responsive navigation",
+      "Accessibility and keyboard workflows",
+      "Owner and adviser workspaces",
+      "Statement extraction, source review and reconciliation",
+      "Balance-sheet and cash-flow modeling",
+      "Valuation and credit intake, report generation and operator review"
+    ]
+  },
+  "isolation": {"customer_data_used": false, "existing_preview_stopped": false, "payment_processed": false, "email_sent": false, "deployed": false},
+  "limitations": [
+    "Five configuration-gated tests were skipped in this default development run.",
+    "Synthetic browser coverage does not prove accuracy on unseen client records or replace independent owner/adviser acceptance.",
+    "Customer uploads, checkout and production access remain closed pending the release gates in READINESS.md."
+  ],
+  "related_evidence": [
+    "VERIFICATION-RESULTS-2026-12-05-full-production-browser-r1.json",
+    "VERIFICATION-RESULTS-2026-12-05-adaptive-business-activity-browser-r1.json"
+  ]
+}

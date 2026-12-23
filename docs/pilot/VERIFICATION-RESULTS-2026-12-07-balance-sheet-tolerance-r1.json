@@ -1,0 +1,58 @@
+{
+  "verification_id": "accountiq-balance-sheet-tolerance-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Synthetic balance-sheet identity review and three-year scenario presentation",
+  "issue_found": "A non-zero balance-sheet identity residual inside the existing 0.5% tolerance was labelled balanced, which could hide a source difference from an owner or adviser.",
+  "examples_reproduced": [
+    {
+      "stage": "source review",
+      "total_assets_nzd": 850000,
+      "total_liabilities_nzd": 420000,
+      "equity_nzd": 426000,
+      "difference_nzd": 4000,
+      "tolerance_nzd": 4250,
+      "previous_readiness": "ready"
+    },
+    {
+      "stage": "scenario opening balance sheet",
+      "total_assets_nzd": 1000000,
+      "total_liabilities_nzd": 500000,
+      "equity_nzd": 496000,
+      "difference_nzd": 4000,
+      "tolerance_nzd": 5000,
+      "previous_status": "balanced"
+    }
+  ],
+  "change": "Kept the existing 0.5% calculation tolerance. Exact identities remain balanced; a non-zero difference within tolerance is labelled within_review_tolerance, surfaced with its amount and threshold, and produces an explicit review warning. The scenario retains its calculated residual but shows its status and tolerance in the user interface and report appendix.",
+  "focused_backend": {
+    "command": "venv/bin/python -m pytest tests/test_financial_reconciliation.py tests/test_financial_scenario.py tests/test_report_generation_validation.py tests/test_wizard_endpoints.py -q",
+    "passed": 287,
+    "failed": 0
+  },
+  "full_backend": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1184,
+    "skipped": 1,
+    "failed": 0,
+    "warning": "Existing Starlette/httpx TestClient deprecation warning",
+    "duration_seconds": 65.04
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build": "passed using isolated output .next-prod-balance-tolerance-dec07r1",
+    "pilot_contact_artifact_audit": "passed; no unapproved local contact was embedded"
+  },
+  "browser_regressions": {
+    "source_review_residual_and_tolerance": "1 passed",
+    "scenario_residual_and_report_appendix": "1 passed"
+  },
+  "external_actions": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitation": "All values were fictional. This improves review signaling for a known tolerance case; it does not establish accurate statement reading on unseen businesses. Any non-zero identity difference still needs owner/adviser review, and the scenario remains illustrative rather than a lender forecast."
+}

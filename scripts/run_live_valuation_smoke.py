@@ -20,8 +20,10 @@ import html as html_lib
 import json
 import os
 import sys
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +52,8 @@ from report_quality import (  # noqa: E402
     audit_valuation_report_pdf,
 )
 from report_rendering import write_report_pdf  # noqa: E402
+from private_company_beta import resolve_private_beta  # noqa: E402
+from private_beta_reporting import attach_private_beta_disclosure, beta_source_rows  # noqa: E402
 from valuation import (  # noqa: E402
     build_assumption_source_trail,
     build_balance_sheet_summary_table,
@@ -70,7 +74,7 @@ from valuation import (  # noqa: E402
     compute_dcf_sensitivity_matrix,
     compute_illiquidity_discount,
     compute_multiples_range,
-    compute_wacc_scenarios,
+    compute_private_company_discount_rates,
     derive_reinvestment_assumptions,
     select_revenue_growth_assumption,
 )
@@ -79,7 +83,7 @@ from valuation import (  # noqa: E402
 DEFAULT_JSON_OUTPUT = ROOT / "output" / "live-smoke" / "accountiq-live-valuation-smoke.json"
 DEFAULT_HTML_OUTPUT = ROOT / "output" / "html" / "accountiq-live-valuation-smoke.html"
 DEFAULT_PDF_OUTPUT = ROOT / "output" / "pdf" / "accountiq-live-valuation-smoke.pdf"
-DEFAULT_PREPARED_AT = "2026-07-04 09:30:00"
+DEFAULT_PREPARED_AT = ""
 
 
 def _sample_raw_financial_rows() -> list[dict[str, Any]]:
@@ -145,6 +149,7 @@ def build_smoke_inputs() -> dict[str, Any]:
         "valuation_purpose": "understand_value",
         "company_location": "Auckland, New Zealand",
         "company_website": "https://example.co.nz",
+        "valuation_date": date.today().isoformat(),
         "public_source_urls": [
             "https://www.rbnz.govt.nz/statistics",
             "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html",
@@ -207,11 +212,19 @@ def build_smoke_inputs() -> dict[str, Any]:
 
     forecast_years = 5
     tax_rate = 0.28
-    wacc_pct = compute_wacc_scenarios(
+    private_beta = resolve_private_beta(
+        industry_sector="Business & Consumer Services",
+        business_description=company_description,
+        evidence_sources=[],
+        valuation_date=date.today(),
+        require_exact_industry=True,
+    )
+    private_discount = compute_private_company_discount_rates(
         risk_free_rate=4.4,
-        industry_beta=1.2,
+        total_unlevered_beta=private_beta["total_unlevered_beta"],
         erp=5.9,
     )
+    wacc_pct = private_discount["wacc_scenarios_pct"]
     terminal_growth_pct = min(2.5, wacc_pct["low"] - 0.5)
 
     def _run_dcf(wacc_percent: float) -> dict[str, Any]:
@@ -244,10 +257,10 @@ def build_smoke_inputs() -> dict[str, Any]:
         cash_val,
         ev_mid,
     )
-    ev_adjusted = {
-        "high": float(dcf_high["enterprise_value_dcf"]) * (1.0 - illiq_rate),
-        "mid": ev_mid * (1.0 - illiq_rate),
-        "low": float(dcf_low["enterprise_value_dcf"]) * (1.0 - illiq_rate),
+    enterprise_values = {
+        "high": float(dcf_high["enterprise_value_dcf"]),
+        "mid": ev_mid,
+        "low": float(dcf_low["enterprise_value_dcf"]),
     }
     gross_debt = abs(
         _latest_value(bs_by_key, "short_term_debt")
@@ -272,6 +285,8 @@ def build_smoke_inputs() -> dict[str, Any]:
         years=forecast_years,
         terminal_growth_pct=terminal_growth_pct,
         illiquidity_discount=illiq_rate,
+        gross_debt=abs(_latest_value(bs_by_key, "short_term_debt") + _latest_value(bs_by_key, "long_term_debt")),
+        cash=cash_val,
     )
 
     sources = [
@@ -284,7 +299,7 @@ def build_smoke_inputs() -> dict[str, Any]:
             "sector_summary": "Business-services SME sector context used to test report generation quality.",
             "industry_category": "Business and consumer services",
             "risk_free_rate": 4.4,
-            "industry_beta": 1.2,
+            "industry_beta": private_beta["total_unlevered_beta"],
             "erp": 5.9,
             "inflation_rate": 2.5,
             "ev_ebitda_low": 3.5,
@@ -300,9 +315,11 @@ def build_smoke_inputs() -> dict[str, Any]:
             ],
             "sources": sources,
         },
+        "private_beta": private_beta,
+        "private_discount": private_discount,
         "wacc_scenarios_pct": wacc_by_valuation_scenario,
         "dcf_scenarios": {"high": dcf_high, "mid": dcf_mid, "low": dcf_low},
-        "illiquidity_discount": {"rate": illiq_rate, "ev_adjusted": ev_adjusted},
+        "illiquidity_discount": {"rate": illiq_rate, "enterprise_values": enterprise_values},
         "normalised_ebitda": normalised_ebitda,
         "revenues": revenues_val,
         "gross_debt": gross_debt,
@@ -319,21 +336,23 @@ def build_smoke_inputs() -> dict[str, Any]:
         "working_capital_ratio_pct": reinvestment["working_capital_ratio_pct"],
         "working_capital_source": reinvestment["working_capital_source"],
         "executive_summary_table": build_executive_summary_table(
-            adjusted_enterprise_values=ev_adjusted,
+            enterprise_values=enterprise_values,
             gross_debt=gross_debt,
             cash=cash_val,
             surplus_assets=surplus_assets,
+            illiquidity_discount=illiq_rate,
         ),
         "wacc_assumptions_table": build_wacc_assumptions_table(
             risk_free_rate=4.4,
             erp=5.9,
-            industry_beta=1.2,
+            industry_beta=private_beta["total_unlevered_beta"],
             wacc_by_valuation_scenario_pct=wacc_by_valuation_scenario,
             illiquidity_discount=illiq_rate,
+            private_discount=private_discount,
         ),
         "dcf_analysis_table": build_dcf_analysis_table(
             dcf_scenarios={"high": dcf_high, "mid": dcf_mid, "low": dcf_low},
-            adjusted_enterprise_values=ev_adjusted,
+            enterprise_values=enterprise_values,
             wacc_by_valuation_scenario_pct=wacc_by_valuation_scenario,
             terminal_growth_pct=terminal_growth_pct,
             revenue=revenues_val,
@@ -342,6 +361,9 @@ def build_smoke_inputs() -> dict[str, Any]:
             maintenance_capex=reinvestment["maintenance_capex"],
             working_capital_ratio_pct=reinvestment["working_capital_ratio_pct"],
             illiquidity_discount=illiq_rate,
+            gross_debt=gross_debt,
+            cash=cash_val,
+            surplus_assets=surplus_assets,
         ),
         "financial_performance_table": build_financial_performance_table(raw_rows),
         "financial_ratio_table": build_financial_ratio_table(raw_rows),
@@ -350,18 +372,20 @@ def build_smoke_inputs() -> dict[str, Any]:
             gross_debt=gross_debt,
             cash=cash_val,
             surplus_assets=surplus_assets,
-            midpoint_enterprise_value=ev_adjusted["mid"],
+            midpoint_enterprise_value=ev_mid,
             operating_working_capital=reinvestment["operating_working_capital"],
             working_capital_source=reinvestment["working_capital_source"],
+            illiquidity_discount=illiq_rate,
         ),
         "valuation_summary_table": build_valuation_summary_table(
             dcf_scenarios={"high": dcf_high, "mid": dcf_mid, "low": dcf_low},
-            adjusted_enterprise_values=ev_adjusted,
+            enterprise_values=enterprise_values,
             wacc_by_valuation_scenario_pct=wacc_by_valuation_scenario,
             multiples_result=multiples_result,
             gross_debt=gross_debt,
             cash=cash_val,
             surplus_assets=surplus_assets,
+            illiquidity_discount=illiq_rate,
         ),
         "multiples_crosscheck_table": build_multiples_crosscheck_table(multiples_result),
         "assumption_source_trail": build_assumption_source_trail(
@@ -394,7 +418,10 @@ def build_smoke_inputs() -> dict[str, Any]:
             ],
             sources=sources,
         ),
-        "sources_table": build_sources_table(sources),
+        "sources_table": {
+            **build_sources_table(sources),
+            "rows": build_sources_table(sources)["rows"] + beta_source_rows(private_beta),
+        },
         "normalisation_schedule": build_normalisation_schedule_table(
             intake_answers["normalisations"],
             normalised_ebitda=normalised_ebitda,
@@ -522,6 +549,7 @@ async def run_live_valuation_smoke(
             "Live valuation smoke requires a real OpenAI API key in OPENAI_API_KEY."
         )
 
+    prepared_at = prepared_at or datetime.now(ZoneInfo("Pacific/Auckland")).strftime("%Y-%m-%d %H:%M:%S")
     model = os.environ.get("OPENAI_MODEL", "gpt-5.4-mini")
     api_key = os.environ.get("OPENAI_API_KEY", "")
     preflight_fresh = await _run_live_research_preflight(api_key, model)
@@ -543,6 +571,7 @@ async def run_live_valuation_smoke(
         user_message,
         sections=SECTION_SCHEMAS["valuation_advisory"],
     )
+    attach_private_beta_disclosure(content_json, inputs["valuation_result"], "provider")
     _validate_generated_report_content(content_json, "valuation_advisory")
     _validate_valuation_report_figures(content_json, inputs["valuation_result"])
     content_audit = audit_valuation_report_content(content_json)

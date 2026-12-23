@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "scope": "Optional market-value financing assumptions and source-to-report verification",
+  "verification": {
+    "focused_backend": "38 passed",
+    "full_backend": "1405 passed, 1 skipped",
+    "production_browser": "116 passed, 8 configuration-gated skips",
+    "isolated_gated_browser": "8 passed",
+    "financing_form_switch_and_submission": "passed",
+    "typecheck_and_production_build": "passed",
+    "lint": "passed",
+    "contact_artifact_audit": "passed"
+  },
+  "synthetic_source_to_report": {
+    "status": "passed for all-equity and financed cases",
+    "source_period_rows": 84,
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 28,
+    "valuation_content_html_pdf_audits": "passed",
+    "credit_html_pdf_audits": "passed",
+    "financed_example": {
+      "target_market_value_de_pct": 40,
+      "pretax_cost_of_debt_pct": 8,
+      "tax_pct": 25,
+      "source_date": "2026-01-05",
+      "beta_source_cell": "F22",
+      "industry": "Business & Consumer Services",
+      "total_unlevered_beta": 2.882775046714589,
+      "mid_discount_rate_pct": 19.294172560006654,
+      "forecast_tax_wacc_dcf_equity_bridge_and_multiples_reconciled": true,
+      "user_supplied_financing_source_disclosed": true
+    }
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3539/",
+    "scope": "Loopback-only disposable sandbox",
+    "test_enquiry_draft_verified": true,
+    "public_contact_approved": false,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The financing example uses fictional inputs and an account-supplied source that requires independent review.",
+    "The all-equity default is a modelling convention and does not imply the business has no actual debt.",
+    "Synthetic tests do not establish accuracy on unseen SME statements or independent user acceptance.",
+    "No hosted production deployment or commercial approval has been verified."
+  ]
+}

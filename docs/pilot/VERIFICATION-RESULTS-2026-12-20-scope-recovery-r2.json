@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-20",
+  "scope": "Private pilot enquiry, statement polling, report navigation and scenario timing preservation",
+  "verification": {
+    "backend": {
+      "passed": 1805,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "market_sector": {
+      "passed": 27
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "final_standalone_build_contact_audit": "passed",
+    "full_browser_before_final_scenario_metadata_fix": {
+      "passed": 167,
+      "flaky_passed_on_retry": 4,
+      "skipped": 12,
+      "retries": 1
+    },
+    "final_standalone_focused": {
+      "scenario_timing_preservation": "passed",
+      "stalled_fetch_recovery": "passed",
+      "report_viewer": "passed"
+    },
+    "scope_draft": "See VERIFICATION-RESULTS-2026-12-20-scope-draft-r1.json"
+  },
+  "limitations": [
+    "Full browser suite was run before the final scenario metadata fix. Focused tests passed on the final build.",
+    "The requested email is for local testing only. No email was sent and no public contact was approved.",
+    "Independent user acceptance and secure intake, engagement and hosted operations remain open."
+  ]
+}

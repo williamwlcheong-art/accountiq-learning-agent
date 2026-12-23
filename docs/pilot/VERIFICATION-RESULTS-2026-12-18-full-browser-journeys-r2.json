@@ -1,0 +1,29 @@
+{
+  "verification_id": "2026-12-18-full-browser-journeys-r2",
+  "date": "2026-12-18",
+  "status": "passed",
+  "verification": {
+    "development_browser": {
+      "passed": 152,
+      "gated_skipped": 11
+    },
+    "standalone_production_browser": {
+      "passed": 152,
+      "gated_skipped": 11
+    },
+    "isolated_production_gates": {
+      "real_ingestion_password_reset_and_queue": 7,
+      "pilot_access": 1,
+      "closed_checkout": 1,
+      "pilot_enquiry": 2
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "optimized_build_and_contact_audit": "passed"
+  },
+  "limitations": [
+    "Browser runs used isolated local test services and synthetic data.",
+    "Password recovery used simulated SMTP. Enquiry tests used a reserved test address and did not send email.",
+    "Independent owner and adviser acceptance, secure intake approval and hosted recovery remain unverified."
+  ]
+}

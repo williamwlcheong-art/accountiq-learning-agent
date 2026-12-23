@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-17",
+  "scope": "Current-code fictional PDF to financed valuation and bank credit papers",
+  "status": "passed",
+  "source_periods": ["FY2024", "FY2025", "FY2026"],
+  "market_snapshot": "nz-market-intelligence-2026-q4-2026-12-17",
+  "verification": {
+    "source_period_rows": 84,
+    "resolved_conflicts": 6,
+    "scanned_fx_recognised_and_reconciled": true,
+    "financed_valuation_and_terminal_reinvestment_tied": true,
+    "valuation_working_capital_and_base_sensitivity_tied": true,
+    "yearly_operations_funding_repayments_working_capital_tax_interest": true,
+    "base_and_downside_balance_sheets_checked": true,
+    "opening_balance_difference_nzd": 3000,
+    "valuation_pdf_pages": 44,
+    "credit_pdf_pages": 31,
+    "valuation_content_html_pdf_audits": "passed",
+    "credit_html_pdf_audits": "passed",
+    "unpaid_release_and_unreleased_download_blocked": true,
+    "verifier_tests_passed": 20,
+    "full_backend": {"passed": 1516, "skipped": 1, "warnings": 1}
+  },
+  "verifier_fix": "Preserve fractional currency units when comparing balance-check amounts and tolerances to report appendices.",
+  "limitations": [
+    "All accounts and financing assumptions were fictional. Independent owner and adviser acceptance remains unverified.",
+    "The replay used the evidence engine and made no live payment or external message."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-20",
+  "scope": "Financial review navigation",
+  "changes": [
+    "Added links to reported figures, balance-sheet analysis and historical cash flow, plus a control that opens and focuses the scenario model."
+  ],
+  "verification": {
+    "development_browser": "passed",
+    "standalone_browser": "passed",
+    "desktop_width": 1365,
+    "narrow_width": 320,
+    "keyboard_focus": "passed",
+    "navigation_axe_wcag_checks": "passed on standalone",
+    "horizontal_overflow": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "full_standalone_browser": {
+      "passed": 171,
+      "flaky_passed_on_retry": 1,
+      "skipped": 12,
+      "retries": 1
+    }
+  },
+  "limitations": [
+    "The mobile marketing layout test passed on retry after a timeout.",
+    "Navigation uses fictional test statements. Independent owner and adviser acceptance remains unverified."
+  ]
+}

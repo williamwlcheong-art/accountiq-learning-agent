@@ -1,0 +1,8 @@
+{
+  "scope": "DCF zero-revenue working-capital movement and source-review recovery",
+  "backend": {"command": "venv/bin/python -m pytest tests -q", "passed": 1487, "skipped": 1, "warnings": ["Starlette httpx TestClient deprecation"]},
+  "valuation_focused": {"passed": 183},
+  "frontend": {"typecheck": "passed", "lint": "passed", "source_review_retry_browser": "passed"},
+  "checks": ["Zero revenue retains the first-year signed working-capital movement", "A failed source-line request can be retried without reuploading"],
+  "limitations": ["Browser verification used fictional data", "Independent owner and adviser acceptance remains outstanding"]
+}

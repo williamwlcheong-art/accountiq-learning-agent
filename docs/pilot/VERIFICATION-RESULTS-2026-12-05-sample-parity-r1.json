@@ -1,0 +1,82 @@
+{
+  "verification_id": "accountiq-versioned-sample-parity-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "scope": "Versioned customer-facing synthetic valuation and credit PDFs, guide content, marketing links, and mobile/browser parity",
+  "source_replay": {
+    "verification_record": "VERIFICATION-RESULTS-2026-12-05-production-and-financial-replay-r1.json",
+    "expected_source_period_rows_matched": 84,
+    "overlap_choices_resolved": 6,
+    "fx_effects_nzd": {
+      "FY2024": 1250,
+      "FY2025": 1000,
+      "FY2026": 4000
+    },
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3"
+  },
+  "versioned_artifacts": [
+    {
+      "path": "web/public/pilot-synthetic-sample-2026-12-05-r1.pdf",
+      "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-05-r1.pdf",
+      "sha256": "7a8bf57be08c3284d21a2c5d3c6ceb9db531536232adb97269494482659f00e3",
+      "pages": 41,
+      "valuation_basis_date": "2026-11-28",
+      "synthetic_watermark_on_every_page": true,
+      "scenario_appendix_includes_reconciled_balance_sheet": true,
+      "visual_review": "Cover, forecast appendix, sensitivity, and final model-limitations page rendered legibly; no blank trailing page."
+    },
+    {
+      "path": "web/public/bank-credit-synthetic-sample-2026-12-05-r1.pdf",
+      "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-05-r1.pdf",
+      "sha256": "4723fcc42b0877147e104d296eb3981c7e64c185bbee5805fcb023a612504b8b",
+      "pages": 26,
+      "prepared_date": "2026-12-05",
+      "synthetic_watermark_on_every_page": true,
+      "fy2026_cash_flow_nzd": {
+        "operating": 155000,
+        "investing": -50000,
+        "financing": -94000,
+        "exchange_rate_effect": 4000,
+        "net_movement": 15000
+      },
+      "visual_review": "Cover, FY2024-FY2026 historical cash-flow table, and scenario appendix pages 24-26 rendered legibly."
+    }
+  ],
+  "historical_artifacts": {
+    "unversioned_public_pdfs_retained_unchanged": true,
+    "valuation_pages": 37,
+    "credit_pages": 22
+  },
+  "customer_facing_routes": [
+    "/",
+    "/pilot",
+    "/sample-guide"
+  ],
+  "interactive_model_review": {
+    "route": "/sample-guide",
+    "base_and_downside_scenarios_loaded": true,
+    "base_year_1_closing_cash_nzd": 171204,
+    "downside_year_1_closing_cash_nzd": 148636,
+    "balance_sheet_check_nzd_for_all_three_years_in_both_cases": 0,
+    "review": "The model toggle updated the visible cash-flow, coverage and selected balance-sheet schedules; every displayed year remained balanced."
+  },
+  "automated_checks": {
+    "backend_sample_artifact_tests": "3 passed",
+    "full_backend_suite": "1,165 passed, 1 skipped, 0 failed",
+    "production_build_and_contact_artifact_audit": "passed; no unapproved contact embedded",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "targeted_production_browser_suite": "21 passed, 2 configuration-gated skips, 0 failed",
+    "git_diff_check": "passed"
+  },
+  "external_side_effects": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": [
+    "All report inputs and businesses are fictional; this is regression evidence, not proof of accuracy on unseen client statements or owner/adviser acceptance.",
+    "The public sample PDFs are static examples. The private pilot remains valuation-only, operator-run, manually reviewed, and not open for customer uploads or checkout."
+  ]
+}

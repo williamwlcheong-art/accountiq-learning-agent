@@ -1,0 +1,57 @@
+{
+  "verification_id": "full-production-browser-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Current optimized standalone AccountIQ build; private-pilot customer access remains closed.",
+  "build_and_contact_audit": {
+    "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-accountiq-secure-intake-20261209-r1 npm run build",
+    "result": "Optimized production build passed; pilot-contact artifact audit found no unapproved address embedded.",
+    "status": "passed"
+  },
+  "default_production_suite": {
+    "command": "PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" PLAYWRIGHT_FRONTEND_PORT=3304 ACCOUNTIQ_E2E_BACKEND_PORT=8884 ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_DIST_DIR=.next-accountiq-secure-intake-20261209-r1 ACCOUNTIQ_E2E_PRODUCTION_BUILD=true npm run test:e2e",
+    "result": "100 passed, 5 configuration-gated skips; 105 tests discovered.",
+    "status": "passed",
+    "coverage": [
+      "Public desktop/mobile accessibility and responsive flows.",
+      "Business-owner and adviser workspaces, authentication and report navigation.",
+      "Statement review, period/currency conflicts, cash-flow and balance-sheet modeling.",
+      "Valuation and credit intake, report rendering and operator review/release controls.",
+      "The unapproved-contact omission path passed with public contact approval off."
+    ]
+  },
+  "isolated_gated_paths": [
+    {
+      "cases": [
+        "Password recovery with mocked request and confirmation APIs.",
+        "Private-pilot enquiry instructions with an approved reserved .invalid contact.",
+        "Operator-only sign-in routing to the proposal with a reserved .invalid contact."
+      ],
+      "configuration": "Current standalone build, fake/intercepted reset APIs, private-pilot mode enabled, approved reserved example.invalid contact.",
+      "result": "3 passed; no email delivered.",
+      "status": "passed"
+    },
+    {
+      "case": "Upload the synthetic conflicting-P&L PDF and require source review before continuing.",
+      "configuration": "Current standalone build, ACCOUNTIQ_E2E_REAL_INGESTION=true and isolated E2E storage.",
+      "result": "1 passed.",
+      "status": "passed"
+    },
+    {
+      "case": "Closed checkout routes a signed-in owner to the private pilot proposal.",
+      "configuration": "Current standalone build, ACCOUNTIQ_E2E_MODE=false; self-registration enabled only against the disposable E2E database.",
+      "result": "1 passed.",
+      "status": "passed"
+    }
+  ],
+  "combined_unique_cases": {
+    "result": "All 105 browser cases passed across the default production suite and isolated gated configurations.",
+    "status": "passed"
+  },
+  "boundaries": [
+    "All businesses and statement files were synthetic.",
+    "The test contact was a reserved example.invalid destination; no email was sent.",
+    "This does not replace independent owner/adviser acceptance or establish accuracy on unseen statements.",
+    "No customer uploads, payment, deployment, commit or push occurred."
+  ]
+}

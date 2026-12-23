@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from financial_scenario_report import validate_financial_scenario_report_appendix
 from report_prompts import SECTION_SCHEMAS, TABLE_SECTIONS_VALUATION
 
 
@@ -62,6 +63,11 @@ _INTERNAL_VALUATION_KEY_MARKERS = (
     "insufficient_history_fallback",
     "extracted_operating_line_items",
     "extracted_current_totals",
+    "incomplete_operating_working_capital",
+    "inconsistent_operating_working_capital",
+    "cash_classification_review_required",
+    "combined_receivables_payables_review_required",
+    "customer_funds_review_required",
     "insufficient_history_zero_assumption",
 )
 _RAW_VALUATION_INTAKE_KEY_MARKERS = (
@@ -75,7 +81,9 @@ _RAW_VALUATION_INTAKE_KEY_MARKERS = (
     "company_location",
     "public_source_urls",
     "replacement_manager_cost",
+    "owner_remuneration_replaced",
     "debt_override",
+    "cash_override",
     "surplus_assets",
     "custom_growth_rate",
     "understand_value",
@@ -121,6 +129,15 @@ _DRAFT_LANGUAGE_MARKERS = (
     "not yet final",
     "work in progress",
 )
+
+
+def _draft_language_markers(text: str) -> list[str]:
+    # A completed preliminary report can explicitly disclose missing information.
+    # Permit only the interview's labelled qualification with its evidence schedule;
+    # incomplete prose and all other artifact-quality checks remain failures.
+    if "information needed" in text and "why it matters" in text and "answers are management representations" in text:
+        text = re.sub(r"preliminary draft\s*[-–—]\s*information outstanding", "information outstanding", text)
+    return [marker for marker in _DRAFT_LANGUAGE_MARKERS if marker in text]
 _LEGACY_OWNER_DEPENDENCY_MARKERS = (
     "owner dependency",
     "owner-dependency",
@@ -218,6 +235,7 @@ _COVER_SNAPSHOT_MARKERS = (
     "Low",
     "Enterprise value",
     "Net debt",
+    "Marketability discount",
     "Indicative equity value",
 )
 _COVER_SNAPSHOT_MISSING_VALUE_MARKERS = (
@@ -229,6 +247,13 @@ _COVER_REPORT_BASIS_MARKERS = (
     "Report basis",
     "Uploaded financials",
     "Five private inputs",
+    "Public-source trail",
+    "AccountIQ model",
+)
+_DEMO_COVER_REPORT_BASIS_MARKERS = (
+    "Report basis",
+    "Fictional accounts",
+    "Fictional answers",
     "Public-source trail",
     "AccountIQ model",
 )
@@ -271,11 +296,11 @@ _PROFESSIONAL_REPORT_MARKERS = (
     "Normalisation impact at a glance",
     "Normalised EBITDA bridge",
     "How the discount rate drives the range",
-    "WACC build visual",
+    "Discount rate build visual",
     "Enterprise-to-equity bridge",
     "Enterprise-to-equity visual",
     "Valuation approach selection",
-    "How the market cross-check is used",
+    "How the selected multiple cross-check is used",
     "Implied multiple reconciliation",
     "11 Valuation Approach and Assumptions",
     "Assumption basis at a glance",
@@ -308,7 +333,7 @@ _VALUATION_SECTION_TITLES = {
     "normalisations_schedule": "Normalisations",
     "balance_sheet_summary": "Balance Sheet Summary",
     "valuation_assumptions": "Valuation Approach and Assumptions",
-    "wacc_assumptions": "Weighted Average Cost of Capital",
+    "wacc_assumptions": "Discount Rate and Cost of Capital",
     "dcf_analysis": "Discounted Cash Flow Analysis",
     "valuation_summary": "Indicative Valuation Summary",
     "multiples_crosscheck": "Multiples Cross-check",
@@ -336,6 +361,7 @@ _CREDIT_SECTION_TITLES = {
     "recommendation": "Recommendation",
     "disclaimer": "Disclaimer",
 }
+_OPTIONAL_VALUATION_REPORT_SECTIONS = {"financial_scenario_appendix"}
 _CREDIT_REQUIRED_COVER_MARKERS = (
     "Prepared for",
     "Prepared by",
@@ -350,17 +376,24 @@ _CREDIT_REQUIRED_BASIS_MARKERS = (
     "Report basis",
     "Uploaded financials",
     "Lender inputs",
-    "Public client context",
+    "Business and sector context",
     "Debt-capacity model",
+)
+_CREDIT_DEMO_REQUIRED_BASIS_MARKERS = (
+    "Report basis",
+    "Fictional accounts",
+    "Sample facility",
+    "Sector context",
+    "Credit model",
 )
 _CREDIT_REQUIRED_BODY_MARKERS = (
     "screening-only",
     "requested facility",
-    "DSCR",
-    "ICR",
+    "proposed-facility EBITDA debt-service proxy",
+    "EBITDA interest cover",
     "LVR",
     "NTOA",
-    "supportable debt",
+    "gross screening debt ceiling",
     "conditions precedent",
     "proposed lender controls",
 )
@@ -504,12 +537,14 @@ _MANAGEMENT_INPUT_TRAIL_DETAIL_CONCEPTS = (
 _INTERPRETATION_PANEL_CONCEPTS = (
     (
         "How the discount rate drives the range",
-        ("WACC build visual", "13 Discounted Cash Flow Analysis"),
+        ("Discount rate build visual", "13 Discounted Cash Flow Analysis"),
         (
             (
                 "lower WACC upper-valuation link",
                 (
                     ("lower wacc", "upper valuation"),
+                    ("lower unlevered required return", "upper valuation"),
+                    ("lower required return", "upper valuation"),
                     ("discounted less", "upper valuation"),
                     ("high valuation discount rate", "upper valuation"),
                 ),
@@ -525,36 +560,38 @@ _INTERPRETATION_PANEL_CONCEPTS = (
             (
                 "higher WACC lower-valuation link",
                 (
+                    ("higher discount rate", "lower valuation"),
                     ("higher wacc", "lower valuation"),
                     ("higher wacc", "more risk"),
+                    ("higher unlevered required return", "lower valuation"),
+                    ("higher required return", "lower valuation"),
                     ("low valuation discount rate", "higher wacc"),
                 ),
             ),
             (
-                "illiquidity discount visibility",
-                (
-                    ("illiquidity discount", "explicit"),
-                    ("marketability discount", "explicit"),
-                ),
+                "marketability discount visibility",
+                (("marketability discount", "explicit"),),
             ),
         ),
     ),
     (
-        "How the market cross-check is used",
+        "How the selected multiple cross-check is used",
         ("Implied multiple reconciliation", "16 Sensitivity and Specific Risks"),
         (
             (
                 "researched EV/EBITDA evidence",
                 (
                     ("ev/ebitda", "comparable evidence"),
-                    ("market multiple range", "researched comparable evidence"),
+                    ("ev/ebitda", "basis for this selected multiple range"),
+                    ("ev/ebitda", "evidence or assumption basis"),
                 ),
             ),
             (
                 "maintainable EBITDA basis",
                 (
                     ("maintainable ebitda", "earnings base"),
-                    ("maintainable earnings", "market cross-check"),
+                    ("maintainable earnings", "selected multiple cross-check"),
+                    ("earnings base", "selected multiple cross-check"),
                 ),
             ),
             (
@@ -642,9 +679,9 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
             (
                 "midpoint equity value",
                 (
-                    ("midpoint equity value", "$", "shareholder"),
-                    ("midpoint equity value", "$", "equity bridge"),
-                    ("midpoint equity value", "$", "enterprise-to-equity"),
+                    ("midpoint equity value", "$", "shareholder", "marketability adjustment"),
+                    ("midpoint equity value", "$", "after debt", "marketability discount"),
+                    ("midpoint equity value after marketability discount", "$", "shareholder"),
                 ),
             ),
             (
@@ -653,6 +690,8 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
                     ("net debt adjustment", "$", "bridge"),
                     ("net-debt adjustment", "$", "bridge"),
                     ("net debt", "$", "valuation scenarios"),
+                    ("net cash adjustment", "$", "bridge"),
+                    ("add net cash", "$", "bridge"),
                 ),
             ),
         ),
@@ -717,6 +756,7 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
             (
                 "discount-rate scenario range",
                 (
+                    ("discount-rate range", "%", "discount-rate scenarios", "valuation range"),
                     ("discount-rate range", "%", "wacc scenarios", "valuation range"),
                     ("discount-rate range", "%", "high", "midpoint", "low", "wacc"),
                     ("discount rate range", "%", "wacc scenarios", "valuation range"),
@@ -725,9 +765,8 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
             (
                 "market cross-check role",
                 (
-                    ("market cross-check", "ev/ebitda", "reasonableness check"),
-                    ("market cross-check", "market multiples", "reasonableness check"),
-                    ("market cross-check", "researched market multiples"),
+                    ("selected multiple cross-check", "ev/ebitda range", "reasonableness check", "evidence basis"),
+                    ("selected multiple cross-check", "ev/ebitda range", "reasonableness check"),
                 ),
             ),
             (
@@ -898,11 +937,11 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
         (
             "Valuation Approach and Assumptions detailed schedule",
             "Assumption / input",
-            "12 Weighted Average Cost of Capital",
+            "12 Discount Rate and Cost of Capital",
             "13 Discounted Cash Flow Analysis",
             "DCF value build visual",
             "DCF forecast bridge at a glance",
-            "WACC build visual",
+            "Discount rate build visual",
         ),
         (
             (
@@ -957,19 +996,19 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
         ),
         (
             (
-                "adjusted enterprise-value range",
+                "enterprise-value range before marketability adjustment",
                 (
-                    ("adjusted enterprise value range", "$", "illiquidity adjustment"),
-                    ("adjusted enterprise value range", "$", "dcf valuation range"),
-                    ("adjusted enterprise value range", "$", "private-company illiquidity"),
+                    ("dcf enterprise value range", "$", "before debt", "equity marketability adjustment"),
+                    ("primary dcf range", "$", "marketability adjustment"),
+                    ("primary enterprise-value range", "$", "marketability adjustment"),
                 ),
             ),
             (
-                "midpoint adjusted enterprise value",
+                "midpoint enterprise value",
                 (
-                    ("midpoint adjusted enterprise value", "$", "enterprise-to-equity bridge"),
-                    ("midpoint adjusted enterprise value", "$", "central dcf indication"),
-                    ("midpoint adjusted enterprise value", "$", "central indication"),
+                    ("midpoint enterprise value", "$", "enterprise-to-equity bridge"),
+                    ("midpoint enterprise value", "$", "central dcf operating-business indication"),
+                    ("midpoint enterprise value", "$", "central indication"),
                 ),
             ),
             (
@@ -996,7 +1035,7 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
             "Indicative Valuation Summary detailed schedule",
             "Method / scenario",
             "15 Multiples Cross-check",
-            "How the market cross-check is used",
+            "How the selected multiple cross-check is used",
             "16 Sensitivity and Specific Risks",
         ),
         (
@@ -1011,25 +1050,24 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
             (
                 "midpoint equity value",
                 (
-                    ("midpoint equity value", "$", "net-debt bridge"),
+                    ("midpoint equity value", "$", "net-debt bridge", "marketability discount"),
                     ("midpoint equity value", "$", "shareholder-value indication"),
-                    ("midpoint equity value", "$", "central shareholder-value"),
+                    ("midpoint equity value after marketability discount", "$", "central shareholder-value"),
                 ),
             ),
             (
-                "market cross-check range",
+                "selected multiple cross-check range",
                 (
-                    ("market cross-check range", "$", "reasonableness check", "not the selected conclusion"),
-                    ("market cross-check range", "$", "market multiples", "reasonableness check"),
-                    ("market cross-check range", "$", "independent reasonableness check"),
+                    ("selected multiple cross-check range", "$", "selected range provides an independent reasonableness check", "not the selected conclusion"),
+                    ("selected multiple cross-check range", "$", "uncorroborated model assumption", "not independent market evidence"),
                 ),
             ),
             (
                 "DCF-versus-multiple midpoint gap",
                 (
-                    ("dcf vs multiple midpoint", "$", "primary dcf midpoint", "market cross-check midpoint"),
-                    ("dcf versus multiple midpoint", "$", "market cross-check midpoint"),
-                    ("dcf vs multiple midpoint", "$", "relative to the market cross-check midpoint"),
+                    ("dcf vs multiple midpoint", "$", "primary dcf midpoint", "selected multiple cross-check midpoint"),
+                    ("dcf versus multiple midpoint", "$", "selected multiple cross-check midpoint"),
+                    ("dcf vs multiple midpoint", "$", "relative to the selected multiple cross-check midpoint"),
                 ),
             ),
         ),
@@ -1056,7 +1094,7 @@ _AT_A_GLANCE_PANEL_CONCEPTS = (
                 (
                     ("quantified ev span", "$", "wacc and growth matrix"),
                     ("quantified ev span", "$", "enterprise-value span"),
-                    ("quantified ev span", "$", "adjusted enterprise-value span"),
+                    ("quantified equity span", "$", "marketability"),
                 ),
             ),
             (
@@ -1258,6 +1296,7 @@ _VISUAL_PANEL_CONCEPTS = (
                     ("indicative equity value", "shareholder-value range", "$"),
                     ("indicative equity value", "shareholder value range", "$"),
                     ("indicative equity value", "debt", "cash", "surplus assets", "$"),
+                    ("equity after marketability discount", "shareholder-value range", "$"),
                 ),
             ),
             (
@@ -1265,6 +1304,7 @@ _VISUAL_PANEL_CONCEPTS = (
                 (
                     ("indicative equity value", "mid", "$"),
                     ("indicative equity value", "midpoint", "$"),
+                    ("equity after marketability discount", "mid", "$"),
                 ),
             ),
         ),
@@ -1281,8 +1321,8 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "mid-case value-build premise",
                 (
-                    ("mid-case", "discounted cash flows", "terminal value", "adjusted enterprise value"),
-                    ("mid case", "discounted cash flows", "terminal value", "adjusted enterprise value"),
+                    ("mid-case", "discounted cash flows", "terminal value", "enterprise value"),
+                    ("mid case", "discounted cash flows", "terminal value", "enterprise value"),
                 ),
             ),
             (
@@ -1303,34 +1343,32 @@ _VISUAL_PANEL_CONCEPTS = (
                 ),
             ),
             (
-                "enterprise-value-before-illiquidity",
+                "enterprise-value-before-equity-bridge",
                 (
-                    ("ev before illiquidity", "$", "private-company discount"),
-                    ("enterprise value before illiquidity", "$", "private-company discount"),
-                    ("ev before illiquidity", "$", "marketability adjustment"),
+                    ("enterprise value", "$", "dcf operating-business value", "equity bridge"),
+                    ("enterprise value", "$", "before the equity bridge"),
                 ),
             ),
             (
-                "illiquidity-discount bridge",
+                "equity marketability discount bridge",
                 (
-                    ("illiquidity discount", "$", "marketability adjustment"),
-                    ("illiquidity discount", "$", "private-company marketability"),
+                    ("equity before marketability discount", "$", "marketability discount", "indicated equity value"),
+                    ("marketability discount", "$", "applied to positive equity"),
                 ),
             ),
             (
-                "adjusted-enterprise-value result",
+                "indicated-equity-value result",
                 (
-                    ("adjusted enterprise value", "$", "valuation summary"),
-                    ("adjusted enterprise value", "$", "operating-business value"),
-                    ("adjusted enterprise value", "$", "operating business value"),
+                    ("indicated equity value", "$", "marketability adjustment"),
+                    ("indicated equity value", "$", "shareholder value"),
                 ),
             ),
         ),
     ),
     (
-        "WACC build visual",
+        "Discount rate build visual",
         (
-            "Weighted Average Cost of Capital detailed schedule",
+            "Discount Rate and Cost of Capital detailed schedule",
             "Component High valuation",
             "13 Discounted Cash Flow Analysis",
             "DCF forecast bridge at a glance",
@@ -1339,10 +1377,12 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "mid-case discount-rate build premise",
                 (
-                    ("mid-case", "discount-rate build", "public market inputs", "illiquidity discount"),
-                    ("mid case", "discount-rate build", "public market inputs", "illiquidity discount"),
-                    ("mid-case", "discount rate build", "public market inputs", "illiquidity discount"),
-                    ("mid case", "discount rate build", "public market inputs", "illiquidity discount"),
+                    ("mid-case", "discount-rate build", "public market inputs", "marketability discount"),
+                    ("mid case", "discount-rate build", "public market inputs", "marketability discount"),
+                    ("mid-case", "discount rate build", "public market inputs", "marketability discount"),
+                    ("mid case", "discount rate build", "public market inputs", "marketability discount"),
+                    ("mid-case", "discount-rate build", "documented inputs", "marketability discount"),
+                    ("mid-case", "discount rate build", "documented inputs", "marketability discount"),
                 ),
             ),
             (
@@ -1350,6 +1390,8 @@ _VISUAL_PANEL_CONCEPTS = (
                 (
                     ("risk-free rate", "%", "public market base return"),
                     ("risk-free rate", "%", "company and sector risk"),
+                    ("weighted cost of equity", "%", "target equity weight"),
+                    ("weighted cost of equity", "%", "cost of equity"),
                 ),
             ),
             (
@@ -1357,26 +1399,32 @@ _VISUAL_PANEL_CONCEPTS = (
                 (
                     ("beta-adjusted risk premium", "%", "total beta", "equity risk premium"),
                     ("beta adjusted risk premium", "%", "total beta", "equity risk premium"),
+                    ("weighted after-tax debt cost", "%", "pre-tax cost", "tax", "weighted"),
                 ),
             ),
             (
                 "mid-WACC result",
                 (
+                    ("mid unlevered return", "%", "discount rate applied"),
+                    ("mid unlevered return", "%", "mid-case forecast cash flows"),
                     ("mid wacc", "%", "mid-case forecast cash flows"),
                     ("mid wacc", "%", "mid case forecast cash flows"),
                     ("wacc", "%", "discount rate applied"),
                 ),
             ),
             (
-                "illiquidity discount visibility",
+                "marketability discount visibility",
                 (
-                    ("illiquidity discount", "%", "private-company marketability"),
-                    ("illiquidity discount", "%", "after dcf value"),
+                    ("marketability discount rate", "%", "private-company marketability"),
+                    ("marketability discount rate", "%", "after dcf value"),
+                    ("marketability discount", "%", "after dcf value"),
+                    ("marketability discount", "%", "positive equity"),
                 ),
             ),
             (
                 "public source inputs",
                 (
+                    ("source inputs", "erp", "beta", "source evidence and model assumptions"),
                     ("source inputs", "erp", "beta", "valuation evidence trail"),
                     ("public research inputs", "erp", "beta"),
                 ),
@@ -1384,6 +1432,7 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "derived technical inputs",
                 (
+                    ("technical inputs", "derived", "selected beta", "return formula"),
                     ("technical inputs", "derived", "valuation-model inputs"),
                     ("wacc", "beta", "equity-risk-premium", "derived", "valuation-model inputs"),
                 ),
@@ -1419,9 +1468,12 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "net-debt bridge adjustment",
                 (
+                    ("less net debt", "$", "interest-bearing debt less available cash"),
+                    ("less net debt", "$", "interest bearing debt less available cash"),
+                    ("add net cash", "$", "cash exceeds interest-bearing debt"),
                     ("less net debt", "$", "interest-bearing debt", "available cash"),
                     ("less net debt", "$", "interest bearing debt", "available cash"),
-                    ("net debt", "$", "interest-bearing debt", "cash"),
+                    ("add net cash", "$", "interest-bearing debt", "available cash"),
                 ),
             ),
             (
@@ -1433,11 +1485,11 @@ _VISUAL_PANEL_CONCEPTS = (
                 ),
             ),
             (
-                "midpoint equity value bridge result",
+                "equity value after marketability bridge result",
                 (
-                    ("midpoint equity value", "$", "shareholder value", "balance-sheet bridge"),
-                    ("midpoint equity value", "$", "shareholder value", "balance sheet bridge"),
-                    ("midpoint equity value", "$", "indicative shareholder value"),
+                    ("midpoint equity value after marketability discount", "$", "shareholder value", "bridge"),
+                    ("midpoint equity value after marketability discount", "$", "marketability adjustment"),
+                    ("indicated equity value", "$", "marketability adjustment"),
                 ),
             ),
         ),
@@ -1518,15 +1570,15 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "downside-base-upside premise",
                 (
-                    ("downside", "base", "upside", "adjusted enterprise value"),
+                    ("downside", "base", "upside", "indicated equity value"),
                     ("downside", "base", "upside", "sensitivity analysis"),
                 ),
             ),
             (
-                "adjusted-enterprise-value sensitivity row",
+                "indicated-equity-value sensitivity row",
                 (
-                    ("adjusted enterprise value sensitivity", "$"),
-                    ("adjusted enterprise value", "sensitivity", "$"),
+                    ("indicated equity value sensitivity", "marketability discount", "$"),
+                    ("indicated equity value", "sensitivity", "$"),
                 ),
             ),
             (
@@ -1539,7 +1591,7 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "base-case marker",
                 (
-                    ("base", "$", "adjusted enterprise value"),
+                    ("base", "$", "indicated equity value"),
                     ("base", "$", "sensitivity"),
                 ),
             ),
@@ -1573,31 +1625,19 @@ _VISUAL_PANEL_CONCEPTS = (
             ),
             (
                 "period coverage",
-                (
-                    ("fy23 actual", "fy25 actual", "fy26 forecast"),
-                    ("fy23", "fy25", "fy26 forecast"),
-                ),
+                (),  # Validated against the periods present, below.
             ),
             (
                 "revenue series",
-                (
-                    ("revenue", "$980,000", "$1,350,000"),
-                    ("revenue", "$1,250,000", "$1,350,000"),
-                ),
+                (),
             ),
             (
                 "EBITDA series",
-                (
-                    ("ebitda", "$165,000", "$259,000"),
-                    ("ebitda", "$240,000", "$259,000"),
-                ),
+                (),
             ),
             (
                 "EBITDA margin context",
-                (
-                    ("ebitda margin", "16.8%", "19.2%"),
-                    ("ebitda margin", "18.5%", "19.2%"),
-                ),
+                (),
             ),
         ),
     ),
@@ -1612,9 +1652,9 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "approach-selection premise",
                 (
-                    ("adopts dcf", "market multiples", "cross-check", "net-asset method"),
-                    ("adopts dcf", "market multiples", "cross-check", "net asset method"),
-                    ("dcf", "market multiples", "cross-check", "net-asset method"),
+                    ("adopts dcf", "selected ev/ebitda range", "reasonableness check", "net-asset method"),
+                    ("adopts dcf", "selected ev/ebitda range", "reasonableness check", "net asset method"),
+                    ("dcf", "selected ev/ebitda range", "reasonableness check", "net-asset method"),
                 ),
             ),
             (
@@ -1627,9 +1667,8 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "market approach cross-check only",
                 (
-                    ("market approach", "ev/ebitda", "reasonableness cross-check", "not applied mechanically"),
-                    ("market approach", "ev/ebitda", "reasonableness cross-check", "scale", "liquidity"),
-                    ("market approach", "ev/ebitda", "cross-check range", "5.0x", "7.0x"),
+                    ("market approach", "ev/ebitda", "reasonableness check", "public and transaction evidence", "scale", "liquidity", "explicit model assumption"),
+                    ("market approach", "ev/ebitda", "reasonableness check", "selected range remains an explicit model assumption"),
                 ),
             ),
             (
@@ -1654,56 +1693,44 @@ _VISUAL_PANEL_CONCEPTS = (
             (
                 "DCF-versus-market premise",
                 (
-                    ("primary dcf output", "researched ev/ebitda cross-check range"),
-                    ("primary dcf output", "researched ev/ebitda", "cross-check"),
-                    ("primary dcf", "market", "ev/ebitda", "cross-check"),
+                    ("primary dcf output", "selected ev/ebitda cross-check range"),
+                    ("primary dcf output", "selected ev/ebitda", "cross-check"),
+                    ("primary dcf", "selected multiple", "ev/ebitda", "cross-check"),
                 ),
             ),
             (
                 "normalised EBITDA basis",
                 (
                     ("normalised ebitda", "$", "maintainable earnings base"),
-                    ("normalised ebitda", "$", "market and dcf implied multiple checks"),
+                    ("normalised ebitda", "$", "selected multiple and dcf implied multiple checks"),
                     ("normalised ebitda", "$", "dcf implied multiple checks"),
                 ),
             ),
             (
-                "market multiple cross-check range",
+                "selected EV/EBITDA cross-check range",
+                (("selected ev/ebitda range", "reasonableness", "basis"),),
+            ),
+            (
+                "DCF implied EV/EBITDA range",
                 (
-                    ("market ev/ebitda range", "5.0x", "7.0x", "reasonableness cross-check"),
-                    ("market ev/ebitda range", "researched market range", "reasonableness cross-check"),
+                    ("dcf implied ev/ebitda range", "primary dcf enterprise-value range", "normalised ebitda"),
+                    ("dcf implied ev/ebitda range", "equity marketability adjustment"),
                 ),
             ),
             (
-                "DCF post-illiquidity range",
+                "DCF midpoint EV/EBITDA",
                 (
-                    ("dcf post-illiquidity range", "6.6x", "9.9x", "adjusted enterprise-value"),
-                    ("dcf post-illiquidity range", "primary dcf", "ev/ebitda multiple"),
-                    ("dcf post illiquidity range", "primary dcf", "ev/ebitda multiple"),
-                ),
-            ),
-            (
-                "DCF pre-illiquidity range",
-                (
-                    ("dcf pre-illiquidity range", "7.5x", "11.2x", "marketability discount"),
-                    ("dcf pre-illiquidity range", "enterprise-value range", "private-company"),
-                    ("dcf pre illiquidity range", "marketability discount"),
-                ),
-            ),
-            (
-                "DCF midpoint multiple",
-                (
-                    ("dcf midpoint multiple", "8.1x", "normalised ebitda"),
-                    ("dcf midpoint multiple", "adjusted dcf enterprise value", "normalised ebitda"),
+                    ("dcf midpoint ev/ebitda", "midpoint dcf enterprise value", "normalised ebitda"),
+                    ("dcf midpoint ev/ebitda", "normalised ebitda"),
                 ),
             ),
             (
                 "cross-check tension",
                 (
-                    ("cross-check tension", "above market midpoint"),
-                    ("cross-check tension", "below market midpoint"),
-                    ("selected dcf midpoint", "above", "market midpoint"),
-                    ("selected dcf midpoint", "below", "market midpoint"),
+                    ("cross-check tension", "above cross-check midpoint"),
+                    ("cross-check tension", "below cross-check midpoint"),
+                    ("selected dcf midpoint", "above", "multiple cross-check midpoint"),
+                    ("selected dcf midpoint", "below", "multiple cross-check midpoint"),
                 ),
             ),
         ),
@@ -1792,7 +1819,20 @@ def _json_text(value: object) -> str:
 
 
 def _all_report_text(content: dict) -> str:
-    return _json_text(content)
+    # This status envelope is persisted beside the report content so the API can
+    # report unanswered intake gaps. It is not rendered into the client report.
+    # Keep it out of customer-facing language checks to avoid treating internal
+    # intake field identifiers as report prose.
+    customer_content = content
+    executive_summary = content.get("executive_summary") if isinstance(content, dict) else None
+    if isinstance(executive_summary, dict) and "_information_review" in executive_summary:
+        customer_content = {
+            **content,
+            "executive_summary": {
+                key: value for key, value in executive_summary.items() if key != "_information_review"
+            },
+        }
+    return _json_text(customer_content)
 
 
 def _report_narrative_blocks(content: dict) -> list[tuple[str, str]]:
@@ -1993,7 +2033,7 @@ def _thin_source_support_artifact_snippets(text: str) -> list[str]:
             first_one in _GENERIC_SOURCE_SUPPORT_VALUES
             or first_two in _GENERIC_SOURCE_SUPPORT_VALUES
             or first_three in _GENERIC_SOURCE_SUPPORT_VALUES
-        ):
+        ) and (len(words) < 6 or not any(marker in support_lower for marker in _SOURCE_SUPPORT_USE_MARKERS)):
             snippets.append(f"{url} -> {support_text[:80] or '(blank)'}")
     return snippets
 
@@ -2094,8 +2134,8 @@ def _missing_derived_technical_assumption_concepts(text: str) -> list[str]:
     ]
 
 
-def _missing_management_input_trail_detail(text: str) -> list[str]:
-    """Return management-input rows whose report-use rationale is missing or thin."""
+def _missing_management_input_trail_detail(text: str, *, demo_mode: bool) -> list[str]:
+    """Check private-answer provenance and rationale for live drafts and samples."""
     normalised = " ".join(str(text or "").split())
     lowered_all = normalised.lower()
     label_order = [label for label, _required_groups in _MANAGEMENT_INPUT_TRAIL_DETAIL_CONCEPTS]
@@ -2128,12 +2168,29 @@ def _missing_management_input_trail_detail(text: str) -> list[str]:
             for concept, alternatives in required_groups
             if not any(marker in row_text for marker in alternatives)
         ]
-        if "management-confirmed private input" not in row_text:
-            missing_concepts.append("management-confirmed private input basis")
+        if demo_mode:
+            if "fictional sample" not in row_text:
+                missing_concepts.append("fictional sample answer disclosure")
+        elif (
+            "management response" not in row_text
+            and "management-confirmed private input" not in row_text
+        ):
+            missing_concepts.append("management-provided response basis")
         if missing_concepts:
             missing.append(f"{label}: {', '.join(missing_concepts)}")
 
     return missing
+
+
+def _management_input_disclosure_missing(text: str, *, demo_mode: bool) -> bool:
+    """Require report-level context that distinguishes sample and supplied facts."""
+    lowered = " ".join(str(text or "").split()).casefold()
+    if demo_mode:
+        return "no customer records are used" not in lowered
+    return (
+        "management responses are representations" not in lowered
+        or "not independently verified by this report" not in lowered
+    )
 
 
 def _find_management_input_marker(text: str, label: str, start: int = 0) -> int:
@@ -2208,12 +2265,19 @@ def _front_matter_structure_issues(text: str) -> list[str]:
     return issues
 
 
-def _missing_source_hierarchy_concepts(text: str) -> list[str]:
+def _missing_source_hierarchy_concepts(text: str, *, demo_mode: bool = False) -> list[str]:
     """Return source hierarchy concepts not visible in a rendered artifact."""
     lowered = " ".join(str(text or "").split()).lower()
+    required_concepts = dict(_SOURCE_HIERARCHY_CONCEPTS)
+    if demo_mode:
+        required_concepts["fictional sample answers"] = (
+            ("fictional sample answers",),
+            ("fictional sample answer",),
+        )
+        required_concepts.pop("management-confirmed private inputs", None)
     return [
         concept
-        for concept, required_groups in _SOURCE_HIERARCHY_CONCEPTS.items()
+        for concept, required_groups in required_concepts.items()
         if not all(any(marker in lowered for marker in alternatives) for alternatives in required_groups)
     ]
 
@@ -2260,7 +2324,7 @@ def _missing_interpretation_panel_concepts(text: str) -> list[str]:
     return missing
 
 
-def _missing_at_a_glance_panel_concepts(text: str) -> list[str]:
+def _missing_at_a_glance_panel_concepts(text: str, *, demo_mode: bool = False) -> list[str]:
     """Return required source/reliance glance panels that are present but too thin."""
     normalised = " ".join(str(text or "").split())
     missing: list[str] = []
@@ -2270,12 +2334,16 @@ def _missing_at_a_glance_panel_concepts(text: str) -> list[str]:
             continue
         lowered = panel_text.lower()
         for concept, alternatives in required_concepts:
+            if demo_mode and concept == "management-confirmed source mix":
+                alternatives = alternatives + (
+                    ("fictional sample answers", "no real owner or management confirmation"),
+                )
             if not any(all(marker in lowered for marker in group) for group in alternatives):
                 missing.append(f"{panel_title}: {concept}")
     return missing
 
 
-def _missing_visual_panel_concepts(text: str) -> list[str]:
+def _missing_visual_panel_concepts(text: str, *, strict_net_debt_bridge: bool = False) -> list[str]:
     """Return required valuation visuals that are present but too thin."""
     normalised = " ".join(str(text or "").split())
     missing: list[str] = []
@@ -2285,6 +2353,43 @@ def _missing_visual_panel_concepts(text: str) -> list[str]:
             continue
         lowered = panel_text.lower()
         for concept, alternatives in required_concepts:
+            if (
+                strict_net_debt_bridge
+                and panel_title == "Enterprise-to-equity visual"
+                and concept == "net-debt bridge adjustment"
+            ):
+                if "add net cash" in lowered:
+                    has_detail = "cash exceeds interest-bearing debt" in lowered and "$" in lowered
+                else:
+                    has_detail = (
+                        "less net debt" in lowered
+                        and "$" in lowered
+                        and "interest-bearing debt less available cash" in lowered
+                    )
+                if not has_detail:
+                    missing.append(f"{panel_title}: {concept}")
+                continue
+            if panel_title == "Implied multiple reconciliation" and concept == "selected EV/EBITDA cross-check range":
+                if (
+                    "selected ev/ebitda range" not in lowered
+                    or "reasonableness" not in lowered
+                    or "basis" not in lowered
+                ):
+                    missing.append(f"{panel_title}: {concept}")
+                continue
+            if panel_title == "Financial trend visual" and concept != "uploaded-financials premise":
+                periods = set(re.findall(r"\bfy\s*\d{2,4}\b|\b(?:19|20)\d{2}\b", lowered))
+                amounts = re.findall(r"\$\s*-?\d[\d,]*(?:\.\d+)?", lowered)
+                margins = re.findall(r"-?\d+(?:\.\d+)?%", lowered)
+                valid = {
+                    "period coverage": len(periods) >= 2,
+                    "revenue series": "revenue" in lowered and len(amounts) >= 2 * len(periods) and len(periods) >= 2,
+                    "EBITDA series": "ebitda" in lowered and len(amounts) >= 2 * len(periods) and len(periods) >= 2,
+                    "EBITDA margin context": "ebitda margin" in lowered and len(margins) >= len(periods) and len(periods) >= 2,
+                }[concept]
+                if not valid:
+                    missing.append(f"{panel_title}: {concept}")
+                continue
             if not any(all(marker in lowered for marker in group) for group in alternatives):
                 missing.append(f"{panel_title}: {concept}")
     return missing
@@ -2336,7 +2441,14 @@ def _content_revenue_outlook_consistency_issues(content: dict) -> list[str]:
 def _html_visible_text(html: str) -> str:
     """Return a lightweight visible-text approximation for generated report HTML audits."""
     without_style = re.sub(r"<style\b[^>]*>.*?</style>", " ", str(html or ""), flags=re.IGNORECASE | re.DOTALL)
-    without_tags = re.sub(r"<[^>]+>", " ", without_style)
+    # Viewer navigation is outside the report narrative and source trail.
+    without_navigation = re.sub(
+        r"""<a\b[^>]*\bclass=["']section-return["'][^>]*>.*?</a>""",
+        " ",
+        without_style,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    without_tags = re.sub(r"<[^>]+>", " ", without_navigation)
     return html_lib.unescape(" ".join(without_tags.split()))
 
 
@@ -2445,8 +2557,9 @@ def _cover_snapshot_row_value_issues(text: object) -> list[str]:
     normalised = " ".join(str(text or "").split())
     lowered = normalised.lower()
     row_specs = (
-        ("Enterprise value", ("enterprise value",), ("less: net debt", "less net debt", "net debt", "indicative equity value")),
-        ("Net debt", ("less: net debt", "less net debt", "net debt"), ("indicative equity value",)),
+        ("Enterprise value", ("enterprise value",), ("less: net debt", "less net debt", "net debt", "net cash", "marketability discount", "indicative equity value")),
+        ("Net debt", ("less: net debt", "less net debt", "net debt", "net cash"), ("marketability discount", "indicative equity value")),
+        ("Marketability discount", ("marketability discount",), ("indicative equity value",)),
         ("Indicative equity value", ("indicative equity value",), ("computed from", "prepared for", "demo data", "confidential", "report navigation", "contents")),
     )
     issues: list[str] = []
@@ -2495,11 +2608,24 @@ def audit_valuation_report_content(content: dict) -> ReportQualityAudit:
         )
 
     missing = [section for section in expected_sections if section not in content]
-    unexpected = [section for section in content if section not in expected_sections]
+    unexpected = [
+        section for section in content
+        if section not in expected_sections and section not in _OPTIONAL_VALUATION_REPORT_SECTIONS
+    ]
     if missing:
         issues.append(_issue("missing_sections", f"Missing required valuation sections: {missing}"))
     if unexpected:
         issues.append(_issue("unexpected_sections", f"Unexpected valuation sections present: {unexpected}"))
+
+    if "financial_scenario_appendix" in content and not validate_financial_scenario_report_appendix(
+        content["financial_scenario_appendix"]
+    ):
+        issues.append(
+            _issue(
+                "invalid_optional_section",
+                "The optional financial scenario appendix must contain a narrative and complete, aligned tables.",
+            )
+        )
 
     section_count = len([section for section in expected_sections if section in content])
     if section_count < len(expected_sections):
@@ -2557,7 +2683,7 @@ def audit_valuation_report_content(content: dict) -> ReportQualityAudit:
     placeholder_markers = [marker for marker in _PLACEHOLDER_MARKERS if marker in lowered]
     if placeholder_markers:
         issues.append(_issue("placeholder_text", f"Placeholder or failed-generation text found: {placeholder_markers}"))
-    draft_language_markers = [marker for marker in _DRAFT_LANGUAGE_MARKERS if marker in lowered]
+    draft_language_markers = _draft_language_markers(lowered)
     if draft_language_markers:
         issues.append(
             _issue(
@@ -2761,6 +2887,9 @@ def audit_valuation_report_content(content: dict) -> ReportQualityAudit:
         metadata={
             "section_count": section_count,
             "expected_section_count": len(expected_sections),
+            "optional_section_count": sum(
+                section in content for section in _OPTIONAL_VALUATION_REPORT_SECTIONS
+            ),
             "table_section_count": table_section_count,
             "source_url_count": source_url_count,
             "source_rows_missing_url_count": len(source_rows_missing_urls),
@@ -2815,7 +2944,7 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
         )
     elif missing_cover_report_basis_markers := [
         marker
-        for marker in _COVER_REPORT_BASIS_MARKERS
+        for marker in (_DEMO_COVER_REPORT_BASIS_MARKERS if demo_mode else _COVER_REPORT_BASIS_MARKERS)
         if marker.lower() not in cover_report_basis_lowered
     ]:
         issues.append(
@@ -2889,13 +3018,23 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
                 f"{missing_management_input_markers}",
             )
         )
-    missing_management_input_detail = _missing_management_input_trail_detail(normalised)
+    missing_management_input_detail = _missing_management_input_trail_detail(
+        normalised,
+        demo_mode=demo_mode,
+    )
     if missing_management_input_detail:
         issues.append(
             _issue(
                 "incomplete_html_management_input_trail_detail",
                 "Browser report management input trail must explain how each short answer informs the report: "
                 f"{missing_management_input_detail}",
+            )
+        )
+    if _management_input_disclosure_missing(normalised, demo_mode=demo_mode):
+        issues.append(
+            _issue(
+                "missing_html_management_input_disclosure",
+                "Browser report must distinguish fictional sample answers from management representations and verification status.",
             )
         )
     front_matter_structure_issues = _front_matter_structure_issues(normalised)
@@ -2907,7 +3046,7 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
                 f"{front_matter_structure_issues}",
             )
         )
-    missing_source_hierarchy = _missing_source_hierarchy_concepts(normalised)
+    missing_source_hierarchy = _missing_source_hierarchy_concepts(normalised, demo_mode=demo_mode)
     if missing_source_hierarchy:
         issues.append(
             _issue(
@@ -2940,7 +3079,7 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
                 f"{missing_interpretation_panels}",
             )
         )
-    missing_glance_panels = _missing_at_a_glance_panel_concepts(normalised)
+    missing_glance_panels = _missing_at_a_glance_panel_concepts(normalised, demo_mode=demo_mode)
     if missing_glance_panels:
         issues.append(
             _issue(
@@ -2949,7 +3088,7 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
                 f"{missing_glance_panels}",
             )
         )
-    missing_visual_panels = _missing_visual_panel_concepts(normalised)
+    missing_visual_panels = _missing_visual_panel_concepts(normalised, strict_net_debt_bridge=True)
     if missing_visual_panels:
         issues.append(
             _issue(
@@ -3001,7 +3140,7 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
     placeholder_markers = [marker for marker in _PLACEHOLDER_MARKERS if marker in lowered]
     if placeholder_markers:
         issues.append(_issue("html_placeholder_text", f"Browser report contains placeholder text: {placeholder_markers}"))
-    draft_language_markers = [marker for marker in _DRAFT_LANGUAGE_MARKERS if marker in lowered]
+    draft_language_markers = _draft_language_markers(lowered)
     if draft_language_markers:
         issues.append(
             _issue(
@@ -3118,6 +3257,7 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
         marker
         for marker in _COVER_SNAPSHOT_MARKERS
         if marker.lower() not in cover_snapshot_lowered
+        and not (marker == "Net debt" and "net cash" in cover_snapshot_lowered)
     ]
     if missing_html_cover_snapshot_markers:
         issues.append(
@@ -3128,11 +3268,11 @@ def audit_valuation_report_html(html: str, *, demo_mode: bool) -> ReportQualityA
             )
         )
     html_cover_snapshot_value_count = _money_value_count(cover_snapshot_text)
-    if html_cover_snapshot_value_count < 9:
+    if html_cover_snapshot_value_count < 12:
         issues.append(
             _issue(
                 "thin_html_cover_snapshot_values",
-                "Browser report cover valuation snapshot must show high/mid/low figures for enterprise value, net debt and equity value. "
+                "Browser report cover valuation snapshot must show high/mid/low figures for enterprise value, net debt, marketability discount and equity value. "
                 f"Found {html_cover_snapshot_value_count} dollar values.",
             )
         )
@@ -3245,11 +3385,11 @@ def audit_valuation_pdf_text(
         "Normalisation impact at a glance",
         "Normalised EBITDA bridge",
         "How the discount rate drives the range",
-        "WACC build visual",
+        "Discount rate build visual",
         "Enterprise-to-equity bridge",
         "Enterprise-to-equity visual",
         "Valuation approach selection",
-        "How the market cross-check is used",
+        "How the selected multiple cross-check is used",
         "Implied multiple reconciliation",
         "11 Valuation Approach and Assumptions",
         "Assumption basis at a glance",
@@ -3332,7 +3472,7 @@ def audit_valuation_pdf_text(
 
     missing_cover_report_basis_markers = [
         marker
-        for marker in _COVER_REPORT_BASIS_MARKERS
+        for marker in (_DEMO_COVER_REPORT_BASIS_MARKERS if demo_mode else _COVER_REPORT_BASIS_MARKERS)
         if marker.lower() not in cover_lowered
     ]
     if missing_cover_report_basis_markers:
@@ -3348,6 +3488,7 @@ def audit_valuation_pdf_text(
         marker
         for marker in _COVER_SNAPSHOT_MARKERS
         if marker.lower() not in cover_snapshot_lowered
+        and not (marker == "Net debt" and "net cash" in cover_snapshot_lowered)
     ]
     if missing_cover_snapshot_markers:
         issues.append(
@@ -3358,11 +3499,11 @@ def audit_valuation_pdf_text(
             )
         )
     pdf_cover_snapshot_value_count = _money_value_count(cover_snapshot_normalised)
-    if pdf_cover_snapshot_value_count < 9:
+    if pdf_cover_snapshot_value_count < 12:
         issues.append(
             _issue(
                 "thin_pdf_cover_snapshot_values",
-                "PDF cover valuation snapshot must show high/mid/low figures for enterprise value, net debt and equity value. "
+                "PDF cover valuation snapshot must show high/mid/low figures for enterprise value, net debt, marketability discount and equity value. "
                 f"Found {pdf_cover_snapshot_value_count} dollar values.",
             )
         )
@@ -3393,13 +3534,23 @@ def audit_valuation_pdf_text(
                 f"{missing_management_input_markers}",
             )
         )
-    missing_management_input_detail = _missing_management_input_trail_detail(normalised)
+    missing_management_input_detail = _missing_management_input_trail_detail(
+        normalised,
+        demo_mode=demo_mode,
+    )
     if missing_management_input_detail:
         issues.append(
             _issue(
                 "incomplete_pdf_management_input_trail_detail",
                 "PDF management input trail must explain how each short answer informs the report: "
                 f"{missing_management_input_detail}",
+            )
+        )
+    if _management_input_disclosure_missing(normalised, demo_mode=demo_mode):
+        issues.append(
+            _issue(
+                "missing_pdf_management_input_disclosure",
+                "PDF must distinguish fictional sample answers from management representations and verification status.",
             )
         )
     front_matter_structure_issues = _front_matter_structure_issues(normalised)
@@ -3411,7 +3562,7 @@ def audit_valuation_pdf_text(
                 f"{front_matter_structure_issues}",
             )
         )
-    missing_source_hierarchy = _missing_source_hierarchy_concepts(normalised)
+    missing_source_hierarchy = _missing_source_hierarchy_concepts(normalised, demo_mode=demo_mode)
     if missing_source_hierarchy:
         issues.append(
             _issue(
@@ -3444,7 +3595,7 @@ def audit_valuation_pdf_text(
                 f"{missing_interpretation_panels}",
             )
         )
-    missing_glance_panels = _missing_at_a_glance_panel_concepts(normalised)
+    missing_glance_panels = _missing_at_a_glance_panel_concepts(normalised, demo_mode=demo_mode)
     if missing_glance_panels:
         issues.append(
             _issue(
@@ -3500,7 +3651,7 @@ def audit_valuation_pdf_text(
     placeholder_markers = [marker for marker in _PLACEHOLDER_MARKERS if marker in lowered]
     if placeholder_markers:
         issues.append(_issue("pdf_placeholder_text", f"PDF contains placeholder text: {placeholder_markers}"))
-    draft_language_markers = [marker for marker in _DRAFT_LANGUAGE_MARKERS if marker in lowered]
+    draft_language_markers = _draft_language_markers(lowered)
     if draft_language_markers:
         issues.append(
             _issue(
@@ -3801,7 +3952,7 @@ def _credit_artifact_text_issues(
                 f"{artifact_label.upper()} credit paper contains placeholder text: {placeholder_markers}",
             )
         )
-    draft_language_markers = [marker for marker in _DRAFT_LANGUAGE_MARKERS if marker in lowered]
+    draft_language_markers = _draft_language_markers(lowered)
     if draft_language_markers:
         issues.append(
             _issue(
@@ -3841,12 +3992,15 @@ def audit_bank_credit_report_html(html: str, *, demo_mode: bool) -> ReportQualit
         artifact_label="html",
     )
     cover_basis_lowered = cover_basis_text.lower()
+    required_basis_markers = (
+        _CREDIT_DEMO_REQUIRED_BASIS_MARKERS if demo_mode else _CREDIT_REQUIRED_BASIS_MARKERS
+    )
     missing_basis_markers = [
         marker
-        for marker in _CREDIT_REQUIRED_BASIS_MARKERS
+        for marker in required_basis_markers
         if marker.lower() not in cover_basis_lowered
         and not (
-            marker == "Debt-capacity model"
+            marker in {"Debt-capacity model", "Credit model"}
             and "credit model" in cover_basis_lowered
         )
     ]
@@ -3905,12 +4059,33 @@ def audit_bank_credit_report_pdf(pdf_path: Path, *, demo_mode: bool) -> ReportQu
         text = "\n".join(page_texts)
         page_count = len(pdf.pages)
     cover_text = _pdf_cover_text(text)
+    cover_basis_lowered = cover_text.lower()
     issues = _credit_artifact_text_issues(
         text,
         cover_text=cover_text,
         demo_mode=demo_mode,
         artifact_label="pdf",
     )
+    required_basis_markers = (
+        _CREDIT_DEMO_REQUIRED_BASIS_MARKERS if demo_mode else _CREDIT_REQUIRED_BASIS_MARKERS
+    )
+    missing_basis_markers = [
+        marker
+        for marker in required_basis_markers
+        if marker.lower() not in cover_basis_lowered
+        and not (
+            marker in {"Debt-capacity model", "Credit model"}
+            and "credit model" in cover_basis_lowered
+        )
+    ]
+    if missing_basis_markers:
+        issues.append(
+            _issue(
+                "missing_pdf_credit_report_basis",
+                "PDF credit-paper cover is missing report-basis markers: "
+                f"{missing_basis_markers}",
+            )
+        )
     if demo_mode:
         demo_label = "DEMO DATA - NOT FOR RELIANCE"
         missing_demo_label_pages = [

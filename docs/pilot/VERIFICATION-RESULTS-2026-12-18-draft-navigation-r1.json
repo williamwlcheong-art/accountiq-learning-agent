@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-18",
+  "scope": "Wizard draft saving before workspace or report navigation",
+  "change": "Wait for the latest draft save before navigating. If saving fails, offer the existing leave-or-stay confirmation.",
+  "verification": {
+    "development_browser_tests_passed": 3,
+    "standalone_browser_tests_passed": 3,
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitation": "Checks use disposable local accounts and simulated save failures. Hosted persistence and independent user acceptance remain unverified."
+}

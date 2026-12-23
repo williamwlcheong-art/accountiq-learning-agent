@@ -1,0 +1,13 @@
+{
+  "scope": "Monthly financing allocation toggle in the financial scenario editor",
+  "change": "Retain custom component allocations when switching the editor off and back on, and reuse saved allocations when available.",
+  "verification": {
+    "development_browser_scenario": "1 passed",
+    "standalone_production_browser_scenario": "1 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed"
+  },
+  "coverage": "The scenario checks edited principal percentages, toggling, saved allocation basis points and the broader forecast workflow.",
+  "limitations": "Automated fictional-data verification. Independent owner and adviser acceptance remains unverified."
+}

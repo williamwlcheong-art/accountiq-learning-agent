@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-18",
+  "scope": "Public cash timing browser and server calculation parity",
+  "command": "venv/bin/python scripts/verify_public_cash_timing.py",
+  "cases": 324,
+  "monthly_rows_matched": 3888,
+  "coverage": "All 27 fictional assumption combinations, base and downside, three years, and both public timing presets.",
+  "browser_regression": "passed",
+  "standalone_build_and_contact_audit": "passed",
+  "standalone_browser_regression": "passed",
+  "typecheck": "passed",
+  "lint": "passed",
+  "limitation": "Parity verifies allocation arithmetic for fictional scenarios. It does not validate actual business cash timing."
+}

@@ -1,0 +1,24 @@
+{
+  "verification_id": "2026-12-18-cash-fx-basis-r1",
+  "date": "2026-12-18",
+  "status": "passed",
+  "finding": "Cash-flow review could assume the reported movement included exchange effects when activity totals did not establish the basis.",
+  "changes": [
+    "Withhold the balance-sheet cash bridge when the exchange-rate basis cannot be established.",
+    "Flag ambiguous activity totals for report review and explain the required source check."
+  ],
+  "verification": {
+    "focused_reconciliation_metrics_parser_wizard": "329 passed",
+    "full_backend": "1675 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "cases": [
+      "Missing activity totals",
+      "Unreconciled activity totals",
+      "Equidistant before/after FX alternatives",
+      "Existing before/after FX reconciliation regressions"
+    ]
+  },
+  "limitations": [
+    "Source statements with incomplete activity totals may require reviewer confirmation of cash-flow basis.",
+    "Independent owner/adviser acceptance and hosted pilot readiness remain unverified."
+  ]
+}

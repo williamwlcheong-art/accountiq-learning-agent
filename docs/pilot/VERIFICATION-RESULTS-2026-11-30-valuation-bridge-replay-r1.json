@@ -1,0 +1,71 @@
+{
+  "verification_id": "accountiq-valuation-bridge-source-to-report-replay-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "artifact_timestamp_utc": "2026-11-30T03:34:31Z",
+  "status": "passed",
+  "scope": "Synthetic statement upload through financial review, scenario modeling, valuation and bank-credit report generation",
+  "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261130-bridge-r4 --include-scanned-fx-effect",
+  "input_data": "Entirely fictional annual accounts and an image-only cash-flow statement",
+  "statement_extraction_and_reconciliation": {
+    "expected_period_key_rows": 84,
+    "all_rows_matched": true,
+    "resolved_source_overlaps": 6,
+    "image_only_cash_flow_included": true,
+    "scanned_fx_effect_source_line_recognized": true,
+    "cash_flow_reconciliations": {
+      "FY2024": "reconciled",
+      "FY2025": "reconciled",
+      "FY2026": "reconciled"
+    },
+    "cash_generated_intermediate_subtotal_excluded": true,
+    "reported_operating_cash_flow_used": true,
+    "balance_sheet_and_cash_flow_checks_verified": true
+  },
+  "valuation_bridge": {
+    "amounts_match_across_executive_summary_balance_sheet_and_dcf_tables": true,
+    "midpoint_enterprise_value_nzd": 879589,
+    "net_debt_label": "Less: net debt",
+    "net_debt_nzd": 60000,
+    "equity_value_before_marketability_discount_nzd": 819589,
+    "marketability_discount_nzd": 79657,
+    "equity_value_after_marketability_discount_nzd": 739932,
+    "pdf_visual_review_pages": [19, 29],
+    "pdf_visual_review": "Page 19 showed the enterprise-to-equity visual subtracting debt and then the marketability discount; page 29 showed the matching DCF table amounts and signs."
+  },
+  "scenario_model": {
+    "valuation_and_credit_appendices_recomputed_by_server": true,
+    "base_projections_match": true,
+    "downside_rows": 18,
+    "selected_balance_sheets_reconciled": true,
+    "private_scenario_inputs_removed_from_report_context": true
+  },
+  "reports": {
+    "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3",
+    "valuation_pdf_pages": 41,
+    "bank_credit_pdf_pages": 26,
+    "valuation_content_html_pdf_audits_passed": true,
+    "bank_credit_html_pdf_audits_passed": true,
+    "unreleased_download_blocked": true,
+    "unpaid_release_blocked": true,
+    "synthetic_watermark_verified": true
+  },
+  "related_automated_verification": {
+    "backend_command": "venv/bin/python -m pytest tests -q",
+    "backend_result": "1164 passed, 1 skipped",
+    "frontend_lint": "passed",
+    "frontend_typecheck": "passed",
+    "production_build": "passed",
+    "standalone_production_browser_cases": {
+      "unique_cases_covered": 96,
+      "unique_cases_total": 96,
+      "all_cases_passed_across_default_and_isolated_gated_runs": true
+    }
+  },
+  "limits_and_delivery": [
+    "This replay used synthetic data and does not establish accuracy on unseen customer statements or professional acceptance.",
+    "The production browser suite passed; the local development-server browser startup timed out.",
+    "The supplied enquiry email was only a local test contact and is omitted from this record; no email was sent.",
+    "No payment, customer intake, commit, push or deployment occurred.",
+    "Independent owner/adviser acceptance, reviewer authority, approved service terms, privacy and retention decisions, persistent hosting, secure storage, backup and production operations remain open."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "Report status access recovery",
+  "changes": [
+    "Stop polling on missing or forbidden reports and clear stale status.",
+    "Offer a return to report history and a manual access recheck.",
+    "Stop polling while redirecting an expired session to sign in."
+  ],
+  "verification": {
+    "typescript_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "focused_development_browser": "1 passed",
+    "focused_production_browser": "1 passed"
+  },
+  "limitations": "The browser test simulates a missing report and recovery. The first production attempt used a Chromium-blocked port; the rerun on an allowed port passed."
+}

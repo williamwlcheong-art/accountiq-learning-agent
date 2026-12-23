@@ -1,0 +1,89 @@
+{
+  "evidence_id": "accountiq-scanned-three-statement-full-route-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "command": "venv/bin/python scripts/verify_accounts_to_reports.py --spec <private synthetic spec> --output <private temp directory>",
+  "status": "passed",
+  "input": {
+    "type": "fictional, three-page, image-only New Zealand financial statements",
+    "filename": "synthetic-nz-financial-statements-scan.pdf",
+    "sha256": "9d67e33c79f94fcfdc5a156068554e9974f192509d8032272673256e42a6f930",
+    "customer_data_used": false
+  },
+  "source_review": {
+    "extraction_engine": "deterministic rule-based extraction after OCR",
+    "periods": [
+      "FY2025",
+      "FY2026"
+    ],
+    "canonical_statement_rows": 27,
+    "currency": "NZD (identified from source)",
+    "scale": "whole currency units (explicitly confirmed in source review)",
+    "expected_source_tie_outs": 11,
+    "all_expected_source_tie_outs_passed": true
+  },
+  "industry_selection": {
+    "activity_answer": "We operate a collision and panel repair workshop for passenger vehicles.",
+    "published_industry": "Business & Consumer Services",
+    "selection_method": "reviewed activity mapping",
+    "published_beta_overridden": false
+  },
+  "reports": [
+    {
+      "type": "valuation_advisory",
+      "status": "done",
+      "pdf_pages": 37,
+      "html_and_pdf_expected_text_checks": "passed"
+    },
+    {
+      "type": "bank_credit_paper",
+      "status": "done",
+      "pdf_pages": 22,
+      "html_and_pdf_expected_text_checks": "passed"
+    }
+  ],
+  "report_content_checks": {
+    "valuation": [
+      "Year ended 31 March 2026",
+      "$1,440,000"
+    ],
+    "credit": [
+      "Year ended 31 March 2026",
+      "$1,440,000",
+      "$155,000"
+    ]
+  },
+  "visual_pdf_review": {
+    "valuation_page": 16,
+    "credit_page": 9,
+    "result": "Historical P&L, historical cash-flow, period labels and table columns are legible."
+  },
+  "focused_tests": {
+    "command": "venv/bin/python -m pytest tests/test_adaptive_intake.py tests/test_private_company_beta.py tests/test_private_beta_reporting.py -q",
+    "passed": 79
+  },
+  "full_backend_tests": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1169,
+    "skipped": 1,
+    "warning": "Existing Starlette/httpx TestClient deprecation warning."
+  },
+  "frontend_checks": {
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "targeted_browser_check": {
+    "status": "not run",
+    "reason": "The sandbox first denied loopback binding; the retry reached the isolated backend but the already-running Next dev server held the .next lock."
+  },
+  "temporary_storage": {
+    "directory": "/private/tmp/accountiq-scanned-report-20261205-r4",
+    "permissions_verified": "directories 0700; files 0600",
+    "paths_checked": 40
+  },
+  "external_side_effects": {
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  },
+  "limitations": "One synthetic image-only statement set verifies this OCR and report path only. It does not establish accuracy on unseen statements or replace independent owner/adviser acceptance."
+}

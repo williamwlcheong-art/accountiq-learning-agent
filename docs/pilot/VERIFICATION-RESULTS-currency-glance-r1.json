@@ -1,0 +1,9 @@
+{
+  "scope": "Report headline currency disclosure",
+  "backend_focused_passed": 7,
+  "typecheck": "passed",
+  "development_browser": "passed",
+  "standalone_production_build_and_contact_audit": "passed",
+  "production_browser": "passed",
+  "coverage": "NZD is shown when the report contains the explicit disclosure. Other reports direct readers to the full report."
+}

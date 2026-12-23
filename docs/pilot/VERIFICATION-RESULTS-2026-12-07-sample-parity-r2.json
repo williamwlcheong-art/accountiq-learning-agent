@@ -1,0 +1,89 @@
+{
+  "verification_id": "accountiq-versioned-sample-parity-2026-12-07-r2",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "New immutable public valuation and bank-credit sample PDFs generated through the current evidence-mode upload and report routes, with archive parity and customer links updated.",
+  "source_replay": "VERIFICATION-RESULTS-2026-12-07-current-code-source-to-report-r2.json",
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-12-07",
+  "scenario": {
+    "base_and_downside_balance_checks_nzd": 0,
+    "net_cash_ratio_label": "Closing net debt / EBITDA (negative = net cash)",
+    "net_debt_ebitda_ratio_values_unchanged": true
+  },
+  "versioned_artifacts": [
+    {
+      "public_path": "web/public/pilot-synthetic-sample-2026-12-07-r2.pdf",
+      "archive_copy": "docs/pilot/pilot-synthetic-sample-2026-12-07-r2.pdf",
+      "sha256": "862b7ef11beaf070526d76be0b9c74e9c3cc32d77cbbe91349d84e17886bcc08",
+      "pages": 41,
+      "valuation_basis_date": "2026-11-28",
+      "net_cash_ratio_label_present": true,
+      "balance_check_difference": "NZD 0 in all three forecast years",
+      "synthetic_watermark_on_every_page": true
+    },
+    {
+      "public_path": "web/public/bank-credit-synthetic-sample-2026-12-07-r2.pdf",
+      "archive_copy": "docs/pilot/bank-credit-synthetic-sample-2026-12-07-r2.pdf",
+      "sha256": "581718fa0aed8c7fef88d38460b718858c7bf7ab6e4a9d467abfd4669e4ab916",
+      "pages": 26,
+      "prepared_date": "2026-12-07",
+      "net_cash_ratio_label_present": true,
+      "balance_check_difference": "NZD 0 in all three forecast years",
+      "gross_screening_debt_ceiling_disclaimer_present": true,
+      "synthetic_watermark_on_every_page": true
+    }
+  ],
+  "previous_2026_12_07_revision_1": {
+    "status": "retained unchanged as an archived version",
+    "valuation_sha256": "e448acac599c3e5d09b6a50593cd6d5c3ac79573f0bd8ad4ad3871ca97485140",
+    "credit_sha256": "d9039c2084a7097104e9b22d6ce325d423537b866d2ec0b4055afd155d979b30"
+  },
+  "customer_routes": ["/", "/pilot", "/sample-guide"],
+  "checks": {
+    "sample_and_scenario_tests": {
+      "command": "venv/bin/python -m pytest tests/test_public_sample_artifacts.py tests/test_financial_scenario.py -q",
+      "passed": 44,
+      "failed": 0
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1240,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": ["Starlette/httpx TestClient deprecation warning"]
+    },
+    "frontend_static_checks": {
+      "typecheck": "passed",
+      "lint": "passed"
+    },
+    "isolated_production_build": {
+      "status": "passed",
+      "dist_directory": ".next-e2e-sample-r2-prod-20261207",
+      "enquiry_contact_build_audit": "passed with contact unset",
+      "build_artifact_contains_local_test_contact": false
+    },
+    "sample_routes_browser_checks": {
+      "passed": 2,
+      "failed": 0,
+      "coverage": "Homepage/sample-guide links return both PDFs; private-pilot page serves the valuation sample while keeping registration and checkout closed."
+    }
+  },
+  "visual_review": {
+    "valuation_pages": [40, 41],
+    "credit_pages": [25, 26],
+    "result": "Scenario ratio labels, balance checks, warnings, tables and page boundaries were legible with no clipping or overlap."
+  },
+  "content_audit": {
+    "synthetic_watermark_every_page": true,
+    "test_email_addresses_in_sample_pdfs": 0,
+    "unreleased_operator_preview_marker": false,
+    "source_snapshot_and_usage_boundary_reviewed": true
+  },
+  "external_actions": {
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployed": false
+  },
+  "limitations": "These are fictional examples. They do not establish accuracy on unseen client accounts, professional or lender acceptance, independent owner/adviser usability, or hosted-production readiness."
+}

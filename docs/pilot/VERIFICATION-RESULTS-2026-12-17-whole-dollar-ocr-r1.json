@@ -1,0 +1,14 @@
+{
+  "scope": "Reporting scale detection from explicit NZD presentation notes",
+  "checks": {
+    "focused_extraction_tests": "72 passed",
+    "local_statement_replay": "3 of 3 identified NZD and whole units without conflict",
+    "conflicting_thousands_header": "Retained as a conflict",
+    "full_backend": "1491 passed, 1 skipped, 1 Starlette/httpx deprecation warning"
+  },
+  "limitations": [
+    "The local statements were visually checked for explicit presentation notes",
+    "Ambiguous OCR and unsupported scale declarations still require review",
+    "Identifying scale does not establish a complete EBITDA bridge"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "2026-11-29-scenario-boundary-stress-r1",
+  "verified_at": "2026-11-29",
+  "area": "Deterministic cash-flow and selected balance-sheet scenario boundary validation",
+  "change": {
+    "file": "tests/test_financial_scenario.py",
+    "test": "test_scenario_boundary_assumptions_preserve_rollforwards_or_withhold_unsafe_balance_sheet",
+    "seed": 20261129,
+    "cases": 250,
+    "input_ranges": {
+      "revenue_growth_percentage_points": [-100, 200],
+      "ebitda_margin_percentage_points": [-200, 200],
+      "depreciation_as_percent_of_revenue": [0, 200],
+      "cash_tax_rate_percent": [0, 100],
+      "capex_as_percent_of_revenue": [0, 200],
+      "operating_working_capital_as_percent_of_revenue": [-200, 200],
+      "interest_rate_percent": [0, 100],
+      "principal_repayment": "0 to 150% of opening debt, exercising the debt-outstanding cap",
+      "owner_distributions": "0 to NZ$500,000"
+    }
+  },
+  "invariants_checked": [
+    "Closing cash equals opening cash plus the modelled net cash movement, within output rounding.",
+    "Net cash movement reconciles to cash available for debt service less interest, principal and owner distributions.",
+    "Closing interest-bearing debt reconciles to opening debt less capped principal repayment.",
+    "A selected balance-sheet schedule either contains three projections that balance within the documented rounding tolerance or is withheld for projected negative cash or fixed assets below zero."
+  ],
+  "selected_balance_sheet_outcomes_exercised": [
+    "ready with three projections",
+    "withheld for projected negative closing cash",
+    "withheld for projected fixed assets below zero"
+  ],
+  "results": {
+    "financial_scenario_suite": "34 passed",
+    "financial_scenario_and_wizard_api_suites": "145 passed",
+    "full_backend_suite": "1110 passed, 1 skipped",
+    "full_backend_warning": "Existing Starlette/httpx TestClient deprecation warning",
+    "diff_check": "passed"
+  },
+  "limits": [
+    "This is deterministic synthetic assumption testing, not a probability-weighted forecast or a validation against real customer outcomes.",
+    "It does not validate extracted statement values or establish unseen-layout OCR accuracy.",
+    "The scenario remains a selected roll-forward, not a complete set of prospective financial statements, valuation, covenant test, credit approval, tax advice or accounting advice.",
+    "Independent owner/adviser usability sessions and hosted-pilot approvals remain open.",
+    "No client data, email, payment, commit, push or deployment was used."
+  ]
+}

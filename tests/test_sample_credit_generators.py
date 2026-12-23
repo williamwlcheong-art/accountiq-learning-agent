@@ -38,7 +38,9 @@ def test_sample_credit_pdf_is_audited_and_contains_lender_pack_spine(tmp_path):
         text = "\n".join(page.extract_text() or "" for page in pdf.pages)
         page_count = len(pdf.pages)
 
-    assert page_count >= 16
+    # Short sections now share pages; the audited lender-pack spine below is
+    # the content guard, while this floor only rejects a materially truncated PDF.
+    assert page_count >= 15
     assert "Demo Bank Credit Paper | AccountIQ Sample Services Limited" in text
     assert "DEMO DATA - NOT FOR RELIANCE" in text
     assert "Transaction Summary" in text
@@ -46,11 +48,14 @@ def test_sample_credit_pdf_is_audited_and_contains_lender_pack_spine(tmp_path):
     assert "Facilities Requested" in text
     assert "Sponsor bridge" in text
     assert "DSCR" in text
-    assert "ICR" in text
+    assert "EBITDA interest cover" in text
+    assert "Base ICR" not in text
     assert "NTOA" in text
     assert "Proposed Covenants" in text
     assert "Conditions Precedent" in text
     assert "Screening-only" in text or "screening-only" in text
+    assert "gross screening debt ceiling before existing obligations" in text.lower()
+    assert "supportable debt" not in text.lower()
     assert "AIQ-REP-000042" in text
 
 
@@ -67,6 +72,8 @@ def test_sample_credit_html_is_audited_and_uses_same_sections(tmp_path):
     assert 'aria-label="Report basis"' in html
     assert 'href="./pdf"' in html
     assert "Demo data - not for reliance" in html
+    assert "gross screening debt ceiling before existing obligations" in html.lower()
+    assert "supportable debt" not in html.lower()
     assert "Transaction Summary" in html
     assert "Facilities Requested" in html
     assert "Sponsor bridge" in html

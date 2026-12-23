@@ -1,0 +1,31 @@
+{
+  "verification_id": "accountiq-financial-scenario-review-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Independent source review and focused regression of the owner-entered three-year cash-flow and selected balance-sheet scenario engine.",
+  "code_changes": "none; no calculation defect was found in the reviewed roll-forward logic.",
+  "reviewed_invariants": [
+    "Closing cash equals opening cash plus operating, investing and financing cash flows.",
+    "Net cash movement equals cash available for debt service less modelled interest, principal and owner distributions.",
+    "Closing interest-bearing debt equals opening debt less principal repayment, capped at debt outstanding.",
+    "Selected balance-sheet roll-forward reconciles changes in operating assets/liabilities, fixed assets, cash, debt and equity, or is withheld when its identity/tolerance or funding checks fail.",
+    "Negative projected closing cash and materially negative fixed assets withhold the selected balance-sheet schedule rather than treating an unfunded deficit as an asset."
+  ],
+  "checks": {
+    "command": "venv/bin/python -m pytest tests/test_financial_scenario.py tests/test_financial_metrics.py tests/test_ocr_scanned_statements.py tests/test_public_sample_scenario.py -q",
+    "passed": 74,
+    "failed": 0,
+    "notable_coverage": "The scenario suite includes a deterministic 500-case boundary-assumption stress test; the public fictional-scenario endpoint is also covered."
+  },
+  "e2e_interpretation": {
+    "default_e2e_upload": "Uses canned financial rows and is not evidence of statement extraction accuracy.",
+    "fixture_extraction": "ACCOUNTIQ_E2E_REAL_INGESTION=true calls the local ingestion path; backend/ingestion.py explicitly disables OpenAI extraction whenever ACCOUNTIQ_E2E_MODE=true.",
+    "independent_user_acceptance": "Still open; the existing first-time session protocol covers the public offer and fictional report samples, not authenticated product workflows."
+  },
+  "browser_rerun": {
+    "status": "blocked_before_test_execution",
+    "scope": "Isolated production accessibility and responsive checks for the refreshed marketing/sample routes.",
+    "reason": "The local environment denied binding the disposable E2E backend to 127.0.0.1:8845 (operation not permitted); no tests ran."
+  },
+  "limitations": "All model inputs and parser fixtures are synthetic. These checks do not establish accuracy on unseen business statements, professional/lender acceptance or independent owner/adviser usability. The failed browser startup is an environment restriction, not a product pass or product defect."
+}

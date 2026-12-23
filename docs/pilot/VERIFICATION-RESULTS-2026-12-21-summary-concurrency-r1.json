@@ -1,0 +1,17 @@
+{
+  "scope": "Concurrent pilot client summary editing",
+  "changes": [
+    "Require the previous summary fingerprint when replacing a saved summary.",
+    "Reject stale edits without replacing the newer summary or releasing the report.",
+    "Show the newer saved text and allow the operator to retain their draft for review or load the saved version."
+  ],
+  "verification": {
+    "focused_pilot_backend": "42 passed",
+    "full_backend": "1876 passed, 3 skipped, 1 existing Starlette deprecation warning",
+    "typescript_and_lint": "passed",
+    "optimized_build_and_contact_audit": "passed",
+    "focused_development_browser": "1 passed",
+    "focused_production_browser": "1 passed"
+  },
+  "limitations": "Browser conflict responses were simulated. Independent operator and owner acceptance remains unverified."
+}

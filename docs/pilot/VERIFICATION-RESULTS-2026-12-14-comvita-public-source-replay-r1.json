@@ -1,0 +1,193 @@
+{
+  "verification_id": "comvita-fy2026-public-source-replay-r1",
+  "verified_at": "2026-12-14",
+  "scope": "Public-source statement extraction, reconciliation, entity matching, and bank-credit-paper compilation",
+  "result": "passed_with_source_limits",
+  "source": {
+    "issuer": "Comvita Limited",
+    "document": "Annual Report 2026",
+    "official_pdf_url": "https://comvita.co.nz/cdn/shop/files/Annual_Report_2026_WEB_FA.pdf?v=532612328412886246",
+    "official_investor_centre_url": "https://comvita.co.nz/pages/investor-centre-1",
+    "nzx_results_announcement_url": "https://announcements.nzx.com/announcement/478722",
+    "publication_date": "2026-08-28",
+    "reporting_periods": {
+      "income_statement_and_cash_flow": [
+        "year ended 2026-06-30",
+        "year ended 2025-06-30"
+      ],
+      "balance_sheet": [
+        "as at 2026-06-30",
+        "as at 2025-06-30"
+      ]
+    },
+    "presentation_currency": "NZD",
+    "source_unit": "NZD thousands, rounded to nearest thousand",
+    "pdf_pages": 68,
+    "pdf_sha256": "84292af6048bcd88f592496fa8e5fc6bdb3263f1f31e638bf4a714ed09a875ab",
+    "statement_pdf_pages": {
+      "income_statement": [33],
+      "balance_sheet_and_cash_flow": [35],
+      "cash_flow_reconciliation_note": [37]
+    }
+  },
+  "changes_verified": [
+    "Wide annual-report spread pages are separated into statement columns while retaining their original PDF page references.",
+    "Formal statement headers, wrapped period headings, and explicit year-end dates are carried into period labels.",
+    "P&L aliases used in the source are mapped, including operating profit before financing costs, finance expenses, fair-value biological-asset movements, and profit after tax.",
+    "Balance-sheet classification follows explicit subtotals when current/non-current headings are absent; right-of-use assets remain separate.",
+    "A cash-flow statement that reports net increase before the separate FX effect now reconciles using that convention and tests the FX bridge to closing cash.",
+    "Credit-report period alignment compares parsed exact end dates as well as source labels, avoiding a false mismatch warning when 'as at 30 June' and 'year ended 30 June' describe the same date.",
+    "When no specific sector is confirmed, credit-report wording now identifies 'General SME' as a broad profile label rather than an industry classification."
+  ],
+  "extraction_and_review": {
+    "engine": "rule_based",
+    "canonical_row_types": 36,
+    "period_specific_rows": 72,
+    "entity_identity": {
+      "detected_name": "COMVITA LIMITED",
+      "source_pdf_page": 1,
+      "status": "matched",
+      "regression": "A visible legal suffix now permits a single-word legal name such as Comvita Limited; suffix-only and one-character names remain rejected."
+    },
+    "currency_review": "NZD identified from source",
+    "unit_review": "thousands identified from source",
+    "source_line_conflicts": 0,
+    "unresolved_source_line_conflicts": 0
+  },
+  "source_values_checked_nzd000": {
+    "income_statement": {
+      "revenue": {
+        "FY2026": 212964,
+        "FY2025": 192428
+      },
+      "operating_profit_before_financing_costs": {
+        "FY2026": 14018,
+        "FY2025": -28986
+      },
+      "profit_before_tax": {
+        "FY2026": 8152,
+        "FY2025": -94416
+      },
+      "profit_after_tax": {
+        "FY2026": 7743,
+        "FY2025": -104759
+      },
+      "derived_ebitda": {
+        "FY2026": 23010,
+        "FY2025": -16692,
+        "basis": "Operating profit before financing costs plus depreciation and amortisation from the supporting cash-flow reconciliation note. It is labelled as derived; the note is not relabelled as P&L activity."
+      }
+    },
+    "balance_sheet": {
+      "total_assets": {
+        "FY2026": 164881,
+        "FY2025": 173347
+      },
+      "total_liabilities": {
+        "FY2026": 68055,
+        "FY2025": 118449
+      },
+      "equity": {
+        "FY2026": 96826,
+        "FY2025": 54898
+      },
+      "cash": {
+        "FY2026": 13002,
+        "FY2025": 9001
+      },
+      "total_current_assets": {
+        "FY2026": 124565,
+        "FY2025": 131435
+      },
+      "total_current_liabilities": {
+        "FY2026": 41532,
+        "FY2025": 79403
+      }
+    },
+    "cash_flow": {
+      "operating_cash_flow": {
+        "FY2026": 40260,
+        "FY2025": 34136
+      },
+      "investing_cash_flow": {
+        "FY2026": -1447,
+        "FY2025": -1664
+      },
+      "financing_cash_flow": {
+        "FY2026": -35466,
+        "FY2025": -31646
+      },
+      "reported_net_increase_before_fx": {
+        "FY2026": 3347,
+        "FY2025": 826
+      },
+      "exchange_rate_effect": {
+        "FY2026": 654,
+        "FY2025": 19
+      }
+    }
+  },
+  "reconciliation_results": {
+    "income_statement_gross_profit": {
+      "FY2025": "reconciled; zero difference",
+      "FY2026": "reconciled; zero difference"
+    },
+    "balance_sheet_assets_equals_liabilities_plus_equity": {
+      "FY2025": "balanced; zero difference",
+      "FY2026": "balanced; zero difference"
+    },
+    "balance_sheet_current_asset_and_liability_components": "Reconciled to reported subtotals in both periods.",
+    "cash_flow_activity_totals": "Operating, investing and financing totals reconcile to the reported pre-FX net increase in both periods.",
+    "fy2026_fx_and_closing_cash_bridge": "Net increase plus FX effect reconciles to the change from FY2025 closing cash; zero difference.",
+    "fy2025_closing_cash_bridge": "Not tested because FY2024 opening cash was not present in this two-year source file."
+  },
+  "report_result": {
+    "report_type": "bank_credit_paper",
+    "status": "done",
+    "pdf_pages": 23,
+    "pdf_bytes": 84695,
+    "html_audit": {
+      "passed": true,
+      "issues": 0,
+      "sections": 15,
+      "urls": 11
+    },
+    "public_website_facts": 0,
+    "pdf_visual_review": {
+      "pages_reviewed": [3, 11, 13],
+      "result": "No clipping or overlap; draft status, source-date alignment, combined-receivable/payable limitations, and the unconfirmed-sector label were legible."
+    },
+    "sector_context": "No specific sector was confirmed; General SME is labelled as a broad profile category, not an industry classification. No public website facts were used.",
+    "valuation_report_generated": false,
+    "information_review": {
+      "status": "needs_information",
+      "unanswered_owner_questions": 14
+    },
+    "supplied_facility_and_transaction_inputs": "Fictional QA assumptions only; no borrower request or lending instruction is represented."
+  },
+  "retained_source_limits": [
+    "The source is a listed-company annual report and does not establish accuracy on unseen SME statements or independent owner/adviser acceptance.",
+    "The source reports combined trade-and-other receivables/payables. These values remain visibly combined and are excluded from pure AR/AP, working-capital, NTOA and borrowing-base calculations until broken down.",
+    "No pure trade-creditors figure can be separated from the combined payables line; balance-sheet analysis remains not ready for that measure even though the statement identity and subtotal checks balance.",
+    "The FY2025 cash movement cannot be compared with the balance-sheet movement because FY2024 closing cash was not included.",
+    "The cash-flow reconciliation D&A used for derived EBITDA is supporting-note evidence, not a P&L or cash-flow activity line."
+  ],
+  "tests": {
+    "focused_statement_and_cash_flow": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_financial_reconciliation.py -q",
+    "focused_identity_and_review": "venv/bin/python -m pytest tests/test_document_identity.py tests/test_extraction_review.py -q",
+    "full_backend": "venv/bin/python -m pytest tests -q",
+    "focused_statement_and_cash_flow_result": "124 passed",
+    "focused_identity_and_review_result": "36 passed",
+    "focused_credit_report_period_alignment": "venv/bin/python -m pytest tests/test_report_prompts.py -q",
+    "focused_credit_report_period_alignment_result": "64 passed",
+    "focused_evidence_research": "venv/bin/python -m pytest tests/test_evidence_research.py -q",
+    "focused_evidence_research_result": "10 passed",
+    "full_backend_result": "1297 passed, 1 skipped; one existing Starlette/httpx TestClient deprecation warning"
+  },
+  "replay_artifacts": {
+    "private_temp_directory": "/private/tmp/accountiq-comvita-fy2026-credit-r9",
+    "source_pdf_retained_in_repository": false,
+    "email_sent": false,
+    "deployment_or_commit": false
+  }
+}

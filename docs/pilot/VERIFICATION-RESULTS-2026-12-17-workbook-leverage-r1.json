@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-17",
+  "scope": "Scenario workbook leverage and funding-shortfall presentation",
+  "checks": {
+    "scenario_workbook_credit_tests": "117 passed",
+    "recalculated_workbook_stress": "Matched application net debt and leverage; withheld after prior shortfall",
+    "market_sector_tests": "27 passed",
+    "full_backend": "1523 passed, 1 skipped",
+    "sample_browser": "5 passed",
+    "typescript": "passed",
+    "eslint": "passed",
+    "git_diff_check": "passed"
+  },
+  "limitations": "Controlled scenarios and fictional browser data. One existing Starlette deprecation warning remains. Independent user acceptance and hosted pilot approvals remain outstanding."
+}

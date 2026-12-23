@@ -132,6 +132,9 @@ def test_report_type_context_is_bounded_and_keeps_evidence_boundary():
     assert "current market multiples" in valuation_context
     assert "commercial_main_contracting" in credit_context
     assert "National Construction Pipeline Report" in valuation_context
+    assert "source_verification_note" not in credit_context
+    assert "data_checked_date" not in credit_context
+    assert "next_expected_release" in credit_context
 
 
 def test_enrichment_records_pack_match_sources_and_generic_limitations():

@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "verification_id": "source-to-report-r1",
+  "status": "passed",
+  "scope": "Two entirely fictional annual-account PDFs uploaded through the application, then extracted, reviewed, compiled into valuation and bank-credit reports, and used in a recalculated base/downside planning scenario.",
+  "financial_extraction": {
+    "source_period_rows_checked": 84,
+    "overlapping_source_choices_resolved": 6,
+    "cash_flow_subtotal_held_for_review": true,
+    "reported_operating_cash_flow_used": true,
+    "annual_cash_flow_reconciliations": {
+      "FY2024": "reconciled",
+      "FY2025": "reconciled",
+      "FY2026": "reconciled"
+    },
+    "operating_cash_conversion": {
+      "FY2024": {"ratio": 1.7094, "status": "available"},
+      "FY2025": {"ratio": 1.3228, "status": "available"},
+      "FY2026": {"ratio": 1.3625, "status": "available"}
+    }
+  },
+  "report_artifacts": {
+    "valuation": {
+      "pdf_pages": 41,
+      "content_html_and_pdf_audits_passed": true
+    },
+    "bank_credit": {
+      "pdf_pages": 26,
+      "html_and_pdf_audits_passed": true
+    },
+    "pre_review_download_blocked": true,
+    "unpaid_release_blocked": true,
+    "watermark_verified": true
+  },
+  "scenario": {
+    "server_recalculated": true,
+    "base_and_downside_projections_matched": true,
+    "both_selected_balance_sheets_balanced": true,
+    "closing_cash_and_coverage_verified": true,
+    "private_inputs_removed_from_report_context": true
+  },
+  "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3",
+  "source_files_were_scanned_images": false,
+  "temporary_storage_permissions": {
+    "output_directory": "0700",
+    "operator_credentials_file": "0600",
+    "temporary_test_output_removed_after_review": true
+  },
+  "customer_data_used": false,
+  "external_message_sent": false,
+  "live_payment": false,
+  "deployment_performed": false
+}

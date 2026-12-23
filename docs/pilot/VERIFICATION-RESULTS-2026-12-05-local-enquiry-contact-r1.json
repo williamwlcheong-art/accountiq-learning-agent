@@ -1,0 +1,22 @@
+{
+  "verification_id": "accountiq-local-enquiry-contact-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed",
+  "command": "PLAYWRIGHT_FRONTEND_PORT=3011 ACCOUNTIQ_E2E_BACKEND_PORT=8777 PLAYWRIGHT_BACKEND_ORIGIN=http://127.0.0.1:8777 NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL=<owner-supplied local test contact> npm run test:e2e -- e2e/marketing.spec.ts -g 'private pilot enquiry (link|instructions)'",
+  "tests": {"collected": 2, "passed": 2, "failed": 0, "coverage": ["Homepage and pilot-page mailto draft use the configured local test contact", "Enquiry instructions remain visible below the link on desktop and mobile"]},
+  "contact_handling": {
+    "stored_in_ignored_local_web_env": true,
+    "local_env_file_mode": "0600",
+    "public_contact_approval": false,
+    "production_contact_configured": false,
+    "existing_production_artifact_audit": "passed; no unapproved contact address embedded",
+    "email_app_opened": false,
+    "email_sent": false
+  },
+  "external_side_effects": {"customer_data_used": false, "payment_processed": false, "deployed": false},
+  "boundaries": [
+    "The address is a local test destination for a pre-addressed email draft, not an approved public business contact.",
+    "The draft instructs users not to email financial statements, client information or credentials.",
+    "Production pilot enquiry links remain disabled unless a separate business contact is approved."
+  ]
+}

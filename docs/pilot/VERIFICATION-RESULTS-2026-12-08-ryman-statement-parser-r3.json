@@ -1,0 +1,120 @@
+{
+  "verification_id": "ryman-statement-parser-r3",
+  "verified_at": "2026-12-08",
+  "status": "passed_full_93_page_ocr_replay_and_full_backend_suite",
+  "source": {
+    "publisher": "Ryman Healthcare Limited",
+    "document": "Consolidated Financial Statements – 31 March 2025",
+    "reporting_period": "Year ended / as at 31 March 2025",
+    "approved_for_issue": "2025-05-28",
+    "url": "https://www.rymanhealthcare.co.nz/hubfs/Investor%20Centre/Annual%20and%20interim%20reports/Ryman%20Healthcare%20Limited%20-%20Consolidated%20Financial%20Statements%20-%2031%20March%202025.pdf",
+    "sha256": "92328db7b1ef82376705816636eea4c78bc53b740b9c45724d06d6d6cabbd921",
+    "statement_pages": {
+      "income_statement": 2,
+      "balance_sheet": 6,
+      "cash_flow_statement": 7,
+      "presentation_currency_and_unit_note": 10
+    },
+    "source_unit": "$000",
+    "presentation_currency": "NZD, explicitly stated in Note 1; not inferred from issuer domicile",
+    "periods": ["FY2025", "FY2024 restated"]
+  },
+  "additional_defects_found": [
+    "Profit/(loss) before income tax, Income-tax (expense)/credit and Net profit/(loss) after tax (NPAT) were not mapped from the source captions.",
+    "The source reports Operating expenses and a wider Total expenses figure. Both captions previously mapped to operating_expenses, allowing the aggregate to replace the operating subtotal.",
+    "A PBT-to-EBITDA bridge would retain a separately reported non-zero fair-value movement, producing an unqualified EBITDA figure from unlike operating and non-operating components.",
+    "The explicit report-wide presentation basis in Note 1 was not recognized because the statement tables use a bare dollar sign.",
+    "The imputed-interest income and charge captions, Note 3 references and amounts span separate PDF text lines; the values were previously lost or the Note 3 reference was read as an amount."
+  ],
+  "changes": [
+    "Map the source PBT, tax and NPAT captions, including slash, hyphen, tax-credit and NPAT variants.",
+    "Keep Total expenses in reported_total_expenses when the same P&L also reports Operating expenses; preserve the legacy operating_expenses mapping when Total expenses is the only aggregate caption.",
+    "Map profit before fair-value movements, fair-value movements, impairment losses, and imputed interest income and charges to distinct source rows; repair the source's wrapped captions and keep Note 3 out of numeric cells.",
+    "Withhold a derived EBITDA bridge for a period with a separately reported non-zero fair-value movement or imputed interest income/charge and return a review warning; reported EBITDA remains eligible to be retained as reported.",
+    "Recognize an explicit presentation-currency declaration with a scale qualifier, such as 'presented in thousands of New Zealand Dollars', while continuing to treat bare dollar signs alone as unknown currency."
+  ],
+  "source_transcribed_regression": {
+    "test": "tests/test_rule_extractor.py::test_rule_extractor_maps_split_restatement_headers_and_thousands_from_audited_report",
+    "fixtures": "Official PDF caption and value transcription with split headers, explicit Note references, wrapped PBTF and imputed-interest labels, and the Note 1 presentation basis.",
+    "arithmetic_checks": [
+      "Operating expenses, depreciation/amortisation, finance costs, imputed-interest charge and impairment sum to the reported total expenses for FY2025 and FY2024 restated.",
+      "Profit before fair-value movements plus the signed fair-value movement equals reported PBT for both periods.",
+      "PBT plus the signed tax expense/credit equals NPAT for both periods."
+    ],
+    "selected_values_as_reported_in_$000": {
+      "revenue": {"FY2025": 760695, "FY2024_restated": 689886},
+      "operating_expenses": {"FY2025": -751093, "FY2024_restated": -711915},
+      "reported_total_expenses": {"FY2025": -1145257, "FY2024_restated": -932666},
+      "depreciation_and_amortisation": {"FY2025": -48461, "FY2024_restated": -45985},
+      "finance_costs": {"FY2025": -140263, "FY2024_restated": -53831},
+      "imputed_interest_income": {"FY2025": 32499, "FY2024_restated": 24455},
+      "imputed_interest_charge": {"FY2025": -32499, "FY2024_restated": -24455},
+      "impairment_losses": {"FY2025": -172941, "FY2024_restated": -96480},
+      "profit_before_fair_value_movements_non_gaap": {"FY2025": -384562, "FY2024_restated": -242780},
+      "fair_value_movement_of_investment_properties": {"FY2025": 169173, "FY2024_restated": -39149},
+      "profit_before_income_tax": {"FY2025": -215389, "FY2024_restated": -281929},
+      "income_tax_expense_or_credit": {"FY2025": -221442, "FY2024_restated": 112264},
+      "net_profit_after_tax": {"FY2025": -436831, "FY2024_restated": -169665}
+    },
+    "derived_ebitda": "Withheld for both periods because non-zero fair-value movement and imputed-interest lines are separately reported; review warnings asserted.",
+    "historical_model": "The focused source-transcribed regression asserts that gross debt / EBITDA remains unavailable and the review warning is carried into the balance-sheet/cash-flow model.",
+    "currency": "NZD",
+    "unit": "thousands"
+  },
+  "actual_pdf_replay": {
+    "reader": "backend.ingestion.extract_pdf_text + backend.rule_extractor.rule_based_extract",
+    "page_count": 93,
+    "ocr_used": true,
+    "sha256_verified": true,
+    "currency": "NZD",
+    "unit": "thousands",
+    "unit_conflict": false,
+    "periods": ["FY2025", "FY2024 restated", "FY2023 restated"],
+    "selected_values_as_reported_in_$000": {
+      "revenue": {"FY2025": 760695, "FY2024_restated": 689886},
+      "interest_received": {"FY2025": 1531, "FY2024_restated": 2326},
+      "imputed_interest_income": {"FY2025": 32499, "FY2024_restated": 24455},
+      "operating_expenses": {"FY2025": -751093, "FY2024_restated": -711915},
+      "reported_total_expenses": {"FY2025": -1145257, "FY2024_restated": -932666},
+      "depreciation_and_amortisation": {"FY2025": -48461, "FY2024_restated": -45985},
+      "finance_costs": {"FY2025": -140263, "FY2024_restated": -53831},
+      "imputed_interest_charge": {"FY2025": -32499, "FY2024_restated": -24455},
+      "impairment_losses": {"FY2025": -172941, "FY2024_restated": -96480},
+      "profit_before_fair_value_movements_non_gaap": {"FY2025": -384562, "FY2024_restated": -242780},
+      "fair_value_movement_of_investment_properties": {"FY2025": 169173, "FY2024_restated": -39149},
+      "profit_before_income_tax": {"FY2025": -215389, "FY2024_restated": -281929},
+      "income_tax_expense_or_credit": {"FY2025": -221442, "FY2024_restated": 112264},
+      "net_profit_after_tax": {"FY2025": -436831, "FY2024_restated": -169665},
+      "cash": {"FY2025": 17658, "FY2024_restated": 41809, "FY2023_restated": 27879},
+      "inventory": {"FY2025": null, "FY2024_restated": 2386, "FY2023_restated": 14618},
+      "total_assets": {"FY2025": 12063362, "FY2024_restated": 11903502, "FY2023_restated": 11451438},
+      "interest_bearing_loans_and_borrowings": {"FY2025": 1682552, "FY2024_restated": 2546947, "FY2023_restated": 2330950},
+      "operating_cash_flow": {"FY2025": 410250, "FY2024_restated": 595261},
+      "investing_cash_flow": {"FY2025": -525579, "FY2024_restated": -778832},
+      "financing_cash_flow": {"FY2025": 91178, "FY2024_restated": 197501},
+      "net_change_in_cash": {"FY2025": -24151, "FY2024_restated": 13930}
+    },
+    "derived_ebitda": {},
+    "ebitda_warnings": [
+      "2024: EBITDA was not calculated because the statement reports a separate fair-value movement; separate imputed interest income; a separate imputed interest charge; reviewer classification is needed before using a PBT/net-profit bridge.",
+      "2025: EBITDA was not calculated because the statement reports a separate fair-value movement; separate imputed interest income; a separate imputed interest charge; reviewer classification is needed before using a PBT/net-profit bridge."
+    ],
+    "unmapped_source_line": {
+      "caption": "Occupancy advances (non-interest bearing)",
+      "reason": "Not mapped to interest-bearing debt"
+    }
+  },
+  "verification": {
+    "focused_tests": "venv/bin/python -m pytest tests/test_rule_extractor.py tests/test_extraction.py tests/test_financial_reconciliation.py tests/test_financial_metrics.py tests/test_report_readiness.py tests/test_valuation.py -q",
+    "focused_result": "293 passed",
+    "full_backend_tests": "venv/bin/python -m pytest tests -q",
+    "full_backend_result": "1243 passed, 1 skipped, 0 failed",
+    "full_backend_duration_seconds": 176.01,
+    "warning": "FastAPI TestClient emits a Starlette deprecation warning about httpx; tests pass."
+  },
+  "limitations": [
+    "The full PDF OCR ingestion path was rerun on this one listed-company statement; this does not establish accuracy on unseen SME statements.",
+    "The source's reported non-GAAP PBTF is preserved separately; no adjusted EBITDA is inferred from it.",
+    "Independent business-owner and adviser acceptance sessions remain outstanding."
+  ]
+}

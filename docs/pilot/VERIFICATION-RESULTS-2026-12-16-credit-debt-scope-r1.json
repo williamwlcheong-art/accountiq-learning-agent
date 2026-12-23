@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-16",
+  "scope": "User-reported debt scope for an attached credit scenario",
+  "status": "passed_with_browser_retries",
+  "changes": [
+    "Owners and advisers can record whether the scenario includes the requested facility and existing debt, with an optional supporting reference.",
+    "The credit paper displays the user-reported scope beside cash coverage and labels it as unverified.",
+    "The report endpoint rejects invalid scope values and scope supplied to valuation papers."
+  ],
+  "verification": {
+    "backend": "1434 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "focused_backend": "142 passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "production_browser": "117 passed, 2 passed on retry, 8 configuration-gated skips",
+    "isolated_browser": "Four cases from the initial failed full run passed; the two retry cases also each passed twice without retries.",
+    "source_to_report": "Fictional multi-year scenario preserved excluded requested facility, partial existing debt and reference in credit HTML and PDF. Both report audits passed.",
+    "valuation_pdf_pages": 42,
+    "credit_pdf_pages": 30,
+    "visual_review": "Credit PDF page 13 shows the cash coverage and debt-scope tables without clipping."
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:3551/",
+    "scope": "Loopback-only self-cleaning usability sandbox with fictional data",
+    "test_enquiry_contact_verified": true,
+    "external_email_sent": false
+  },
+  "limitations": [
+    "The scope answers are user-reported and do not prove that the model includes the stated debts.",
+    "The eight configuration-gated browser cases were not rerun in this build.",
+    "Independent owner and adviser acceptance, unseen-SME validation, commercial and privacy approvals, reviewer authority and hosted operations remain open."
+  ]
+}

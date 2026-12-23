@@ -1,0 +1,15 @@
+{
+  "scope": "Cash reserve calendar labels in scenario and reverse stress results",
+  "preview": "http://127.0.0.1:3563/",
+  "build": ".next-release-reserve-calendar-r1",
+  "checks": {
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "development_focused_browser": "1 passed",
+    "standalone_focused_browser": "1 passed",
+    "standalone_build_and_contact_audit": "passed",
+    "preview_homepage_and_backend_health": "HTTP 200"
+  },
+  "coverage": "Fictional March year-end statements, saved monthly allocations, reserve table and reverse stress calendar labels. Labels fall back to numbered months when source dates are unavailable.",
+  "limitations": "Local disposable sandbox only. Independent owner and adviser acceptance remains unverified."
+}

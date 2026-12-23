@@ -1,0 +1,44 @@
+{
+  "scope": "Current AccountIQ backend and standalone production browser verification",
+  "backend": {
+    "passed": 1858,
+    "skipped": 3,
+    "warnings": "One existing Starlette HTTP client deprecation warning"
+  },
+  "frontend": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "production_build_and_contact_audit": "passed",
+    "production_browser": {
+      "passed": 196,
+      "configuration_gated_skips": 17
+    },
+    "real_pdf_ingestion_browser": {
+      "passed": 9
+    },
+    "private_pilot_contact_browser": {
+      "passed": 2,
+      "address": "reserved fictional destination"
+    },
+    "gated_browser_cases": {
+      "real_pdf_ingestion": 9,
+      "private_pilot_contact": 2,
+      "password_recovery_and_operator_queue": 2,
+      "fault_proxy_recovery": 3,
+      "closed_checkout": 1,
+      "total": 17
+    }
+  },
+  "recovery": {
+    "initial_browser_run": "194 passed, 17 skipped, 2 failed while backend tests ran concurrently",
+    "fix": "Allow a rejected classification requiring all source lines to expand the editor and retry without treating it as a stale-source conflict",
+    "valuation_timeout": "Passed on isolated rerun and in the complete updated production run",
+    "focused_production_rerun": "2 passed",
+    "fault_proxy_setup": "Initial report-control URL duplicated the control path. Correcting the test configuration yielded 3 passes."
+  },
+  "limitations": [
+    "All 17 default skipped cases passed in separate isolated configurations.",
+    "Automated tests use fictional data and do not establish independent owner or adviser acceptance",
+    "No public deployment, customer intake, payment or email sending occurred"
+  ]
+}

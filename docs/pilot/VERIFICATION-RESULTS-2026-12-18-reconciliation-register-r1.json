@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-18",
+  "scope": "Download historical reconciliation checks alongside the selected source register",
+  "checks": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "isolated_optimized_build": "passed",
+    "pilot_contact_build_audit": "passed",
+    "focused_browser_and_register_tests": "3 passed",
+    "real_ocr_browser_journey": "Fictional PDF download, scale confirmation, reconciliation CSV and scenario workflow passed",
+    "csv_safety": "Signed differences preserved, text formula prefixes escaped, ambiguous currencies left blank"
+  },
+  "limitations": "The OCR journey uses a fictional fixture. Independent owner and adviser acceptance and secure client intake remain unverified."
+}

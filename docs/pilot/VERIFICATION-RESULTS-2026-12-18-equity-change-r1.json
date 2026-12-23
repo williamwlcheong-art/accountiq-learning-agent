@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-18",
+  "scope": "Valuation comparison of displayed equity values for two released reports",
+  "checks": {
+    "focused_backend": "2 passed",
+    "full_backend": "1760 passed, 3 skipped, 1 deprecation warning",
+    "development_browser": "1 passed",
+    "standalone_production_browser": "1 passed",
+    "typescript_eslint_build_contact_audit": "passed"
+  },
+  "limitations": "Changes use rounded published values and require explicit NZD disclosures and matching demonstration status. Differences may reflect dates, assumptions and methods. Independent adviser acceptance remains unverified."
+}

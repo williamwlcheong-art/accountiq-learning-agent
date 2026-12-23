@@ -1,0 +1,63 @@
+{
+  "verification_id": "accountiq-production-browser-gates-2026-11-30-r1",
+  "run_at_utc": "2026-11-30T03:32:50Z",
+  "application": "AccountIQ",
+  "scope": "Current standalone Next.js production build with isolated FastAPI E2E backend",
+  "production_build": {
+    "command": "npm run build",
+    "result": "passed",
+    "typescript": "passed",
+    "pilot_contact_artifact_audit": "passed; unapproved local contact absent from production artifacts"
+  },
+  "default_production_browser_suite": {
+    "command": "npm run test:e2e:prod",
+    "collected": 96,
+    "passed": 91,
+    "skipped": 5,
+    "failed": 0,
+    "result": "passed"
+  },
+  "configuration_gated_cases": [
+    {
+      "test": "password recovery uses a generic request and accepts the emailed token",
+      "passed": 1,
+      "configuration": "fake unreachable SMTP sink; reset APIs stubbed in the browser"
+    },
+    {
+      "test": "private pilot enquiry instructions stay below the call to action on desktop and mobile",
+      "passed": 1,
+      "configuration": "local-only pilot contact configuration; no message sent"
+    },
+    {
+      "test": "private-pilot sign-in routes prospective owners to the enquiry proposal",
+      "passed": 1,
+      "configuration": "pilot mode and local-only pilot contact configuration"
+    },
+    {
+      "test": "closed checkout guides signed-in owners to the private pilot proposal",
+      "passed": 1,
+      "configuration": "isolated test registration enabled; E2E checkout bypass disabled; no payment provider"
+    },
+    {
+      "test": "uploaded conflicting P&L captions are withheld and can be reviewed",
+      "passed": 1,
+      "configuration": "fictional PDF fixture; deterministic local extraction; provider extraction disabled"
+    }
+  ],
+  "unique_browser_case_coverage": {
+    "covered": 96,
+    "total": 96,
+    "result": "all default and configuration-gated cases passed across isolated runs"
+  },
+  "related_verification": {
+    "backend_suite": "venv/bin/python -m pytest tests -q: 1164 passed, 1 skipped",
+    "frontend_lint": "npm run lint: passed",
+    "valuation_pdf_visual_review": "pages 14 and 19 checked for consistent net-debt signs in summary, balance-sheet and DCF bridges"
+  },
+  "data_and_delivery_limits": [
+    "Browser and backend verification used synthetic records only.",
+    "The supplied pilot email was used only as a local runtime test contact and is omitted from this record.",
+    "No email was sent, no payment was taken, and no deployment or customer intake occurred.",
+    "Independent business-owner and adviser acceptance, reviewer authority, service terms, privacy and retention decisions, persistent hosting, secure storage, backup and production operations remain open."
+  ]
+}

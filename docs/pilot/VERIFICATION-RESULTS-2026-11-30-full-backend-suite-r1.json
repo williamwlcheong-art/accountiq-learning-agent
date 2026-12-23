@@ -1,0 +1,24 @@
+{
+  "verification_id": "accountiq-full-backend-suite-2026-11-30-r1",
+  "run_date": "2026-11-30",
+  "result": "passed",
+  "command": "venv/bin/python -m pytest tests -q",
+  "scope": "Complete current backend test suite",
+  "summary": {
+    "passed": 1164,
+    "skipped": 1,
+    "failed": 0,
+    "duration_seconds": 119.62
+  },
+  "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
+  "side_effects": {
+    "live_customer_records_used": false,
+    "external_email_sent": false,
+    "payment_taken": false,
+    "deployment": false
+  },
+  "limits": [
+    "Automated tests do not establish accuracy on unseen customer statement layouts.",
+    "Independent business-owner and adviser acceptance remains outstanding."
+  ]
+}

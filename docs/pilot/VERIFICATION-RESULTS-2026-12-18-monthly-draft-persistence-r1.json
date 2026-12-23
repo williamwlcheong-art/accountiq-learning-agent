@@ -1,0 +1,25 @@
+{
+  "verification_id": "2026-12-18-monthly-draft-persistence-r1",
+  "status": "passed",
+  "changes": [
+    "Persist incomplete monthly allocation edits with the authenticated workspace draft.",
+    "Restore edits after reload and annual recalculation without applying them to reports or downloads.",
+    "Validate bounded draft shapes on the backend."
+  ],
+  "verification": {
+    "focused_backend": 5,
+    "full_backend": {
+      "passed": 1689,
+      "skipped": 3,
+      "warnings": 1
+    },
+    "targeted_development_browser": 6,
+    "targeted_production_browser": 6,
+    "typecheck": "passed",
+    "lint": "passed",
+    "optimized_build_contact_audit": "passed"
+  },
+  "limitations": [
+    "Edits require the workspace autosave to complete. Applied allocations still require a valid schedule and explicit save."
+  ]
+}

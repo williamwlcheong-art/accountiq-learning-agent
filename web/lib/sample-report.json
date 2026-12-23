@@ -1,0 +1,48 @@
+{
+  "valuation": {
+    "companyName": "Fictional Workshop Ltd",
+    "valuationDate": "15 December 2026",
+    "marketSnapshotId": "nz-market-intelligence-2026-q4-2026-12-15",
+    "marketDataAsAt": "15 December 2026",
+    "financialHistory": [
+      { "period": "FY2024", "revenue": 1200000, "ebitda": 110000, "netProfitAfterTax": 46800 },
+      { "period": "FY2025", "revenue": 1350000, "ebitda": 175000, "netProfitAfterTax": 90720 },
+      { "period": "FY2026", "revenue": 1440000, "ebitda": 210000, "netProfitAfterTax": 113760 }
+    ],
+    "enterpriseValue": { "low": 824257, "midpoint": 879589, "high": 942417 },
+    "equityValueAfterMarketability": { "low": 689978, "midpoint": 739932, "high": 796654 },
+    "grossDebt": 140000,
+    "cash": 80000,
+    "netDebt": 60000,
+    "multipleCrossCheck": {
+      "lowMultiple": 3.5,
+      "highMultiple": 5,
+      "enterpriseValueLow": 735000,
+      "enterpriseValueMidpoint": 892500,
+      "enterpriseValueHigh": 1050000
+    }
+  },
+  "credit": {
+    "preparedDate": "15 December 2026",
+    "marketSnapshotId": "nz-market-intelligence-2026-q4-2026-12-15",
+    "marketDataAsAt": "15 December 2026",
+    "requestedFacility": 250000,
+    "termYears": 5,
+    "fundingRatePercent": 8.5,
+    "baseDscr": 2.95,
+    "grossScreeningDebtCeiling": 355000,
+    "grossDebt": 140000,
+    "cash": 80000,
+    "netDebt": 60000,
+    "borrowingBaseProxy": 355000,
+    "cashFlow": {
+      "period": "Year ended 31 March 2026",
+      "operating": 155000,
+      "investing": -50000,
+      "financing": -94000,
+      "exchangeRateEffect": 4000,
+      "netMovement": 15000,
+      "operatingCashFlowToNetProfit": 1.36
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "scope": "Source alignment for statement arithmetic and historical cash-flow analysis",
+  "changes": [
+    "Gross-profit and core cash-flow activity checks require a common source file when provenance is known.",
+    "Operating plus investing cash flow is withheld when source files differ.",
+    "A separately supplied exchange-rate schedule is flagged for reporting-perimeter confirmation in review and credit tables."
+  ],
+  "verification": {
+    "full_backend": {"passed": 1800, "skipped": 3, "warnings": 1},
+    "fictional_upload_to_report": "passed, including 84 source-period rows, scanned FX, transcription correction, valuation and credit artifact audits",
+    "sandbox": "updated local test environment started on port 59478"
+  },
+  "limitations": [
+    "A separate FX schedule is arithmetically checked with a visible source-scope caveat. Its reporting perimeter requires human confirmation.",
+    "Synthetic verification does not establish unseen-SME accuracy or independent user acceptance."
+  ]
+}

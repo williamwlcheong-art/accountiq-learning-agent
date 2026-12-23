@@ -1,0 +1,30 @@
+{
+  "verification_id": "2026-12-15-scenario-depreciation-source-r1",
+  "date": "2026-12-15",
+  "status": "passed",
+  "scope": "Local pilot enquiry draft and scenario depreciation source selection",
+  "finding": "Scenario depreciation could be prefilled from another uploaded file with the same period and currency as the matched annual revenue and EBITDA.",
+  "change": "Prefill depreciation only from the matched annual P&L source. Show a warning when another file supplies the only matching depreciation line. Require matching document ID and filename for reported revenue and EBITDA.",
+  "local_contact": {
+    "configuration": "Owner-supplied address in gitignored web/.env.local only",
+    "browser_checks": "2 passed; homepage and pilot draft destination and desktop/phone instructions",
+    "local_preview": "Loopback sandbox started; homepage and /pilot returned HTTP 200 with the configured draft link",
+    "email_sent": false,
+    "public_contact_approved": false
+  },
+  "verification": {
+    "focused_development_browser": "4 passed; same-file EBIT/PBT bridges and cross-file depreciation/interest withholding",
+    "standalone_production_browser": "106 passed, 7 configuration-gated skips; 113 discovered",
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "optimized_build_and_contact_audit": "passed; no unapproved contact embedded",
+    "market_and_sector_tests": "25 passed",
+    "sector_review_html": "regenerated",
+    "full_backend": "1314 passed, 1 skipped, 1 Starlette/httpx deprecation warning"
+  },
+  "limitations": [
+    "Browser source cases use controlled responses and do not establish accuracy on unseen SME statements.",
+    "Independent owner/adviser acceptance and private-pilot launch approvals remain open.",
+    "The local enquiry draft was inspected without opening a mail app or sending email."
+  ]
+}

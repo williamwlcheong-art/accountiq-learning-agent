@@ -1,0 +1,9 @@
+{
+  "scope": "Valuation report comparison and requested valuation-date context",
+  "backend": {"full_suite_passed": 1754, "skipped": 3, "warnings": "Existing Starlette/httpx deprecation"},
+  "focused": {"comparison_and_history_passed": 2, "comparison_using_model_table_passed": 1},
+  "browser": {"development_comparison_passed": 1, "final_production_comparison_passed": 1, "comparison_responses": "Mocked in browser; API authorization and values tested separately"},
+  "frontend": {"typecheck": "passed", "lint": "passed", "isolated_build": "passed", "contact_audit": "passed"},
+  "limitations": ["Only compatible valuation summary tables are supported", "Values are displayed as stored without currency conversion or calculated changes", "Independent owner/adviser acceptance and hosted operations remain unverified"],
+  "deployment": "none"
+}

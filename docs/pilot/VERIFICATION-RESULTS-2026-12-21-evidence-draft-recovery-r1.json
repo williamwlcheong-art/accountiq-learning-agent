@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21",
+  "scope": "Operator valuation evidence drafting and stalled application saves",
+  "changes": [
+    "Offer an optional evidence sentence based on displayed DCF equity rows for completed non-demo valuations.",
+    "Withhold suggestions for missing, duplicate, invalid or reversed range rows and never overwrite an existing evidence field.",
+    "Bound draft writes to 15 seconds and retain the exact uncertain request for idempotent recovery before newer edits."
+  ],
+  "verification": {
+    "focused_pilot_backend": "35 passed",
+    "full_backend": {"passed": 1888, "skipped": 3, "warnings": 1},
+    "focused_production_repeats": "9 passed",
+    "full_production_browser": {"passed": 206, "configuration_gated_skips": 18, "flaky": 0, "retries_enabled": 1},
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed"
+  },
+  "limitations": "Suggested text requires an operator to verify currency, date, assumptions and limitations. Browser checks used disposable local services. The backend warning is the existing Starlette test-client deprecation."
+}

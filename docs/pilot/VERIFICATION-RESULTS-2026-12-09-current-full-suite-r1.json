@@ -1,0 +1,70 @@
+{
+  "verification_id": "current-full-suite-r1",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Current AccountIQ checkout after the local sandbox copy and enquiry-draft usability update.",
+  "development_browser_suite": {
+    "command": "PLAYWRIGHT_FRONTEND_PORT=3340 ACCOUNTIQ_E2E_BACKEND_PORT=8895 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-dev-20261209 npm run test:e2e",
+    "status": "passed",
+    "result": "102 passed, 5 configuration-gated skips; 107 tests discovered."
+  },
+  "production_build": {
+    "command": "PLAYWRIGHT_FRONTEND_PORT=3341 ACCOUNTIQ_E2E_BACKEND_PORT=8896 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-current-prod-20261209 npm run test:e2e:prod",
+    "status": "passed",
+    "result": "Optimized build completed and pilot-contact artifact audit passed; no unapproved address was embedded."
+  },
+  "production_browser_suite": {
+    "status": "passed",
+    "result": "102 passed, 5 configuration-gated skips; 107 tests discovered.",
+    "coverage": [
+      "Owner and adviser workspaces, authentication, account separation and deletion confirmation.",
+      "Statement upload, source review, period/currency/scale conflicts and reconciliation gates.",
+      "Balance-sheet and cash-flow analysis, editable scenarios, valuation and bank-credit intake.",
+      "Marketing, pricing and pilot disclosures, report states, report viewing, accessibility and responsive layouts."
+    ]
+  },
+  "isolated_production_gates": [
+    {
+      "cases": [
+        "Password recovery with fake SMTP and intercepted APIs.",
+        "Pilot enquiry layout with a reserved .invalid test address.",
+        "Operator-only sign-in routing to the proposal with a reserved .invalid test address."
+      ],
+      "result": "3 passed; no email sent."
+    },
+    {
+      "case": "Conflicting-P&L PDF is parsed locally, conflicting captions are withheld, and source review is required.",
+      "result": "1 passed with isolated synthetic storage."
+    },
+    {
+      "case": "Closed checkout routes a signed-in owner to the pilot proposal.",
+      "result": "1 passed with self-registration enabled only against disposable E2E storage."
+    }
+  ],
+  "combined_browser_coverage": {
+    "status": "passed",
+    "result": "All 107 discovered production browser cases passed across the default suite and isolated gates."
+  },
+  "backend_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "status": "passed",
+    "result": "1,286 passed, 1 skipped, 1 Starlette/httpx TestClient deprecation warning, in 81.93 seconds."
+  },
+  "frontend_checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "diff_check": "passed"
+  },
+  "local_test_contact": {
+    "source": "Ignored web/.env.local matched the owner-supplied test address.",
+    "scope": "Development server at 127.0.0.1:3332 only; public-contact approval remained off.",
+    "message_sent": false,
+    "production_artifact": "The unapproved contact address was not embedded."
+  },
+  "boundaries": [
+    "All browser and backend data were synthetic; no customer records were accepted.",
+    "No email, payment, commit, push or deployment occurred.",
+    "Automated coverage does not replace first-time owner/adviser sessions or establish statement-reader accuracy on unseen businesses.",
+    "Privacy and retention approval, secure intake, recovery and hosted operations, reviewer credentials and authority, final terms and independent owner/adviser acceptance remain open."
+  ]
+}

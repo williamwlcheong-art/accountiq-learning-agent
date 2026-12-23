@@ -1,0 +1,16 @@
+{
+  "revision": "profile-currency-r1",
+  "scope": "Prevent direct copying of non-NZD saved earnings adjustments into NZD valuation drafts",
+  "development_browser_focused": "1 passed",
+  "production_browser_focused": "1 passed",
+  "typecheck": "passed",
+  "lint": "passed",
+  "production_build_and_contact_audit": "passed",
+  "full_browser_suite_rerun": false,
+  "backend_changed": false,
+  "local_preview": "http://127.0.0.1:3587/",
+  "limitations": [
+    "Foreign currency conversion remains a manual, source-documented review.",
+    "The safeguard applies to copying saved profile notes. Manual entries still require review."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-21",
+  "scope": "Cash-conversion source checks",
+  "changes": [
+    "Withhold operating cash flow divided by net profit when selected source files differ.",
+    "Show reporting-entity and scope guidance in the workspace and mark the ratio not comparable in credit reports."
+  ],
+  "verification": {
+    "focused_backend_tests": 188,
+    "full_backend": {"passed": 1829, "skipped": 3, "warnings": 1},
+    "fictional_source_to_report_replay": "passed",
+    "comparative_period": "FY2025 withheld because selected files differ",
+    "development_browser": "passed",
+    "production_browser": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed"
+  },
+  "limitations": "Different files may cover the same entity and scope. A reviewer must confirm this before using the ratio. Independent acceptance and secure intake remain open."
+}

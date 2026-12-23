@@ -1,0 +1,12 @@
+{
+  "scope": "Owner-scoped saved business profiles and proposed EBITDA adjustment notes",
+  "preview": "http://127.0.0.1:3572/",
+  "checks": {
+    "focused_backend": "3 passed, including ownership, pilot gating, concurrent writes and invalid amounts",
+    "full_backend": "1917 passed, 3 skipped, 1 existing Starlette/httpx deprecation warning",
+    "focused_production_browser": "2 passed, including save, reload, conflict recovery and mobile overflow",
+    "full_production_browser": "213 passed, 18 configuration-gated skips",
+    "typecheck_lint_build_contact_audit": "passed"
+  },
+  "limitations": "Proposed adjustment notes do not enter report calculations automatically. Preview uses disposable local storage and fictional data. Independent owner/adviser acceptance, secure intake and release approvals remain outstanding. No email was sent."
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-18",
+  "source": {
+    "issuer": "PaySauce Limited",
+    "report": "FY2025 annual report",
+    "publication_date": "2025-05-21",
+    "url": "https://smoothpay.paysauce.com/investor/docs/PaySauce%20Annual%20Report%202025%20Final.pdf",
+    "announcement_url": "https://www.nzx.com/announcements/451935",
+    "sha256": "02207b644e66c45916decc04d76c76d6995840bee1af24e140b7d5d290a762d7",
+    "periods": ["31 March 2025", "31 March 2024 comparative"],
+    "unit": "NZD thousands",
+    "pdf_pages": "17–19, statement pages"
+  },
+  "fixes": [
+    "Recognise $000s statement units",
+    "Retain comparative columns on continuation pages with repeated signing dates",
+    "Recognise net profit before income tax, tax benefit and net profit for the period",
+    "Reject narrative and auditor prose as entity names"
+  ],
+  "replay": {
+    "status": "passed",
+    "selected_values_tied": 18,
+    "credit_pdf_pages": 25,
+    "source_identity": "No reliable standalone legal name detected",
+    "limitations": "The cash-flow cash perimeter includes customer funds and differs from the extracted balance-sheet cash line. The report retains the cash reconciliation warning. Hypothetical facility assumptions do not represent issuer financing."
+  },
+  "full_backend": {"passed": 1654, "skipped": 2, "warnings": 1}
+}

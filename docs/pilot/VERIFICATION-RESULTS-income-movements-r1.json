@@ -1,0 +1,24 @@
+{
+  "scope": "Source-reported revenue and EBITDA in historical movement schedules",
+  "preview": "http://127.0.0.1:3567/",
+  "checks": {
+    "focused_financial_and_report_tests": "77 passed",
+    "full_backend_suite": "1913 passed, 3 skipped, 1 existing Starlette/httpx deprecation warning",
+    "frontend_typecheck_and_lint": "passed",
+    "standalone_build_and_contact_artifact_audit": "passed",
+    "fictional_source_to_report_replay": "passed for valuation and credit",
+    "valuation_and_credit_browser_walkthroughs_with_accessibility_audit": "passed",
+    "local_enquiry_drafts": "verified without sending email",
+    "visual_pdf_review": "valuation page 18 and credit page 10 checked",
+    "diff_check": "passed"
+  },
+  "replay": {
+    "valuation_pages": 47,
+    "credit_pages": 33,
+    "movement_rows_per_report": 8,
+    "revenue_change_nzd": 90000,
+    "reported_ebitda_change_nzd": 35000,
+    "source_periods": "FY2025 year-only comparative and year ended 31 March 2026"
+  },
+  "limitations": "Fictional statements only. Year-only comparisons require the same document and retain a cutoff warning. Reported EBITDA is not independently normalized. Independent owner and adviser acceptance and hosted production readiness remain unverified."
+}

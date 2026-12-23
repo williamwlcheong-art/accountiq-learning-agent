@@ -1,0 +1,38 @@
+{
+  "verification_id": "full-production-browser-r2",
+  "verified_at": "2026-12-09",
+  "status": "passed",
+  "scope": "Current optimized standalone AccountIQ build for the closed private-pilot journey.",
+  "synthetic_data_only": true,
+  "command": "PLAYWRIGHT_FRONTEND_PORT=3315 ACCOUNTIQ_E2E_BACKEND_PORT=8890 ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-full-prod-20261209-r2 ACCOUNTIQ_E2E_MODE=true ACCOUNTIQ_E2E_PRODUCTION_BUILD=true PLAYWRIGHT_FRONTEND_COMMAND=\"npm run start\" PLAYWRIGHT_REUSE_EXISTING_SERVERS=false npm run test:e2e:prod",
+  "build_and_contact_audit": {
+    "status": "passed",
+    "result": "Optimized production build and pilot-contact artifact audit passed; no unapproved public contact address was embedded.",
+    "public_contact_approval": "off"
+  },
+  "default_production_suite": {
+    "status": "passed",
+    "result": "101 passed, 5 configuration-gated skips; 106 tests discovered.",
+    "coverage": [
+      "Desktop and mobile accessibility, navigation and responsive marketing pages.",
+      "Owner/adviser workspaces, authentication, saved statements and report navigation.",
+      "Statement review, period/currency conflicts and source links for historical financial measures.",
+      "Editable cash-flow and balance-sheet scenarios, valuation and credit intake, and report status recovery.",
+      "Private-pilot disclosures, operator review/release controls and the production contact-omission check."
+    ]
+  },
+  "gated_skips": [
+    "Password recovery requires the isolated fake-SMTP configuration.",
+    "Pilot enquiry instructions require a configured contact address.",
+    "Private-pilot sign-in requires pilot mode and an approved test contact.",
+    "Closed-checkout routing requires its isolated checkout configuration.",
+    "Conflicting-P&L PDF review requires isolated real-ingestion mode."
+  ],
+  "prior_isolated_gate_evidence": "All five gated paths passed in isolated configurations against the preceding current-worktree production build; see VERIFICATION-RESULTS-2026-12-09-full-production-browser-r1.json.",
+  "boundaries": [
+    "All business records in the browser suite were synthetic.",
+    "Public contact approval was off; no email was sent.",
+    "Automated coverage does not replace first-time owner/adviser sessions or establish accuracy on unseen statements.",
+    "No customer uploads, payment, deployment, commit or push occurred."
+  ]
+}

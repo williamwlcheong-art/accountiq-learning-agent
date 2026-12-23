@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "scope": "Owner-facing valuation readiness guidance for an unsupported EBITDA basis",
+  "change": [
+    "The report picker now explains that a reported subtotal named profit before depreciation is not necessarily EBITDA when finance costs or interest income are not bridged.",
+    "The next step identifies the same-period operating profit, depreciation and amortisation, finance costs, interest income and tax detail needed to support a calculation; missing lines are not filled with zero.",
+    "The guidance is exposed as an accessible note and the regression checks it at a 320px phone width without horizontal overflow."
+  ],
+  "verification": {
+    "development_browser_suite": {
+      "command": "ACCOUNTIQ_E2E_DIST_DIR=.next-e2e-readiness-20261215 PLAYWRIGHT_FRONTEND_PORT=3441 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3441 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3441 npm run test:e2e",
+      "result": "105 passed, 7 configuration-gated skips, 0 failures (112 discovered)"
+    },
+    "standalone_production_browser_suite": {
+      "command": "NEXT_PUBLIC_PILOT_ENQUIRY_EMAIL='' ACCOUNTIQ_PUBLIC_PILOT_ENQUIRY_EMAIL_APPROVED=false ACCOUNTIQ_E2E_DIST_DIR=.next-prod-readiness-20261215 PLAYWRIGHT_FRONTEND_PORT=3451 PLAYWRIGHT_BASE_URL=http://127.0.0.1:3451 PLAYWRIGHT_FRONTEND_URL=http://127.0.0.1:3451 ACCOUNTIQ_E2E_BACKEND_PORT=8890 npm run test:e2e:prod",
+      "result": "105 passed, 7 configuration-gated skips, 0 failures (112 discovered)"
+    },
+    "local_enquiry_draft": {
+      "result": "1 passed; the owner-supplied test recipient was used only to verify the generated mailto draft link; public-contact approval was false; no mail application was opened and no message was sent"
+    },
+    "production_build": {
+      "result": "optimized standalone production build passed in an isolated output directory with public contact blank; pilot-contact artifact audit passed with no unapproved address embedded"
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "git_diff_check": "passed"
+  },
+  "limits": [
+    "The browser case uses a synthetic fixture and does not establish EBITDA extraction accuracy on unseen SME statements.",
+    "The private valuation pilot remains manually reviewed; independent owner/adviser acceptance, service terms, privacy and retention, secure intake and delivery, and hosted operations remain open."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "verification_id": "accountiq-production-and-financial-replay-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "status": "passed_with_manual_launch_gates_open",
+  "production_build": {
+    "command": "npm run build",
+    "next_version": "16.2.9",
+    "result": "passed",
+    "typescript_build": "passed",
+    "application_routes_built": 18,
+    "pilot_contact_artifact_audit": "passed; build contact was blank and the supplied test contact was not embedded"
+  },
+  "production_browser": {
+    "default_suite": {
+      "command": "npx playwright test against the standalone production build",
+      "collected": 96,
+      "passed": 91,
+      "configuration_gated_skips": 5,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "gated_cases_passed_separately": [
+      "Password recovery with an unreachable fake SMTP sink and browser-stubbed reset APIs",
+      "Private pilot enquiry instructions at desktop and phone widths",
+      "Private-pilot sign-in to the enquiry proposal with the user-supplied test contact configured for the loopback run",
+      "Closed-checkout route with registration enabled only for an isolated E2E database and payments disabled",
+      "Conflicting P&L PDF parsed locally and withheld pending owner source classification"
+    ],
+    "contact_flow": {
+      "additional_tests": 3,
+      "result": "passed",
+      "scope": "Configured draft link, responsive enquiry instructions, and pilot sign-in routing",
+      "runtime_only_on_loopback": true,
+      "email_app_opened": false,
+      "email_sent": false
+    },
+    "unique_browser_cases_covered": 96
+  },
+  "frontend_checks": {
+    "typecheck": "passed",
+    "lint": "passed",
+    "git_diff_check_before_evidence_update": "passed"
+  },
+  "backend_suite": {
+    "command": "venv/bin/python -m pytest tests -q",
+    "passed": 1164,
+    "skipped": 1,
+    "failed": 0,
+    "duration_seconds": 210.55,
+    "warning": "StarletteDeprecationWarning: httpx with starlette.testclient is deprecated; install httpx2 instead."
+  },
+  "synthetic_statement_to_report_replay": {
+    "command": "venv/bin/python scripts/verify_pilot.py --output /private/tmp/accountiq-pilot-verification-20261205-r1 --include-scanned-fx-effect",
+    "result": "passed",
+    "input_data": "Three fictional PDFs: two annual statement packs and an image-only cash-flow FX schedule",
+    "expected_source_period_rows": 84,
+    "all_source_period_rows_matched": true,
+    "overlap_choices_resolved": 6,
+    "scanned_fx_effect_reconciled": {
+      "FY2024_NZD": 1250,
+      "FY2025_NZD": 1000,
+      "FY2026_NZD": 4000
+    },
+    "all_balance_sheet_and_cash_flow_checks_verified": true,
+    "valuation_report": {
+      "pages": 41,
+      "content_html_pdf_audits": "passed"
+    },
+    "bank_credit_report": {
+      "pages": 26,
+      "html_pdf_audits": "passed"
+    },
+    "scenario_appendix": {
+      "server_recomputed": true,
+      "base_and_downside_balance_sheets_reconciled": true,
+      "year_1_base_closing_cash_nzd": 171204,
+      "year_1_downside_closing_cash_nzd": 148636,
+      "both_reports_include_recomputed_scenario": true
+    },
+    "report_controls": {
+      "market_snapshot_id": "nz-market-intelligence-2026-q4-2026-11-29-r3",
+      "regular_download_blocked_before_release": true,
+      "unpaid_release_blocked": true,
+      "manual_review_required": true,
+      "synthetic_watermark_verified": true
+    },
+    "output_storage": "Owner-only temporary directory under /private/tmp; synthetic PDFs, reports and generated test credentials were not added to the repository."
+  },
+  "external_side_effects": {
+    "customer_data_used": false,
+    "external_email_sent": false,
+    "payment_taken": false,
+    "deployment": false
+  },
+  "remaining_launch_gates": [
+    "Independent first-time business-owner and adviser acceptance",
+    "Owner-approved secure client file intake and report-delivery channel",
+    "Approved contracting entity, reviewer authority, scope, fees, GST treatment and service terms",
+    "Privacy/legal review, provider due diligence, retention/deletion schedule and business-controlled backup",
+    "Persistent hosted backend and file storage, HTTPS, access controls, monitoring and recovery testing"
+  ],
+  "limits": [
+    "Synthetic fixtures do not prove extraction accuracy on unseen statement layouts or replace review of client accounts.",
+    "Automated checks do not establish professional sign-off, lender acceptance or independent owner/adviser usability.",
+    "The snapshot used by the report replay is versioned to 2026-11-29 and is scheduled for review on 2026-12-08; this run did not refresh the market-intelligence layer."
+  ]
+}

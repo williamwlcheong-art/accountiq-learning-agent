@@ -1,0 +1,25 @@
+{
+  "verification_id": "accountiq-sample-browser-release-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "scope": "Customer-facing links and sample guide for the 7 December valuation and bank-credit PDFs, plus frontend release checks.",
+  "focused_playwright": "2 passed: sample links serve the expected PDFs; private pilot offer remains closed to checkout and customer intake.",
+  "frontend_release_checks": {
+    "production_build": "passed",
+    "pilot_contact_artifact_audit": "passed with public contact approval off and no configured test contact embedded",
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "focused_backend_checks": "151 passed, 1 existing Starlette/httpx deprecation warning; includes both report-caveat regression tests, PDF artifact checks and the prior-sample immutability check.",
+  "versioned_sample_sha256": {
+    "web/public/pilot-synthetic-sample-2026-12-07-r1.pdf": "e448acac599c3e5d09b6a50593cd6d5c3ac79573f0bd8ad4ad3871ca97485140",
+    "web/public/bank-credit-synthetic-sample-2026-12-07-r1.pdf": "d9039c2084a7097104e9b22d6ce325d423537b866d2ec0b4055afd155d979b30"
+  },
+  "historical_version": "The 5 December 2026 r1 public and archive copies retain their recorded SHA-256 values.",
+  "external_actions": {
+    "customer_data_used": false,
+    "email_sent": false,
+    "payment": false,
+    "deployed": false
+  }
+}

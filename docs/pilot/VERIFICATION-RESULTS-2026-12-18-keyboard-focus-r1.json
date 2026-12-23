@@ -1,0 +1,13 @@
+{
+  "scope": "Wizard step focus and sampled accessibility checks",
+  "checks": {
+    "step_heading_focus_development": "passed",
+    "step_heading_focus_production": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "production_build_contact_audit": "passed",
+    "updated_preview_valuation_and_credit_walkthroughs": "passed",
+    "axe_wcag_2_0_2_1_a_aa": "No violations reported on sampled homepage, financial review, forecast results, resumed workspace, valuation report and mobile final screen"
+  },
+  "limitations": "Automated accessibility checks cover sampled screens and do not establish full accessibility or independent user acceptance. The updated preview uses a separate disposable store."
+}

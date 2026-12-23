@@ -1,0 +1,44 @@
+{
+  "verification_id": "accountiq-latest-production-build-gated-paths-2026-12-07-r1",
+  "run_date": "2026-12-07",
+  "status": "passed",
+  "build": ".next-e2e-debt-alias-prod-20261207",
+  "scope": "Run every default-suite gated browser path against the current isolated production build",
+  "runs": [
+    {
+      "paths": [
+        "password recovery uses a generic request",
+        "private pilot enquiry instructions stay below the call to action on desktop and mobile",
+        "private-pilot sign-in routes prospective owners to the enquiry proposal"
+      ],
+      "result": "3 passed",
+      "configuration": "Password recovery used fake unreachable loopback SMTP and stubbed reset endpoints. Enquiry and sign-in layout tests used a reserved .invalid address."
+    },
+    {
+      "paths": ["closed checkout guides signed-in owners to the private pilot proposal"],
+      "result": "1 passed",
+      "configuration": "Checkout-disabled E2E mode with registration enabled only in the generated temporary test database."
+    },
+    {
+      "paths": ["uploaded conflicting P&L captions are withheld and can be reviewed"],
+      "result": "1 passed",
+      "configuration": "Normal isolated E2E mode with real local PDF extraction enabled; synthetic conflicting-caption PDF reviewed in the owner workspace."
+    }
+  ],
+  "aggregate": {
+    "default_production_suite": "98 passed, 5 gated skips, 0 failed",
+    "gated_cases_rerun": "5 passed",
+    "unique_browser_cases_with_current_build_passing_evidence": 103,
+    "single_configuration_run": false,
+    "reason_for_separate_configurations": "Pilot routing, closed-checkout behavior, and real-ingestion settings require mutually exclusive environment flags."
+  },
+  "safety": {
+    "financial_statements": "Synthetic fixture only",
+    "email_destination": "Reserved .invalid test address or fake local SMTP",
+    "email_sent": false,
+    "payment_processed": false,
+    "client_records_used": false,
+    "deployment": false
+  },
+  "limitations": "This confirms browser regressions on a local isolated production build. It does not establish OCR accuracy on unseen business statements, independent owner/adviser usability, professional or lender acceptance, or hosted production readiness."
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "scope": "Financial upload validation and production scanner gate",
+  "checks": {
+    "upload_and_scanner_tests": "25 passed with opt-in Unix-socket protocol peer",
+    "scanner_peer": "Simulated ClamD responses, including clean, detected, malformed, unavailable and overload",
+    "market_and_sector": "27 passed",
+    "full_backend": "1571 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "production_browser": "145 passed, 11 configuration-gated skips",
+    "real_local_pdf_and_ocr_browser": "4 passed",
+    "typecheck_lint_build_contact_audit": "passed"
+  },
+  "controls": [
+    "File signatures and bounded Office archive structure checked before storage",
+    "Production requires explicit intake approval and a local ClamD socket",
+    "Only explicit clean scanner replies accepted; scanner failures reject the batch",
+    "Concurrent scanner operations bounded per process",
+    "Test environment clears provider credentials and intake settings"
+  ],
+  "limitations": [
+    "No real ClamD service or signature database was available for verification.",
+    "Secure hosted intake, privacy, retention, access, backup and delivery decisions remain open.",
+    "The local preview uses fictional data and does not require a scanner."
+  ],
+  "reference": "https://docs.clamav.net/manual/Usage/ClamdProtocol.html",
+  "release": "Local disposable preview only. No deployment or email."
+}

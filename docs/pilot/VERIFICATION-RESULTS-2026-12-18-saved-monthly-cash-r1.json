@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "scope": "Saved monthly cash timing for financial scenarios",
+  "features": [
+    "Three independent annual allocation schedules, shared between base and downside",
+    "Server validation of integer basis points and annual reconciliation",
+    "Draft save, reload and recalculation after annual assumptions change",
+    "Formula-linked Excel timing sheet with input checks",
+    "Optional valuation and credit appendix allocation and liquidity tables"
+  ],
+  "verification": {
+    "monthly_timing_tests": "14 passed, including LibreOffice recalculation for both cases and invalid allocations",
+    "monthly_and_report_rendering": "63 passed",
+    "market_and_sector": "27 passed",
+    "full_backend": "1547 passed, 1 skipped, 1 Starlette/httpx deprecation warning",
+    "full_production_browser": "144 passed, 11 configuration-gated skips",
+    "focused_save_reload_recalculation_browser": "1 passed",
+    "typecheck_lint_build_contact_audit": "passed",
+    "pdf_visual_review": "Allocation and liquidity pages reviewed; liquidity columns resized and checked"
+  },
+  "limitations": [
+    "Monthly timing allocates annual net activities and does not recalculate interest, funding or balance sheets.",
+    "Month-end balances can conceal within-month shortfalls.",
+    "Report inclusion remains an explicit scenario appendix choice."
+  ],
+  "release": "Local disposable fictional-data preview only. No public deployment or email sent."
+}

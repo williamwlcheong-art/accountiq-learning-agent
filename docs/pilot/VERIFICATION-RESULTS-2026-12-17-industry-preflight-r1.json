@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-17",
+  "scope": "Valuation industry fit preview and correction workflow",
+  "changes": [
+    "Added account-scoped industry mapping preview with provisional status",
+    "Moved industry review controls beside business operations evidence",
+    "Cleared stale preview when inputs change"
+  ],
+  "verification": {
+    "backend_full": {
+      "passed": 1492,
+      "skipped": 1,
+      "warnings": 1
+    },
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "isolated_chromium": {
+      "passed": 2,
+      "cases": [
+        "valuation industry fit can be checked before generating a report",
+        "an unresolved valuation industry can be corrected without uploading accounts or re-entering answers"
+      ]
+    },
+    "git_diff_check": "passed"
+  },
+  "limitations": [
+    "Synthetic browser workflows only",
+    "Final report generation still checks research evidence",
+    "Independent owner/adviser acceptance and hosted pilot approvals remain open"
+  ]
+}

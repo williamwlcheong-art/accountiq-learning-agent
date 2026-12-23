@@ -1,0 +1,17 @@
+{
+  "verification_id": "full-backend-r4",
+  "verified_at": "2026-12-07",
+  "command": "venv/bin/python -m pytest tests -q",
+  "result": {
+    "passed": 1242,
+    "skipped": 1,
+    "failed": 0,
+    "duration_seconds": 73.23
+  },
+  "warning": "FastAPI TestClient emits a Starlette deprecation warning recommending httpx2; it did not fail the suite.",
+  "scope": "Full backend suite after audited-report split-period, sparse-row Note-column, and interest-bearing debt alias fixes.",
+  "limitations": [
+    "Passing backend tests do not establish extraction accuracy on unseen statements.",
+    "Independent owner and adviser acceptance remains outstanding."
+  ]
+}

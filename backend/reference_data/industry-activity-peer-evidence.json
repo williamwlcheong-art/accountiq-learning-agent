@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-15",
+  "purpose": "Corroborate business activities of relevant listed members in the matching Damodaran industry catalogue; support activity-to-industry selection, not a bespoke beta or a claim about regression weights.",
+  "peers": [
+    {
+      "ticker": "ASX:AMA",
+      "name": "AMA Group Limited",
+      "country": "Australia",
+      "activity_summary": "Operates passenger and heavy-vehicle collision-repair businesses in Australia and New Zealand, with specialist repair, calibration and parts operations.",
+      "evidence_sources": [
+        {
+          "url": "https://amagroupltd.com/wp-content/uploads/2025/08/FY25-Annual-Report.pdf",
+          "title": "AMA Group Annual Report 2025",
+          "published_date": "2025-08-22",
+          "effective_asof": "2025-06-30",
+          "source_location": "Printed pages 1 and 10-11; PDF pages 3 and 12-13",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The FY25 report describes collision repairs for passenger and heavy vehicles, plus prestige and mechanical repairs, calibration, and parts supply. Its network covers Australia and New Zealand. The financial statements were authorised on 22 August 2025."
+        }
+      ],
+      "limitations": [
+        "Business activity is evidenced before the January 2026 beta snapshot; this is not verification of current listing status.",
+        "The group has a larger, geographically broader and more varied operating mix than an independent collision-repair workshop.",
+        "Industry membership must be joined from the matching indname dataset; this source does not establish beta eligibility, regression observations or weighting."
+      ]
+    },
+    {
+      "ticker": "TSX:BYD",
+      "name": "Boyd Group Services Inc.",
+      "country": "Canada",
+      "activity_summary": "Operates collision-repair centres in Canada and the United States, with auto-glass repair and scanning/calibration services.",
+      "evidence_sources": [
+        {
+          "url": "https://s25.q4cdn.com/123825503/files/doc_financials/2024/ar/BGSI-Annual-Report-2024-FINAL.pdf",
+          "title": "Boyd Group Services Inc. 2024 Annual Report",
+          "published_date": "2025-03-19",
+          "published_date_basis": "Annual report refers to the MD&A filing dated 19 March 2025 and contains certifications dated the same day.",
+          "effective_asof": "2024-12-31",
+          "source_location": "Printed page 7 overview; page 3 filing date; pages 46 and 48 certifications",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The overview describes non-franchised collision-repair centres under Boyd and Assured in Canada and Gerber in the United States. It also identifies auto-glass operations, claims administration and scanning/calibration services."
+        }
+      ],
+      "limitations": [
+        "Business activity is evidenced before the January 2026 beta snapshot; this is not verification of current listing status.",
+        "Canadian classification does not mean the group's operations are confined to Canada; it has substantial United States activities.",
+        "The group's scale, diversification and business mix differ from an independent workshop.",
+        "Industry membership must be joined from the matching indname dataset; this source does not establish beta eligibility, regression observations or weighting."
+      ]
+    },
+    {
+      "ticker": "ASX:SHA",
+      "name": "SHAPE Australia Corporation Limited",
+      "country": "Australia",
+      "activity_summary": "National fitout and construction-services contractor delivering interior, new-build and modular construction projects.",
+      "evidence_sources": [
+        {
+          "url": "https://investor.shape.com.au/wp-content/uploads/2025/08/SHAPE-FY25-Annual-Report-Presentation.pdf",
+          "title": "SHAPE Australia FY25 Results Presentation",
+          "published_date": "2025-08-20",
+          "effective_asof": "2025-06-30",
+          "source_location": "Opening announcement and About SHAPE section, PDF page 1",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The company identifies itself as ASX-listed and describes a national fitout and construction-services business delivering interior, new-build and modular construction projects."
+        }
+      ],
+      "limitations": [
+        "The company is much larger and operates across commercial, defence, education, health, hospitality and retail projects; it is not a fencing specialist.",
+        "Its 1540 industry classification supports a broad construction-contractor proxy only; it does not make SHAPE a transaction comparable to Barakat.",
+        "Industry catalogue membership does not establish beta eligibility, regression observation or weighting."
+      ]
+    },
+    {
+      "ticker": "TSX:BDT",
+      "name": "Bird Construction Inc.",
+      "country": "Canada",
+      "activity_summary": "Large Canadian construction and maintenance contractor with self-performed construction, installation and infrastructure scopes.",
+      "evidence_sources": [
+        {
+          "url": "https://cdn.bird.ca/2026/03/24220831/Bird-2025_Annual-Report.pdf",
+          "title": "Bird Construction Inc. 2025 Annual Report",
+          "published_date": "2026-03-11",
+          "effective_asof": "2025-12-31",
+          "source_location": "Management Discussion & Analysis, printed pages 3-5; report dated 11 March 2026",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The annual report describes Bird as a Canadian construction and maintenance contractor serving industrial, building and infrastructure markets, with self-performed services that include equipment installation and other construction scopes."
+        }
+      ],
+      "limitations": [
+        "The company is substantially larger, operates nationwide in Canada and has diversified industrial, building, infrastructure and maintenance activities; it is not a fencing specialist.",
+        "Its 1540 industry classification supports a broad construction-contractor proxy only; it does not make Bird a transaction comparable to Barakat.",
+        "Industry catalogue membership does not establish beta eligibility, regression observation or weighting."
+      ]
+    },
+    {
+      "ticker": "ASX:LAU",
+      "name": "Lindsay Australia Limited",
+      "country": "Australia",
+      "activity_summary": "Integrated road transport and logistics operator with warehousing and rural-supply divisions, focused on food, fresh produce and horticulture customers.",
+      "activity_summary_effective_from": "2025-08-25",
+      "evidence_sources": [
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20250825/pdf/06n81lymrvcmkx.pdf",
+          "title": "Lindsay Australia Limited Annual Report 2025",
+          "published_date": "2025-08-25",
+          "effective_asof": "2025-06-30",
+          "source_location": "Corporate information and directors' report, printed pages 1-3",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The FY2025 report describes Lindsay Australia as an integrated transport, logistics and rural-supply group with road transport, warehousing and specialist rural services focused on food processing, fresh produce and horticulture. It confirms ASX listing under LAU."
+        }
+      ],
+      "limitations": [
+        "The group combines transport with rural-supply and produce-logistics activities; it is larger and more diversified than a towing operator.",
+        "Industry-list membership does not establish beta-regression inclusion or weighting."
+      ]
+    },
+    {
+      "ticker": "TSXV:MBO",
+      "name": "Mobio Technologies Inc.",
+      "country": "Canada",
+      "activity_summary": "Mobio's disclosed operating context included You Move Me, a portfolio company operating local moving franchises.",
+      "activity_summary_effective_from": "2025-05-01",
+      "activity_summary_history": [
+        {
+          "effective_from": "2026-08-12",
+          "summary": "Mobio's disclosed operating context is moving and home services through You Move Me; the franchise acquisition completed in August 2026, after the January beta snapshot."
+        }
+      ],
+      "evidence_sources": [
+        {
+          "url": "https://mobiobrands.com/newsroom/",
+          "title": "Mobio Technologies Inc. portfolio company You Move Me Calgary expansion announcement",
+          "published_date": "2025-05-01",
+          "effective_asof": "2025-05-01",
+          "source_location": "Newsroom release dated May 1, 2025",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "Mobio described You Move Me as a portfolio company and local moving company, and announced its Calgary franchise expansion."
+        },
+        {
+          "url": "https://mobiobrands.com/newsroom/",
+          "title": "Mobio Technologies Inc. Announces Closing of You Move Me Franchise Operations Acquisition",
+          "published_date": "2026-08-12",
+          "effective_asof": "2026-08-12",
+          "source_location": "Newsroom release dated August 12, 2026",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "Mobio announced completion of its acquisition of the You Move Me franchise operations for US$5 million. This transaction occurred after the Damodaran beta snapshot dated January 5, 2026."
+        }
+      ],
+      "limitations": [
+        "Moving and home-services activity is not a close operating match for freight trucking or vehicle towing.",
+        "The August 2026 acquisition post-dates the January 2026 beta snapshot, so current activity must not be read back into the snapshot date.",
+        "Industry-list membership does not establish beta-regression inclusion or weighting."
+      ]
+    },
+    {
+      "ticker": "TSX:MTL",
+      "name": "Mullen Group Ltd.",
+      "country": "Canada",
+      "activity_summary": "Diversified transportation and logistics group spanning less-than-truckload, full truckload, specialized hauling, warehousing and third-party logistics.",
+      "activity_summary_effective_from": "2025-02-12",
+      "evidence_sources": [
+        {
+          "url": "https://www.mullen-group.com/wp-content/uploads/FINAL-2024_Annual_Financial_Review-Feb_12_2025-1.pdf",
+          "title": "Mullen Group 2024 Annual Financial Review",
+          "published_date": "2025-02-12",
+          "effective_asof": "2024-12-31",
+          "source_location": "Notes to the annual financial statements, Logistics & Warehousing and operating segments",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The 2024 report describes less-than-truckload freight delivery, full truckload and specialized transportation, warehousing, fulfilment, transload and third-party logistics, alongside separate specialized industrial services."
+        }
+      ],
+      "limitations": [
+        "The group has a broad mix of freight, logistics, warehousing and industrial-services operations; it is larger than a towing operator.",
+        "Industry-list membership does not establish beta-regression inclusion or weighting."
+      ]
+    },
+    {
+      "ticker": "TSX:TFII",
+      "name": "TFI International Inc.",
+      "country": "Canada",
+      "activity_summary": "North American transportation and logistics group with less-than-truckload, truckload and logistics segments.",
+      "activity_summary_effective_from": "2026-02-17",
+      "evidence_sources": [
+        {
+          "url": "https://tfiintl.com/wp-content/uploads/2026/2/TFII_Annual%20Report%20-%20YE%202025%20V1%20Combined.pdf",
+          "title": "TFI International 2025 Annual Report",
+          "published_date": "2026-02-17",
+          "effective_asof": "2025-12-31",
+          "source_location": "Management discussion and analysis, segment overview; filed February 17, 2026",
+          "excerpt_kind": "paraphrase",
+          "excerpt": "The 2025 annual report describes a North American transportation and logistics group with Less-Than-Truckload, Truckload and Logistics segments.",
+          "published_date_basis": "Report filed February 17, 2026"
+        }
+      ],
+      "limitations": [
+        "TFI operates at North American scale with diversified transportation and logistics segments; it is much larger than a towing operator.",
+        "Industry-list membership does not establish beta-regression inclusion or weighting."
+      ]
+    }
+  ]
+}

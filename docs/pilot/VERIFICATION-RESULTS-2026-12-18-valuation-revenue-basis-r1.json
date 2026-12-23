@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-18",
+  "scope": "Valuation revenue selection and historical growth",
+  "finding": "Conflicting revenue rows could select a valuation base by input order. Duplicate fiscal years could also distort historical growth.",
+  "change": "Readiness and DCF use the same source-checked revenue. Growth history excludes unresolved periods and requires distinct fiscal years.",
+  "focused_valuation_tests": "259 passed",
+  "fictional_source_to_report_replay": "Valuation and credit HTML/PDF checks passed",
+  "full_backend": "1741 passed, 3 skipped, 1 deprecation warning",
+  "limitations": "The replay uses fictional statements. Independent validation on unseen SME records remains outstanding."
+}

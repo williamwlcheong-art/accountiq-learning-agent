@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-18",
+  "scope": "Balance-sheet and cash-flow arithmetic gates for valuation and credit reports",
+  "changes": [
+    "Failed balance-sheet identities and cash-flow activity totals pause report preparation.",
+    "Readiness, submission and background generation apply the same checks.",
+    "The review screen explains how to check source pages and correct the statement. Missing-line cautions remain non-blocking."
+  ],
+  "verification": {
+    "focused_reconciliation_and_api": "83 passed, including both report types and no queued report on failure",
+    "full_backend": "1577 passed, 2 skipped, 1 Starlette/httpx deprecation warning",
+    "focused_production_browser": "3 passed for P&L, balance sheet and cash flow failures",
+    "full_production_browser": "146 passed, 11 configuration-gated skips, no retries needed",
+    "typecheck_lint_build_contact_audit": "passed",
+    "local_preview": "Homepage and pilot page returned the supplied test enquiry link; no email was sent."
+  },
+  "limitations": [
+    "Missing lines, date or currency mismatches, and possible restricted-cash or FX perimeter differences remain review cautions where no failed accounting identity can be established.",
+    "Synthetic tests do not establish accuracy on unseen SME statements or independent owner and adviser acceptance.",
+    "Secure intake approval and hosted operations remain open."
+  ],
+  "release": "Loopback-only fictional-data preview. No public deployment, customer intake or payment."
+}

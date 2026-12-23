@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-20",
+  "scope": "Private pilot scope enquiry preparation",
+  "changes": [
+    "Owners and advisers can prepare and download a scope-only draft using general selections.",
+    "When a contact is configured, the draft can be opened or copied into an email. Preparation sends no data."
+  ],
+  "verification": {
+    "standalone_scope_browser_without_contact": "passed",
+    "standalone_scope_browser_with_reserved_local_contact": "passed",
+    "desktop_mobile_accessibility": "passed",
+    "typecheck": "passed",
+    "lint": "passed",
+    "standalone_build_and_contact_audit": "passed",
+    "local_preview": "scope planner and requested test contact verified"
+  },
+  "limitations": [
+    "The draft is a scope discussion aid. No enquiry was sent and no public contact was approved.",
+    "Secure intake, engagement terms and independent owner/adviser acceptance remain open."
+  ]
+}

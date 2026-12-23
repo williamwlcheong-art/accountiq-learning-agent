@@ -1,0 +1,25 @@
+{
+  "verification_id": "scenario-recovery-r1",
+  "verified_at": "2026-12-15",
+  "status": "passed",
+  "scope": "Local closed-pilot usability and recovery checks on the current worktree.",
+  "synthetic_data_only": true,
+  "changes": [
+    "Ignore stale financial scenario responses after inputs change or a newer calculation starts.",
+    "Offer a non-JavaScript reload path while sign-in loads and explain how to recover from an interrupted registration.",
+    "Preserve operator action confirmation when a follow-up refresh fails and require a refresh before further actions.",
+    "Package the synthetic statement fixture in isolated standalone E2E builds only."
+  ],
+  "verification": {
+    "backend": "venv/bin/python -m pytest tests -q: 1408 passed, 1 skipped, 1 deprecation warning.",
+    "production_browser": "118 passed, 8 configuration-gated skips, 126 discovered. Run permitted one retry.",
+    "isolated_browser_gates": "All 8 passed separately against the same standalone build: 5 real-ingestion/password recovery, 1 closed checkout, 2 private pilot.",
+    "standalone_sandbox": "2 browser checks passed against the final standalone build.",
+    "build": "Optimized standalone build and public-contact artifact audit passed."
+  },
+  "boundaries": [
+    "The supplied test contact appears only in the local preview enquiry draft. No email was sent.",
+    "No production deployment, public registration, customer financial intake, payment, commit or push occurred.",
+    "Independent owner and adviser acceptance, unseen-SME accuracy, and commercial, privacy, reviewer and hosted-operation approvals remain open."
+  ]
+}

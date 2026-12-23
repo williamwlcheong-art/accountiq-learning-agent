@@ -1,0 +1,53 @@
+{
+  "snapshot_id": "2026-11-28-tax-direction-r1",
+  "created_on": "2026-11-28",
+  "area": "financial statement tax direction and earnings bridges",
+  "synthetic_fixture": {
+    "currency": "NZD",
+    "period": "year ended 31 March 2026",
+    "inputs": {
+      "revenue": 300000,
+      "tax_line": 10000,
+      "net_profit_after_tax": 110000,
+      "depreciation": 10000,
+      "interest_expense": 0
+    },
+    "ambiguous_source_label": "Tax"
+  },
+  "reproduction_before_fix": {
+    "positive_source_tax_value": 10000,
+    "normalized_tax_value": -10000,
+    "derived_ebitda": 130000,
+    "finding": "The system assumed an unlabeled positive tax amount was an expense and created an unsupported earnings bridge."
+  },
+  "verified_after_fix": {
+    "generic_tax_source_sign_preserved": 10000,
+    "generic_tax_derived_ebitda": null,
+    "generic_tax_report_table_value": "Not available",
+    "explicit_income_tax_benefit_table_value": 10000,
+    "explicit_income_tax_benefit_derived_ebitda": 110000,
+    "explicit_income_tax_expense_report_table_value": -10000,
+    "explicit_income_tax_expense_derived_ebitda": 110000,
+    "period_specific_tax_labels_preserved": true,
+    "finding": "Generic tax direction is withheld; explicit benefits and expenses retain their source meaning in report and earnings-bridge calculations."
+  },
+  "tests": {
+    "focused_backend_suites": {
+      "command": "venv/bin/python -m pytest tests/test_extraction.py tests/test_financial_metrics.py tests/test_valuation.py tests/test_ingestion_no_key.py tests/test_report_prompts.py tests/test_financial_reconciliation.py -q",
+      "passed": 255
+    },
+    "full_backend_suite": {
+      "command": "venv/bin/python -m pytest tests -q",
+      "passed": 1094,
+      "skipped": 1,
+      "warnings": [
+        "Existing Starlette/httpx TestClient deprecation warning."
+      ]
+    }
+  },
+  "scope_limitations": [
+    "Fixtures are synthetic and deterministic.",
+    "No live AI provider, client records, payment, email or deployment was used.",
+    "The check covers parser normalization, derived EBITDA and report P&L table logic; it is not provider accuracy evidence or professional review."
+  ]
+}

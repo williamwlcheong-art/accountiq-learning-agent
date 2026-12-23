@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-17",
+  "scope": "Generated valuation disclosure for mismatched working-capital reporting cutoffs",
+  "verification": {
+    "report_generation_regression": "passed",
+    "full_backend": {"passed": 1520, "skipped": 1, "warnings": 1}
+  },
+  "limitations": "The regression uses fictional statements. Independent owner and adviser acceptance remains unverified."
+}

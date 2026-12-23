@@ -1,0 +1,22 @@
+{
+  "scope": "Valuation industry-fit preview",
+  "source": {
+    "dataset": "damodaran-2026-rest",
+    "as_of": "2026-01-05",
+    "region": "Australia, NZ and Canada",
+    "pinned_json_sha256": "5db96277a32a354146fa441a23ea981990e11f358166f3fbf61eb1e20742612c",
+    "replay_industry": "Drugs (Pharmaceutical)",
+    "replay_cell": "Industry Averages!F33",
+    "replay_total_unlevered_beta": 3.793577457040317
+  },
+  "verification": {
+    "focused_backend": 56,
+    "full_backend": {"passed": 1829, "skipped": 3, "warnings": 1},
+    "development_and_production_preview_browser": "passed",
+    "typecheck_lint_build_contact_audit": "passed",
+    "public_aft_statement_replay": "passed, 40-page report",
+    "rate_and_equity_bridge_audit": "passed",
+    "pdf_pages_visually_reviewed": [25, 26]
+  },
+  "limitations": "The replay uses an illustrative inventory-only working-capital proxy and omits other operating balances pending review. The original beta workbook bytes are unavailable for independent hash reproduction. Public listed-company evidence does not establish unseen-SME accuracy or owner acceptance."
+}

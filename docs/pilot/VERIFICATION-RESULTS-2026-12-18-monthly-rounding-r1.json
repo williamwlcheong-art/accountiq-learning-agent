@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-18",
+  "scope": "Monthly cash preview rounding parity",
+  "finding": "Binary floating-point multiplication and JavaScript rounding could disagree with server decimal half-up rounding for signed half-cent amounts.",
+  "change": "Convert the decimal representation to integer cents with half-up rounding before allocating cash flows.",
+  "verification": {
+    "focused_backend_tests_passed": 17,
+    "focused_browser_tests_passed": 6,
+    "backend_tests_passed": 1716,
+    "backend_tests_skipped": 3,
+    "backend_warnings": 1,
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "signed_half_cent_regression": "passed"
+  },
+  "limitation": "Synthetic checks do not establish independent owner or adviser acceptance."
+}

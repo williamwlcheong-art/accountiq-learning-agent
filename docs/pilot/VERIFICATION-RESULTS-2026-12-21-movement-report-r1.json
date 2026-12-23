@@ -1,0 +1,20 @@
+{
+  "scope": "Historical movements in valuation and credit report compilation",
+  "preview": "http://127.0.0.1:3566/",
+  "checks": {
+    "focused_movement_and_financial_metrics_tests": "70 passed",
+    "full_backend_suite": "1906 passed, 3 skipped, 1 existing deprecation warning; final heading formatting checked in focused tests and replay",
+    "fictional_source_to_report_replay": "passed for valuation and credit",
+    "html_and_pdf_audits": "passed for both reports",
+    "visual_pdf_review": "valuation page 18 reviewed",
+    "preview_health": "HTTP 200"
+  },
+  "replay": {
+    "valuation_pages": 47,
+    "credit_pages": 33,
+    "movement_rows_per_report": 6,
+    "cash_change_nzd": 15000,
+    "source_cutoffs": "31 March 2025 and 31 March 2026"
+  },
+  "limitations": "Fictional statements only. Comparative year-only columns carry a cutoff warning. Independent owner and adviser acceptance remains unverified."
+}

@@ -1,0 +1,73 @@
+{
+  "evidence_id": "accountiq-pilot-source-review-gate-2026-12-05-r1",
+  "run_date": "2026-12-05",
+  "environment": {
+    "frontend": "loopback-only preview on port 3020",
+    "backend": "loopback-only isolated pilot on port 8790",
+    "storage": "owner-only temporary directory",
+    "source_document": "tests/fixtures/synthetic-nz-financial-statements-scan.pdf",
+    "customer_records_used": false,
+    "email_sent": false,
+    "payment_processed": false,
+    "deployment_performed": false
+  },
+  "local_enquiry_contact": {
+    "configured_in_ignored_local_settings": true,
+    "email_address_in_evidence": false,
+    "production_contact_approval": false,
+    "draft_link_verified_on_pilot_page": true
+  },
+  "statement_review": {
+    "source_entity_name": "Fictional Workshop Limited",
+    "wizard_business_name": "Harbour Panel Repairs Limited",
+    "entity_name_mismatch_detected": false,
+    "report_generated_from_mismatched_names": false,
+    "source_periods": ["2026", "2025"],
+    "canonical_rows_expected": 27,
+    "canonical_rows_matched_source": true,
+    "currency_identified": "NZD",
+    "scale": "whole currency units, confirmed after visual review of all three source pages",
+    "model_checks": {
+      "fy2026_gross_debt": 140000,
+      "fy2026_net_debt": 60000,
+      "fy2026_working_capital": 180000,
+      "fy2026_operating_cash_flow": 155000,
+      "fy2026_operating_plus_investing_cash_flow": 105000,
+      "balance_sheet_equation_reconciles": true,
+      "cash_flow_change_reconciles": true
+    },
+    "unmapped_currency_period_header_rows_before_filter": 3,
+    "currency_period_header_rows_filtered_after_change": true
+  },
+  "pilot_ui": {
+    "unconfirmed_scale_notice_visible": true,
+    "report_readiness_paused_until_scale_confirmation": true,
+    "misleading_missing_financial_information_copy_hidden": true,
+    "continue_blocked_until_scale_confirmation": true,
+    "valuation_available_after_scale_confirmation": true,
+    "credit_paper_hidden_in_pilot": true,
+    "browser_errors": 0
+  },
+  "changes": [
+    "Filtered OCR currency-and-period headings from financial source-line review.",
+    "Paused report-readiness guidance while a statement scale remains unconfirmed.",
+    "Clarified that the current private pilot covers an operator-reviewed valuation and excludes credit papers."
+  ],
+  "verification": {
+    "focused_backend_command": "venv/bin/python -m pytest tests/test_ocr_scanned_statements.py tests/test_rule_extractor.py -q",
+    "focused_backend_passed": 49,
+    "full_backend_command": "venv/bin/python -m pytest tests -q",
+    "full_backend_passed": 1169,
+    "full_backend_skipped": 1,
+    "full_backend_warnings": 1,
+    "frontend_typecheck": "passed",
+    "frontend_lint": "passed",
+    "git_diff_check": "passed",
+    "isolated_preview_browser_check": "passed"
+  },
+  "release_limitations": [
+    "The application did not flag that the statement names Fictional Workshop Limited while the wizard business name was Harbour Panel Repairs Limited; document-to-business identity verification remains unresolved.",
+    "The report was not generated from this mismatched name pair.",
+    "Independent owner/adviser acceptance, contracting and reviewer authority, privacy and retention decisions, secure hosted intake, backups and production operations remain open."
+  ]
+}

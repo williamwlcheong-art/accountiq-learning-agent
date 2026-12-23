@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-20",
+  "scope": "Offline recovery of interrupted report jobs",
+  "verification": {
+    "recovery_and_retry_integration": "5 passed",
+    "focused_pilot_and_report_validation": "111 passed",
+    "full_backend": {"passed": 1805, "skipped": 3, "warnings": 1}
+  },
+  "limitations": [
+    "Recovery requires the operator to stop all workers and select interrupted reports explicitly.",
+    "The integration test captures generation dispatch. A live hosted restart and recovery drill remains unverified."
+  ]
+}
